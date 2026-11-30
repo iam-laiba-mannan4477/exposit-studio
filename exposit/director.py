@@ -247,7 +247,8 @@ def scene_hashes(pid: str) -> list[dict]:
         sc = next((s for s in script["scenes"] if s["id"] == spec["id"]), None)
         sentences = [s["text"] for s in sc["sentences"]] if sc else []
         ah = audio_hash(pid, spec["id"], ("audio", sentences, rs["voice"], rs["speed"]), sentences)
-        ch = store.sha("clip", spec, ah, rs["w"], rs["h"], rs["fps"], rs["theme"], rs["captions"], rs["engine"],
+        clip_spec = {k: v for k, v in spec.items() if k != "cover_t"}       # the cover's moment does not change the clip
+        ch = store.sha("clip", clip_spec, ah, rs["w"], rs["h"], rs["fps"], rs["theme"], rs["captions"], rs["engine"],
                       *([rs["caption_style"]] if rs["caption_style"] != "phrase" else []))   # Phrase hashes unchanged
         out.append({"id": spec["id"], "title": spec.get("title", ""), "audio_hash": ah, "clip_hash": ch, "sentences": sentences, "spec": spec})
     end = end_slide(rs, out[-1]["spec"] if out else None, pid)
@@ -477,7 +478,8 @@ def footage_audio(pid: str, s: dict) -> str | None:
 
 
 SFX_FOR = {"packet": "packet", "highlight": "highlight", "callout": "callout", "count": "count", "enter": "enter", "type": "type",
-           "line": "soft", "soft": "soft", "keys": "keys", "thud": "thud", "whoosh_soft": "whoosh_soft", "transition": "transition"}
+           "line": "soft", "soft": "soft", "keys": "keys", "thud": "thud", "whoosh_soft": "whoosh_soft", "transition": "transition",
+           "ticks": "ticks", "rise": "rise", "chime": "chime"}
 
 
 def run_export(pid: str, ctx: Ctx) -> bool:
@@ -510,7 +512,7 @@ def run_export(pid: str, ctx: Ctx) -> bool:
     (ex / "sources.md").write_text(f"# Sources for {p['title']}\n\nArrangement depicted: {facts.get('arrangement','')}\n\n" + "\n".join(
         f"- **{c['id']}** {c['text']}\n" + "".join(f"  - [{s['title']}]({s['url']}) ({s.get('kind','')})\n" for s in c.get("sources", [])) for c in facts["claims"]), encoding="utf-8")
     board_now = store.read_json(pid, "storyboard/board.json", {"scenes": []})
-    if any(sc.get("effect") in ("globe", "flat_map") for sc in board_now.get("scenes", [])):   # credit off screen, here
+    if any(sc.get("effect") in ("globe", "flat_map") or sc.get("shot") == "globe3d" for sc in board_now.get("scenes", [])):   # credit off screen, here
         with (ex / "sources.md").open("a", encoding="utf-8") as f:
             from .render import earth
             f.write(f"{chr(10)}## Imagery credit{chr(10)}{chr(10)}{earth.CREDIT}{chr(10)}")
@@ -553,6 +555,13 @@ def write_cover(pid: str, rs: dict, man: dict) -> Path:
     visual = None
     if vis and (d / "audio" / f"{vis['id']}.timing.json").exists():
         visual = (vis, json.loads((d / "audio" / f"{vis['id']}.timing.json").read_text(encoding="utf-8")))
+        if vis.get("treatment") == "blender3d":              # reuse the production's rendered shot (same length as the clip)
+            from .render import blender3d
+            spec3 = dict(vis, seconds=round(engine.Scene(vis, visual[1], rs["theme"]).dur, 2))
+            w3, h3 = blender3d.render_size(rs["w"], rs["h"])
+            shot = d / "shots" / vis["id"] / "3d" / blender3d.shot_hash(spec3, w3, h3, rs["fps"])
+            if (shot / "done.json").exists():
+                visual = (dict(spec3, _shot_dir=str(shot)), visual[1])
     brand = next((l.get("text", "") for l in store.get_settings().get("end_slide_lines", []) if isinstance(l, dict) and l.get("brand")), "")
     headline = (_brief(pid).get("cover_headline") or "").strip() or p["title"]
     png = engine.render_cover(rs["theme"], headline, brand, visual, rs["h"] > rs["w"], brand)

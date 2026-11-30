@@ -42,63 +42,63 @@
    "treatment": "motion",
    "effect": "dev_scene:ml_hook",
    "seconds": 6.5,
-   "purpose": "212 GB counts up; console dots light across a dark map; 00:00; every dot fires at one server, which turns red and shakes"
+   "purpose": "Console dots light in a wave across a dark map; 212 GB and 32.5 M roll up; at 00:00 every dot fires at one server, it overloads, freeze-frame on the question"
   },
   {
    "title": "Preload window",
    "treatment": "motion",
    "effect": "dev_scene:ml_preload",
    "seconds": 6.5,
-   "purpose": "A Nov 10-19 preload window fills day by day; a midnight spike vs the same bytes spread over the window"
+   "purpose": "Calendar days light one by one as the download bar fills; one traffic curve morphs from a midnight spike to flat on 'before launch day'"
   },
   {
    "title": "CDN",
-   "treatment": "blender3d",
-   "effect": "network3d",
+   "treatment": "motion",
+   "effect": "dev_scene:ml_cdn",
    "seconds": 6.5,
-   "purpose": "Blender: one origin, edge caches around it, then short local hops to players"
+   "purpose": "2D flat map: one origin copies 212 GB to five edges; players light up and pull from their nearest edge (short teal lines); a dashed line to the origin is the slow way"
   },
   {
    "title": "Comcast record",
    "treatment": "motion",
    "effect": "dev_scene:ml_comcast",
    "seconds": 6.5,
-   "purpose": "A traffic line climbs off the top of the chart; 'largest single event in its network history' (Comcast)"
+   "purpose": "'48 h' rolls; the traffic line draws in and breaks through the top of the chart on 'largest'; the source stays small"
   },
   {
    "title": "Rolling midnight",
    "treatment": "blender3d",
    "effect": "globe3d",
    "seconds": 6.5,
-   "purpose": "Blender globe: an orange local-midnight band sweeps west from New Zealand; regions light in turn"
+   "purpose": "Blender globe: the Earth turns east under a fixed, thin midnight line; cities pulse and regions unlock in order from New Zealand"
   },
   {
    "title": "Deltas",
    "treatment": "motion",
    "effect": "dev_scene:ml_delta",
    "seconds": 6.5,
-   "purpose": "A 212 GB block of chunks; only the changed chunks glow and ship as a 1.07 GB patch"
+   "purpose": "The 212 GB block is many tiles; only the changed tiles glow and fly out as the 1.07 GB patch"
   },
   {
    "title": "Licence check",
    "treatment": "motion",
    "effect": "dev_scene:ml_licence",
    "seconds": 6.5,
-   "purpose": "A fully downloaded console waits at the licence gate while PSN is disrupted; offline play is the exception"
+   "purpose": "The console arrives at 100%, the gate scans, the server flickers red and a spinner waits; the offline-play toggle flips and one console passes"
   },
   {
    "title": "The lesson",
    "treatment": "motion",
    "effect": "dev_scene:ml_lesson",
    "seconds": 6.5,
-   "purpose": "Three numbered lessons; card 3 links back to the red licence gate"
+   "purpose": "Three cards slam in on the beat, each linked back to a thumbnail of its earlier scene"
   },
   {
    "title": "Pipeline",
    "treatment": "motion",
    "effect": "dev_scene:ml_pipeline",
    "seconds": 6.5,
-   "purpose": "Save-worthy pipeline: build & release, origin, CDN edges, preload window, rolling unlock, licence check (single point of failure), player"
+   "purpose": "The pipeline draws itself in time with line 9, then holds for saving"
   }
  ],
  "tools": [

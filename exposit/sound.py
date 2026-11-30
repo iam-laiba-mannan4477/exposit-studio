@@ -81,9 +81,39 @@ def thud() -> np.ndarray:
     return (body + hit).astype(np.float32)
 
 
+def ticks(n: int = 9, dur: float = 0.9) -> np.ndarray:
+    """Soft ticks for a rolling counter: n ticks that slow down like the roll (ease-out), quieter as they go."""
+    out = np.zeros(int((dur + 0.06) * SR), dtype=np.float32)
+    tk = tick() * 0.6
+    for j in range(n):
+        k = j / max(1, n - 1)
+        i = int(dur * (1 - (1 - k) ** 2) * SR)
+        out[i:i + len(tk)] += tk[: len(out) - i] * (1 - 0.5 * k)
+    return out
+
+
+def rise(dur: float = 7.0) -> np.ndarray:
+    """A gentle rising tone (a soft sine glide with a fifth above), fading in and out."""
+    t = np.arange(int(dur * SR)) / SR
+    f = 196.0 * 2 ** (t / dur)                          # one octave over the sweep
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    env = np.clip(t / 1.2, 0, 1) * np.clip((dur - t) / 0.8, 0, 1)
+    return ((np.sin(ph) * 0.18 + np.sin(ph * 1.5) * 0.06) * env).astype(np.float32)
+
+
+def chime() -> np.ndarray:
+    """A clean unlock chime: two bell partials, a short ring."""
+    t = np.arange(int(0.6 * SR)) / SR
+    return (np.sin(2 * np.pi * 1318.5 * t) * np.exp(-t * 7) * 0.35 + np.sin(2 * np.pi * 1975.5 * t) * np.exp(-t * 10) * 0.18
+            + np.sin(2 * np.pi * 2637.0 * t) * np.exp(-t * 16) * 0.08).astype(np.float32)
+
+
+FX_BELOW_VOICE_DB = 18.0                                  # every effect stays at least this far under the voice peak
+
+
 SFX = {"keys": keys, "thud": thud, "whoosh_soft": lambda: whoosh(0.5) * 0.5,"packet": lambda: blip(740), "highlight": lambda: blip(988, 0.18), "callout": lambda: blip(587, 0.3),
        "count": lambda: blip(1174, 0.16), "enter": lambda: blip(523, 0.3), "transition": whoosh, "type": tick,
-       "soft": lambda: blip(660, 0.2) * 0.45}         # end-slide lines: quieter than cue sounds
+       "soft": lambda: blip(660, 0.2) * 0.45, "ticks": ticks, "rise": rise, "chime": chime}         # end-slide lines: quieter than cue sounds
 
 
 def mix(narration: list[tuple[float, str]], events: list[tuple[float, str]], duration: float, out_wav: str,
@@ -111,6 +141,11 @@ def mix(narration: list[tuple[float, str]], events: list[tuple[float, str]], dur
             i = int(tm * SR)
             if 0 <= i < n:
                 fx[i:i + len(s)] += s[: n - i]
+    fx *= 0.16
+    ceiling = 0.89 * 10 ** (-FX_BELOW_VOICE_DB / 20)       # voice peaks at 0.89
+    fpk = float(np.max(np.abs(fx))) if sfx else 0.0
+    if fpk > ceiling:
+        fx *= ceiling / fpk
     bed = np.zeros(n, dtype=np.float32)
     if music:
         bed = music_bed(n / SR)[:n]
@@ -127,7 +162,7 @@ def mix(narration: list[tuple[float, str]], events: list[tuple[float, str]], dur
             a = resample_poly(a, SR, sr).astype(np.float32)
         i = int(start * SR)
         rec[i:i + len(a)] += a[: max(0, n - i)]
-    out = voice + fx * 0.16 + bed + rec * 0.8
+    out = voice + fx + bed + rec * 0.8
     out = np.tanh(out * 1.05) / np.tanh(1.05) * 0.94
     stereo = np.stack([out, out], axis=1)
     sf.write(out_wav, stereo, SR)

@@ -2,7 +2,7 @@
 Publicly reported facts only (checked 2026-11-27); general techniques framed as how a launch like this works.
 No game art, no logos. Template midnight-launch; two Blender shots (S3 network3d, S5 globe3d).
 Writes script.json, board.json, research.json and strategy.json next to this file."""
-import json, sys
+import json, math, sys
 from pathlib import Path
 
 H = Path(__file__).parent
@@ -28,61 +28,65 @@ script = {"scenes": [{"id": i, "title": t, "sentences": s, "terms": []} for i, t
 
 w = lambda x, off=0.0, occ=1: {"word": x, "offset": off, "occurrence": occ}
 ML = {"bg": "#0D0B1A", "base": "#26204A", "accent": "#FF8A3D", "glow": "#3DD6D0", "rim": "#FF4F9A", "text": "#F4F1EA"}
+# Rolling midnight: region centroids (population-weighted where a country is spread out) and the major city clusters
+# that pulse as the line reaches them, in (name, longitude, latitude).
+REGIONS = [["New Zealand", 174.0, -40.5], ["Australia & Japan", 144.0, 2.0], ["Middle East", 48.0, 27.0],
+           ["Europe", 12.0, 49.0], ["Americas", -88.0, 33.0]]
+CITIES = [["Auckland", 174.76, -36.85], ["Sydney", 151.21, -33.87], ["Tokyo", 139.69, 35.69], ["Dubai", 55.27, 25.2],
+          ["London", -0.13, 51.51], ["New York", -74.0, 40.71], ["Los Angeles", -118.24, 34.05]]
 SC = {
- "s1": dict(kind="ml_hook", tout="zoom", focus_out=[540, 1290], sold_at=w("Take-Two"),
-            pops=[{"text": "Without breaking the internet?", "at": w("breaking"), "y": 1470, "size": 60, "hold": 1.6}],
-            cues=[{"at": 0.1, "action": "type"}, {"at": w("Take-Two"), "action": "highlight"}, {"at": w("release.", 0.1), "action": "type"}, {"at": w("release.", 0.7), "action": "thud"},
-                  {"at": w("breaking"), "action": "highlight"}],
-            objective="212 GB counts up; console dots light across a dark map; 00:00; every dot fires at one server, which turns red and shakes"),
- "s2": dict(kind="ml_preload", tin="zoom", focus_in=[540, 900], tout="push",
-            pops=[{"text": "Over a week early", "at": w("early,"), "y": 300, "size": 56}],
-            cues=[{"at": 0.0, "action": "whoosh_soft"}, {"at": w("preloads"), "action": "packet"}, {"at": w("early,"), "action": "highlight"},
-                  {"at": w("launch"), "action": "packet"}],
-            objective="A Nov 10-19 preload window fills day by day; a midnight spike vs the same bytes spread over the window"),
- "s3": dict(treatment="blender3d", shot="network3d", transition="push", palette=ML,
-            params={"nodes": [{"name": "origin", "pos": [0, 0, 1.0]}, {"name": "e1", "pos": [-2.6, 1.4, 0.6]},
-                              {"name": "e2", "pos": [2.6, 1.4, 0.6]}, {"name": "e3", "pos": [-2.2, -1.8, 0.6]}, {"name": "e4", "pos": [2.2, -1.8, 0.6]}],
-                    "links": [["origin", "e1"], ["origin", "e2"], ["origin", "e3"], ["origin", "e4"]], "leaves": 3},
-            camera={"orbit": 18, "dolly": 1.0, "distance": 8.6, "elevation": 48, "target": [0, 0, 0.6]},
-            labels=[{"text": "origin", "anchor": "origin", "at": 0.3, "dy": -70, "size": 40},
-                    {"text": "edge cache", "anchor": "e2", "at": w("edge"), "dy": -60},
-                    {"text": "edge cache", "anchor": "e3", "at": w("edge", 0.3), "dy": -60},
-                    {"text": "players nearby", "anchor": "e4", "at": w("players"), "dy": 70}],
-            cues=[{"at": w("Downloads"), "action": "packet"}, {"at": w("edge"), "action": "highlight"}, {"at": w("copies"), "action": "highlight"}],
-            objective="Blender: one origin, edge caches around it, then short local hops to players"),
- "s4": dict(kind="ml_comcast", rev=2, tin="whip", wipe_out=True,
-            cues=[{"at": 0.0, "action": "whoosh_soft"}, {"at": w("forty-eight"), "action": "packet"}, {"at": w("largest"), "action": "highlight"}],
-            objective="A traffic line climbs off the top of the chart; 'largest single event in its network history' (Comcast)"),
- "s5": dict(treatment="blender3d", shot="globe3d", rev=2, transition="cut", palette=ML,
-            params={"texture": str(R / "exposit" / "assets" / "earth" / "day-4096.jpg"), "spin": 70,
-                    "sweep": {"start_lon": 175, "turn": 330, "width": 10, "lon_facing_at_zero": -80, "opacity": 0.35}},
-            camera={"orbit": 0, "dolly": 0.6, "distance": 8.5, "elevation": 12, "target": [0, 0, 1.2]},
-            labels=[{"text": "Stagger the spike", "x": 0.5, "y": 0.2, "size": 56, "at": w("stagger")},
-                    {"text": "New Zealand", "x": 0.1, "y": 0.78, "progress": 0.0},
-                    {"text": "Australia", "x": 0.1, "y": 0.78, "progress": 0.076},
-                    {"text": "Japan", "x": 0.1, "y": 0.78, "progress": 0.11},
-                    {"text": "Europe", "x": 0.1, "y": 0.78, "progress": 0.48},
-                    {"text": "Americas", "x": 0.1, "y": 0.78, "progress": 0.76}], latest_only=True,
-            cues=[{"at": w("stagger"), "action": "highlight"}, {"at": w("midnight"), "action": "type"}, {"at": w("Zealand."), "action": "highlight"}],
-            cover=True,
-            objective="Blender globe: an orange local-midnight band sweeps west from New Zealand; regions light in turn"),
- "s6": dict(kind="ml_delta", tin="mask", focus_in=[540, 900], tout="push",
-            pops=[{"text": "Ship deltas", "at": w("deltas."), "y": 300, "size": 60}],
-            cues=[{"at": 0.0, "action": "whoosh_soft"}, {"at": w("deltas."), "action": "highlight"}, {"at": w("patch"), "action": "packet"},
-                  {"at": w("another"), "action": "highlight"}],
-            objective="A 212 GB block of chunks; only the changed chunks glow and ship as a 1.07 GB patch"),
- "s7": dict(kind="ml_licence", tin="push", tout="whip", shake_at=w("struggled,"),
-            cues=[{"at": 0.0, "action": "whoosh_soft"}, {"at": w("licence"), "action": "highlight"}, {"at": w("struggled,"), "action": "thud"},
-                  {"at": w("start."), "action": "highlight"}],
-            objective="A fully downloaded console waits at the licence gate while PSN is disrupted; offline play is the exception"),
- "s8": dict(kind="ml_lesson", tin="whip", wipe_out=True,
-            cues=[{"at": w("early,"), "action": "highlight"}, {"at": w("spike,"), "action": "highlight"}, {"at": w("dependency"), "action": "thud"},
+ "s1": dict(kind="ml_hook", rev=3, tout="zoom", focus_out=[540, 1330], sold_at=w("Take-Two"),
+            pops=[{"text": "Break the internet?", "at": w("breaking"), "y": 980, "size": 72, "hold": 9}],
+            push=[{"at": w("ship", -0.3), "x": 540, "y": 1100, "z": 1.06, "hold": 0.8}],
+            cues=[{"at": 0.1, "action": "type"}, {"at": w("two", -0.1), "action": "ticks"}, {"at": w("Take-Two"), "action": "highlight"},
+                  {"at": w("thirty-two", -0.1), "action": "ticks"}, {"at": w("So"), "action": "packet"}, {"at": w("ship", -0.3), "action": "whoosh_soft"},
+                  {"at": w("ship"), "action": "thud"}, {"at": w("breaking"), "action": "highlight"}],
+            objective="Console dots light in a wave across a dark map; 212 GB and 32.5 M roll up; at 00:00 every dot fires at one server, it overloads, freeze-frame on the question"),
+ "s2": dict(kind="ml_preload", rev=3, tin="zoom", focus_in=[540, 900], tout="push",
+            pops=[{"text": "A week early", "at": w("early,"), "y": 1450, "size": 56}],
+            push=[{"at": w("before", -0.2), "x": 540, "y": 800, "z": 1.06, "hold": 1.0}],
+            cues=[{"at": 0.0, "action": "whoosh_soft"}, {"at": 0.4, "action": "ticks"}, {"at": w("preloads"), "action": "packet"},
+                  {"at": w("early,"), "action": "highlight"}, {"at": w("before", -0.2), "action": "whoosh_soft"}, {"at": w("launch"), "action": "packet"}],
+            objective="Calendar days light one by one as the download bar fills; one traffic curve morphs from a midnight spike to flat on 'before launch day'"),
+ "s3": dict(kind="ml_cdn", rev=4, transition="push",
+            push=[{"at": w("near", -0.1), "x": 552, "y": 906, "z": 1.45, "hold": 9}],
+            cues=[{"at": w("come"), "action": "highlight"}, {"at": w("C"), "action": "packet"}, {"at": w("edge"), "action": "highlight"},
+                  {"at": w("near", -0.1), "action": "whoosh_soft"}, {"at": w("near"), "action": "packet"}],
+            objective="2D flat map: one origin copies 212 GB to five edges; players light up and pull from their nearest edge (short teal lines); a dashed line to the origin is the slow way"),
+ "s4": dict(kind="ml_comcast", rev=3, tin="whip", wipe_out=True,
+            push=[{"at": w("largest", -0.2), "x": 560, "y": 760, "z": 1.06, "hold": 1.2}],
+            cues=[{"at": 0.0, "action": "whoosh_soft"}, {"at": w("forty-eight", -0.1), "action": "ticks"}, {"at": w("largest", -0.2), "action": "whoosh_soft"},
+                  {"at": w("largest"), "action": "highlight"}],
+            objective="'48 h' rolls; the traffic line draws in and breaks through the top of the chart on 'largest'; the source stays small"),
+ "s5": dict(treatment="blender3d", shot="globe3d", rev=3, transition="cut", palette=dict(ML, rim="#3DD6D0"),
+            params={"texture": str(R / "exposit" / "assets" / "earth" / "day-4096.jpg"),
+                    "midnight": {"night_texture": str(R / "exposit" / "assets" / "earth" / "night-4096.jpg"),
+                                 "line_angle": -125.0, "sun_offset": 22.0, "start_lon": 178.0, "turn": 305.0, "tilt": 9.0,
+                                 "regions": REGIONS, "cities": CITIES}},
+            camera={"orbit": 0, "orbit_from": 0, "dolly": 0.45, "distance": 5.95, "elevation": 4, "target": [0, 0, 1.45], "lens": 40},
+            labels=[{"text": "Stagger the spike", "x": 0.26, "y": 0.232, "size": 56, "at": w("stagger")}],
+            cues=[{"at": 0.05, "action": "rise"}, {"at": w("stagger"), "action": "highlight"}],
+            cover=True, cover_t=3.3,
+            objective="Blender globe: the Earth turns east under a fixed, thin midnight line; cities pulse and regions unlock in order from New Zealand"),
+ "s6": dict(kind="ml_delta", rev=3, tin="mask", focus_in=[540, 900], tout="push",
+            pops=[{"text": "Ship deltas", "at": w("deltas."), "y": 1310, "size": 60}],
+            push=[{"at": w("patch", -0.2), "x": 620, "y": 800, "z": 1.06, "hold": 1.2}],
+            cues=[{"at": 0.0, "action": "whoosh_soft"}, {"at": 0.1, "action": "ticks"}, {"at": w("deltas."), "action": "highlight"},
+                  {"at": w("patch", -0.2), "action": "whoosh_soft"}, {"at": w("patch", 0.2), "action": "ticks"}, {"at": w("another"), "action": "highlight"}],
+            objective="The 212 GB block is many tiles; only the changed tiles glow and fly out as the 1.07 GB patch"),
+ "s7": dict(kind="ml_licence", rev=3, tin="push", tout="whip", shake_at=w("struggled,"),
+            push=[{"at": w("struggled,", -0.3), "x": 640, "y": 900, "z": 1.06, "hold": 1.6}],
+            cues=[{"at": 0.0, "action": "whoosh_soft"}, {"at": 0.05, "action": "ticks"}, {"at": w("licence"), "action": "highlight"},
+                  {"at": w("struggled,", -0.3), "action": "whoosh_soft"}, {"at": w("struggled,"), "action": "thud"}, {"at": w("need"), "action": "highlight"}],
+            objective="The console arrives at 100%, the gate scans, the server flickers red and a spinner waits; the offline-play toggle flips and one console passes"),
+ "s8": dict(kind="ml_lesson", rev=3, tin="whip", wipe_out=True,
+            cues=[{"at": w("move", -0.05), "action": "thud"}, {"at": w("stagger", -0.05), "action": "thud"}, {"at": w("find", -0.05), "action": "thud"},
                   {"at": w("once."), "action": "highlight"}],
-            objective="Three numbered lessons; card 3 links back to the red licence gate"),
- "s9": dict(kind="ml_pipeline", wipe_in=True, pad_end=1.6,
+            objective="Three cards slam in on the beat, each linked back to a thumbnail of its earlier scene"),
+ "s9": dict(kind="ml_pipeline", rev=3, wipe_in=True, pad_end=1.6,
             cues=[{"at": 0.0, "action": "whoosh_soft"}, {"at": w("pipeline."), "action": "highlight"}, {"at": w("plan."), "action": "soft"},
                   {"at": w("plan.", 0.9), "action": "whoosh_soft"}],
-            objective="Save-worthy pipeline: build & release, origin, CDN edges, preload window, rolling unlock, licence check (single point of failure), player"),
+            objective="The pipeline draws itself in time with line 9, then holds for saving"),
 }
 scenes = []
 for s in script["scenes"]:
@@ -96,6 +100,48 @@ for s in script["scenes"]:
     if s["id"] == "s1":
         sp["transition"] = "fade"
     scenes.append(sp)
+
+# The mission HUD: one bar per step that fills as the video advances (from/to: the fill at the scene's first and last
+# frame, one unit per step, spread over each step's scenes by duration). The steps match the script; a red
+# "The catch" marker lights at S7 (the licence gate).
+STEPS = ["1 Preload early", "2 Stagger the spike", "3 Ship deltas", "The catch"]
+GROUPS = {"s2": 1, "s3": 1, "s4": 1, "s5": 2, "s6": 3, "s7": 4}
+
+
+def _dur(sp):
+    tm = json.loads((H / "audio" / f"{sp['id']}.timing.json").read_text(encoding="utf-8"))
+    return float(sp["pad_start"]) + float(tm["duration"]) + float(sp["pad_end"])
+
+
+for g in (1, 2, 3, 4):
+    members = [sp for sp in scenes if GROUPS.get(sp["id"]) == g]
+    total = sum(_dur(sp) for sp in members)
+    acc = 0.0
+    for sp in members:
+        d = _dur(sp)
+        sp["hud"] = {"steps": STEPS, "from": round(g - 1 + acc / total, 4), "to": round(g - 1 + (acc + d) / total, 4), "glow": [g], "red": [4]}
+        acc += d
+for sp in scenes:
+    if sp["id"] == "s1":
+        sp["hud"] = {"steps": STEPS, "from": 0.0, "to": 0.0, "glow": [], "red": [4]}
+    elif sp["id"] in ("s8", "s9"):
+        sp["hud"] = {"steps": STEPS, "from": 4.0, "to": 4.0, "glow": [1, 2, 4] if sp["id"] == "s8" else [], "red": [4]}
+by = {sp["id"]: sp for sp in scenes}
+_s3 = json.loads((H / "audio" / "s3.timing.json").read_text(encoding="utf-8"))      # the HUD tag on "near players"
+by["s3"]["hud"]["tag"] = {"text": "Long trip vs short trip", "t": round(by["s3"]["pad_start"] + next(x["s"] for x in _s3["words"] if x["w"] == "near"), 3)}
+by["s5"]["hud"]["handoff_out"] = {"from": [540, 1010], "to": [230, 1050]}      # data handoff into S6's first tile
+by["s6"]["hud"]["handoff_in"] = {"from": [230, 1050], "to": [175, 615]}
+by["s6"]["hud"]["handoff_out"] = {"from": [850, 1150], "to": [110, 900]}       # the player's dot becomes S7's console
+by["s7"]["hud"]["handoff_in"] = {"from": [110, 900], "to": [110, 900]}
+
+# S5: the rising tone under the sweep and one unlock chime per city, at the frame its longitude reaches the line
+# (the rotation is linear from frame 1 to the last frame, so this is the same moment the overlay pulses).
+s5 = by["s5"]
+M = s5["params"]["midnight"]
+F = max(30, round(round(_dur(s5), 2) * 30))
+for nm, lon, _ in M["cities"]:
+    j = math.ceil((M["start_lon"] - lon) / M["turn"] * (F - 1) - 1e-9)
+    s5["cues"].append({"at": round(max(0, j) / 30, 3), "action": "chime"})
 
 src = lambda title, url, kind="primary": {"title": f"{title} (read 2026-11-27)", "url": url, "kind": kind}
 claims = [

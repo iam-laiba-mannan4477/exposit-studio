@@ -12,10 +12,11 @@
    "recipes": [],
    "reason": "A different layout per line; the picture follows the words.",
    "kind": "ml_hook",
+   "rev": 3,
    "tout": "zoom",
    "focus_out": [
     540,
-    1290
+    1330
    ],
    "sold_at": {
     "word": "Take-Two",
@@ -24,21 +25,42 @@
    },
    "pops": [
     {
-     "text": "Without breaking the internet?",
+     "text": "Break the internet?",
      "at": {
       "word": "breaking",
       "offset": 0.0,
       "occurrence": 1
      },
-     "y": 1470,
-     "size": 60,
-     "hold": 1.6
+     "y": 980,
+     "size": 72,
+     "hold": 9
+    }
+   ],
+   "push": [
+    {
+     "at": {
+      "word": "ship",
+      "offset": -0.3,
+      "occurrence": 1
+     },
+     "x": 540,
+     "y": 1100,
+     "z": 1.06,
+     "hold": 0.8
     }
    ],
    "cues": [
     {
      "at": 0.1,
      "action": "type"
+    },
+    {
+     "at": {
+      "word": "two",
+      "offset": -0.1,
+      "occurrence": 1
+     },
+     "action": "ticks"
     },
     {
      "at": {
@@ -50,16 +72,32 @@
     },
     {
      "at": {
-      "word": "release.",
-      "offset": 0.1,
+      "word": "thirty-two",
+      "offset": -0.1,
       "occurrence": 1
      },
-     "action": "type"
+     "action": "ticks"
     },
     {
      "at": {
-      "word": "release.",
-      "offset": 0.7,
+      "word": "So",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "packet"
+    },
+    {
+     "at": {
+      "word": "ship",
+      "offset": -0.3,
+      "occurrence": 1
+     },
+     "action": "whoosh_soft"
+    },
+    {
+     "at": {
+      "word": "ship",
+      "offset": 0.0,
       "occurrence": 1
      },
      "action": "thud"
@@ -73,7 +111,21 @@
      "action": "highlight"
     }
    ],
-   "objective": "212 GB counts up; console dots light across a dark map; 00:00; every dot fires at one server, which turns red and shakes"
+   "objective": "Console dots light in a wave across a dark map; 212 GB and 32.5 M roll up; at 00:00 every dot fires at one server, it overloads, freeze-frame on the question",
+   "hud": {
+    "steps": [
+     "1 Preload early",
+     "2 Stagger the spike",
+     "3 Ship deltas",
+     "The catch"
+    ],
+    "from": 0.0,
+    "to": 0.0,
+    "glow": [],
+    "red": [
+     4
+    ]
+   }
   },
   {
    "id": "s2",
@@ -87,6 +139,7 @@
    "recipes": [],
    "reason": "A different layout per line; the picture follows the words.",
    "kind": "ml_preload",
+   "rev": 3,
    "tin": "zoom",
    "focus_in": [
     540,
@@ -95,20 +148,37 @@
    "tout": "push",
    "pops": [
     {
-     "text": "Over a week early",
+     "text": "A week early",
      "at": {
       "word": "early,",
       "offset": 0.0,
       "occurrence": 1
      },
-     "y": 300,
+     "y": 1450,
      "size": 56
+    }
+   ],
+   "push": [
+    {
+     "at": {
+      "word": "before",
+      "offset": -0.2,
+      "occurrence": 1
+     },
+     "x": 540,
+     "y": 800,
+     "z": 1.06,
+     "hold": 1.0
     }
    ],
    "cues": [
     {
      "at": 0.0,
      "action": "whoosh_soft"
+    },
+    {
+     "at": 0.4,
+     "action": "ticks"
     },
     {
      "at": {
@@ -128,6 +198,14 @@
     },
     {
      "at": {
+      "word": "before",
+      "offset": -0.2,
+      "occurrence": 1
+     },
+     "action": "whoosh_soft"
+    },
+    {
+     "at": {
       "word": "launch",
       "offset": 0.0,
       "occurrence": 1
@@ -135,144 +213,62 @@
      "action": "packet"
     }
    ],
-   "objective": "A Nov 10-19 preload window fills day by day; a midnight spike vs the same bytes spread over the window"
+   "objective": "Calendar days light one by one as the download bar fills; one traffic curve morphs from a midnight spike to flat on 'before launch day'",
+   "hud": {
+    "steps": [
+     "1 Preload early",
+     "2 Stagger the spike",
+     "3 Ship deltas",
+     "The catch"
+    ],
+    "from": 0.0,
+    "to": 0.3059,
+    "glow": [
+     1
+    ],
+    "red": [
+     4
+    ]
+   }
   },
   {
    "id": "s3",
    "title": "CDN",
-   "treatment": "blender3d",
+   "treatment": "motion",
+   "effect": "dev_scene",
    "transition": "push",
    "pad_start": 0.1,
    "pad_end": 0.15,
    "tier": "hypothesis",
    "recipes": [],
    "reason": "A different layout per line; the picture follows the words.",
-   "shot": "network3d",
-   "palette": {
-    "bg": "#0D0B1A",
-    "base": "#26204A",
-    "accent": "#FF8A3D",
-    "glow": "#3DD6D0",
-    "rim": "#FF4F9A",
-    "text": "#F4F1EA"
-   },
-   "params": {
-    "nodes": [
-     {
-      "name": "origin",
-      "pos": [
-       0,
-       0,
-       1.0
-      ]
-     },
-     {
-      "name": "e1",
-      "pos": [
-       -2.6,
-       1.4,
-       0.6
-      ]
-     },
-     {
-      "name": "e2",
-      "pos": [
-       2.6,
-       1.4,
-       0.6
-      ]
-     },
-     {
-      "name": "e3",
-      "pos": [
-       -2.2,
-       -1.8,
-       0.6
-      ]
-     },
-     {
-      "name": "e4",
-      "pos": [
-       2.2,
-       -1.8,
-       0.6
-      ]
-     }
-    ],
-    "links": [
-     [
-      "origin",
-      "e1"
-     ],
-     [
-      "origin",
-      "e2"
-     ],
-     [
-      "origin",
-      "e3"
-     ],
-     [
-      "origin",
-      "e4"
-     ]
-    ],
-    "leaves": 3
-   },
-   "camera": {
-    "orbit": 18,
-    "dolly": 1.0,
-    "distance": 8.6,
-    "elevation": 48,
-    "target": [
-     0,
-     0,
-     0.6
-    ]
-   },
-   "labels": [
+   "kind": "ml_cdn",
+   "rev": 4,
+   "push": [
     {
-     "text": "origin",
-     "anchor": "origin",
-     "at": 0.3,
-     "dy": -70,
-     "size": 40
-    },
-    {
-     "text": "edge cache",
-     "anchor": "e2",
      "at": {
-      "word": "edge",
-      "offset": 0.0,
+      "word": "near",
+      "offset": -0.1,
       "occurrence": 1
      },
-     "dy": -60
-    },
-    {
-     "text": "edge cache",
-     "anchor": "e3",
-     "at": {
-      "word": "edge",
-      "offset": 0.3,
-      "occurrence": 1
-     },
-     "dy": -60
-    },
-    {
-     "text": "players nearby",
-     "anchor": "e4",
-     "at": {
-      "word": "players",
-      "offset": 0.0,
-      "occurrence": 1
-     },
-     "dy": 70
+     "x": 552,
+     "y": 906,
+     "z": 1.45,
+     "hold": 9
     }
    ],
    "cues": [
     {
      "at": {
-      "word": "Downloads",
+      "word": "come",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "highlight"
+    },
+    {
+     "at": {
+      "word": "C",
       "offset": 0.0,
       "occurrence": 1
      },
@@ -288,14 +284,42 @@
     },
     {
      "at": {
-      "word": "copies",
+      "word": "near",
+      "offset": -0.1,
+      "occurrence": 1
+     },
+     "action": "whoosh_soft"
+    },
+    {
+     "at": {
+      "word": "near",
       "offset": 0.0,
       "occurrence": 1
      },
-     "action": "highlight"
+     "action": "packet"
     }
    ],
-   "objective": "Blender: one origin, edge caches around it, then short local hops to players"
+   "objective": "2D flat map: one origin copies 212 GB to five edges; players light up and pull from their nearest edge (short teal lines); a dashed line to the origin is the slow way",
+   "hud": {
+    "steps": [
+     "1 Preload early",
+     "2 Stagger the spike",
+     "3 Ship deltas",
+     "The catch"
+    ],
+    "from": 0.3059,
+    "to": 0.6314,
+    "glow": [
+     1
+    ],
+    "red": [
+     4
+    ],
+    "tag": {
+     "text": "Long trip vs short trip",
+     "t": 4.598
+    }
+   }
   },
   {
    "id": "s4",
@@ -309,9 +333,22 @@
    "recipes": [],
    "reason": "A different layout per line; the picture follows the words.",
    "kind": "ml_comcast",
-   "rev": 2,
+   "rev": 3,
    "tin": "whip",
    "wipe_out": true,
+   "push": [
+    {
+     "at": {
+      "word": "largest",
+      "offset": -0.2,
+      "occurrence": 1
+     },
+     "x": 560,
+     "y": 760,
+     "z": 1.06,
+     "hold": 1.2
+    }
+   ],
    "cues": [
     {
      "at": 0.0,
@@ -320,10 +357,18 @@
     {
      "at": {
       "word": "forty-eight",
-      "offset": 0.0,
+      "offset": -0.1,
       "occurrence": 1
      },
-     "action": "packet"
+     "action": "ticks"
+    },
+    {
+     "at": {
+      "word": "largest",
+      "offset": -0.2,
+      "occurrence": 1
+     },
+     "action": "whoosh_soft"
     },
     {
      "at": {
@@ -334,7 +379,23 @@
      "action": "highlight"
     }
    ],
-   "objective": "A traffic line climbs off the top of the chart; 'largest single event in its network history' (Comcast)"
+   "objective": "'48 h' rolls; the traffic line draws in and breaks through the top of the chart on 'largest'; the source stays small",
+   "hud": {
+    "steps": [
+     "1 Preload early",
+     "2 Stagger the spike",
+     "3 Ship deltas",
+     "The catch"
+    ],
+    "from": 0.6314,
+    "to": 1.0,
+    "glow": [
+     1
+    ],
+    "red": [
+     4
+    ]
+   }
   },
   {
    "id": "s5",
@@ -347,82 +408,121 @@
    "recipes": [],
    "reason": "A different layout per line; the picture follows the words.",
    "shot": "globe3d",
-   "rev": 2,
+   "rev": 3,
    "palette": {
     "bg": "#0D0B1A",
     "base": "#26204A",
     "accent": "#FF8A3D",
     "glow": "#3DD6D0",
-    "rim": "#FF4F9A",
+    "rim": "#3DD6D0",
     "text": "#F4F1EA"
    },
    "params": {
     "texture": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\exposit\\assets\\earth\\day-4096.jpg",
-    "spin": 70,
-    "sweep": {
-     "start_lon": 175,
-     "turn": 330,
-     "width": 10,
-     "lon_facing_at_zero": -80,
-     "opacity": 0.35
+    "midnight": {
+     "night_texture": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\exposit\\assets\\earth\\night-4096.jpg",
+     "line_angle": -125.0,
+     "sun_offset": 22.0,
+     "start_lon": 178.0,
+     "turn": 305.0,
+     "tilt": 9.0,
+     "regions": [
+      [
+       "New Zealand",
+       174.0,
+       -40.5
+      ],
+      [
+       "Australia & Japan",
+       144.0,
+       2.0
+      ],
+      [
+       "Middle East",
+       48.0,
+       27.0
+      ],
+      [
+       "Europe",
+       12.0,
+       49.0
+      ],
+      [
+       "Americas",
+       -88.0,
+       33.0
+      ]
+     ],
+     "cities": [
+      [
+       "Auckland",
+       174.76,
+       -36.85
+      ],
+      [
+       "Sydney",
+       151.21,
+       -33.87
+      ],
+      [
+       "Tokyo",
+       139.69,
+       35.69
+      ],
+      [
+       "Dubai",
+       55.27,
+       25.2
+      ],
+      [
+       "London",
+       -0.13,
+       51.51
+      ],
+      [
+       "New York",
+       -74.0,
+       40.71
+      ],
+      [
+       "Los Angeles",
+       -118.24,
+       34.05
+      ]
+     ]
     }
    },
    "camera": {
     "orbit": 0,
-    "dolly": 0.6,
-    "distance": 8.5,
-    "elevation": 12,
+    "orbit_from": 0,
+    "dolly": 0.45,
+    "distance": 5.95,
+    "elevation": 4,
     "target": [
      0,
      0,
-     1.2
-    ]
+     1.45
+    ],
+    "lens": 40
    },
    "labels": [
     {
      "text": "Stagger the spike",
-     "x": 0.5,
-     "y": 0.2,
+     "x": 0.26,
+     "y": 0.232,
      "size": 56,
      "at": {
       "word": "stagger",
       "offset": 0.0,
       "occurrence": 1
      }
-    },
-    {
-     "text": "New Zealand",
-     "x": 0.1,
-     "y": 0.78,
-     "progress": 0.0
-    },
-    {
-     "text": "Australia",
-     "x": 0.1,
-     "y": 0.78,
-     "progress": 0.076
-    },
-    {
-     "text": "Japan",
-     "x": 0.1,
-     "y": 0.78,
-     "progress": 0.11
-    },
-    {
-     "text": "Europe",
-     "x": 0.1,
-     "y": 0.78,
-     "progress": 0.48
-    },
-    {
-     "text": "Americas",
-     "x": 0.1,
-     "y": 0.78,
-     "progress": 0.76
     }
    ],
-   "latest_only": true,
    "cues": [
+    {
+     "at": 0.05,
+     "action": "rise"
+    },
     {
      "at": {
       "word": "stagger",
@@ -432,24 +532,63 @@
      "action": "highlight"
     },
     {
-     "at": {
-      "word": "midnight",
-      "offset": 0.0,
-      "occurrence": 1
-     },
-     "action": "type"
+     "at": 0.1,
+     "action": "chime"
     },
     {
-     "at": {
-      "word": "Zealand.",
-      "offset": 0.0,
-      "occurrence": 1
-     },
-     "action": "highlight"
+     "at": 0.667,
+     "action": "chime"
+    },
+    {
+     "at": 0.933,
+     "action": "chime"
+    },
+    {
+     "at": 2.967,
+     "action": "chime"
+    },
+    {
+     "at": 4.3,
+     "action": "chime"
+    },
+    {
+     "at": 6.067,
+     "action": "chime"
+    },
+    {
+     "at": 7.133,
+     "action": "chime"
     }
    ],
    "cover": true,
-   "objective": "Blender globe: an orange local-midnight band sweeps west from New Zealand; regions light in turn"
+   "cover_t": 3.3,
+   "objective": "Blender globe: the Earth turns east under a fixed, thin midnight line; cities pulse and regions unlock in order from New Zealand",
+   "hud": {
+    "steps": [
+     "1 Preload early",
+     "2 Stagger the spike",
+     "3 Ship deltas",
+     "The catch"
+    ],
+    "from": 1.0,
+    "to": 2.0,
+    "glow": [
+     2
+    ],
+    "red": [
+     4
+    ],
+    "handoff_out": {
+     "from": [
+      540,
+      1010
+     ],
+     "to": [
+      230,
+      1050
+     ]
+    }
+   }
   },
   {
    "id": "s6",
@@ -463,6 +602,7 @@
    "recipes": [],
    "reason": "A different layout per line; the picture follows the words.",
    "kind": "ml_delta",
+   "rev": 3,
    "tin": "mask",
    "focus_in": [
     540,
@@ -477,14 +617,31 @@
       "offset": 0.0,
       "occurrence": 1
      },
-     "y": 300,
+     "y": 1310,
      "size": 60
+    }
+   ],
+   "push": [
+    {
+     "at": {
+      "word": "patch",
+      "offset": -0.2,
+      "occurrence": 1
+     },
+     "x": 620,
+     "y": 800,
+     "z": 1.06,
+     "hold": 1.2
     }
    ],
    "cues": [
     {
      "at": 0.0,
      "action": "whoosh_soft"
+    },
+    {
+     "at": 0.1,
+     "action": "ticks"
     },
     {
      "at": {
@@ -497,10 +654,18 @@
     {
      "at": {
       "word": "patch",
-      "offset": 0.0,
+      "offset": -0.2,
       "occurrence": 1
      },
-     "action": "packet"
+     "action": "whoosh_soft"
+    },
+    {
+     "at": {
+      "word": "patch",
+      "offset": 0.2,
+      "occurrence": 1
+     },
+     "action": "ticks"
     },
     {
      "at": {
@@ -511,7 +676,43 @@
      "action": "highlight"
     }
    ],
-   "objective": "A 212 GB block of chunks; only the changed chunks glow and ship as a 1.07 GB patch"
+   "objective": "The 212 GB block is many tiles; only the changed tiles glow and fly out as the 1.07 GB patch",
+   "hud": {
+    "steps": [
+     "1 Preload early",
+     "2 Stagger the spike",
+     "3 Ship deltas",
+     "The catch"
+    ],
+    "from": 2.0,
+    "to": 3.0,
+    "glow": [
+     3
+    ],
+    "red": [
+     4
+    ],
+    "handoff_in": {
+     "from": [
+      230,
+      1050
+     ],
+     "to": [
+      175,
+      615
+     ]
+    },
+    "handoff_out": {
+     "from": [
+      850,
+      1150
+     ],
+     "to": [
+      110,
+      900
+     ]
+    }
+   }
   },
   {
    "id": "s7",
@@ -525,6 +726,7 @@
    "recipes": [],
    "reason": "A different layout per line; the picture follows the words.",
    "kind": "ml_licence",
+   "rev": 3,
    "tin": "push",
    "tout": "whip",
    "shake_at": {
@@ -532,10 +734,27 @@
     "offset": 0.0,
     "occurrence": 1
    },
+   "push": [
+    {
+     "at": {
+      "word": "struggled,",
+      "offset": -0.3,
+      "occurrence": 1
+     },
+     "x": 640,
+     "y": 900,
+     "z": 1.06,
+     "hold": 1.6
+    }
+   ],
    "cues": [
     {
      "at": 0.0,
      "action": "whoosh_soft"
+    },
+    {
+     "at": 0.05,
+     "action": "ticks"
     },
     {
      "at": {
@@ -548,6 +767,14 @@
     {
      "at": {
       "word": "struggled,",
+      "offset": -0.3,
+      "occurrence": 1
+     },
+     "action": "whoosh_soft"
+    },
+    {
+     "at": {
+      "word": "struggled,",
       "offset": 0.0,
       "occurrence": 1
      },
@@ -555,14 +782,40 @@
     },
     {
      "at": {
-      "word": "start.",
+      "word": "need",
       "offset": 0.0,
       "occurrence": 1
      },
      "action": "highlight"
     }
    ],
-   "objective": "A fully downloaded console waits at the licence gate while PSN is disrupted; offline play is the exception"
+   "objective": "The console arrives at 100%, the gate scans, the server flickers red and a spinner waits; the offline-play toggle flips and one console passes",
+   "hud": {
+    "steps": [
+     "1 Preload early",
+     "2 Stagger the spike",
+     "3 Ship deltas",
+     "The catch"
+    ],
+    "from": 3.0,
+    "to": 4.0,
+    "glow": [
+     4
+    ],
+    "red": [
+     4
+    ],
+    "handoff_in": {
+     "from": [
+      110,
+      900
+     ],
+     "to": [
+      110,
+      900
+     ]
+    }
+   }
   },
   {
    "id": "s8",
@@ -576,29 +829,30 @@
    "recipes": [],
    "reason": "A different layout per line; the picture follows the words.",
    "kind": "ml_lesson",
+   "rev": 3,
    "tin": "whip",
    "wipe_out": true,
    "cues": [
     {
      "at": {
-      "word": "early,",
-      "offset": 0.0,
+      "word": "move",
+      "offset": -0.05,
       "occurrence": 1
      },
-     "action": "highlight"
+     "action": "thud"
     },
     {
      "at": {
-      "word": "spike,",
-      "offset": 0.0,
+      "word": "stagger",
+      "offset": -0.05,
       "occurrence": 1
      },
-     "action": "highlight"
+     "action": "thud"
     },
     {
      "at": {
-      "word": "dependency",
-      "offset": 0.0,
+      "word": "find",
+      "offset": -0.05,
       "occurrence": 1
      },
      "action": "thud"
@@ -612,7 +866,25 @@
      "action": "highlight"
     }
    ],
-   "objective": "Three numbered lessons; card 3 links back to the red licence gate"
+   "objective": "Three cards slam in on the beat, each linked back to a thumbnail of its earlier scene",
+   "hud": {
+    "steps": [
+     "1 Preload early",
+     "2 Stagger the spike",
+     "3 Ship deltas",
+     "The catch"
+    ],
+    "from": 4.0,
+    "to": 4.0,
+    "glow": [
+     1,
+     2,
+     4
+    ],
+    "red": [
+     4
+    ]
+   }
   },
   {
    "id": "s9",
@@ -626,6 +898,7 @@
    "recipes": [],
    "reason": "A different layout per line; the picture follows the words.",
    "kind": "ml_pipeline",
+   "rev": 3,
    "wipe_in": true,
    "cues": [
     {
@@ -657,7 +930,21 @@
      "action": "whoosh_soft"
     }
    ],
-   "objective": "Save-worthy pipeline: build & release, origin, CDN edges, preload window, rolling unlock, licence check (single point of failure), player"
+   "objective": "The pipeline draws itself in time with line 9, then holds for saving",
+   "hud": {
+    "steps": [
+     "1 Preload early",
+     "2 Stagger the spike",
+     "3 Ship deltas",
+     "The catch"
+    ],
+    "from": 4.0,
+    "to": 4.0,
+    "glow": [],
+    "red": [
+     4
+    ]
+   }
   }
  ]
 }

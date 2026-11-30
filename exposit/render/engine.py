@@ -1259,11 +1259,23 @@ def draw_frame_portrait(canvas: skia.Canvas, tr: Treatment, t: float, w: int, h:
                     text(canvas, row, 540, r.top() + 60 + j * 58, f, col("#FFFFFF"), "center")
                 break
     _intertitle(canvas, tr, t, 1080, 1920)
+    if sc.spec.get("hud"):                                  # the persistent mission HUD: outside the camera, never shakes
+        from . import hud
+        hud.draw(canvas, sc.spec, t, sc.dur, hud_palette(sc))
     fade = min(clamp(t / 0.3) if getattr(tr, "fade_in", True) else 1.0,
                clamp((sc.dur - t) / 0.3) if getattr(tr, "fade_out", True) else 1.0)
     if fade < 1:
         design.sprite(canvas, ("fade", T["bg0"]), 0, 0, 1080, 1920, lambda cc: cc.drawColor(col(T["bg0"])), 1 - fade)
     canvas.restore()
+
+
+def hud_palette(sc) -> dict:
+    if sc.tpl.name == "midnight-launch":
+        from .launch import L
+        return L
+    T = sc.T
+    return {"bg": T["bg0"], "border": T.get("panel", T["bg1"]), "text": T["text"], "text2": T.get("text2", T["text"]),
+            "orange": sc.tpl.conn.get("active", T["accent"]), "teal": T.get("amber", T["accent"]), "red": T.get("bad", "#E5604D")}
 
 
 def build(spec: dict, timing: dict, theme: str = "premium-technical", portrait: bool = False, caption_style: str = "phrase",
@@ -1427,7 +1439,10 @@ def T_bg(sc) -> str:
 # ------------------------------------------------------------------ cover image
 def _visual_still(spec: dict, timing: dict, theme: str, w: int, h: int) -> skia.Image:
     """The scene at its most complete moment, without its heading, titles, step markers or captions."""
-    v = {k: x for k, x in spec.items() if k not in ("heading",)}
+    v = {k: x for k, x in spec.items() if k not in ("heading", "hud", "pops")}   # no mission HUD or kinetic words
+    v["_cover"] = True
+    if v.get("treatment") == "blender3d":
+        v["labels"] = [l for l in v.get("labels", []) if l.get("anchor")]          # anchored labels only
     if v.get("treatment") == "cards":
         v.pop("title", None)
     v["cues"] = [c for c in v.get("cues", []) if c.get("action") not in ("count", "callout", "highlight")]
@@ -1438,7 +1453,7 @@ def _visual_still(spec: dict, timing: dict, theme: str, w: int, h: int) -> skia.
     tr = build(v, timing, theme, portrait=h > w)
     tr.fade_out = False
     tr.no_background = True                               # drawn straight onto the cover's own background
-    t = max(0.0, tr.sc.dur - 0.45)
+    t = float(spec["cover_t"]) if spec.get("cover_t") is not None else max(0.0, tr.sc.dur - 0.45)   # the scene's best moment
     surf = skia.Surface(w, h)
     surf.getCanvas().clear(skia.ColorTRANSPARENT)
     draw_frame(surf.getCanvas(), tr, t, w, h, False)

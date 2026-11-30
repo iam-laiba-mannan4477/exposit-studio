@@ -461,53 +461,148 @@ else:
     anchor("device", (0, 0, 0), parent=rack)
 ''',
  "globe3d": r'''
-g = sphere("globe", 2.0, (0, 0, 1.2), mat("globe", P["base"]), seg=64)
+M = A["params"].get("midnight")
 tex = A["params"].get("texture")
-if tex:                                               # the studio's local NASA image (no download)
-    m = g.data.materials[0]
-    nt = m.node_tree
-    im = nt.nodes.new("ShaderNodeTexImage")
-    im.image = bpy.data.images.load(tex)
-    nt.links.new(im.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Base Color"])
-sw = A["params"].get("sweep")
-if not sw:
+if not M:                                             # a plain turning globe with the day texture
+    g = sphere("globe", 2.0, (0, 0, 1.2), mat("globe", P["base"]), seg=64)
+    if tex:
+        nt = g.data.materials[0].node_tree
+        im = nt.nodes.new("ShaderNodeTexImage")
+        im.image = bpy.data.images.load(tex)
+        nt.links.new(im.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Base Color"])
     key(g, "rotation_euler", [(1, (0, 0, 0)), (F, (0, 0, math.radians(A["params"].get("spin", 40))))])
-anchor("globe", (0, 0, 0), parent=g)
-if sw:
-    # Local midnight is fixed relative to the Sun, so the band stays fixed (facing the camera) and the Earth turns
-    # eastward under it: regions pass through the band in order, starting with start_lon.
-    lon0 = sw.get("lon_facing_at_zero", -80.0)       # the texture longitude facing the camera at rotation 0
-    r0 = math.radians(lon0 - sw.get("start_lon", 175.0))
-    r1 = r0 + math.radians(sw.get("turn", 330.0))
-    f0, f1 = int(F * 0.12), int(F * 0.9)
-    key(g, "rotation_euler", [(1, (0, 0, r0)), (f0, (0, 0, r0)), (f1, (0, 0, r1))])
-    shell = sphere("midnight", 2.03, (0, 0, 1.2), mat("band", P["accent"], emit=1.2, alpha=0.0), seg=64)
-    m = shell.data.materials[0]
+    anchor("globe", (0, 0, 0), parent=g)
+else:
+    # Rolling midnight. Local midnight is fixed relative to the Sun, so the midnight meridian is fixed (in the "tilt"
+    # frame) and the Earth turns eastward under it at a steady speed. The Earth is self-lit (emission only, so no
+    # scene light can tint it): the day texture under a warm sun on one side, the night-lights texture on the other,
+    # mixed by the angle to a fixed sun direction. The midnight line, its wash, the atmosphere and every label are
+    # drawn in skia from the anchors below (sharp, and the land under the wash stays visible).
+    _set(bpy.context.preferences.system, gl_texture_limit="CLAMP_2048")
+    R = 2.0
+    LINE = math.radians(M.get("line_angle", -125.0))  # world angle of the midnight meridian (-90 faces the camera)
+    tilt = bpy.data.objects.new("tilt", None)           # the camera's tilt-down: the Earth's axis leans toward it
+    tilt.location = (0, 0, 1.2)
+    scn.collection.objects.link(tilt)
+    key(tilt, "rotation_euler", [(1, (0, 0, 0)), (F, (math.radians(M.get("tilt", 9.0)), 0, 0))])   # Bezier: ease-in-out
+    m = bpy.data.materials.new("earth")
+    m.use_nodes = True
     nt = m.node_tree
-    bsdf = nt.nodes["Principled BSDF"]
-    co = nt.nodes.new("ShaderNodeTexCoord")
-    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
-    nt.links.new(co.outputs["Object"], sep.inputs[0])     # the shell is not rotated: world-fixed longitude
-    at = nt.nodes.new("ShaderNodeMath"); at.operation = "ARCTAN2"
-    nt.links.new(sep.outputs["Y"], at.inputs[0]); nt.links.new(sep.outputs["X"], at.inputs[1])
-    d = nt.nodes.new("ShaderNodeMath"); d.operation = "SUBTRACT"
-    d.inputs[1].default_value = math.radians(sw.get("band_at", -90.0))   # -90 deg: the side facing the camera
-    nt.links.new(at.outputs[0], d.inputs[0])
-    ab = nt.nodes.new("ShaderNodeMath"); ab.operation = "ABSOLUTE"
-    nt.links.new(d.outputs[0], ab.inputs[0])
-    band = nt.nodes.new("ShaderNodeMath"); band.operation = "LESS_THAN"; band.inputs[1].default_value = math.radians(sw.get("width", 10))
-    nt.links.new(ab.outputs[0], band.inputs[0])
-    lit = nt.nodes.new("ShaderNodeMath"); lit.operation = "MULTIPLY"; lit.inputs[1].default_value = sw.get("opacity", 0.35)
-    nt.links.new(band.outputs[0], lit.inputs[0])                # translucent: the region under the band shows
-    nt.links.new(lit.outputs[0], bsdf.inputs["Alpha"])
-    glow = nt.nodes.new("ShaderNodeMath"); glow.operation = "MULTIPLY"     # the glow follows the same mask, scaled
-    glow.inputs[1].default_value = sw.get("glow", 0.5)                        # by opacity, so it does not cover the land
-    nt.links.new(lit.outputs[0], glow.inputs[0])
-    nt.links.new(glow.outputs[0], bsdf.inputs["Emission Strength"])
+    for n in list(nt.nodes):
+        nt.nodes.remove(n)
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    em = nt.nodes.new("ShaderNodeEmission")
+    nt.links.new(em.outputs[0], out.inputs["Surface"])
+    uv = nt.nodes.new("ShaderNodeTexCoord")
+    day = nt.nodes.new("ShaderNodeTexImage")
+    day.image = bpy.data.images.load(tex)
+    night = nt.nodes.new("ShaderNodeTexImage")
+    night.image = bpy.data.images.load(M["night_texture"])
+    for im in (day, night):
+        nt.links.new(uv.outputs["UV"], im.inputs["Vector"])
+    geo = nt.nodes.new("ShaderNodeNewGeometry")
+    # The sun is opposite the midnight meridian; "sun_offset" turns it toward the camera a little so the warm dawn side
+    # shows on screen (the line itself stays in deep night).
+    SUN = LINE + math.pi - math.radians(M.get("sun_offset", 0.0))
+    sun = nt.nodes.new("ShaderNodeCombineXYZ")
+    sun.inputs[0].default_value = math.cos(SUN)
+    sun.inputs[1].default_value = math.sin(SUN)
+    sun.inputs[2].default_value = 0.0
+    dot = nt.nodes.new("ShaderNodeVectorMath")
+    dot.operation = "DOT_PRODUCT"
+    nt.links.new(geo.outputs["Normal"], dot.inputs[0])
+    nt.links.new(sun.outputs[0], dot.inputs[1])
+    tw = nt.nodes.new("ShaderNodeMapRange")              # a soft terminator
+    tw.interpolation_type = "SMOOTHSTEP"
+    tw.inputs["From Min"].default_value = -0.10
+    tw.inputs["From Max"].default_value = 0.22
+    nt.links.new(dot.outputs["Value"], tw.inputs["Value"])
+
+
+    def rgba_mix(blend, a_socket, b_color):
+        n = nt.nodes.new("ShaderNodeMix")
+        n.data_type = "RGBA"
+        n.blend_type = blend
+        n.inputs[0].default_value = 1.0
+        nt.links.new(a_socket, n.inputs[6])
+        n.inputs[7].default_value = (*b_color, 1)
+        return n
+
+
+    warm = rgba_mix("MULTIPLY", day.outputs["Color"], lin(M.get("sun", "#FFE2BE")))
+    lights = rgba_mix("MULTIPLY", night.outputs["Color"], tuple(c * M.get("lights", 2.2) for c in lin("#FFC98A")))
+    dark = rgba_mix("ADD", lights.outputs[2], tuple(c * M.get("night_base", 0.2) for c in lin(P["base"])))   # night oceans: deep navy
+    mx = nt.nodes.new("ShaderNodeMix")
+    mx.data_type = "RGBA"
+    nt.links.new(tw.outputs["Result"], mx.inputs[0])
+    nt.links.new(dark.outputs[2], mx.inputs[6])
+    nt.links.new(warm.outputs[2], mx.inputs[7])
+    nt.links.new(mx.outputs[2], em.inputs["Color"])
+    em.inputs["Strength"].default_value = 1.0
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=R, location=(0, 0, 0), segments=128, ring_count=64)
+    g = bpy.context.active_object
+    g.name = "globe"
+    bpy.ops.object.shade_smooth()
+    g.data.materials.append(m)
+    g.parent = tilt
+    # Texture longitude L sits at object angle L (UV sphere: u = (angle + 180) / 360). It is under the line when
+    # L + rotation = LINE, so the rotation starts at LINE - start_lon and turns eastward (+z) by `turn` degrees.
+    r0 = LINE - math.radians(M.get("start_lon", 176.5))
+    TURN = math.radians(M.get("turn", 300.0))
+    key(g, "rotation_euler", [(1, (0, 0, r0)), (F, (0, 0, r0 + TURN))])
+    act = g.animation_data.action
+    curves = list(getattr(act, "fcurves", []) or [])
+    try:                                                   # Blender 4.4+: layered actions keep the curves in channel bags
+        for lay in act.layers:
+            for st in lay.strips:
+                for cb in st.channelbags:
+                    curves += list(cb.fcurves)
+    except Exception:
+        pass
+    for fc in curves:
+        for kp in fc.keyframe_points:
+            kp.interpolation = "LINEAR"                    # a steady speed
+    anchor("globe", (0, 0, 0), parent=tilt, of=g)
+
+
+    def onglobe(lon, lat, r=R):
+        lo, la = math.radians(lon), math.radians(lat)
+        return (r * math.cos(la) * math.cos(lo), r * math.cos(la) * math.sin(lo), r * math.sin(la))
+
+
+    for nm, lon, lat in M.get("cities", []):            # these follow the turning Earth
+        anchor("city_" + nm, onglobe(lon, lat), parent=g)
+    for nm, lon, lat in M.get("regions", []):
+        anchor("region_" + nm, onglobe(lon, lat), parent=g)
+    for i, lat in enumerate(range(-84, 85, 6)):         # the midnight meridian: fixed, leans with the tilt
+        anchor("line_%02d" % i, onglobe(math.degrees(LINE), lat, R * 1.004), parent=tilt)
+    NSIL = 48
+
+
+    def silhouette(i):                                  # the sphere's outline as the camera sees it this frame
+        def fn(f):
+            C = ce.matrix_world.translation
+            O = Vector((0, 0, 1.2))
+            u = O - C
+            d = u.length
+            u.normalize()
+            e1 = u.cross(Vector((0, 0, 1))).normalized()
+            e2 = e1.cross(u)
+            q = O - u * (R * R / d)
+            rr = R * math.sqrt(max(0.0, 1 - (R / d) ** 2))
+            a = 2 * math.pi * i / NSIL
+            return q + rr * (math.cos(a) * e1 + math.sin(a) * e2)
+        return fn
+
+
+    POSITION = {}
+    for i in range(NSIL):
+        anchor("sil_%02d" % i, (0, 0, 0), of=g)       # computed per frame (POSITION), on the globe's outline
+        POSITION["sil_%02d" % i] = silhouette(i)
 
 
     def PROGRESS(f):
-        return max(0.0, min(1.0, (g.rotation_euler.z - r0) / (r1 - r0)))
+        return (g.rotation_euler.z - r0) / TURN         # the evaluated rotation: 0 at the start, 1 after `turn`
 ''',
 }
 

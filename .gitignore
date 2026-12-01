@@ -10,3 +10,8 @@ web/node_modules/
 *.part
 .vscode/
 *.bundle
+# render outputs: never committed (see the standing rule in AGENTS.md)
+*.mp4
+*.wav
+docs/plans/*/out/
+docs/plans/*/audio/*.wav

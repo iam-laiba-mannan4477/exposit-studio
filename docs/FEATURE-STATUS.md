@@ -168,3 +168,25 @@ Nothing was run on Windows. The risks, and what the scripts do about them:
 - Shot types: layers3d, path3d, stack3d, network3d, device3d, globe3d. EEVEE, 8 samples, 2 threads, capped textures and shadows, no raytracing or volumetrics, the 3D layer at
   720x1280 upscaled under full-resolution labels, a 2.5 GB memory watchdog, one process at a time, a timeout per shot, transparent PNG frames cached by spec hash; labels are drawn in 2D on top.
 - External tool, not bundled: Blender (GPL), installed from blender.org. `python -m exposit.cli doctor` checks it.
+
+## Commentary busts (people)
+
+- `exposit/render/people.py` cuts head-and-shoulders busts out of `assets/people/<name>_source.png` with rembg (CPU), then applies one shared style pass (grade, outline, size and height) so different source styles match.
+- One-time download: on first use rembg fetches the U2-Net model (~176 MB) to `~/.rembg/models/u2net/`. Later runs are offline.
+- Optional: `pip install -r requirements-optional.txt`; without rembg, busts cannot be rebuilt.
+
+## Generated score (music)
+
+- `exposit/render/music.py` synthesises a music bed in code (numpy/scipy): nothing is downloaded, so there is no
+  licence question, and it costs $0.
+- Moods: `suspense` (D minor, 72 BPM), `uplifting` (D major, 96 BPM), `calm` (F major, 64 BPM). Layers: low drone
+  (sine + filtered saw, slow filter sweep), pulse (muted heartbeat kick on beats 1 and 3, ticking click), a sparse
+  4-note motif every 4 bars with long reverb, a low string-like pad in darker sections, filtered-noise air, reverse
+  swells, risers with a soft landing hit, sub booms and tension gaps.
+- A production opts in with `"score": {"mood": "suspense"}` in its brief. Scenes steer it with cue actions
+  `score:sec:<section>`, `score:boom`, `score:gap`, `score:riser`, `score:swell`, `score:major`; section changes
+  start 0.3 s before the cut (J-cut); the end slide keeps a quiet drone.
+- Mix (`sound.mix(..., score=...)`): the score is side-chain ducked under the voice (about 24 dB under it while
+  speaking, about 14 dB under it in gaps); effects stay >= 18 dB under the voice; the master is set to about -14 LUFS
+  integrated (ITU-R BS.1770 gating) with a -1.5 dBFS look-ahead peak limiter. Productions without a score keep the
+  previous ambient bed and mix unchanged.

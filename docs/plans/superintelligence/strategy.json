@@ -1,0 +1,157 @@
+{
+ "audience_profile": "Senior engineers who saw the headline and want the facts behind it, calmly.",
+ "learning_objective": "What was claimed, what it rests on, what is verified, what is disputed, and why verification is the engineering lesson.",
+ "creative_concept": "Proof-noir: a charcoal evidence board where cyan means machine-checked, amber means claimed and red means limits.",
+ "treatments": [
+  {
+   "name": "A. Evidence board with commentary busts and one 3D tower",
+   "shape": "post card, timeline, tower, checklist, debate, terrains, gates, morph, summary",
+   "engagement": "high",
+   "teaching_fit": "strong",
+   "accuracy_risk": "low: sourced, quotes as reported",
+   "feasibility": "dev_scene + one blender3d",
+   "verdict": "Chosen."
+  },
+  {
+   "name": "B. Talking heads",
+   "shape": "faces with voices",
+   "engagement": "medium",
+   "teaching_fit": "weak",
+   "accuracy_risk": "high: no generated voices or lip-sync of real people",
+   "feasibility": "not allowed",
+   "verdict": "Rejected."
+  },
+  {
+   "name": "C. One long diagram",
+   "shape": "single chain",
+   "engagement": "medium",
+   "teaching_fit": "good",
+   "accuracy_risk": "low",
+   "feasibility": "easy",
+   "verdict": "Rejected: one layout for 70 s."
+  }
+ ],
+ "chosen": "A. Evidence board with commentary busts and one 3D tower",
+ "hook": "The post types in; the grid warps on 'Singularity'; 'What made him say it?'",
+ "narrative_structure": "Claim; source; proof; status; pushback; both true; lesson; job shift; summary to save.",
+ "visual_direction": "proof-noir: charcoal grid, cyan verified, amber claims, red limits, cream text; no logos.",
+ "narration_approach": "Calm, neutral; quotes read by the narrator only.",
+ "scene_breakdown": [
+  {
+   "title": "The post",
+   "treatment": "motion",
+   "effect": "dev_scene:pn_hook",
+   "seconds": 9.4,
+   "purpose": "A plain post card slides up beside the Musk bust; the quote types in with a highlighter on 'super intelligence'; freeze + boom on 'Singularity'; a tension gap; 'What made him say it?'; a 4-frame glitch cut"
+  },
+  {
+   "title": "The trigger",
+   "treatment": "motion",
+   "effect": "dev_scene:pn_timeline",
+   "seconds": 10.1,
+   "purpose": "Timeline Nov 20 -> 21 -> 22 with a camera dolly; '1859' flips to '167 years'; 'USD 1,000,000' rolls up (on screen only); zooms into the Nov 20 dot (match cut)"
+  },
+  {
+   "title": "17 million lines",
+   "treatment": "blender3d",
+   "effect": "stack3d",
+   "seconds": 6.1,
+   "purpose": "Blender: thin code slabs stack into a tall glowing tower; 17,000,000 lines rolls up; a cyan scanner sweeps it bottom to top; a riser lands as it reaches the top; a light leak"
+  },
+  {
+   "title": "Certified",
+   "treatment": "motion",
+   "effect": "dev_scene:pn_check",
+   "seconds": 7.2,
+   "purpose": "Checklist: certified (cyan check), shorter proof 25 Nov (check), human review ongoing (amber clock), Clay Prize not awarded (amber); each pops on its word"
+  },
+  {
+   "title": "Pushback",
+   "treatment": "motion",
+   "effect": "dev_scene:pn_pushback",
+   "seconds": 8.0,
+   "purpose": "Debate layout: Musk left with his claim pinned, then out of focus; LeCun enters from the right, his quote types in with a red highlighter on 'level-5 autonomous driving'; a greyed-out Level 5 car"
+  },
+  {
+   "title": "Both true",
+   "treatment": "motion",
+   "effect": "dev_scene:pn_both",
+   "seconds": 7.9,
+   "purpose": "VS morphs into AND with a freeze accent and one bar of D major; a cyan peak 'superhuman' and a low amber hill 'still hard'; rack focus swaps between the busts; the camera glides across"
+  },
+  {
+   "title": "Verification",
+   "treatment": "motion",
+   "effect": "dev_scene:pn_verify",
+   "seconds": 6.7,
+   "purpose": "AI writes -> tests / types / formal specs (cyan gates) -> verified; a wrong output bounces off in red; a correct one passes; 'proving it's right' highlighted"
+  },
+  {
+   "title": "Producer to verifier",
+   "treatment": "motion",
+   "effect": "dev_scene:pn_shift",
+   "seconds": 5.4,
+   "purpose": "An engineer icon swaps a 'write' pencil for a 'verify' magnifier with a check, in a smooth morph"
+  },
+  {
+   "title": "Summary",
+   "treatment": "motion",
+   "effect": "dev_scene:pn_summary",
+   "seconds": 4.7,
+   "purpose": "Claim (Musk) -> Source (Riemann proof with Claude) -> Verified (Lean, 17M lines) -> Pushback (LeCun) -> Lesson; draws in sync with line 9, light leak, holds"
+  }
+ ],
+ "tools": [
+  "Exposit renderer",
+  "Kokoro voice",
+  "Blender (optional 3D)",
+  "rembg (busts, one-time)"
+ ],
+ "decisions": [
+  {
+   "key": "template",
+   "choice": "proof-noir",
+   "reason": "User's choice.",
+   "tier": "preference"
+  },
+  {
+   "key": "3d",
+   "choice": "one Blender shot (S3 tower); S6 as a 2D split",
+   "reason": "Memory budget on 8 GB; the split reads clearly in 2D.",
+   "tier": "preference"
+  },
+  {
+   "key": "people",
+   "choice": "commentary illustration busts, quote cards only",
+   "reason": "User rule: no voice, no lip-sync.",
+   "tier": "preference"
+  },
+  {
+   "key": "neutral",
+   "choice": "claim, source, status, pushback; no opinion on people or companies",
+   "reason": "User rule.",
+   "tier": "preference"
+  },
+  {
+   "key": "music",
+   "choice": "generated score, suspense-soft (warm pad and sparse felt piano, D minor, 56 BPM)",
+   "reason": "A quiet documentary bed that never competes with the voice; generated in code, so no licence question.",
+   "tier": "preference"
+  }
+ ],
+ "dropoff": [
+  {
+   "where": "s4 checklist",
+   "why": "Static list",
+   "countermeasure": "Each item pops on its word; the clock hand moves"
+  }
+ ],
+ "experiment": "Does a calm fact-check of a viral claim hold senior viewers?",
+ "recipes_used": [],
+ "template": "proof-noir",
+ "template_reason": "User's choice for this video.",
+ "effects": [
+  "dev_scene"
+ ],
+ "effects_reason": "2D scenes (dev_scene) for most lines; one blender3d shot where depth shows scale."
+}

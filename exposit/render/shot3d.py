@@ -41,6 +41,9 @@ class Blender3DScene(ProTreatment):
         if (self.sc.spec.get("params") or {}).get("midnight"):
             from . import midnight
             midnight.draw(self, c, t, f, pal)
+        if (self.sc.spec.get("params") or {}).get("tower"):
+            from . import proof
+            proof.tower_overlay(self, c, t, f)
         if self.sc.spec.get("requests"):
             self._requests(c, t, f, pal)
         placed = []                                           # (x, y, w, h) of labels drawn so far: no overlaps

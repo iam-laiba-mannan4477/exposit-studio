@@ -108,17 +108,29 @@ def chime() -> np.ndarray:
             + np.sin(2 * np.pi * 2637.0 * t) * np.exp(-t * 16) * 0.08).astype(np.float32)
 
 
+def buzz() -> np.ndarray:
+    """A muted failure buzz: a low square-ish tone through a low-pass, short and soft (generated)."""
+    t = np.arange(int(0.32 * SR)) / SR
+    x = np.sign(np.sin(2 * np.pi * 110 * t)) * 0.5 + np.sin(2 * np.pi * 220 * t) * 0.3
+    env = np.clip(t / 0.02, 0, 1) * np.exp(-t * 7)
+    return (_lp(x, 700) * env * 0.4).astype(np.float32)
+
+
 FX_BELOW_VOICE_DB = 18.0                                  # every effect stays at least this far under the voice peak
 
 
 SFX = {"keys": keys, "thud": thud, "whoosh_soft": lambda: whoosh(0.5) * 0.5,"packet": lambda: blip(740), "highlight": lambda: blip(988, 0.18), "callout": lambda: blip(587, 0.3),
        "count": lambda: blip(1174, 0.16), "enter": lambda: blip(523, 0.3), "transition": whoosh, "type": tick,
-       "soft": lambda: blip(660, 0.2) * 0.45, "ticks": ticks, "rise": rise, "chime": chime}         # end-slide lines: quieter than cue sounds
+       "soft": lambda: blip(660, 0.2) * 0.45, "ticks": ticks, "rise": rise, "chime": chime, "buzz": buzz}         # end-slide lines: quieter than cue sounds
 
 
 def mix(narration: list[tuple[float, str]], events: list[tuple[float, str]], duration: float, out_wav: str,
-        music: bool = True, sfx: bool = True, recorded: list[tuple[float, str]] | None = None) -> dict:
-    """narration: (start_seconds, wav_path) per scene. events: (time, sfx name). Writes a 48 kHz stereo wav."""
+        music: bool = True, sfx: bool = True, recorded: list[tuple[float, str]] | None = None,
+        score: np.ndarray | None = None) -> dict:
+    """narration: (start_seconds, wav_path) per scene. events: (time, sfx name). Writes a 48 kHz stereo wav.
+    With `score` (render/music.py, mono 48 kHz): the score replaces the ambient bed, is side-chain ducked under the
+    voice (about 24 dB under it while speaking, about 14 dB under it in gaps), and the master is set to about -14 LUFS
+    integrated with a -1.5 dBFS peak limiter (no clipping)."""
     n = int(duration * SR) + SR // 4
     voice = np.zeros(n, dtype=np.float32)
     for start, path in narration:
@@ -153,6 +165,8 @@ def mix(narration: list[tuple[float, str]], events: list[tuple[float, str]], dur
         duck = 1.0 - 0.6 * np.clip(env / 0.08, 0, 1)      # lower the bed while the voice speaks
         fade = np.clip(np.arange(n) / (1.5 * SR), 0, 1) * np.clip((n - np.arange(n)) / (2.0 * SR), 0, 1)
         bed = bed * duck * fade * 0.20
+    if score is not None and music:
+        return _master(voice, fx, score, n, out_wav, sfx)
     rec = np.zeros(n, dtype=np.float32)                   # recorded sound (footage effects), at its own level
     for start, path in recorded or []:
         a, sr = sf.read(path, dtype="float32")
@@ -167,3 +181,47 @@ def mix(narration: list[tuple[float, str]], events: list[tuple[float, str]], dur
     stereo = np.stack([out, out], axis=1)
     sf.write(out_wav, stereo, SR)
     return {"duration": n / SR, "peak": float(np.max(np.abs(out))), "music": music, "sfx": sfx}
+
+
+SCORE_GAP_DB, SCORE_SPEECH_DB, TARGET_LUFS, PEAK_DB = 22.0, 30.0, -14.0, -1.5   # music: 30 dB under speech, 22 dB under in gaps
+SCORE_FX_GAIN = 0.55                                       # effects are softer again with a score (about -5 dB)
+
+
+def _master(voice, fx, score, n, out_wav, sfx):
+    """The score path: side-chain ducking, loudness to TARGET_LUFS and a PEAK_DB look-ahead limiter."""
+    from .render import music as M
+    bed = np.zeros(n, dtype=np.float32)
+    bed[: min(n, len(score))] = score[:n]
+    env = np.abs(voice)
+    a_att, a_rel = np.exp(-1 / (0.3 * SR)), np.exp(-1 / (0.3 * SR))       # smooth: 300 ms attack and release
+    fol = lfilter([1 - a_rel], [1, -a_rel], env)                    # a smoothed voice level
+    speaking = np.clip(fol / (0.25 * (np.percentile(fol[fol > 1e-4], 75) if np.any(fol > 1e-4) else 1.0)), 0, 1)
+    speaking = lfilter([1 - a_att], [1, -a_att], speaking)
+    rms = lambda x: float(np.sqrt(np.mean(x ** 2)) or 1e-9)
+    act = voice[fol > 0.02]
+    v_rms = rms(act) if len(act) else 0.1
+    level = v_rms * 10 ** (-SCORE_GAP_DB / 20) / rms(bed[np.abs(bed) > 1e-5] if np.any(np.abs(bed) > 1e-5) else bed)
+    duck = 10 ** (-(SCORE_SPEECH_DB - SCORE_GAP_DB) / 20)
+    bed = bed * level * (1 - speaking * (1 - duck))
+    fx = fx * SCORE_FX_GAIN
+    out = voice + (fx if sfx else 0) + bed
+    # measured on 100 ms windows (after the 2 s fade-in): speech = voice within 12 dB of its speech level; gap = voice
+    # more than 40 dB below it. Both compare the music to the voice's speech level (RMS).
+    wn = SR // 10
+    k0 = 2 * SR // wn
+    vw = np.array([rms(voice[i:i + wn]) for i in range(0, n - wn, wn)])[k0:]
+    mw = np.array([rms(bed[i:i + wn]) for i in range(0, n - wn, wn)])[k0:]
+    spw, gpw = vw > v_rms * 10 ** (-12 / 20), vw < v_rms * 10 ** (-40 / 20)
+    pw = lambda x: float(np.sqrt(np.mean(x ** 2))) if len(x) else None
+    under = lambda m: round(20 * np.log10(v_rms / m), 1) if m else None
+    levels = {"music_under_voice_speaking_db": under(pw(mw[spw])),
+              "music_under_voice_gaps_db": under(pw(mw[gpw])), "gap_windows": int(gpw.sum()),
+              "fx_peak_under_voice_peak_db": round(20 * np.log10(np.max(np.abs(voice)) / (np.max(np.abs(fx)) + 1e-9)), 1) if sfx else None}
+    for _ in range(3):                                              # loudness, then the limiter, twice over
+        out = out * 10 ** ((TARGET_LUFS - M.lufs(out)) / 20)
+        out = M.limit(out, PEAK_DB)
+    out = out.astype(np.float32)
+    sf.write(out_wav, np.stack([out, out], axis=1), SR)
+    pk = float(np.max(np.abs(out)))
+    return {"duration": n / SR, "peak": pk, "peak_db": round(20 * np.log10(pk + 1e-12), 2), "lufs": round(M.lufs(out), 2),
+            "music": True, "sfx": sfx, "score": True, **levels}

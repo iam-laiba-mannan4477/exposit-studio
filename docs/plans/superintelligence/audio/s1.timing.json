@@ -1,0 +1,140 @@
+{
+ "duration": 9.188,
+ "sentences": [
+  {
+   "text": "On November 22nd, Elon Musk posted: 'Unequivocal superintelligence has arrived. Welcome to the Singularity.'",
+   "s": 0.0,
+   "e": 7.707
+  },
+  {
+   "text": "So what made him say it?",
+   "s": 7.927,
+   "e": 9.188
+  }
+ ],
+ "words": [
+  {
+   "w": "On",
+   "s": 0.03,
+   "e": 0.243,
+   "si": 0
+  },
+  {
+   "w": "November",
+   "s": 0.243,
+   "e": 0.856,
+   "si": 0
+  },
+  {
+   "w": "22nd,",
+   "s": 0.856,
+   "e": 1.368,
+   "si": 0
+  },
+  {
+   "w": "Elon",
+   "s": 1.368,
+   "e": 1.848,
+   "si": 0
+  },
+  {
+   "w": "Musk",
+   "s": 1.848,
+   "e": 2.194,
+   "si": 0
+  },
+  {
+   "w": "posted:",
+   "s": 2.194,
+   "e": 2.84,
+   "si": 0
+  },
+  {
+   "w": "'Unequivocal",
+   "s": 2.84,
+   "e": 3.652,
+   "si": 0
+  },
+  {
+   "w": "superintelligence",
+   "s": 3.652,
+   "e": 4.864,
+   "si": 0
+  },
+  {
+   "w": "has",
+   "s": 4.864,
+   "e": 5.144,
+   "si": 0
+  },
+  {
+   "w": "arrived.",
+   "s": 5.144,
+   "e": 5.756,
+   "si": 0
+  },
+  {
+   "w": "Welcome",
+   "s": 5.756,
+   "e": 6.302,
+   "si": 0
+  },
+  {
+   "w": "to",
+   "s": 6.302,
+   "e": 6.515,
+   "si": 0
+  },
+  {
+   "w": "the",
+   "s": 6.515,
+   "e": 6.795,
+   "si": 0
+  },
+  {
+   "w": "Singularity.'",
+   "s": 6.795,
+   "e": 7.607,
+   "si": 0
+  },
+  {
+   "w": "So",
+   "s": 7.957,
+   "e": 8.095,
+   "si": 1
+  },
+  {
+   "w": "what",
+   "s": 8.095,
+   "e": 8.32,
+   "si": 1
+  },
+  {
+   "w": "made",
+   "s": 8.32,
+   "e": 8.544,
+   "si": 1
+  },
+  {
+   "w": "him",
+   "s": 8.544,
+   "e": 8.725,
+   "si": 1
+  },
+  {
+   "w": "say",
+   "s": 8.725,
+   "e": 8.907,
+   "si": 1
+  },
+  {
+   "w": "it?",
+   "s": 8.907,
+   "e": 9.088,
+   "si": 1
+  }
+ ],
+ "alignment": "sentence-exact, word-estimated",
+ "voice": "am_michael",
+ "speed": 1.1
+}

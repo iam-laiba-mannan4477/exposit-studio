@@ -1,0 +1,134 @@
+{
+ "duration": 6.905,
+ "sentences": [
+  {
+   "text": "The next day, the Lean and Mathlib teams certified it.",
+   "s": 0.0,
+   "e": 3.104
+  },
+  {
+   "text": "Human review continues, and the prize isn't awarded yet.",
+   "s": 3.324,
+   "e": 6.905
+  }
+ ],
+ "words": [
+  {
+   "w": "The",
+   "s": 0.03,
+   "e": 0.244,
+   "si": 0
+  },
+  {
+   "w": "next",
+   "s": 0.244,
+   "e": 0.508,
+   "si": 0
+  },
+  {
+   "w": "day,",
+   "s": 0.508,
+   "e": 0.848,
+   "si": 0
+  },
+  {
+   "w": "the",
+   "s": 0.848,
+   "e": 1.062,
+   "si": 0
+  },
+  {
+   "w": "Lean",
+   "s": 1.062,
+   "e": 1.326,
+   "si": 0
+  },
+  {
+   "w": "and",
+   "s": 1.326,
+   "e": 1.54,
+   "si": 0
+  },
+  {
+   "w": "Mathlib",
+   "s": 1.54,
+   "e": 1.957,
+   "si": 0
+  },
+  {
+   "w": "teams",
+   "s": 1.957,
+   "e": 2.272,
+   "si": 0
+  },
+  {
+   "w": "certified",
+   "s": 2.272,
+   "e": 2.79,
+   "si": 0
+  },
+  {
+   "w": "it.",
+   "s": 2.79,
+   "e": 3.004,
+   "si": 0
+  },
+  {
+   "w": "Human",
+   "s": 3.354,
+   "e": 3.715,
+   "si": 1
+  },
+  {
+   "w": "review",
+   "s": 3.715,
+   "e": 4.134,
+   "si": 1
+  },
+  {
+   "w": "continues,",
+   "s": 4.134,
+   "e": 4.873,
+   "si": 1
+  },
+  {
+   "w": "and",
+   "s": 4.873,
+   "e": 5.117,
+   "si": 1
+  },
+  {
+   "w": "the",
+   "s": 5.117,
+   "e": 5.362,
+   "si": 1
+  },
+  {
+   "w": "prize",
+   "s": 5.362,
+   "e": 5.723,
+   "si": 1
+  },
+  {
+   "w": "isn't",
+   "s": 5.723,
+   "e": 6.025,
+   "si": 1
+  },
+  {
+   "w": "awarded",
+   "s": 6.025,
+   "e": 6.502,
+   "si": 1
+  },
+  {
+   "w": "yet.",
+   "s": 6.502,
+   "e": 6.805,
+   "si": 1
+  }
+ ],
+ "alignment": "sentence-exact, word-estimated",
+ "voice": "am_michael",
+ "speed": 1.1
+}

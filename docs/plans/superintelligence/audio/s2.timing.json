@@ -1,0 +1,134 @@
+{
+ "duration": 9.817,
+ "sentences": [
+  {
+   "text": "Two days earlier, an Anthropic mathematician announced a proof of the Riemann hypothesis, found with Claude.",
+   "s": 0.0,
+   "e": 6.888
+  },
+  {
+   "text": "A 167-year-old problem.",
+   "s": 7.108,
+   "e": 9.817
+  }
+ ],
+ "words": [
+  {
+   "w": "Two",
+   "s": 0.03,
+   "e": 0.276,
+   "si": 0
+  },
+  {
+   "w": "days",
+   "s": 0.276,
+   "e": 0.581,
+   "si": 0
+  },
+  {
+   "w": "earlier,",
+   "s": 0.581,
+   "e": 1.209,
+   "si": 0
+  },
+  {
+   "w": "an",
+   "s": 1.209,
+   "e": 1.397,
+   "si": 0
+  },
+  {
+   "w": "Anthropic",
+   "s": 1.397,
+   "e": 1.995,
+   "si": 0
+  },
+  {
+   "w": "mathematician",
+   "s": 1.995,
+   "e": 2.828,
+   "si": 0
+  },
+  {
+   "w": "announced",
+   "s": 2.828,
+   "e": 3.426,
+   "si": 0
+  },
+  {
+   "w": "a",
+   "s": 3.426,
+   "e": 3.555,
+   "si": 0
+  },
+  {
+   "w": "proof",
+   "s": 3.555,
+   "e": 3.919,
+   "si": 0
+  },
+  {
+   "w": "of",
+   "s": 3.919,
+   "e": 4.107,
+   "si": 0
+  },
+  {
+   "w": "the",
+   "s": 4.107,
+   "e": 4.353,
+   "si": 0
+  },
+  {
+   "w": "Riemann",
+   "s": 4.353,
+   "e": 4.834,
+   "si": 0
+  },
+  {
+   "w": "hypothesis,",
+   "s": 4.834,
+   "e": 5.638,
+   "si": 0
+  },
+  {
+   "w": "found",
+   "s": 5.638,
+   "e": 6.002,
+   "si": 0
+  },
+  {
+   "w": "with",
+   "s": 6.002,
+   "e": 6.307,
+   "si": 0
+  },
+  {
+   "w": "Claude.",
+   "s": 6.307,
+   "e": 6.788,
+   "si": 0
+  },
+  {
+   "w": "A",
+   "s": 7.138,
+   "e": 7.271,
+   "si": 1
+  },
+  {
+   "w": "167-year-old",
+   "s": 7.271,
+   "e": 9.16,
+   "si": 1
+  },
+  {
+   "w": "problem.",
+   "s": 9.16,
+   "e": 9.717,
+   "si": 1
+  }
+ ],
+ "alignment": "sentence-exact, word-estimated",
+ "voice": "am_michael",
+ "speed": 1.1
+}

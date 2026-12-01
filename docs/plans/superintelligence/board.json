@@ -152,19 +152,19 @@
    "tout": "zoom",
    "focus_out": [
     200,
-    1010
+    860
    ],
    "push": [
     {
      "at": {
-      "word": "announced",
+      "word": "Anthropic",
       "offset": -0.2,
       "occurrence": 1
      },
-     "x": 300,
-     "y": 1010,
-     "z": 1.06,
-     "hold": 2.5
+     "x": 400,
+     "y": 960,
+     "z": 1.05,
+     "hold": 3.0
     },
     {
      "at": {
@@ -173,7 +173,7 @@
       "occurrence": 1
      },
      "x": 600,
-     "y": 1260,
+     "y": 1290,
      "z": 1.05,
      "hold": 2
     }

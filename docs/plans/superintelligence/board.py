@@ -44,8 +44,8 @@ SC = {
                   *typing("s1", "Unequivocal", "Singularity."), {"at": w("So", -0.05), "action": "score:swell"}, {"at": w("what"), "action": "highlight"},
                   {"at": w("it?", 0.45), "action": "type"}],                      # the glitch cut: only a very soft click
             objective="A plain post card slides up beside the Musk bust; the quote types in with a highlighter on 'super intelligence'; freeze + boom on 'Singularity'; a tension gap; 'What made him say it?'; a 4-frame glitch cut"),
- "s2": dict(kind="pn_timeline", rev=2, tout="zoom", focus_out=[200, 1010],
-            push=[{"at": w("announced", -0.2), "x": 300, "y": 1010, "z": 1.06, "hold": 2.5}, {"at": w("problem.", 0.2), "x": 600, "y": 1260, "z": 1.05, "hold": 2}],
+ "s2": dict(kind="pn_timeline", rev=2, tout="zoom", focus_out=[200, 860],
+            push=[{"at": w("Anthropic", -0.2), "x": 400, "y": 960, "z": 1.05, "hold": 3.0}, {"at": w("problem.", 0.2), "x": 600, "y": 1290, "z": 1.05, "hold": 2}],
             sources=[{"text": "Source: Scientific American, 20 Nov", "at": w("announced")},
                      {"text": "Source: Clay Mathematics Institute", "at": w("problem.", 0.3)}],
             cues=[{"at": 0.0, "action": "whoosh_soft"}, {"at": 0.5, "action": "packet"},

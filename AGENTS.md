@@ -42,3 +42,11 @@ true, at most 2-3 shots per 60 s, and never put readable text in the 3D scene.
 - Keep the rules in `docs/FEATURE-STATUS.md` true: nothing is shown as working unless it works; planned features are
   labelled "Planned"; no paid service runs without the user's budget; no secret goes into source code.
 - Hardware target: 8 GB RAM, integrated graphics, no CUDA. One job at a time (`exposit/app.py` worker).
+
+## 3. Commit and push after every change (standing rule from the channel owner)
+
+- After EVERY change, commit and push to `origin/pro-visuals`, whether the owner has approved it yet or not. The
+  commit message says plainly whether the work is "approved" or "pending review".
+- Never commit secrets (`.env`), the render cache, `data/` (productions and their media), or large MP4/WAV/PNG render
+  outputs (`docs/plans/*/out/`, `*.mp4`, `*.wav` are in `.gitignore`). Source code, specs, prompts, docs, tests and
+  small files under `assets/` are committed.

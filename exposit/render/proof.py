@@ -175,7 +175,7 @@ def pn_timeline(self, c, t):
     t_age = self.w("167-year-old", 7.4)
     t_mil = self.w("problem.", 8.5, 0.5)                 # on screen only (not spoken)
     dolly = lerp(40, -40, io((t - 0.3) / 2.2)) + lerp(0, 40, io((t - t_ann) / 1.6))
-    y = 1010
+    y = 860
     xs = [200 + dolly, 540 + dolly, 880 + dolly]
     kl = io((t - 0.2) / 0.9)
     c.drawLine(80, y, lerp(80, 1300, kl), y, D.paint(col(N["border"]), 4))
@@ -191,24 +191,38 @@ def pn_timeline(self, c, t):
         c.drawCircle(x, y, 30, D.paint(col(colr, 0.6 * ki), 2))
         txt(c, d, x, y - 60, N["text"], ki, 40, "Bold", align="center")
         txt(c, lab, x, y + 80, colr, ki, 32, "SemiBold", align="center")
-    fcall(self, c, xs[0], y + 30, 520, y + 150, "Anthropic mathematician + Claude", io((t - t_ann) / 0.5), N["cyan"], HUDP, align="center")
+    # the mathematician as a name card (no face): pops in on "an Anthropic mathematician", linked to the Nov 20 dot
+    t_who = self.w("Anthropic", 1.4, -0.1)
+    kn = clamp((t - t_who) / 0.4)
+    if kn > 0:
+        s_ = 0.9 + 0.1 * spring(kn)
+        cx, cy = 540, 1075
+        c.drawLine(xs[0], y + 32, lerp(xs[0], 150, io(kn)), lerp(y + 32, cy - 75, io(kn)), D.paint(col(N["cyan"], 0.7 * kn), 2.5))
+        c.save(); c.translate(cx, cy); c.scale(s_, s_)
+        box(c, -450, -75, 900, 150, 22, N["panel"], N["cyan"], 2.5, min(1, kn * 1.5), shadow=True)
+        c.drawCircle(-370, 0, 44, D.paint(col(N["cyan"], 0.15 * kn)))
+        c.drawCircle(-370, 0, 44, D.paint(col(N["cyan"], kn), 2.5))
+        assets.draw_icon(c, "file-code", -370, 0, 44, N["cyan"], kn, 2.2)
+        txt(c, "Levent Alpöge, Anthropic", -300, -8, N["text"], kn, 40, "Bold")
+        txt(c, "Proof found with Claude, 20 Nov", -300, 40, N["cyan"], kn, 32, "Medium")
+        c.restore()
     # "1859" flips to "167 years"; "USD 1,000,000" rolls up
     ka = io((t - t_age + 0.2) / 0.4)
     if ka > 0:
         flip = clamp((t - t_age - 0.3) / 0.4)
         sy = abs(math.cos(flip * math.pi))
         label = "1859" if flip < 0.5 else "167 years"
-        c.save(); c.translate(300, 1270); c.scale(1, max(0.02, sy))
+        c.save(); c.translate(300, 1300); c.scale(1, max(0.02, sy))
         box(c, -210, -80, 420, 130, 20, N["panel"], N["amber"], 2.5, ka)
         txt(c, label, 0, 20, N["amber"], ka, 64, "Bold", align="center")
         c.restore()
-        txt(c, "Riemann hypothesis, proposed", 300, 1390, N["text2"], ka, 30, align="center")
+        txt(c, "Riemann hypothesis, proposed", 300, 1420, N["text2"], ka, 30, align="center")
     km = io((t - t_mil + 0.1) / 0.4)
     if km > 0:
         v = roll(1_000_000, t, t_mil, 1.1)
-        box(c, 560, 1190, 450, 130, 20, N["panel"], N["amber"], 2.5, km)
-        txt(c, "USD {:,.0f}".format(v), 785, 1277, N["amber"], km, 56, "Bold", align="center")
-        txt(c, "Millennium Prize", 785, 1390, N["text2"], km, 30, align="center")
+        box(c, 560, 1220, 450, 130, 20, N["panel"], N["amber"], 2.5, km)
+        txt(c, "USD {:,.0f}".format(v), 785, 1307, N["amber"], km, 56, "Bold", align="center")
+        txt(c, "Millennium Prize", 785, 1420, N["text2"], km, 30, align="center")
 
 
 # ------------------------------------------------------------------ S4 certified

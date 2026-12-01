@@ -1,7 +1,7 @@
 """Commentary illustrations of public figures (busts) for proof-noir Reels.
 
 Rules: head-and-shoulders crop ABOVE the chest, background removed, no logos / badges / hands / props, placed on our
-own background with a soft cyan rim light, an "Illustration" tag and a name card. Motion is limited to pop-in with a
+own background with a soft cyan rim light and a name card (the caption carries the commentary-only line). Motion is limited to pop-in with a
 slight overshoot, idle breathing (1-2 %), a small head tilt (<= 3 deg), parallax and a glow while quoted. No facial
 animation, no mouth movement, no voice. Both people are drawn by the same function at the same size.
 """
@@ -136,7 +136,7 @@ def draw_bust(c: skia.Canvas, sprite: Path, name: str, cx: float, base_y: float,
               alpha: float = 1.0, blur: float = 0.0) -> None:
     """One bust at (cx, base_y = bottom of the bust) with the allowed motion only.
     pop-in with a slight overshoot from t_in, breathing 1.5 %, tilt in degrees (clamped to 3), glow 0..1 while quoted,
-    parallax in px against the background, plus the "Illustration" tag and the name card. blur 0..1: rack focus (the
+    parallax in px against the background, plus the name card. blur 0..1: rack focus (the
     person who is not speaking goes softly out of focus)."""
     k = D.clamp((t - t_in) / 0.55)
     if k <= 0:
@@ -174,7 +174,7 @@ def draw_bust(c: skia.Canvas, sprite: Path, name: str, cx: float, base_y: float,
     c.drawImageRect(img, skia.Rect.MakeXYWH(-w / 2, -h, w, h), skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear), bp)
     c.restore()
     c.restore()
-    # name card and "Illustration" tag (not scaled by the pop, so the text stays sharp; fade in after the pop)
+    # the name card (not scaled by the pop, so the text stays sharp; fade in after the pop)
     kc = D.ease_out(D.clamp((t - t_in - 0.25) / 0.4)) * alpha * (1 - 0.35 * blur)
     if kc > 0:
         f = D.make_font(40, "Bold")
@@ -184,13 +184,6 @@ def draw_bust(c: skia.Canvas, sprite: Path, name: str, cx: float, base_y: float,
         c.drawRRect(rr, D.paint(D.col(NOIR["panel"], 0.95 * kc)))
         c.drawRRect(rr, D.paint(D.col(NOIR["cyan"] if glow > 0.05 else "#3A3F4B", kc), 2))
         D.put_text(c, name, x + 28, y + 46, f, D.col(NOIR["cream"], kc))
-        ft = D.make_font(30, "SemiBold")
-        lw = ft.measureText("Illustration") + 28
-        lx, ly = cx + parallax + w * scale / 2 - lw - 30, base_y - h * scale + 40
-        rt = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(lx, ly, lw, 44), 8, 8)
-        c.drawRRect(rt, D.paint(D.col("#000000", 0.6 * kc)))
-        c.drawRRect(rt, D.paint(D.col(NOIR["cream"], 0.45 * kc), 1.5))
-        D.put_text(c, "Illustration", lx + 14, ly + 31, ft, D.col(NOIR["cream"], 0.9 * kc))
 
 
 def quote_card(c: skia.Canvas, x: float, y: float, w: float, words: list[str], n_shown: float, source: str,

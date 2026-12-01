@@ -146,7 +146,7 @@ for g in range(1, 6):
 
 src = lambda title, url, kind="secondary": {"title": f"{title} (read 2026-12-01)", "url": url, "kind": kind}
 claims = [
- ("c1", "On 22 November 2026 at 11:26 UTC, Elon Musk replied on X to Liv Boeree's post about the Riemann proof: \"Unequivocal super intelligence has arrived. Welcome to the Singularity.\" (One report quotes it as \"Undeniable superintelligence has arrived.\")",
+ ("c1", "On 22 November 2026 at 11:26 UTC, Elon Musk replied on X to Liv Boeree's post about the Riemann proof: \"Unequivocal super intelligence has arrived. Welcome to the Singularity.\" (One report quotes it as \"Undeniable superintelligence has arrived.\") The X post itself could not be loaded (HTTP 402); the wording is as reported by the sources below.",
   [src("NewsBytes: 'Welcome to Singularity': Musk says superintelligence has arrived", "https://www.newsbytesapp.com/news/business/welcome-to-singularity-musk-says-superintelligence-has-arrived/story"),
    src("X trending page", "https://x.com/i/trending/2125129461058195840"),
    src("El Cronista: headline quote and 11:26 UTC", "https://www.cronista.com/en/today/elon-musk-tesla-and-spacex-chief-on-ai-unequivocal-super-intelligence-has-arrived-welcome-to-the-singularity/"),
@@ -181,7 +181,7 @@ research = {"arrangement": "A public claim (Musk), its source (a Lean proof foun
                       "steps": [{"n": 1, "text": "The claim rests on a Lean proof.", "components": ["claim", "source"]},
                                 {"n": 2, "text": "Lean checks every step.", "components": ["source", "lean"]},
                                 {"n": 3, "text": "The pushback is about the physical world.", "components": ["push"]}]},
-            "open_questions": ["The X posts could not be loaded directly (HTTP 402); quotes are as reported."]}
+            "open_questions": []}
 strategy = {
  "audience_profile": "Senior engineers who saw the headline and want the facts behind it, calmly.",
  "learning_objective": "What was claimed, what it rests on, what is verified, what is disputed, and why verification is the engineering lesson.",
@@ -202,7 +202,8 @@ strategy = {
  "decisions": [{"key": "template", "choice": "proof-noir", "reason": "User's choice.", "tier": "preference"},
                {"key": "3d", "choice": "one Blender shot (S3 tower); S6 as a 2D split", "reason": "Memory budget on 8 GB; the split reads clearly in 2D.", "tier": "preference"},
                {"key": "people", "choice": "commentary illustration busts, quote cards only", "reason": "User rule: no voice, no lip-sync.", "tier": "preference"},
-               {"key": "neutral", "choice": "claim, source, status, pushback; no opinion on people or companies", "reason": "User rule.", "tier": "preference"}],
+               {"key": "neutral", "choice": "claim, source, status, pushback; no opinion on people or companies", "reason": "User rule.", "tier": "preference"},
+               {"key": "music", "choice": "generated score, suspense-soft (warm pad and sparse felt piano, D minor, 56 BPM)", "reason": "A quiet documentary bed that never competes with the voice; generated in code, so no licence question.", "tier": "preference"}],
  "dropoff": [{"where": "s4 checklist", "why": "Static list", "countermeasure": "Each item pops on its word; the clock hand moves"}],
  "experiment": "Does a calm fact-check of a viral claim hold senior viewers?", "recipes_used": [],
  "template": "proof-noir", "template_reason": "User's choice for this video.",

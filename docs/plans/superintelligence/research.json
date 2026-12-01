@@ -3,7 +3,7 @@
  "claims": [
   {
    "id": "c1",
-   "text": "On 22 November 2026 at 11:26 UTC, Elon Musk replied on X to Liv Boeree's post about the Riemann proof: \"Unequivocal super intelligence has arrived. Welcome to the Singularity.\" (One report quotes it as \"Undeniable superintelligence has arrived.\")",
+   "text": "On 22 November 2026 at 11:26 UTC, Elon Musk replied on X to Liv Boeree's post about the Riemann proof: \"Unequivocal super intelligence has arrived. Welcome to the Singularity.\" (One report quotes it as \"Undeniable superintelligence has arrived.\") The X post itself could not be loaded (HTTP 402); the wording is as reported by the sources below.",
    "sources": [
     {
      "title": "NewsBytes: 'Welcome to Singularity': Musk says superintelligence has arrived (read 2026-12-01)",
@@ -211,7 +211,5 @@
    }
   ]
  },
- "open_questions": [
-  "The X posts could not be loaded directly (HTTP 402); quotes are as reported."
- ]
+ "open_questions": []
 }

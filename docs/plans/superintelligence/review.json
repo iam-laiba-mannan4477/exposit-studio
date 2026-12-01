@@ -1,0 +1,7 @@
+{"passed": true,
+ "accuracy_issues": [],
+ "engagement_notes": [
+  "Scene s5: the narration paraphrases LeCun ('we have superintelligence, and still no level-five self-driving'); the on-screen quote card carries his exact words with the source, so the spoken line reads as reported speech. Keep the card on screen while it is spoken.",
+  "Scenes s6-s8: 'AI is now superhuman where a machine can check the answer' and the verification lesson are the video's interpretation (claim c8, marked as interpretation), not a reported fact; the 'Both can be true' framing presents them as a view. Keep that framing.",
+  "Scene s4: a checklist can feel static; each item pops on its spoken word and the clock hand moves, which is enough."],
+ "summary": "Every factual sentence is supported by the claims it cites: dates (20, 21, 22 Nov), 1859 and 167 years, about 17 million lines of Lean, Lean FRO and Mathlib certification, human review ongoing and the Clay prize not awarded (read 1 Dec 2026), Musk's post as reported, LeCun's reply. The hook ('what made him say it?') is answered in s2-s4. No accuracy issues."}

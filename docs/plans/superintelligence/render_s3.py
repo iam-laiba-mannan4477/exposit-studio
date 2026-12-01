@@ -13,7 +13,10 @@ P = R / "data" / "productions" / pid
 board = json.loads((P / "storyboard" / "board.json").read_text(encoding="utf-8"))
 spec = next(s for s in board["scenes"] if s["id"] == "s3")
 assert (spec.get("params") or {}).get("tower"), "the production's board has no S3 tower"
-tm = json.loads((P / "audio" / "s3.timing.json").read_text(encoding="utf-8"))
+tf = P / "audio" / "s3.timing.json"
+if not tf.exists():                                  # not narrated by the studio yet: the plan's narration is identical
+    tf = H / "audio" / "s3.timing.json"              # (same text, voice am_michael, speed 1.1, Kokoro is deterministic)
+tm = json.loads(tf.read_text(encoding="utf-8"))
 spec2 = dict(spec, seconds=round(engine.Scene(spec, tm, "proof-noir").dur, 2))
 print("Blender:", blender3d.info().get("path"), "| estimate", round(blender3d.estimate_seconds(spec2, 1920) / 60, 1), "min", flush=True)
 t0 = time.time()

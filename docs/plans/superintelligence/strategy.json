@@ -131,6 +131,12 @@
    "choice": "claim, source, status, pushback; no opinion on people or companies",
    "reason": "User rule.",
    "tier": "preference"
+  },
+  {
+   "key": "music",
+   "choice": "generated score, suspense-soft (warm pad and sparse felt piano, D minor, 56 BPM)",
+   "reason": "A quiet documentary bed that never competes with the voice; generated in code, so no licence question.",
+   "tier": "preference"
   }
  ],
  "dropoff": [

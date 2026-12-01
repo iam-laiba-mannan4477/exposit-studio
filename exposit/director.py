@@ -517,7 +517,7 @@ def run_export(pid: str, ctx: Ctx) -> bool:
     score = score_for(man) if rs.get("score") and rs["music"] else None
     mixinfo = sound.mix(narr, events, man["duration"], str(ex / "mix.wav"), rs["music"], rs["sfx"], recorded, score=score)
     ctx.say("Encoding the final MP4", 0.95)
-    compose.mux(str(ex / "silent.mp4"), str(ex / "mix.wav"), str(ex / "video.mp4"))
+    compose.mux(str(ex / "silent.mp4"), str(ex / "mix.wav"), str(ex / "video.mp4"), normalize=score is None)
     timings = [(s["start"] + s["pad_start"], json.loads((d / "audio" / f"{s['id']}.timing.json").read_text(encoding="utf-8"))) for s in man["scenes"]]
     srt, vtt = compose.subtitles(timings)
     (ex / "subtitles.srt").write_text(srt, encoding="utf-8")

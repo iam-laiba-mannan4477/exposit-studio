@@ -30,8 +30,10 @@ def concat(clips: list[str], out: str) -> None:
         raise RuntimeError("Joining clips failed: " + o[-400:])
 
 
-def mux(video: str, audio: str, out: str) -> None:
-    o = _run(["-y", "-i", video, "-i", audio, "-c:v", "copy", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "48000",
+def mux(video: str, audio: str, out: str, normalize: bool = True) -> None:
+    """normalize=False keeps an already mastered mix as it is (the generated-score path: -14 LUFS, -1.5 dBFS)."""
+    af = ["-af", "loudnorm=I=-16:TP=-1.5:LRA=11"] if normalize else []
+    o = _run(["-y", "-i", video, "-i", audio, "-c:v", "copy", *af, "-ar", "48000",
               "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out])
     if not Path(out).exists():
         raise RuntimeError("Muxing failed: " + o[-400:])

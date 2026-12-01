@@ -213,15 +213,18 @@ def _master(voice, fx, score, n, out_wav, sfx):
     mw = np.array([rms(bed[i:i + wn]) for i in range(0, n - wn, wn)])[k0:]
     spw, gpw = vw > v_rms * 10 ** (-12 / 20), vw < v_rms * 10 ** (-40 / 20)
     pw = lambda x: float(np.sqrt(np.mean(x ** 2))) if len(x) else None
-    under = lambda m: round(20 * np.log10(v_rms / m), 1) if m else None
+    under = lambda m: round(float(20 * np.log10(v_rms / m)), 1) if m else None
     levels = {"music_under_voice_speaking_db": under(pw(mw[spw])),
               "music_under_voice_gaps_db": under(pw(mw[gpw])), "gap_windows": int(gpw.sum()),
-              "fx_peak_under_voice_peak_db": round(20 * np.log10(np.max(np.abs(voice)) / (np.max(np.abs(fx)) + 1e-9)), 1) if sfx else None}
+              "fx_peak_under_voice_peak_db": round(float(20 * np.log10(np.max(np.abs(voice)) / (np.max(np.abs(fx)) + 1e-9))), 1) if sfx else None}
+    # The file is stereo with two identical channels: BS.1770 sums both, +3.01 dB over the mono reading. The limiter
+    # leaves 0.8 dB for the AAC encoder's overshoot, so the encoded MP4 peaks at about PEAK_DB.
+    stereo_lufs = lambda x: M.lufs(x) + 3.01
     for _ in range(3):                                              # loudness, then the limiter, twice over
-        out = out * 10 ** ((TARGET_LUFS - M.lufs(out)) / 20)
-        out = M.limit(out, PEAK_DB)
+        out = out * 10 ** ((TARGET_LUFS - stereo_lufs(out)) / 20)
+        out = M.limit(out, PEAK_DB - 0.8)
     out = out.astype(np.float32)
     sf.write(out_wav, np.stack([out, out], axis=1), SR)
     pk = float(np.max(np.abs(out)))
-    return {"duration": n / SR, "peak": pk, "peak_db": round(20 * np.log10(pk + 1e-12), 2), "lufs": round(M.lufs(out), 2),
+    return {"duration": n / SR, "peak": pk, "peak_db": round(float(20 * np.log10(pk + 1e-12)), 2), "lufs": round(float(M.lufs(out) + 3.01), 2),
             "music": True, "sfx": sfx, "score": True, **levels}

@@ -1,0 +1,128 @@
+{
+ "duration": 7.634,
+ "sentences": [
+  {
+   "text": "That's where Musk's claim comes from.",
+   "s": 0.0,
+   "e": 1.787
+  },
+  {
+   "text": "But Yann LeCun replied: we have superintelligence, and still no level-five self-driving.",
+   "s": 2.007,
+   "e": 7.634
+  }
+ ],
+ "words": [
+  {
+   "w": "That's",
+   "s": 0.03,
+   "e": 0.306,
+   "si": 0
+  },
+  {
+   "w": "where",
+   "s": 0.306,
+   "e": 0.582,
+   "si": 0
+  },
+  {
+   "w": "Musk's",
+   "s": 0.582,
+   "e": 0.858,
+   "si": 0
+  },
+  {
+   "w": "claim",
+   "s": 0.858,
+   "e": 1.134,
+   "si": 0
+  },
+  {
+   "w": "comes",
+   "s": 1.134,
+   "e": 1.411,
+   "si": 0
+  },
+  {
+   "w": "from.",
+   "s": 1.411,
+   "e": 1.687,
+   "si": 0
+  },
+  {
+   "w": "But",
+   "s": 2.037,
+   "e": 2.287,
+   "si": 1
+  },
+  {
+   "w": "Yann",
+   "s": 2.287,
+   "e": 2.596,
+   "si": 1
+  },
+  {
+   "w": "LeCun",
+   "s": 2.596,
+   "e": 2.965,
+   "si": 1
+  },
+  {
+   "w": "replied:",
+   "s": 2.965,
+   "e": 3.601,
+   "si": 1
+  },
+  {
+   "w": "we",
+   "s": 3.601,
+   "e": 3.792,
+   "si": 1
+  },
+  {
+   "w": "have",
+   "s": 3.792,
+   "e": 4.101,
+   "si": 1
+  },
+  {
+   "w": "superintelligence,",
+   "s": 4.101,
+   "e": 5.333,
+   "si": 1
+  },
+  {
+   "w": "and",
+   "s": 5.333,
+   "e": 5.583,
+   "si": 1
+  },
+  {
+   "w": "still",
+   "s": 5.583,
+   "e": 5.951,
+   "si": 1
+  },
+  {
+   "w": "no",
+   "s": 5.951,
+   "e": 6.142,
+   "si": 1
+  },
+  {
+   "w": "level-five",
+   "s": 6.142,
+   "e": 6.749,
+   "si": 1
+  },
+  {
+   "w": "self-driving.",
+   "s": 6.749,
+   "e": 7.534,
+   "si": 1
+  }
+ ],
+ "alignment": "sentence-exact, word-estimated",
+ "voice": "am_michael",
+ "speed": 1.1
+}

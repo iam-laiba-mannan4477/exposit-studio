@@ -1,0 +1,217 @@
+{
+ "arrangement": "A public claim (Musk), its source (a Lean proof found with Claude), its verification status (Lean certified; human review ongoing; no prize), the pushback (LeCun) and the lesson for engineers.",
+ "claims": [
+  {
+   "id": "c1",
+   "text": "On 22 November 2026 at 11:26 UTC, Elon Musk replied on X to Liv Boeree's post about the Riemann proof: \"Unequivocal super intelligence has arrived. Welcome to the Singularity.\" (One report quotes it as \"Undeniable superintelligence has arrived.\")",
+   "sources": [
+    {
+     "title": "NewsBytes: 'Welcome to Singularity': Musk says superintelligence has arrived (read 2026-12-01)",
+     "url": "https://www.newsbytesapp.com/news/business/welcome-to-singularity-musk-says-superintelligence-has-arrived/story",
+     "kind": "secondary"
+    },
+    {
+     "title": "X trending page (read 2026-12-01)",
+     "url": "https://x.com/i/trending/2125129461058195840",
+     "kind": "secondary"
+    },
+    {
+     "title": "El Cronista: headline quote and 11:26 UTC (read 2026-12-01)",
+     "url": "https://www.cronista.com/en/today/elon-musk-tesla-and-spacex-chief-on-ai-unequivocal-super-intelligence-has-arrived-welcome-to-the-singularity/",
+     "kind": "secondary"
+    },
+    {
+     "title": "AGTP on X (read 2026-12-01)",
+     "url": "https://x.com/AGTPinsights/status/2124599160292978843",
+     "kind": "secondary"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "c2",
+   "text": "On 20 November 2026, Levent Alpöge (Anthropic) released a proof of the Riemann hypothesis found with Claude, as a Lean library of about 17 million lines in 175,187 files.",
+   "sources": [
+    {
+     "title": "Scientific American (read 2026-12-01)",
+     "url": "https://www.scientificamerican.com/article/anthropic-mathematician-claims-to-prove-riemann-hypothesis-most-famous-problem-in-all-of-math/",
+     "kind": "secondary"
+    },
+    {
+     "title": "Lean on X: joint statement (read 2026-12-01)",
+     "url": "https://x.com/leanprover/status/2124159121645801562",
+     "kind": "primary"
+    },
+    {
+     "title": "University of Waterloo (M. Rubinstein): Alpöge/Claude proof of GRH (read 2026-12-01)",
+     "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/",
+     "kind": "secondary"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c3",
+   "text": "On 21 November 2026, the Lean FRO and the Mathlib Initiative issued a joint statement certifying the statement and the proof.",
+   "sources": [
+    {
+     "title": "Lean on X: joint statement (read 2026-12-01)",
+     "url": "https://x.com/leanprover/status/2124159121645801562",
+     "kind": "primary"
+    },
+    {
+     "title": "Neoteo: Lean FRO and Mathlib Initiative certified the proof (read 2026-12-01)",
+     "url": "https://www.neoteo.com/en/the-lean-fro-and-mathlib-initiative-certified-the-riemann-hypothesis-proof",
+     "kind": "secondary"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c4",
+   "text": "On 25 November 2026, Luke Sernau and colleagues released a much shorter Lean proof (about 76,000 lines of code in the compact edition).",
+   "sources": [
+    {
+     "title": "heise: Claude cuts AI proof by more than 99% (read 2026-12-01)",
+     "url": "https://www.heise.de/en/news/Riemann-hypothesis-Claude-cuts-AI-proof-by-more-than-99-11539304.html",
+     "kind": "secondary"
+    },
+    {
+     "title": "Tech Times: proof shrinks to 76,000 lines; no mathematician has read it (read 2026-12-01)",
+     "url": "https://www.techtimes.com/articles/331657/20261127/riemann-hypothesis-proof-claim-shrinks-76000-lines-code-no-mathematician-has-read-it.htm",
+     "kind": "secondary"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "c5",
+   "text": "The Clay Mathematics Institute still lists the Riemann hypothesis as 'Active' and has not awarded the prize; human review of the proof continues (no paper yet).",
+   "sources": [
+    {
+     "title": "Clay Mathematics Institute: Riemann Hypothesis (read 2026-12-01)",
+     "url": "https://www.claymath.org/millennium/riemann-hypothesis/",
+     "kind": "primary"
+    },
+    {
+     "title": "Tech Times (read 2026-12-01)",
+     "url": "https://www.techtimes.com/articles/331657/20261127/riemann-hypothesis-proof-claim-shrinks-76000-lines-code-no-mathematician-has-read-it.htm",
+     "kind": "secondary"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c6",
+   "text": "Yann LeCun replied that \"we have superintelligence but we still don't have level-5 autonomous driving\", and that robots cannot come close to what an 8-year-old can do.",
+   "sources": [
+    {
+     "title": "Yann LeCun on X (read 2026-12-01)",
+     "url": "https://x.com/ylecun/status/2124605292402946483",
+     "kind": "primary"
+    },
+    {
+     "title": "Humanoids Daily (read 2026-12-01)",
+     "url": "https://www.humanoidsdaily.com/news/yann-lecun-musk-superintelligence-level-5-driving-robots",
+     "kind": "secondary"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c7",
+   "text": "The Riemann hypothesis was proposed in 1859 and is a Millennium Prize Problem with a USD 1 million prize.",
+   "sources": [
+    {
+     "title": "Clay Mathematics Institute: Riemann Hypothesis (read 2026-12-01)",
+     "url": "https://www.claymath.org/millennium/riemann-hypothesis/",
+     "kind": "primary"
+    },
+    {
+     "title": "Wikipedia: Riemann hypothesis (read 2026-12-01)",
+     "url": "https://en.wikipedia.org/wiki/Riemann_hypothesis",
+     "kind": "secondary"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c8",
+   "text": "Interpretation (presented as the video's view, not a fact): AI is strongest where answers are machine-checkable; the engineering lesson is verification (tests, types, formal specs).",
+   "sources": [
+    {
+     "title": "Lean on X: what Lean checks (read 2026-12-01)",
+     "url": "https://x.com/leanprover/status/2124159121645801562",
+     "kind": "primary"
+    }
+   ],
+   "confidence": "high"
+  }
+ ],
+ "model": {
+  "components": [
+   {
+    "id": "claim",
+    "kind": "service",
+    "label": "Claim"
+   },
+   {
+    "id": "source",
+    "kind": "service",
+    "label": "Source"
+   },
+   {
+    "id": "lean",
+    "kind": "service",
+    "label": "Lean check"
+   },
+   {
+    "id": "push",
+    "kind": "service",
+    "label": "Pushback"
+   }
+  ],
+  "links": [
+   [
+    "claim",
+    "source"
+   ],
+   [
+    "source",
+    "lean"
+   ],
+   [
+    "lean",
+    "push"
+   ]
+  ],
+  "steps": [
+   {
+    "n": 1,
+    "text": "The claim rests on a Lean proof.",
+    "components": [
+     "claim",
+     "source"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Lean checks every step.",
+    "components": [
+     "source",
+     "lean"
+    ]
+   },
+   {
+    "n": 3,
+    "text": "The pushback is about the physical world.",
+    "components": [
+     "push"
+    ]
+   }
+  ]
+ },
+ "open_questions": [
+  "The X posts could not be loaded directly (HTTP 402); quotes are as reported."
+ ]
+}

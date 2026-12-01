@@ -1,0 +1,157 @@
+{
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "The post",
+   "sentences": [
+    {
+     "text": "On November 22nd, Elon Musk posted: 'Unequivocal superintelligence has arrived. Welcome to the Singularity.'",
+     "claims": [
+      "c1"
+     ]
+    },
+    {
+     "text": "So what made him say it?",
+     "claims": [
+      "c1"
+     ]
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s2",
+   "title": "The trigger",
+   "sentences": [
+    {
+     "text": "Two days earlier, an Anthropic mathematician announced a proof of the Riemann hypothesis, found with Claude.",
+     "claims": [
+      "c2"
+     ]
+    },
+    {
+     "text": "A 167-year-old problem.",
+     "claims": [
+      "c7"
+     ]
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s3",
+   "title": "17 million lines",
+   "sentences": [
+    {
+     "text": "It's not a normal paper: seventeen million lines of Lean, where a computer checks every step.",
+     "claims": [
+      "c2"
+     ]
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s4",
+   "title": "Certified",
+   "sentences": [
+    {
+     "text": "The next day, the Lean and Mathlib teams certified it.",
+     "claims": [
+      "c3"
+     ]
+    },
+    {
+     "text": "Human review continues, and the prize isn't awarded yet.",
+     "claims": [
+      "c5"
+     ]
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s5",
+   "title": "Pushback",
+   "sentences": [
+    {
+     "text": "That's where Musk's claim comes from.",
+     "claims": [
+      "c1"
+     ]
+    },
+    {
+     "text": "But Yann LeCun replied: we have superintelligence, and still no level-five self-driving.",
+     "claims": [
+      "c6"
+     ]
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s6",
+   "title": "Both true",
+   "sentences": [
+    {
+     "text": "Both can be true.",
+     "claims": [
+      "c8"
+     ]
+    },
+    {
+     "text": "AI is now superhuman where a machine can check the answer, and still weak in the messy physical world.",
+     "claims": [
+      "c8"
+     ]
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s7",
+   "title": "Verification",
+   "sentences": [
+    {
+     "text": "For engineers, the lesson is verification: value moves from writing the answer to proving it's right.",
+     "claims": [
+      "c8"
+     ]
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s8",
+   "title": "Producer to verifier",
+   "sentences": [
+    {
+     "text": "Superintelligence or not, your job is shifting from producing work to checking it.",
+     "claims": [
+      "c8"
+     ]
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s9",
+   "title": "Summary",
+   "sentences": [
+    {
+     "text": "Here's the whole story in one picture.",
+     "claims": [
+      "c8"
+     ]
+    },
+    {
+     "text": "Save it.",
+     "claims": [
+      "c8"
+     ]
+    }
+   ],
+   "terms": []
+  }
+ ]
+}

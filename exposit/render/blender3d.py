@@ -378,16 +378,34 @@ anchor("end", pts[-1], of=road)
 anchor("mover", (0, 0, 0), parent=mover)
 ''',
  "stack3d": r'''
-cards = A["params"].get("cards", ["a", "b", "c", "d", "e"])
-for i, nm in enumerate(cards):
-    z = 0.18 + i * 0.32
-    o = box("card%d" % i, (3.2, 2.0, 0.22), (0, 0, z + 6), mat("card%d" % i, P["glow"] if i == len(cards) - 1 else P["base"], noise=0.06), bevel=0.06)
-    if i == 0:                                       # the first card is already resting: frame 1 is never empty
-        o.location = (0, 0, z)
-    else:
-        f0 = 1 + int(i * F * 0.12)
-        key(o, "location", [(f0, (0, 0, z + 6)), (f0 + 14, (0, 0, z - 0.05)), (f0 + 18, (0, 0, z + 0.06)), (f0 + 21, (0, 0, z))])
-    anchor(nm, (1.4, -0.85, 0), parent=o)
+TW = A["params"].get("tower")
+if TW:                                               # a tall tower of thin code slabs (params.tower = {"slabs": n})
+    n = int(TW.get("slabs", 160))
+    th, gap = 0.04, 0.058
+    mA = mat("slabA", P["base"], noise=0.05)
+    mB = mat("slabB", P["glow"], emit=1.6)
+    end = int(F * float(TW.get("built", 0.7)))
+    base = box("base", (3.6, 2.4, 0.16), (0, 0, -0.08), mat("base", P["rim"], rough=0.4), bevel=0.02)
+    for i in range(n):
+        z = i * gap + th / 2
+        w = 2.7 - 0.3 * ((i * 37) % 11) / 11          # slightly ragged edges: thousands of files, not one block
+        o = box("slab%d" % i, (w, 1.7, th), (0, 0, z), mB if i % 9 == 0 else mA, bevel=0.0)
+        f0 = 1 if i < n * 0.2 else 1 + int(end * ((i - n * 0.2) / (n * 0.8)) ** 1.15)   # a stub is already standing at frame 1
+        if f0 > 1:
+            key(o, "location", [(1, (0, 0, z + 60)), (f0 - 5, (0, 0, z + 60)), (f0, (0, 0, z + 4)), (f0 + 5, (0, 0, z))])   # waits far out of shot
+    anchor("base", (0, -0.85, 0.0), of=base)
+    anchor("top", (0, -0.85, 0.0), parent=o)                 # rides the last slab down to the top of the tower
+else:
+  cards = A["params"].get("cards", ["a", "b", "c", "d", "e"])
+  for i, nm in enumerate(cards):
+      z = 0.18 + i * 0.32
+      o = box("card%d" % i, (3.2, 2.0, 0.22), (0, 0, z + 6), mat("card%d" % i, P["glow"] if i == len(cards) - 1 else P["base"], noise=0.06), bevel=0.06)
+      if i == 0:                                       # the first card is already resting: frame 1 is never empty
+          o.location = (0, 0, z)
+      else:
+          f0 = 1 + int(i * F * 0.12)
+          key(o, "location", [(f0, (0, 0, z + 6)), (f0 + 14, (0, 0, z - 0.05)), (f0 + 18, (0, 0, z + 0.06)), (f0 + 21, (0, 0, z))])
+      anchor(nm, (1.4, -0.85, 0), parent=o)
 ''',
  "network3d": r'''
 nodes = A["params"].get("nodes", [{"name": "hub", "pos": [0, 0, 1]}, {"name": "a", "pos": [-2.5, 1, 0.6]},

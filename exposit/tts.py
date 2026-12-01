@@ -16,7 +16,7 @@ PRONUNCIATION = {  # written form -> spoken form, applied before synthesis only
     "CI/CD": "C I C D", "LLMOps": "L L M ops", "DevSecOps": "dev sec ops", "AI": "eh eye", "IaC": "eye eh see", "us-east-1": "U S East 1", "CDN": "C D N", "CDNs": "C D Ns",
     "CLAUDE.local.md": "Claude dot local dot M D", "CLAUDE.md": "Claude dot M D", ".mcp.json": "dot M C P dot jay-son",
     "settings.local.json": "settings dot local dot jay-son", "settings.json": "settings dot jay-son", ".claude": "dot Claude",
-    ".gitignore": "dot git-ignore", "JSON": "jay-son", "PS5": "P S five",   # spelled so the tokenizer reads eɪ aɪ / aɪ eɪ siː
+    ".gitignore": "dot git-ignore", "JSON": "jay-son", "PS5": "P S five", "Elon": "Eelonn", "Riemann": "Ree-mahn", "Mathlib": "math-lib", "167-year-old": "one-hundred-and-sixty-seven-year-old",   # spelled so the tokenizer reads eɪ aɪ / aɪ eɪ siː
 }
 
 

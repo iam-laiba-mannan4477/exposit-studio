@@ -424,6 +424,19 @@ def bg_midnight(c, W, H):
     c.drawRect(skia.Rect.MakeWH(W, H), p)
 
 
+def bg_proof_noir(c, W, H):
+    """Deep charcoal with a subtle 60 px grid and a faint centre lift (proof-noir)."""
+    _bg_solid(c, "#0E0F13", W, H)
+    p = skia.Paint()
+    p.setShader(skia.GradientShader.MakeRadial(skia.Point(W / 2, H * 0.42), max(W, H) * 0.6, [col("#151820"), col("#0E0F13")]))
+    c.drawRect(skia.Rect.MakeWH(W, H), p)
+    g = skia.Paint(AntiAlias=False, Color=col("#1B1E26"), StrokeWidth=1.2, Style=skia.Paint.kStroke_Style)
+    for i in range(0, int(W) + 60, 60):
+        c.drawLine(i, 0, i, H, g)
+    for j in range(0, int(H) + 60, 60):
+        c.drawLine(0, j, W, j, g)
+
+
 # ================================================================== the style packs
 class Style:
     def __init__(self, name: str, tier: int, status: str, best_for: str, tpl: Template | None, post: tuple = (),
@@ -588,6 +601,15 @@ _add(Style("midnight-launch", 1, "ready", "launches, traffic, releases: a launch
                 conn=dict(color="#3DD6D0", width=4.0, active="#FF8A3D", glow=True, dash=(14, 10)),
                 sem=dict(success="#3DD6D0", fail="#E5604D", info="#3DD6D0", neutral="#A9A3C2")),
            post=(("vignette", 0.3), ("grain", 0.01))))
+_add(Style("proof-noir", 1, "ready", "claims, proofs and verification: charcoal grid, cyan for machine-checked, amber for claims, red for limits",
+           _tpl("proof-noir", _T("#0E0F13", "#151820", "#171920", "#2A2E39", "#F4F1EA", "#A9A8A2", "#3DD6D0",
+                                 red="#E5604D", green="#3DD6D0", amber="#F2B544", blue="#3DD6D0", teal="#3DD6D0"),
+                dark=True, bg_fn=bg_proof_noir, family_bold="Heavy", bold_scale=0.92,
+                card=_card("#171920", "#2A2E39", 2.0, 18, shadow=0.4, shadow_color="#000000"),
+                icon=dict(style="outline", color="#F4F1EA", badge=None, ring="#3DD6D0", stroke=2.5),
+                conn=dict(color="#3DD6D0", width=4.0, active="#F2B544", glow=True, dash=(14, 10)),
+                sem=dict(success="#3DD6D0", fail="#E5604D", info="#3DD6D0", neutral="#A9A8A2")),
+           post=(("vignette", 0.15), ("grain", 0.03))))
 # ---- Tier 2
 _add(Style("stop-motion-clay", 2, "ready", "light, friendly intros; simple flows",
            _tpl("stop-motion-clay", _T("#F1D6B8", "#F6E2CB", "#FFC9B0", "#7A3E2E", "#3A1E16", "#55301F", "#C2410C", blue="#2F6F9E", teal="#2B8A7E", green="#2F6420"),

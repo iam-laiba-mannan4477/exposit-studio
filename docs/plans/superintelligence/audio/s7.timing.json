@@ -1,0 +1,111 @@
+{
+ "duration": 6.489,
+ "sentences": [
+  {
+   "text": "For engineers, the lesson is verification: value moves from writing the answer to proving it's right.",
+   "s": 0.0,
+   "e": 6.489
+  }
+ ],
+ "words": [
+  {
+   "w": "For",
+   "s": 0.03,
+   "e": 0.279,
+   "si": 0
+  },
+  {
+   "w": "engineers,",
+   "s": 0.279,
+   "e": 1.032,
+   "si": 0
+  },
+  {
+   "w": "the",
+   "s": 1.032,
+   "e": 1.282,
+   "si": 0
+  },
+  {
+   "w": "lesson",
+   "s": 1.282,
+   "e": 1.709,
+   "si": 0
+  },
+  {
+   "w": "is",
+   "s": 1.709,
+   "e": 1.898,
+   "si": 0
+  },
+  {
+   "w": "verification:",
+   "s": 1.898,
+   "e": 2.83,
+   "si": 0
+  },
+  {
+   "w": "value",
+   "s": 2.83,
+   "e": 3.197,
+   "si": 0
+  },
+  {
+   "w": "moves",
+   "s": 3.197,
+   "e": 3.565,
+   "si": 0
+  },
+  {
+   "w": "from",
+   "s": 3.565,
+   "e": 3.874,
+   "si": 0
+  },
+  {
+   "w": "writing",
+   "s": 3.874,
+   "e": 4.36,
+   "si": 0
+  },
+  {
+   "w": "the",
+   "s": 4.36,
+   "e": 4.609,
+   "si": 0
+  },
+  {
+   "w": "answer",
+   "s": 4.609,
+   "e": 5.036,
+   "si": 0
+  },
+  {
+   "w": "to",
+   "s": 5.036,
+   "e": 5.226,
+   "si": 0
+  },
+  {
+   "w": "proving",
+   "s": 5.226,
+   "e": 5.712,
+   "si": 0
+  },
+  {
+   "w": "it's",
+   "s": 5.712,
+   "e": 5.962,
+   "si": 0
+  },
+  {
+   "w": "right.",
+   "s": 5.962,
+   "e": 6.389,
+   "si": 0
+  }
+ ],
+ "alignment": "sentence-exact, word-estimated",
+ "voice": "am_michael",
+ "speed": 1.1
+}

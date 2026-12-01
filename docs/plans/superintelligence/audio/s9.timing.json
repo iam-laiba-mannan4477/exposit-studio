@@ -1,0 +1,74 @@
+{
+ "duration": 3.015,
+ "sentences": [
+  {
+   "text": "Here's the whole story in one picture.",
+   "s": 0.0,
+   "e": 2.047
+  },
+  {
+   "text": "Save it.",
+   "s": 2.267,
+   "e": 3.015
+  }
+ ],
+ "words": [
+  {
+   "w": "Here's",
+   "s": 0.03,
+   "e": 0.332,
+   "si": 0
+  },
+  {
+   "w": "the",
+   "s": 0.332,
+   "e": 0.536,
+   "si": 0
+  },
+  {
+   "w": "whole",
+   "s": 0.536,
+   "e": 0.837,
+   "si": 0
+  },
+  {
+   "w": "story",
+   "s": 0.837,
+   "e": 1.139,
+   "si": 0
+  },
+  {
+   "w": "in",
+   "s": 1.139,
+   "e": 1.295,
+   "si": 0
+  },
+  {
+   "w": "one",
+   "s": 1.295,
+   "e": 1.499,
+   "si": 0
+  },
+  {
+   "w": "picture.",
+   "s": 1.499,
+   "e": 1.947,
+   "si": 0
+  },
+  {
+   "w": "Save",
+   "s": 2.297,
+   "e": 2.639,
+   "si": 1
+  },
+  {
+   "w": "it.",
+   "s": 2.639,
+   "e": 2.915,
+   "si": 1
+  }
+ ],
+ "alignment": "sentence-exact, word-estimated",
+ "voice": "am_michael",
+ "speed": 1.1
+}

@@ -304,6 +304,21 @@ def use_palette(tpl_name: str) -> None:
         from .launch import L
         P.update(bg=L["bg"], panel=L["panel"], border=L["border"], text=L["text"], text2=L["text2"], acc=L["orange"],
                  bright=L["orange"], ok=L["teal"], bad=L["red"])
+    elif tpl_name == "proof-noir":
+        from .proof import N
+        P.update(bg=N["bg"], panel=N["panel"], border=N["border"], text=N["text"], text2=N["text2"], acc=N["cyan"],
+                 bright=N["amber"], ok=N["cyan"], bad=N["red"])
+
+
+def light_leak(c, t, t0, colr="#3DD6D0"):
+    k = (t - t0) / 1.1
+    if not 0 <= k <= 1:
+        return
+    x = lerp(-700, W + 300, io(k))
+    p = skia.Paint(BlendMode=skia.BlendMode.kScreen)
+    p.setShader(skia.GradientShader.MakeLinear([skia.Point(x, 0), skia.Point(x + 520, 420)],
+                                               [col(colr, 0.0), col(colr, 0.16 * math.sin(math.pi * k)), col(colr, 0.0)]))
+    c.drawRect(skia.Rect.MakeWH(W, H), p)
 
 
 class Scene:
@@ -328,16 +343,27 @@ class Scene:
         return self.ms.cue_t({"word": word}, default) + off
 
     # ---- the frame
+    def freeze_t(self, t):
+        """Freeze-frame accents ("freeze": [{"at", "frames"}]): the picture holds for 6-8 frames, then releases."""
+        for fz in self.sp.get("freeze", []):
+            t0 = self.at(fz.get("at"), -1)
+            if t0 <= t < t0 + int(fz.get("frames", 7)) / 30:
+                return t0, True
+        return t, False
+
     def draw(self, c, t):
+        t_real = t
+        t, frozen = self.freeze_t(t)
         rec = skia.PictureRecorder()
         pc = rec.beginRecording(skia.Rect.MakeWH(W, H))
         z, fx, fy = self.camera(t)
+        self.cam = (z, fx, fy)
         pc.save()
         pc.translate(fx, fy); pc.scale(z, z); pc.translate(-fx, -fy)
         fn = getattr(self, "_" + self.kind, None)
         if fn is None:
-            from . import ide, story, launch
-            fn = {**ide.SCENES, **story.SCENES, **launch.SCENES}[self.kind].__get__(self)
+            from . import ide, story, launch, proof
+            fn = {**ide.SCENES, **story.SCENES, **launch.SCENES, **proof.SCENES}[self.kind].__get__(self)
         fn(pc, t)
         pc.restore()
         self._overlays(pc, t)
@@ -360,10 +386,58 @@ class Scene:
                 mm = skia.Matrix.Concat(skia.Matrix.Translate(step * j, 0), m)
                 c.drawPicture(pic, mm, skia.Paint(Alphaf=0.16))
         m.postTranslate(*self.shake(t))
-        c.drawPicture(pic, m, skia.Paint(Alphaf=clamp(a)) if a < 0.999 else None)
+        if frozen:                                          # a subtle chromatic split on the edges while frozen
+            for dx, tint in ((-6, "#FF3B3B"), (6, "#3DD6D0")):
+                cp = skia.Paint(Alphaf=0.45, ColorFilter=skia.ColorFilters.Blend(col(tint), skia.BlendMode.kSrcIn))
+                c.drawPicture(pic, skia.Matrix.Concat(skia.Matrix.Translate(dx, 0), m), cp)
+        glitch = self.sp.get("glitch_out")
+        n_g = int(glitch) if glitch else 0
+        if n_g and t_real > self.dur - n_g / 30:            # a 4-frame digital glitch on the way out
+            self._glitch(c, pic, m, t_real)
+        else:
+            c.drawPicture(pic, m, skia.Paint(Alphaf=clamp(a)) if a < 0.999 else None)
         if tin == "mask" and t < 0.5:
             c.restore()
         self._wipe(c, t)
+        self._lower_thirds(c, t_real)
+        self._leaks(c, t_real)
+
+    def _glitch(self, c, pic, m, t):
+        import random
+        rnd = random.Random(int(t * 30) * 7919)
+        y = 0.0
+        while y < H:
+            hgt = rnd.choice((18, 30, 46, 80, 140))
+            c.save()
+            c.clipRect(skia.Rect.MakeXYWH(0, y, W, hgt))
+            dx = rnd.choice((0, 0, rnd.uniform(-60, 60)))
+            c.drawPicture(pic, skia.Matrix.Concat(skia.Matrix.Translate(dx, 0), m))
+            c.restore()
+            y += hgt
+        for _ in range(26):                                 # static
+            yy = rnd.uniform(0, H)
+            c.drawRect(skia.Rect.MakeXYWH(0, yy, W, rnd.uniform(1, 4)), D.paint(col("#FFFFFF", rnd.uniform(0.05, 0.25))))
+        c.drawRect(skia.Rect.MakeWH(W, H), D.paint(col(P["acc"], 0.06)))
+
+    def _lower_thirds(self, c, t):
+        """Source lower-thirds ("sources": [{"text", "at"}]): a small news-style tag slides in bottom left for 2 s."""
+        for src in self.sp.get("sources", []):
+            t0 = self.at(src.get("at"), 0)
+            k = io((t - t0) / 0.35) * (1 - io((t - t0 - 2.0) / 0.35))
+            if k <= 0:
+                continue
+            f = D.make_font(30, "SemiBold")
+            w = f.measureText(src["text"]) + 56
+            x = 40 - (1 - k) * (w + 60)
+            y = 1462
+            box(c, x, y, w, 56, 10, P["bg"], None, 0, 0.94 * k)
+            c.drawRect(skia.Rect.MakeXYWH(x, y, 8, 56), D.paint(col(P["acc"], k)))
+            D.put_text(c, src["text"], x + 28, y + 38, f, col(P["text"], k))
+
+    def _leaks(self, c, t):
+        """A very subtle cyan light sweep across the frame on the biggest reveals ("leaks": [cue])."""
+        for cue in self.sp.get("leaks", []):
+            light_leak(c, t, self.at(cue, -9))
 
     def _focus(self, which):
         f = self.sp.get("focus_" + which)

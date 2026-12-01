@@ -1,0 +1,93 @@
+{
+ "duration": 5.031,
+ "sentences": [
+  {
+   "text": "Superintelligence or not, your job is shifting from producing work to checking it.",
+   "s": 0.0,
+   "e": 5.031
+  }
+ ],
+ "words": [
+  {
+   "w": "Superintelligence",
+   "s": 0.03,
+   "e": 1.054,
+   "si": 0
+  },
+  {
+   "w": "or",
+   "s": 1.054,
+   "e": 1.234,
+   "si": 0
+  },
+  {
+   "w": "not,",
+   "s": 1.234,
+   "e": 1.611,
+   "si": 0
+  },
+  {
+   "w": "your",
+   "s": 1.611,
+   "e": 1.904,
+   "si": 0
+  },
+  {
+   "w": "job",
+   "s": 1.904,
+   "e": 2.14,
+   "si": 0
+  },
+  {
+   "w": "is",
+   "s": 2.14,
+   "e": 2.32,
+   "si": 0
+  },
+  {
+   "w": "shifting",
+   "s": 2.32,
+   "e": 2.838,
+   "si": 0
+  },
+  {
+   "w": "from",
+   "s": 2.838,
+   "e": 3.131,
+   "si": 0
+  },
+  {
+   "w": "producing",
+   "s": 3.131,
+   "e": 3.705,
+   "si": 0
+  },
+  {
+   "w": "work",
+   "s": 3.705,
+   "e": 3.997,
+   "si": 0
+  },
+  {
+   "w": "to",
+   "s": 3.997,
+   "e": 4.177,
+   "si": 0
+  },
+  {
+   "w": "checking",
+   "s": 4.177,
+   "e": 4.695,
+   "si": 0
+  },
+  {
+   "w": "it.",
+   "s": 4.695,
+   "e": 4.931,
+   "si": 0
+  }
+ ],
+ "alignment": "sentence-exact, word-estimated",
+ "voice": "am_michael",
+ "speed": 1.1
+}

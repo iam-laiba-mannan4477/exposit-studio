@@ -234,7 +234,8 @@ def render_settings(pid: str) -> dict:
     return {"w": w, "h": h, "fps": int(b.get("fps", config.FPS)), "theme": resolve_template(pid, b),
             "captions": bool(s.get("burn_captions", True)), "caption_style": s.get("caption_style", "phrase") if s.get("caption_style") in engine.CAPTION_STYLES else "phrase", "voice": b.get("voice") or s["voice"], "speed": float(b.get("voice_speed") or s["voice_speed"]),
             "music": bool(b.get("music", s.get("music", True))), "sfx": bool(s.get("sfx", True)),
-            "engine": str(b.get("engine_version") or config.ENGINE_VERSION)}   # a production may pin its clips' engine version
+            "engine": str(b.get("engine_version") or config.ENGINE_VERSION),   # a production may pin its clips' engine version
+            "score": b.get("score") or None}                                  # {"mood": ...}: the generated score (render/music.py)
 
 
 def scene_hashes(pid: str) -> list[dict]:
@@ -357,7 +358,7 @@ def plan(pid: str) -> dict:
 def final_hash(pid: str, cur: list[dict] | None = None) -> str:
     rs = render_settings(pid)
     cur = cur or scene_hashes(pid)
-    return store.sha("final", [(s["id"], s["clip_hash"]) for s in cur], rs["music"], rs["sfx"])
+    return store.sha("final", [(s["id"], s["clip_hash"]) for s in cur], rs["music"], rs["sfx"], *([rs["score"]] if rs.get("score") else []))
 
 
 def prepare_3d(pid: str, s: dict, rs: dict, ctx: Ctx) -> dict:
@@ -479,7 +480,21 @@ def footage_audio(pid: str, s: dict) -> str | None:
 
 SFX_FOR = {"packet": "packet", "highlight": "highlight", "callout": "callout", "count": "count", "enter": "enter", "type": "type",
            "line": "soft", "soft": "soft", "keys": "keys", "thud": "thud", "whoosh_soft": "whoosh_soft", "transition": "transition",
-           "ticks": "ticks", "rise": "rise", "chime": "chime"}
+           "ticks": "ticks", "rise": "rise", "chime": "chime", "buzz": "buzz"}
+
+
+def score_markers(man: dict) -> list[tuple[float, str]]:
+    """The generated score's markers: every scene cue "score:<name>" at its absolute time, and the end slide's quiet
+    drone ("sec:end") from the end slide's start."""
+    out = [(s["start"] + e["t"], e["action"][6:]) for s in man["scenes"] for e in s.get("events", []) if e["action"].startswith("score:")]
+    out += [(s["start"], "sec:end") for s in man["scenes"] if s.get("end_slide")]
+    return sorted(out)
+
+
+def score_for(man: dict):
+    from .render import music
+    mood = (man["settings"].get("score") or {}).get("mood", "suspense")
+    return music.score(man["duration"], score_markers(man), mood)
 
 
 def run_export(pid: str, ctx: Ctx) -> bool:
@@ -499,7 +514,8 @@ def run_export(pid: str, ctx: Ctx) -> bool:
         if s.get("treatment") != "footage" and s.get("transition") != "cut":   # seamless joins get no whoosh
             events.append((s["start"], "transition"))
         events += [(s["start"] + e["t"], SFX_FOR[e["action"]]) for e in s["events"] if e["action"] in SFX_FOR]
-    mixinfo = sound.mix(narr, events, man["duration"], str(ex / "mix.wav"), rs["music"], rs["sfx"], recorded)
+    score = score_for(man) if rs.get("score") and rs["music"] else None
+    mixinfo = sound.mix(narr, events, man["duration"], str(ex / "mix.wav"), rs["music"], rs["sfx"], recorded, score=score)
     ctx.say("Encoding the final MP4", 0.95)
     compose.mux(str(ex / "silent.mp4"), str(ex / "mix.wav"), str(ex / "video.mp4"))
     timings = [(s["start"] + s["pad_start"], json.loads((d / "audio" / f"{s['id']}.timing.json").read_text(encoding="utf-8"))) for s in man["scenes"]]

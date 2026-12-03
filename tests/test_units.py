@@ -297,6 +297,23 @@ def test_style_criteria_variety_and_requirements():
     assert not {c["name"]: c["passed"] for c in gates.style_criteria(dict(good, effects=["warp_drive", "parallax"]), [])}["Two to six known motion effects, with a reason"]
 
 
+def test_style_criteria_counts_blender_shots_and_template_scenes():
+    """One declared effect passes when the scene breakdown adds Blender shots or proof/keynote scene types."""
+    name = "Two to six known motion effects, with a reason"
+    one = {"template": "cloud-keynote", "effects": ["dev_scene"], "effects_reason": "2D scenes", "template_reason": "x"}
+    assert not {c["name"]: c["passed"] for c in gates.style_criteria(one, [])}[name]
+    bd = [{"treatment": "motion", "effect": "dev_scene:ck_hook"}, {"treatment": "blender3d", "effect": "layers3d"},
+          {"treatment": "motion", "effect": "dev_scene:hook"}]
+    assert gates.motion_vocabulary(dict(one, scene_breakdown=bd)) == ["blender3d:layers3d", "dev_scene:ck_hook"]
+    assert {c["name"]: c["passed"] for c in gates.style_criteria(dict(one, scene_breakdown=bd), [])}[name]
+    only_3d = dict(one, scene_breakdown=[{"treatment": "blender3d", "effect": "device3d"}])
+    assert {c["name"]: c["passed"] for c in gates.style_criteria(only_3d, [])}[name]
+    plain = dict(one, scene_breakdown=[{"treatment": "motion", "effect": "dev_scene:hook"}])   # generic dev scenes do not count
+    assert not {c["name"]: c["passed"] for c in gates.style_criteria(plain, [])}[name]
+    bad = dict(one, effects=["warp_drive"], scene_breakdown=bd)                                # unknown declared effects still fail
+    assert not {c["name"]: c["passed"] for c in gates.style_criteria(bad, [])}[name]
+
+
 @pytest.mark.parametrize("fault", ["effect", "content_effect", "planned_style"])
 def test_storyboard_gate_rejects_unknown_effects_and_planned_styles(fault):
     facts, script, board = (example(f) for f in ("facts.json", "script.json", "board.json"))

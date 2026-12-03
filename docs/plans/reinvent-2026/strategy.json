@@ -55,7 +55,7 @@
    "title": "Control",
    "treatment": "blender3d",
    "effect": "layers3d",
-   "seconds": 10.9,
+   "seconds": 10.4,
    "purpose": "Blender: three translucent rings lock around the core on their words (identity, rules, spend cap); a red rogue arrow hits the rule fence and bounces off"
   },
   {
@@ -69,7 +69,7 @@
    "title": "Data",
    "treatment": "motion",
    "effect": "dev_scene:ck_data",
-   "seconds": 11.5,
+   "seconds": 12.4,
    "purpose": "Left: an abstract query bolt speeds an Athena bar to 2x (Preview). Right: an Aurora cylinder splits into a writable branch; an agent tests on the branch while production stays green: safe testing"
   },
   {

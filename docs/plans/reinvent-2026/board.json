@@ -275,7 +275,7 @@
    "treatment": "blender3d",
    "transition": "push",
    "pad_start": 0.0,
-   "pad_end": 0.431,
+   "pad_end": 0.32,
    "tier": "hypothesis",
    "recipes": [],
    "reason": "The governed agent: each line adds one layer.",
@@ -299,12 +299,12 @@
      {
       "color": "#FF9F1C",
       "emit": 1.8,
-      "lock_f": 142
+      "lock_f": 146
      },
      {
       "color": "#3DD6D0",
       "emit": 1.6,
-      "lock_f": 247
+      "lock_f": 241
      }
     ]
    },
@@ -404,7 +404,6 @@
    ],
    "objective": "Blender: three translucent rings lock around the core on their words (identity, rules, spend cap); a red rogue arrow hits the rule fence and bounces off",
    "audio_lead": 0.3,
-   "beat_cut": true,
    "hud": {
     "steps": [
      "Model",

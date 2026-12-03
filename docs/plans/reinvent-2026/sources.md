@@ -68,3 +68,9 @@ Status: pending review. The studio API (127.0.0.1:8600) was not reachable, so no
 - c7 corrected: up to 2x vs Athena engine v3; the 100 GB+ condition belongs to the up-to-50% cost saving.
 - OpenAI models not named (AWS pages name them differently); GPT-6.2 Cyber removed everywhere.
 - Narration 64.04 s; board 67.49 s before the end slide.
+
+## Update 2026-12-04 (second review failed)
+- Root cause: the production kept the research facts imported earlier (no c12/c13); re-run from research with the current research.json.
+- c10 now covers both partner facts; S7 cites c10 only; c11 removed.
+- OpenAI names from https://aws.amazon.com/bedrock/openai/: "Daybreak Red: GPT-6 Cyber", "Daybreak Blue: GPT-6 Sol" / "GPT-6 Luna"; "Requires enrollment in Daybreak access."
+- Line 3 split; line 5 "twice as fast as before". Narration 64.54 s; board 67.88 s.

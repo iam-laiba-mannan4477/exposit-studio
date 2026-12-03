@@ -51,9 +51,14 @@
      ]
     },
     {
-     "text": "IAM gives each agent an identity, Greenlight enforces rules agents can't bypass, and Bedrock Gateway caps spending.",
+     "text": "IAM gives each agent an identity.",
      "claims": [
-      "c3",
+      "c3"
+     ]
+    },
+    {
+     "text": "Greenlight enforces rules agents can't bypass, and Bedrock Gateway caps spending.",
+     "claims": [
       "c4",
       "c5"
      ]
@@ -98,7 +103,7 @@
      ]
     },
     {
-     "text": "In preview, Athena runs up to twice as fast, and Aurora can branch a production database for safe testing.",
+     "text": "In preview, Athena runs up to twice as fast as before, and Aurora can branch a production database for safe testing.",
      "claims": [
       "c7",
       "c8"
@@ -134,8 +139,7 @@
     {
      "text": "And partners: OpenAI's cyber security models, and Claude running on-premises.",
      "claims": [
-      "c10",
-      "c11"
+      "c10"
      ]
     }
    ],

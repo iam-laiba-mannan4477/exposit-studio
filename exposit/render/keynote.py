@@ -357,7 +357,7 @@ def ck_partners(self, c, t):
     t_o = self.w("OpenAI's", 0.8)
     t_c = self.w("Claude", 3.0)
     for i, (t0, y, name, lines) in enumerate(
-            ((t_o, 990, "OpenAI", [("cyber security models", self.sp.get("s_openai", "Announced"), "on AWS")]),
+            ((t_o, 990, "OpenAI", [("cyber security models", self.sp.get("s_openai", "Announced"), "Daybreak access required")]),
              (t_c, 1250, "Anthropic", [("Claude on-premises", self.sp.get("s_claude", "Announced"), "via AWS AI Factories")]))):
         k = io((t - t0 + 0.2) / 0.6)
         if k <= 0:

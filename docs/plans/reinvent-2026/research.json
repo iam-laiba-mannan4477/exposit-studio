@@ -73,7 +73,7 @@
   },
   {
    "id": "c6",
-   "text": "AWS Continuum: new capabilities in preview; it discovers, prioritizes and validates security risks, and recommends fixes or gives actionable next steps where human approval is needed; customers can give it more autonomy.",
+   "text": "AWS Continuum (new capabilities in preview): it finds and validates security risks, and recommends fixes or gives actionable next steps where human approval is needed; customers can give it more autonomy.",
    "sources": [
     {
      "title": "About Amazon: AWS Continuum, 1 Dec 2026 (read 2026-12-03)",
@@ -90,7 +90,7 @@
   },
   {
    "id": "c7",
-   "text": "DuckLabs, the team that created DuckDB, is now part of AWS; Athena on DuckDB (preview) runs queries up to twice as fast as Athena engine version 3, and cuts costs by up to 50% on queries of 100 GB or more.",
+   "text": "DuckLabs, the team that created DuckDB, is now part of AWS. Athena on DuckDB (preview) runs queries up to twice as fast as the previous Athena engine (engine version 3); the 100 GB condition applies only to the up-to-50% cost saving.",
    "sources": [
     {
      "title": "About Amazon: Athena on DuckDB (read 2026-12-03)",
@@ -102,7 +102,7 @@
   },
   {
    "id": "c8",
-   "text": "Amazon Aurora PostgreSQL database branching (preview): isolated, writable copies of a production database for developers and agents to test against.",
+   "text": "Amazon Aurora PostgreSQL database branching (preview) creates isolated, writable copies of a production database for testing. (Press, not narrated: creation in about a minute, copy-on-write.)",
    "sources": [
     {
      "title": "About Amazon: 2026 AWS re:Invent News Briefing (read 2026-12-03)",
@@ -119,7 +119,7 @@
   },
   {
    "id": "c9",
-   "text": "Trainium3SR is available today in limited preview; six new Graviton5 instances and Nitro v7 were announced with no availability status (shown as \"Announced\").",
+   "text": "About Amazon (1 Dec 2026): 'Trainium3SR is available today in limited preview'; six new Graviton5 instances and Nitro v7 were announced with no availability status (shown as \"Announced\").",
    "sources": [
     {
      "title": "About Amazon: Trainium3SR, 1 Dec 2026 (read 2026-12-03)",
@@ -131,20 +131,13 @@
   },
   {
    "id": "c10",
-   "text": "AWS Continuum uses OpenAI's cyber security models among its frontier models (named GPT-6 Cyber in the re:Invent briefing); no availability status is stated.",
+   "text": "Partners: AWS's OpenAI page lists OpenAI's cyber security models on Amazon Bedrock, 'Daybreak Red: GPT-6 Cyber' and 'Daybreak Blue: GPT-6 Sol' / 'GPT-6 Luna', each noting 'Requires enrollment in Daybreak access' (no GA or preview label; shown as 'Announced'). About Amazon (2 Dec 2026): 'For the first time, Claude models are available on-premises in AWS AI Factories, through Amazon Bedrock' (no GA or preview label; shown as 'Announced').",
    "sources": [
     {
-     "title": "About Amazon: 2026 AWS re:Invent News Briefing (read 2026-12-03)",
-     "url": "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates",
+     "title": "AWS: OpenAI on Amazon Bedrock (read 2026-12-03)",
+     "url": "https://aws.amazon.com/bedrock/openai/",
      "kind": "primary"
-    }
-   ],
-   "confidence": "high"
-  },
-  {
-   "id": "c11",
-   "text": "AWS AI Factories delivers Claude models on-premises through Amazon Bedrock, with inference inside customers' own data centers, for the first time; no GA or preview label is given.",
-   "sources": [
+    },
     {
      "title": "About Amazon: AWS and Anthropic bring Claude on-premises via AI Factories, 2 Dec 2026 (read 2026-12-03)",
      "url": "https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents",
@@ -155,7 +148,7 @@
   },
   {
    "id": "c12",
-   "text": "AWS will deploy 2 million additional NVIDIA GPUs across its global infrastructure in 2027-2028 (announced 26 Aug 2026).",
+   "text": "About Amazon (26 Aug 2026): 'AWS will deploy 2 million additional NVIDIA GPUs across its global infrastructure in 2027-2028.' Announced before re:Invent; included as compute context.",
    "sources": [
     {
      "title": "About Amazon: AWS and NVIDIA expand partnership, 26 Aug 2026 (read 2026-12-03)",
@@ -167,7 +160,7 @@
   },
   {
    "id": "c13",
-   "text": "Interpretation (the video's view): AWS's agent announcements focus on controls around models rather than trust in model behaviour.",
+   "text": "The video's own interpretation, not a reported fact: taken together, the announcements in c3-c6 put controls (identity, rules, spend limits, security checks) around agents rather than relying on model behaviour.",
    "sources": [
     {
      "title": "About Amazon: 2026 AWS re:Invent News Briefing (read 2026-12-03)",

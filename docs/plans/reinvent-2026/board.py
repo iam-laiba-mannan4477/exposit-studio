@@ -31,10 +31,11 @@ src = lambda text, at: {"text": text, "at": at}
 CK = {"bg": "#0B1626", "base": "#24364F", "accent": "#FF9F1C", "glow": "#3DD6D0", "rim": "#FF9F1C", "text": "#F4F1EA"}
 SC = {
  "s1": dict(kind="ck_hook", tout="whip",
+            counters=[[5, " keynotes", w("AWS", -0.1)], [2200, "+ sessions", w("re:Invent?", -0.1)]],
             freeze=[{"at": w("days", 0.3), "frames": 7}],
             pops=[{"text": "What actually happened?", "at": w("re:Invent?", 0.5), "y": 1400, "size": 64, "hold": 0.9}],
             push=[{"at": 0.3, "x": 540, "y": 800, "z": 1.05, "hold": 2.6}],
-            sources=[src("Source: About Amazon, re:Invent news, Nov 30 - Dec 4", w("days", 0.4))],
+            sources=[src("Source: About Amazon, What is AWS re:Invent", w("days", 0.4))],
             cues=[{"at": 0.25, "action": "whoosh_soft"}, *[{"at": round(0.3 + i * 0.16, 2), "action": "type"} for i in range(5)],
                   {"at": w("five"), "action": "highlight"}, {"at": w("days", 0.3), "action": "thud"},
                   {"at": w("re:Invent?", 0.5), "action": "enter"}, {"at": w("Here's"), "action": "score:swell"},
@@ -145,7 +146,8 @@ def _dur(sp):
 S = lambda title, url, kind="secondary": {"title": f"{title} (read 2026-12-03)", "url": url, "kind": kind}
 BRIEF = S("About Amazon: 2026 AWS re:Invent News Briefing", "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates", "primary")
 claims = [
- ("c1", "AWS re:Invent 2026 ran November 30 to December 4 in Las Vegas.", [S("About Amazon: re:Invent 2026 news", "https://www.aboutamazon.com/aws-reinvent-news-updates", "primary")]),
+ ("c1", "AWS re:Invent 2026 ran November 30 to December 4 in Las Vegas, with five keynotes and more than 2,200 sessions.", [S("About Amazon: re:Invent 2026 news", "https://www.aboutamazon.com/aws-reinvent-news-updates", "primary"),
+   S("About Amazon: What is AWS re:Invent (five keynotes, more than 2,200 sessions)", "https://www.aboutamazon.com/news/aws/what-is-aws-reinvent", "primary")]),
  ("c2", "Amazon Ergo: open-weights model for software engineering and agentic workflows; 1.1T total parameters (MoE), 55B active, 1M-token context; on Hugging Face and Amazon Bedrock at $1 / $3 per million input / output tokens.",
   [S("Hugging Face: Amazon-FMR/Ergo model card", "https://huggingface.co/Amazon-FMR/Ergo", "primary"), S("AWS: Amazon Ergo product page", "https://aws.amazon.com/products/ergo", "primary")]),
  ("c3", "IAM agent and workload identity (preview): each agent or workload gets its own identity building on existing IAM roles.",
@@ -159,7 +161,7 @@ claims = [
   [S("About Amazon: Athena on DuckDB", "https://www.aboutamazon.com/news/aws/amazon-athena-duckdb-faster-analytics-queries", "primary")]),
  ("c8", "Amazon Aurora PostgreSQL database branching (preview): writable copies of production in about a minute with copy-on-write.",
   [BRIEF, S("SiliconANGLE: Aurora features for AI agents", "https://siliconangle.com/2026/12/02/aws-adds-four-features-that-adapt-the-aurora-database-to-the-demands-of-ai-agents/")]),
- ("c9", "Trainium3SR, six new Graviton5 instances and Nitro v7 announced; press reports AWS plans two million more Nvidia GPUs across 2027 and 2028.",
+ ("c9", "Trainium3SR, six new Graviton5 instances and Nitro v7 announced (no availability status stated: shown as \"Announced\"); press reports AWS plans two million more Nvidia GPUs across 2027 and 2028.",
   [S("About Amazon: Trainium3SR", "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip", "primary"),
    S("TechResearchOnline: re:Invent announcements", "https://techresearchonline.com/news/aws-reinvent-announcements/")]),
  ("c10", "OpenAI GPT-6 Cyber available to eligible customers; GPT-6.2 Cyber reported as coming to Bedrock. AWS AI Factories brings Anthropic's Claude models on-premises.",
@@ -173,7 +175,7 @@ research = {"arrangement": "One agent core; each announcement group adds a layer
                       "links": [["core", "control"], ["core", "data"]],
                       "steps": [{"n": 1, "text": "Controls wrap the agent.", "components": ["core", "control"]},
                                 {"n": 2, "text": "Data services serve the agent.", "components": ["core", "data"]}]},
-            "open_questions": ["Status labels for Trainium3SR / Graviton5 / Nitro v7, GPT-6 Cyber and Claude on-premises are not stated on the pages read."]}
+            "open_questions": []}
 strategy = {
  "audience_profile": "Engineers who want the re:Invent 2026 announcements that matter, with their status, in one minute.",
  "learning_objective": "Name the main announcements by group, know which are GA / preview / coming, and see the common pattern (controls around agents).",
@@ -194,11 +196,12 @@ strategy = {
  "decisions": [{"key": "template", "choice": "cloud-keynote", "reason": "User's choice.", "tier": "preference"},
                {"key": "3d", "choice": "two Blender shots (S3 rings, S6 chip rack)", "reason": "User's limit: two.", "tier": "preference"},
                {"key": "neutral", "choice": "status chip on every product; reported items marked 'reported'", "reason": "User rule.", "tier": "preference"},
-               {"key": "music", "choice": "generated score, uplifting (D major, 96 BPM), restrained", "reason": "User's choice.", "tier": "preference"}],
+               {"key": "music", "choice": "generated score, uplifting (D major, 96 BPM), restrained", "reason": "User's choice.", "tier": "preference"},
+               {"key": "status", "choice": "chips: GA only where an official page says GA; 'Announced' where no status is stated", "reason": "User rule: never call a preview launched.", "tier": "preference"}],
  "dropoff": [{"where": "s6 compute", "why": "Hardware names", "countermeasure": "Chips slide in on their words; the GPU counter rolls up"}],
  "experiment": "Does a layered single-picture recap hold viewers through a 60-second announcement list?", "recipes_used": [],
  "template": "cloud-keynote", "template_reason": "User's choice for this video.",
- "effects": ["dev_scene"], "effects_reason": "2D scenes for most lines; two blender3d shots for depth."}
+ "effects": ["dev_scene"], "effects_reason": "2D scenes (dev_scene) for most lines; two blender3d shots (a treatment, not a motion effect) for depth."}
 for name, obj in (("board", {"scenes": scenes}), ("research", research), ("strategy", strategy)):
     (H / f"{name}.json").write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
 print(len(scenes), "scenes;", round(sum(_dur(sp) for sp in scenes), 2), "s before the end slide")

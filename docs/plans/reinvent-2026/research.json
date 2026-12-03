@@ -3,11 +3,16 @@
  "claims": [
   {
    "id": "c1",
-   "text": "AWS re:Invent 2026 ran November 30 to December 4 in Las Vegas.",
+   "text": "AWS re:Invent 2026 ran November 30 to December 4 in Las Vegas, with five keynotes and more than 2,200 sessions.",
    "sources": [
     {
      "title": "About Amazon: re:Invent 2026 news (read 2026-12-03)",
      "url": "https://www.aboutamazon.com/aws-reinvent-news-updates",
+     "kind": "primary"
+    },
+    {
+     "title": "About Amazon: What is AWS re:Invent (five keynotes, more than 2,200 sessions) (read 2026-12-03)",
+     "url": "https://www.aboutamazon.com/news/aws/what-is-aws-reinvent",
      "kind": "primary"
     }
    ],
@@ -109,7 +114,7 @@
   },
   {
    "id": "c9",
-   "text": "Trainium3SR, six new Graviton5 instances and Nitro v7 announced; press reports AWS plans two million more Nvidia GPUs across 2027 and 2028.",
+   "text": "Trainium3SR, six new Graviton5 instances and Nitro v7 announced (no availability status stated: shown as \"Announced\"); press reports AWS plans two million more Nvidia GPUs across 2027 and 2028.",
    "sources": [
     {
      "title": "About Amazon: Trainium3SR (read 2026-12-03)",
@@ -201,7 +206,5 @@
    }
   ]
  },
- "open_questions": [
-  "Status labels for Trainium3SR / Graviton5 / Nitro v7, GPT-6 Cyber and Claude on-premises are not stated on the pages read."
- ]
+ "open_questions": []
 }

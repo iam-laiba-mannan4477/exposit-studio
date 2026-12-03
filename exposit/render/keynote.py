@@ -411,12 +411,12 @@ def ck_pattern(self, c, t):
 
 
 # ------------------------------------------------------------------ S9 one-page summary
-ROWS = [("Model", "Tue, CEO keynote", [("Amazon Ergo", "Announced")]),
-        ("Control", "Tue, CEO keynote", [("IAM agent identity", "Preview"), ("Greenlight", "Preview"), ("Bedrock Gateway", "Gated preview")]),
-        ("Security", "Tue, CEO keynote", [("AWS Continuum", "Announced")]),
-        ("Data", "Tue-Wed, CEO + Data & AI", [("Athena on DuckDB", "Preview"), ("Aurora branching", "Preview"), ("AWS Context", "GA")]),
-        ("Compute", "Tue, CEO keynote", [("Trainium3SR · Graviton5 · Nitro v7", "Announced")]),
-        ("Partners", "Tue-Wed, CEO + Data & AI", [("GPT-6 Cyber", "Announced"), ("Claude on-premises", "Announced")])]
+ROWS = [("Model", "1 Dec", [("Amazon Ergo", "Announced")]),
+        ("Control", "1 Dec", [("IAM agent identity", "Preview"), ("Greenlight", "Preview"), ("Bedrock Gateway", "Gated preview")]),
+        ("Security", "1 Dec", [("AWS Continuum", "Announced")]),
+        ("Data", "1-2 Dec", [("Athena on DuckDB", "Preview"), ("Aurora branching", "Preview"), ("AWS Context", "GA")]),
+        ("Compute", "1 Dec", [("Trainium3SR · Graviton5 · Nitro v7", "Announced")]),
+        ("Partners", "1-2 Dec", [("GPT-6 Cyber", "Announced"), ("Claude on-premises", "Announced")])]
 
 
 def ck_summary(self, c, t):
@@ -434,7 +434,7 @@ def ck_summary(self, c, t):
             box(c, 70, y, 940, h - 14, 18, K["panel"], K["border"], 2, k)
             c.drawRect(skia.Rect.MakeXYWH(70, y, 8, h - 14), D.paint(col(K["amber"], k)))
             txt(c, group.upper(), 100, y + 44, K["amber"], k, 30, "SemiBold", mono=True)
-            txt(c, day, 985, y + 44, K["text2"], k, 30, align="right")      # the day tag: which keynote announced it
+            txt(c, day, 985, y + 44, K["text2"], k, 30, align="right")      # the day tag: the date it was announced
             for j, (name, st) in enumerate(items):
                 product(c, name, 100, y + 94 + j * 52, k, st, 32)
         y += h

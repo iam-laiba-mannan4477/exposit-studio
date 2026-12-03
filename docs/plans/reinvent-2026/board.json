@@ -13,6 +13,26 @@
    "reason": "The governed agent: each line adds one layer.",
    "kind": "ck_hook",
    "tout": "whip",
+   "counters": [
+    [
+     5,
+     " keynotes",
+     {
+      "word": "AWS",
+      "offset": -0.1,
+      "occurrence": 1
+     }
+    ],
+    [
+     2200,
+     "+ sessions",
+     {
+      "word": "re:Invent?",
+      "offset": -0.1,
+      "occurrence": 1
+     }
+    ]
+   ],
    "freeze": [
     {
      "at": {
@@ -47,7 +67,7 @@
    ],
    "sources": [
     {
-     "text": "Source: About Amazon, re:Invent news, Nov 30 - Dec 4",
+     "text": "Source: About Amazon, What is AWS re:Invent",
      "at": {
       "word": "days",
       "offset": 0.4,

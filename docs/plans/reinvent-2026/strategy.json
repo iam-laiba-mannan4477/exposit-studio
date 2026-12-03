@@ -130,6 +130,12 @@
    "choice": "generated score, uplifting (D major, 96 BPM), restrained",
    "reason": "User's choice.",
    "tier": "preference"
+  },
+  {
+   "key": "status",
+   "choice": "chips: GA only where an official page says GA; 'Announced' where no status is stated",
+   "reason": "User rule: never call a preview launched.",
+   "tier": "preference"
   }
  ],
  "dropoff": [
@@ -146,5 +152,5 @@
  "effects": [
   "dev_scene"
  ],
- "effects_reason": "2D scenes for most lines; two blender3d shots for depth."
+ "effects_reason": "2D scenes (dev_scene) for most lines; two blender3d shots (a treatment, not a motion effect) for depth."
 }

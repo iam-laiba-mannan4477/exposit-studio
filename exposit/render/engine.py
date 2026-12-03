@@ -1276,6 +1276,9 @@ def hud_palette(sc) -> dict:
     if sc.tpl.name == "proof-noir":
         from .proof import HUDP
         return HUDP
+    if sc.tpl.name == "cloud-keynote":
+        from .keynote import HUDP as KHUDP
+        return KHUDP
     T = sc.T
     return {"bg": T["bg0"], "border": T.get("panel", T["bg1"]), "text": T["text"], "text2": T.get("text2", T["text"]),
             "orange": sc.tpl.conn.get("active", T["accent"]), "teal": T.get("amber", T["accent"]), "red": T.get("bad", "#E5604D")}

@@ -20,16 +20,16 @@ LINES = [
  ("s9", "Summary", ["Here's all of re:Invent on one page.", "Save it."]),
 ]
 
-# Approved text measured 80.32 s (over the 66 s limit); trimmed version below, pending the owner's OK.
+# Approved text measured 80.32 s (over the 66 s limit); trimmed version below, approved 2026-12-03 with three tweaks (L3, L6, L7).
 LINES_APPROVED = LINES
 LINES = [
  ("s1", "Hook", ["AWS says AI agents now drive most internet traffic.", "So re:Invent rebuilt the cloud around them."]),
  ("s2", "Model", ["First, the model.", "Amazon Ergo: open weights, 1.1 trillion parameters, one dollar per million input tokens."]),
- ("s3", "Control", ["Second, control.", "IAM, in preview, gives each agent an identity.", "Greenlight enforces rules it can't bypass.", "Bedrock Gateway caps spending."]),
+ ("s3", "Control", ["Second, control.", "IAM, in preview, gives each agent an identity.", "Greenlight enforces rules agents can't bypass.", "Bedrock Gateway caps spending."]),
  ("s4", "Security", ["Third, security.", "Continuum finds, validates and fixes risks on its own."]),
  ("s5", "Data", ["Fourth, data.", "DuckDB's creators joined AWS, and Athena runs up to twice as fast.", "Aurora branches a production database in about a minute."]),
- ("s6", "Compute", ["Fifth, compute.", "New Trainium, Graviton and Nitro, plus two million more Nvidia GPUs."]),
- ("s7", "Partners", ["And partners: OpenAI's GPT-6 Cyber for security teams, and Claude on-premises, for the first time."]),
+ ("s6", "Compute", ["Fifth, compute.", "New Trainium, Graviton and Nitro, plus a reported two million more Nvidia GPUs."]),
+ ("s7", "Partners", ["And partners: OpenAI's GPT-6 Cyber for security teams, and Claude running on-premises."]),
  ("s8", "Pattern", ["The pattern: AWS isn't betting that models will behave.", "It's building the guardrails around them."]),
  ("s9", "Summary", ["Here's all of re:Invent on one page.", "Save it."]),
 ]

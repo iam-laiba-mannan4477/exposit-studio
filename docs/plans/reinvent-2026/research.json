@@ -1,0 +1,207 @@
+{
+ "arrangement": "One agent core; each announcement group adds a layer: model, control, security, data, compute, partners.",
+ "claims": [
+  {
+   "id": "c1",
+   "text": "About Amazon's re:Invent 2026 briefing: \"Agents already account for most traffic on the public internet and that share is growing daily.\"",
+   "sources": [
+    {
+     "title": "About Amazon: 2026 AWS re:Invent News Briefing (read 2026-12-03)",
+     "url": "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates",
+     "kind": "primary"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c2",
+   "text": "Amazon Ergo: open-weights model for software engineering and agentic workflows; 1.1T total parameters (MoE), 55B active, 1M-token context; on Hugging Face and Amazon Bedrock at $1 / $3 per million input / output tokens.",
+   "sources": [
+    {
+     "title": "Hugging Face: Amazon-FMR/Ergo model card (read 2026-12-03)",
+     "url": "https://huggingface.co/Amazon-FMR/Ergo",
+     "kind": "primary"
+    },
+    {
+     "title": "AWS: Amazon Ergo product page (read 2026-12-03)",
+     "url": "https://aws.amazon.com/products/ergo",
+     "kind": "primary"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c3",
+   "text": "IAM agent and workload identity (preview): each agent or workload gets its own identity building on existing IAM roles.",
+   "sources": [
+    {
+     "title": "AWS What's New: IAM agent and workload identity (preview) (read 2026-12-03)",
+     "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-agent-workload-identity/",
+     "kind": "primary"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c4",
+   "text": "AWS Greenlight (preview): an automated reasoning service that turns natural-language rules into deterministic rules enforced outside the agent.",
+   "sources": [
+    {
+     "title": "About Amazon: AWS Greenlight (read 2026-12-03)",
+     "url": "https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents",
+     "kind": "primary"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c5",
+   "text": "Amazon Bedrock Gateway and smart routing, both in gated preview: dollar limits per user, group or IAM role.",
+   "sources": [
+    {
+     "title": "About Amazon: Bedrock Gateway and smart routing (read 2026-12-03)",
+     "url": "https://www.aboutamazon.com/news/aws/amazon-bedrock-gateway-smart-routing-reduced-ai-costs",
+     "kind": "primary"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c6",
+   "text": "AWS Continuum: autonomous security service that continuously discovers, prioritizes, validates and remediates security risks.",
+   "sources": [
+    {
+     "title": "About Amazon: 2026 AWS re:Invent News Briefing (read 2026-12-03)",
+     "url": "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates",
+     "kind": "primary"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c7",
+   "text": "DuckLabs, the team that created DuckDB, is now part of AWS; Athena on DuckDB (preview) runs queries up to twice as fast as engine v3 on queries of 100 GB or more.",
+   "sources": [
+    {
+     "title": "About Amazon: Athena on DuckDB (read 2026-12-03)",
+     "url": "https://www.aboutamazon.com/news/aws/amazon-athena-duckdb-faster-analytics-queries",
+     "kind": "primary"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c8",
+   "text": "Amazon Aurora PostgreSQL database branching (preview): writable copies of production in about a minute with copy-on-write.",
+   "sources": [
+    {
+     "title": "About Amazon: 2026 AWS re:Invent News Briefing (read 2026-12-03)",
+     "url": "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates",
+     "kind": "primary"
+    },
+    {
+     "title": "SiliconANGLE: Aurora features for AI agents (read 2026-12-03)",
+     "url": "https://siliconangle.com/2026/12/02/aws-adds-four-features-that-adapt-the-aurora-database-to-the-demands-of-ai-agents/",
+     "kind": "secondary"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c9",
+   "text": "Trainium3SR, six new Graviton5 instances and Nitro v7 announced; press reports AWS plans two million more Nvidia GPUs across 2027 and 2028.",
+   "sources": [
+    {
+     "title": "About Amazon: Trainium3SR (read 2026-12-03)",
+     "url": "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip",
+     "kind": "primary"
+    },
+    {
+     "title": "TechResearchOnline: re:Invent announcements (read 2026-12-03)",
+     "url": "https://techresearchonline.com/news/aws-reinvent-announcements/",
+     "kind": "secondary"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c10",
+   "text": "OpenAI GPT-6 Cyber available to eligible customers; GPT-6.2 Cyber reported as coming to Bedrock. AWS AI Factories brings Anthropic's Claude models on-premises.",
+   "sources": [
+    {
+     "title": "About Amazon: 2026 AWS re:Invent News Briefing (read 2026-12-03)",
+     "url": "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates",
+     "kind": "primary"
+    },
+    {
+     "title": "eWeek: re:Invent 2026 keynote (read 2026-12-03)",
+     "url": "https://www.eweek.com/news/aws-reinvent-2026-keynote-ai/",
+     "kind": "secondary"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c11",
+   "text": "Interpretation (the video's view): AWS's agent announcements focus on controls around models rather than trust in model behaviour.",
+   "sources": [
+    {
+     "title": "About Amazon: 2026 AWS re:Invent News Briefing (read 2026-12-03)",
+     "url": "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates",
+     "kind": "primary"
+    }
+   ],
+   "confidence": "high"
+  }
+ ],
+ "model": {
+  "components": [
+   {
+    "id": "core",
+    "kind": "service",
+    "label": "Agent"
+   },
+   {
+    "id": "control",
+    "kind": "service",
+    "label": "Control"
+   },
+   {
+    "id": "data",
+    "kind": "service",
+    "label": "Data"
+   }
+  ],
+  "links": [
+   [
+    "core",
+    "control"
+   ],
+   [
+    "core",
+    "data"
+   ]
+  ],
+  "steps": [
+   {
+    "n": 1,
+    "text": "Controls wrap the agent.",
+    "components": [
+     "core",
+     "control"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Data services serve the agent.",
+    "components": [
+     "core",
+     "data"
+    ]
+   }
+  ]
+ },
+ "open_questions": [
+  "Status labels for Trainium3SR / Graviton5 / Nitro v7, GPT-6 Cyber and Claude on-premises are not stated on the pages read."
+ ]
+}

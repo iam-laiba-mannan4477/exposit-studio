@@ -43,7 +43,7 @@
      "claims": []
     },
     {
-     "text": "Greenlight enforces rules it can't bypass.",
+     "text": "Greenlight enforces rules agents can't bypass.",
      "claims": []
     },
     {
@@ -96,7 +96,7 @@
      "claims": []
     },
     {
-     "text": "New Trainium, Graviton and Nitro, plus two million more Nvidia GPUs.",
+     "text": "New Trainium, Graviton and Nitro, plus a reported two million more Nvidia GPUs.",
      "claims": []
     }
    ],
@@ -107,7 +107,7 @@
    "title": "Partners",
    "sentences": [
     {
-     "text": "And partners: OpenAI's GPT-6 Cyber for security teams, and Claude on-premises, for the first time.",
+     "text": "And partners: OpenAI's GPT-6 Cyber for security teams, and Claude running on-premises.",
      "claims": []
     }
    ],

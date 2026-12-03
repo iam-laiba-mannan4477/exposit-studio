@@ -437,6 +437,18 @@ def bg_proof_noir(c, W, H):
         c.drawLine(0, j, W, j, g)
 
 
+def bg_cloud_keynote(c, W, H):
+    """Deep navy #0B1626 with a subtle dotted grid (40 px) and a faint centre lift (cloud-keynote)."""
+    _bg_solid(c, "#0B1626", W, H)
+    p = skia.Paint()
+    p.setShader(skia.GradientShader.MakeRadial(skia.Point(W / 2, H * 0.45), max(W, H) * 0.6, [col("#10203A"), col("#0B1626")]))
+    c.drawRect(skia.Rect.MakeWH(W, H), p)
+    d = skia.Paint(AntiAlias=True, Color=col("#22344F"))
+    for i in range(20, int(W), 40):
+        for j in range(20, int(H), 40):
+            c.drawCircle(i, j, 1.6, d)
+
+
 # ================================================================== the style packs
 class Style:
     def __init__(self, name: str, tier: int, status: str, best_for: str, tpl: Template | None, post: tuple = (),
@@ -609,6 +621,15 @@ _add(Style("proof-noir", 1, "ready", "claims, proofs and verification: charcoal 
                 icon=dict(style="outline", color="#F4F1EA", badge=None, ring="#3DD6D0", stroke=2.5),
                 conn=dict(color="#3DD6D0", width=4.0, active="#F2B544", glow=True, dash=(14, 10)),
                 sem=dict(success="#3DD6D0", fail="#E5604D", info="#3DD6D0", neutral="#A9A8A2")),
+           post=(("vignette", 0.15), ("grain", 0.03))))
+_add(Style("cloud-keynote", 1, "ready", "keynote recaps: navy dotted grid, amber highlights, cyan data, green GA, amber-outline preview, grey coming",
+           _tpl("cloud-keynote", _T("#0B1626", "#10203A", "#122238", "#24364F", "#F4F1EA", "#A9B4C2", "#FF9F1C",
+                                    red="#E5604D", green="#7FB77E", amber="#FF9F1C", blue="#3DD6D0", teal="#3DD6D0"),
+                dark=True, bg_fn=bg_cloud_keynote, family_bold="Heavy", bold_scale=0.92,
+                card=_card("#122238", "#24364F", 2.0, 18, shadow=0.4, shadow_color="#000000"),
+                icon=dict(style="outline", color="#F4F1EA", badge=None, ring="#FF9F1C", stroke=2.5),
+                conn=dict(color="#3DD6D0", width=4.0, active="#FF9F1C", glow=True, dash=(14, 10)),
+                sem=dict(success="#7FB77E", fail="#E5604D", info="#3DD6D0", neutral="#8A94A3")),
            post=(("vignette", 0.15), ("grain", 0.03))))
 # ---- Tier 2
 _add(Style("stop-motion-clay", 2, "ready", "light, friendly intros; simple flows",

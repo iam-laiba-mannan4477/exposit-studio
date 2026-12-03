@@ -1,0 +1,156 @@
+{
+ "audience_profile": "Engineers who want the re:Invent 2026 announcements that matter, with their status, in one minute.",
+ "learning_objective": "Name the main announcements by group, know which are GA / preview / coming, and see the common pattern (controls around agents).",
+ "creative_concept": "The governed agent: one glowing agent core; every announcement adds a layer around it until the full picture is built.",
+ "treatments": [
+  {
+   "name": "A. The governed agent",
+   "shape": "one core, layers added scene by scene, a one-page summary",
+   "engagement": "high",
+   "teaching_fit": "strong",
+   "accuracy_risk": "low: status chips on every product",
+   "feasibility": "dev_scene + two blender3d",
+   "verdict": "Chosen."
+  },
+  {
+   "name": "B. Keynote stage recap",
+   "shape": "photos of speakers",
+   "engagement": "medium",
+   "teaching_fit": "weak",
+   "accuracy_risk": "rights: no keynote imagery",
+   "feasibility": "not allowed",
+   "verdict": "Rejected."
+  },
+  {
+   "name": "C. List of headlines",
+   "shape": "text cards",
+   "engagement": "low",
+   "teaching_fit": "medium",
+   "accuracy_risk": "low",
+   "feasibility": "easy",
+   "verdict": "Rejected."
+  }
+ ],
+ "chosen": "A. The governed agent",
+ "hook": "A 5-day calendar strip flips in: what actually happened in five days at re:Invent?",
+ "narrative_structure": "Hook; model; control; security; data; compute; partners; pattern; one-page summary to save.",
+ "visual_direction": "cloud-keynote: navy dotted grid, amber highlights, cyan data, status chips (green GA, amber-outline preview, grey coming); no logos.",
+ "narration_approach": "Calm and precise; every preview called a preview.",
+ "scene_breakdown": [
+  {
+   "title": "Hook",
+   "treatment": "motion",
+   "effect": "dev_scene:ck_hook",
+   "seconds": 6.2,
+   "purpose": "A 5-day calendar strip (Mon 30 Nov to Fri 4 Dec) flips in; '5 days' rolls up with a freeze on 'five days'; pop 'What actually happened?'; a bar sweeps 'the whole week, 1 minute'; whip into S2"
+  },
+  {
+   "title": "Model",
+   "treatment": "motion",
+   "effect": "dev_scene:ck_model",
+   "seconds": 8.5,
+   "purpose": "The core lights up as 'Ergo'; 'open weights' tag and a download arrow; four tiles roll up: 1.1T parameters, 55B active, 1M token context, $1 per 1M input tokens; light leak on the reveal"
+  },
+  {
+   "title": "Control",
+   "treatment": "blender3d",
+   "effect": "layers3d",
+   "seconds": 10.3,
+   "purpose": "Blender: three translucent rings lock around the core on their words (identity, rules, spend cap); a red rogue arrow hits the rule fence and bounces off"
+  },
+  {
+   "title": "Security",
+   "treatment": "motion",
+   "effect": "dev_scene:ck_security",
+   "seconds": 5.6,
+   "purpose": "A plain 3-step flow: Find (a scan line) -> Validate (a red flag, risk confirmed) -> Fix (patch applied, green check): AWS Continuum"
+  },
+  {
+   "title": "Data",
+   "treatment": "motion",
+   "effect": "dev_scene:ck_data",
+   "seconds": 10.6,
+   "purpose": "Left: an abstract query bolt speeds an Athena bar to 2x (Preview). Right: an Aurora cylinder splits into a branch; a timer rolls to ~1 min; an agent plays on the branch while production stays green"
+  },
+  {
+   "title": "Compute",
+   "treatment": "blender3d",
+   "effect": "device3d",
+   "seconds": 8.2,
+   "purpose": "Blender: chip slabs labelled Trainium3SR / Graviton5 / Nitro v7 slide into a rack; '+2,000,000 Nvidia GPUs' rolls up, 'reported, 2027-28'"
+  },
+  {
+   "title": "Partners",
+   "treatment": "motion",
+   "effect": "dev_scene:ck_partners",
+   "seconds": 7.2,
+   "purpose": "Two partner cards dock to the core: OpenAI GPT-6 Cyber (eligible customers), GPT-6.2 Cyber coming to Bedrock (reported); Anthropic Claude on-premises via AWS AI Factories, a building whose doors close: inside your data center"
+  },
+  {
+   "title": "Pattern",
+   "treatment": "motion",
+   "effect": "dev_scene:ck_pattern",
+   "seconds": 6.6,
+   "purpose": "The camera pulls back: the core wrapped in six layers (model, control, security, data, compute, partners); 'Don't trust the model. Build the guardrails.' with a freeze on 'guardrails'"
+  },
+  {
+   "title": "Summary",
+   "treatment": "motion",
+   "effect": "dev_scene:ck_summary",
+   "seconds": 3.7,
+   "purpose": "One-page infographic: re:Invent 2026, six rows with product names and status chips, drawn with line 9; holds about 2 s"
+  }
+ ],
+ "tools": [
+  "Exposit renderer",
+  "Kokoro voice",
+  "Blender (optional 3D)"
+ ],
+ "decisions": [
+  {
+   "key": "template",
+   "choice": "cloud-keynote",
+   "reason": "User's choice.",
+   "tier": "preference"
+  },
+  {
+   "key": "3d",
+   "choice": "two Blender shots (S3 rings, S6 chip rack)",
+   "reason": "User's limit: two.",
+   "tier": "preference"
+  },
+  {
+   "key": "neutral",
+   "choice": "status chip on every product; reported items marked 'reported'",
+   "reason": "User rule.",
+   "tier": "preference"
+  },
+  {
+   "key": "music",
+   "choice": "generated score, uplifting (D major, 96 BPM), restrained",
+   "reason": "User's choice.",
+   "tier": "preference"
+  },
+  {
+   "key": "status",
+   "choice": "chips: GA only where an official page says GA; 'Announced' where no status is stated",
+   "reason": "User rule: never call a preview launched.",
+   "tier": "preference"
+  }
+ ],
+ "dropoff": [
+  {
+   "where": "s6 compute",
+   "why": "Hardware names",
+   "countermeasure": "Chips slide in on their words; the GPU counter rolls up"
+  }
+ ],
+ "experiment": "Does a layered single-picture recap hold viewers through a 60-second announcement list?",
+ "recipes_used": [],
+ "template": "cloud-keynote",
+ "template_reason": "User's choice for this video.",
+ "effects": [
+  "dev_scene"
+ ],
+ "effects_reason": "2D scenes (dev_scene) for most lines; two blender3d shots (a treatment, not a motion effect) for depth."
+}

@@ -308,6 +308,10 @@ def use_palette(tpl_name: str) -> None:
         from .proof import N
         P.update(bg=N["bg"], panel=N["panel"], border=N["border"], text=N["text"], text2=N["text2"], acc=N["cyan"],
                  bright=N["amber"], ok=N["cyan"], bad=N["red"])
+    elif tpl_name == "cloud-keynote":
+        from .keynote import K
+        P.update(bg=K["bg"], panel=K["panel"], border=K["border"], text=K["text"], text2=K["text2"], acc=K["amber"],
+                 bright=K["amber"], ok=K["green"], bad=K["red"])
 
 
 def light_leak(c, t, t0, colr="#3DD6D0"):
@@ -362,8 +366,8 @@ class Scene:
         pc.translate(fx, fy); pc.scale(z, z); pc.translate(-fx, -fy)
         fn = getattr(self, "_" + self.kind, None)
         if fn is None:
-            from . import ide, story, launch, proof
-            fn = {**ide.SCENES, **story.SCENES, **launch.SCENES, **proof.SCENES}[self.kind].__get__(self)
+            from . import ide, story, launch, proof, keynote
+            fn = {**ide.SCENES, **story.SCENES, **launch.SCENES, **proof.SCENES, **keynote.SCENES}[self.kind].__get__(self)
         fn(pc, t)
         pc.restore()
         self._overlays(pc, t)

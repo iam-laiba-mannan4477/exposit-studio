@@ -1,0 +1,1033 @@
+{
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook",
+   "treatment": "motion",
+   "effect": "dev_scene",
+   "transition": "fade",
+   "pad_start": 0.1,
+   "pad_end": 0.398,
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "The governed agent: each line adds one layer.",
+   "kind": "ck_hook",
+   "tout": "whip",
+   "counters": [
+    [
+     5,
+     " keynotes",
+     {
+      "word": "AWS",
+      "offset": -0.1,
+      "occurrence": 1
+     }
+    ],
+    [
+     2200,
+     "+ sessions",
+     {
+      "word": "re:Invent?",
+      "offset": -0.1,
+      "occurrence": 1
+     }
+    ]
+   ],
+   "freeze": [
+    {
+     "at": {
+      "word": "days",
+      "offset": 0.3,
+      "occurrence": 1
+     },
+     "frames": 7
+    }
+   ],
+   "pops": [
+    {
+     "text": "What actually happened?",
+     "at": {
+      "word": "re:Invent?",
+      "offset": 0.5,
+      "occurrence": 1
+     },
+     "y": 1400,
+     "size": 64,
+     "hold": 0.9
+    }
+   ],
+   "push": [
+    {
+     "at": 0.3,
+     "x": 540,
+     "y": 800,
+     "z": 1.05,
+     "hold": 2.6
+    }
+   ],
+   "sources": [
+    {
+     "text": "Source: About Amazon, What is AWS re:Invent",
+     "at": {
+      "word": "days",
+      "offset": 0.4,
+      "occurrence": 1
+     }
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.25,
+     "action": "whoosh_soft"
+    },
+    {
+     "at": 0.3,
+     "action": "type"
+    },
+    {
+     "at": 0.46,
+     "action": "type"
+    },
+    {
+     "at": 0.62,
+     "action": "type"
+    },
+    {
+     "at": 0.78,
+     "action": "type"
+    },
+    {
+     "at": 0.94,
+     "action": "type"
+    },
+    {
+     "at": {
+      "word": "five",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "highlight"
+    },
+    {
+     "at": {
+      "word": "days",
+      "offset": 0.3,
+      "occurrence": 1
+     },
+     "action": "thud"
+    },
+    {
+     "at": {
+      "word": "re:Invent?",
+      "offset": 0.5,
+      "occurrence": 1
+     },
+     "action": "enter"
+    },
+    {
+     "at": {
+      "word": "Here's",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "score:swell"
+    },
+    {
+     "at": {
+      "word": "whole",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "whoosh_soft"
+    }
+   ],
+   "objective": "A 5-day calendar strip (Mon 30 Nov to Fri 4 Dec) flips in; '5 days' rolls up with a freeze on 'five days'; pop 'What actually happened?'; a bar sweeps 'the whole week, 1 minute'; whip into S2",
+   "beat_cut": true,
+   "hud": {
+    "steps": [
+     "Model",
+     "Control",
+     "Security",
+     "Data",
+     "Compute",
+     "Partners"
+    ],
+    "from": 0.0,
+    "to": 0.0,
+    "glow": []
+   }
+  },
+  {
+   "id": "s2",
+   "title": "Model",
+   "treatment": "motion",
+   "effect": "dev_scene",
+   "transition": "cut",
+   "pad_start": 0.0,
+   "pad_end": 0.32,
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "The governed agent: each line adds one layer.",
+   "kind": "ck_model",
+   "tin": "whip",
+   "tout": "push",
+   "focus_out": [
+    540,
+    900
+   ],
+   "status": "Announced",
+   "leaks": [
+    {
+     "word": "Ergo:",
+     "offset": 0.1,
+     "occurrence": 1
+    }
+   ],
+   "sources": [
+    {
+     "text": "Source: Amazon Ergo model card, Hugging Face",
+     "at": {
+      "word": "trillion",
+      "offset": 0.3,
+      "occurrence": 1
+     }
+    }
+   ],
+   "cues": [
+    {
+     "at": {
+      "word": "Ergo:",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "chime"
+    },
+    {
+     "at": {
+      "word": "open",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "enter"
+    },
+    {
+     "at": {
+      "word": "trillion",
+      "offset": -0.1,
+      "occurrence": 1
+     },
+     "action": "type"
+    },
+    {
+     "at": {
+      "word": "trillion",
+      "offset": 0.45,
+      "occurrence": 1
+     },
+     "action": "type"
+    },
+    {
+     "at": {
+      "word": "parameters,",
+      "offset": 0.5,
+      "occurrence": 1
+     },
+     "action": "type"
+    },
+    {
+     "at": {
+      "word": "dollar",
+      "offset": -0.1,
+      "occurrence": 1
+     },
+     "action": "type"
+    },
+    {
+     "at": {
+      "word": "tokens.",
+      "offset": 0.3,
+      "occurrence": 1
+     },
+     "action": "whoosh_soft"
+    }
+   ],
+   "objective": "The core lights up as 'Ergo'; 'open weights' tag and a download arrow; four tiles roll up: 1.1T parameters, 55B active, 1M token context, $1 per 1M input tokens; light leak on the reveal",
+   "audio_lead": 0.3,
+   "hud": {
+    "steps": [
+     "Model",
+     "Control",
+     "Security",
+     "Data",
+     "Compute",
+     "Partners"
+    ],
+    "from": 0,
+    "to": 1,
+    "glow": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "title": "Control",
+   "treatment": "blender3d",
+   "transition": "push",
+   "pad_start": 0.0,
+   "pad_end": 0.32,
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "The governed agent: each line adds one layer.",
+   "shot": "layers3d",
+   "palette": {
+    "bg": "#0B1626",
+    "base": "#24364F",
+    "accent": "#FF9F1C",
+    "glow": "#3DD6D0",
+    "rim": "#FF9F1C",
+    "text": "#F4F1EA"
+   },
+   "params": {
+    "keynote": "control",
+    "rings": [
+     {
+      "color": "#F4F1EA",
+      "emit": 1.2,
+      "lock_f": 43
+     },
+     {
+      "color": "#FF9F1C",
+      "emit": 1.8,
+      "lock_f": 149
+     },
+     {
+      "color": "#3DD6D0",
+      "emit": 1.6,
+      "lock_f": 246
+     }
+    ]
+   },
+   "fx": {
+    "ring_at": [
+     {
+      "word": "IAM,",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     {
+      "word": "Greenlight",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     {
+      "word": "Bedrock",
+      "offset": 0.0,
+      "occurrence": 1
+     }
+    ],
+    "rogue_at": {
+     "word": "can't",
+     "offset": -0.2,
+     "occurrence": 1
+    },
+    "bypass_at": {
+     "word": "can't",
+     "offset": 0.0,
+     "occurrence": 1
+    }
+   },
+   "camera": {
+    "orbit": 26,
+    "orbit_from": -13,
+    "dolly": 1.4,
+    "distance": 11.5,
+    "elevation": 22,
+    "target": [
+     0,
+     0,
+     -0.4
+    ],
+    "lens": 40
+   },
+   "sources": [
+    {
+     "text": "Source: AWS What's New + About Amazon, 1 Dec",
+     "at": {
+      "word": "Bedrock",
+      "offset": 0.3,
+      "occurrence": 1
+     }
+    }
+   ],
+   "cues": [
+    {
+     "at": {
+      "word": "IAM,",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "ticks"
+    },
+    {
+     "at": {
+      "word": "Greenlight",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "ticks"
+    },
+    {
+     "at": {
+      "word": "Bedrock",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "ticks"
+    },
+    {
+     "at": {
+      "word": "can't",
+      "offset": 0.3,
+      "occurrence": 1
+     },
+     "action": "buzz"
+    },
+    {
+     "at": {
+      "word": "can't",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "highlight"
+    }
+   ],
+   "objective": "Blender: three translucent rings lock around the core on their words (identity, rules, spend cap); a red rogue arrow hits the rule fence and bounces off",
+   "audio_lead": 0.3,
+   "hud": {
+    "steps": [
+     "Model",
+     "Control",
+     "Security",
+     "Data",
+     "Compute",
+     "Partners"
+    ],
+    "from": 1,
+    "to": 2,
+    "glow": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "title": "Security",
+   "treatment": "motion",
+   "effect": "dev_scene",
+   "transition": "cut",
+   "pad_start": 0.0,
+   "pad_end": 0.417,
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "The governed agent: each line adds one layer.",
+   "kind": "ck_security",
+   "tin": "zoom",
+   "focus_in": [
+    540,
+    950
+   ],
+   "tout": "whip",
+   "status": "Announced",
+   "push": [
+    {
+     "at": {
+      "word": "fixes",
+      "offset": -0.2,
+      "occurrence": 1
+     },
+     "x": 540,
+     "y": 1150,
+     "z": 1.05,
+     "hold": 1.6
+    }
+   ],
+   "sources": [
+    {
+     "text": "Source: About Amazon, AWS Continuum, 1 Dec",
+     "at": {
+      "word": "validates",
+      "offset": 0.0,
+      "occurrence": 1
+     }
+    }
+   ],
+   "cues": [
+    {
+     "at": {
+      "word": "Continuum",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "thud"
+    },
+    {
+     "at": {
+      "word": "finds,",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "whoosh_soft"
+    },
+    {
+     "at": {
+      "word": "finds,",
+      "offset": 0.5,
+      "occurrence": 1
+     },
+     "action": "buzz"
+    },
+    {
+     "at": {
+      "word": "fixes",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "whoosh_soft"
+    },
+    {
+     "at": {
+      "word": "fixes",
+      "offset": 0.5,
+      "occurrence": 1
+     },
+     "action": "chime"
+    }
+   ],
+   "objective": "A plain 3-step flow: Find (a scan line) -> Validate (a red flag, risk confirmed) -> Fix (patch applied, green check): AWS Continuum",
+   "audio_lead": 0.3,
+   "beat_cut": true,
+   "hud": {
+    "steps": [
+     "Model",
+     "Control",
+     "Security",
+     "Data",
+     "Compute",
+     "Partners"
+    ],
+    "from": 2,
+    "to": 3,
+    "glow": [
+     3
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "title": "Data",
+   "treatment": "motion",
+   "effect": "dev_scene",
+   "transition": "cut",
+   "pad_start": 0.0,
+   "pad_end": 0.337,
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "The governed agent: each line adds one layer.",
+   "kind": "ck_data",
+   "tin": "whip",
+   "wipe_out": true,
+   "push": [
+    {
+     "at": {
+      "word": "Athena",
+      "offset": -0.2,
+      "occurrence": 1
+     },
+     "x": 300,
+     "y": 950,
+     "z": 1.05,
+     "hold": 2.2
+    },
+    {
+     "at": {
+      "word": "Aurora",
+      "offset": -0.2,
+      "occurrence": 1
+     },
+     "x": 780,
+     "y": 1000,
+     "z": 1.05,
+     "hold": 2.6
+    }
+   ],
+   "sources": [
+    {
+     "text": "Source: About Amazon, Athena, 1 Dec",
+     "at": {
+      "word": "twice",
+      "offset": 0.4,
+      "occurrence": 1
+     }
+    },
+    {
+     "text": "Source: About Amazon + SiliconANGLE, 2 Dec",
+     "at": {
+      "word": "minute.",
+      "offset": 0.1,
+      "occurrence": 1
+     }
+    }
+   ],
+   "cues": [
+    {
+     "at": {
+      "word": "DuckDB's",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "whoosh_soft"
+    },
+    {
+     "at": {
+      "word": "twice",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "highlight"
+    },
+    {
+     "at": {
+      "word": "twice",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "type"
+    },
+    {
+     "at": {
+      "word": "branches",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "transition"
+    },
+    {
+     "at": {
+      "word": "about",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "highlight"
+    },
+    {
+     "at": {
+      "word": "minute.",
+      "offset": -0.6,
+      "occurrence": 1
+     },
+     "action": "ticks"
+    }
+   ],
+   "objective": "Left: an abstract query bolt speeds an Athena bar to 2x (Preview). Right: an Aurora cylinder splits into a branch; a timer rolls to ~1 min; an agent plays on the branch while production stays green",
+   "audio_lead": 0.3,
+   "beat_cut": true,
+   "hud": {
+    "steps": [
+     "Model",
+     "Control",
+     "Security",
+     "Data",
+     "Compute",
+     "Partners"
+    ],
+    "from": 3,
+    "to": 4,
+    "glow": [
+     4
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "title": "Compute",
+   "treatment": "blender3d",
+   "transition": "crossfade",
+   "pad_start": 0.0,
+   "pad_end": 0.32,
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "The governed agent: each line adds one layer.",
+   "shot": "device3d",
+   "palette": {
+    "bg": "#0B1626",
+    "base": "#24364F",
+    "accent": "#FF9F1C",
+    "glow": "#3DD6D0",
+    "rim": "#FF9F1C",
+    "text": "#F4F1EA"
+   },
+   "params": {
+    "keynote": "compute",
+    "device": "rack",
+    "chips": [
+     {
+      "in_f": 49
+     },
+     {
+      "in_f": 76
+     },
+     {
+      "in_f": 107
+     }
+    ]
+   },
+   "fx": {
+    "chip_at": [
+     {
+      "word": "Trainium,",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     {
+      "word": "Graviton",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     {
+      "word": "Nitro,",
+      "offset": 0.0,
+      "occurrence": 1
+     }
+    ],
+    "gpu_at": {
+     "word": "two",
+     "offset": -0.1,
+     "occurrence": 1
+    }
+   },
+   "camera": {
+    "orbit": 24,
+    "orbit_from": -16,
+    "dolly": 1.4,
+    "distance": 8.6,
+    "elevation": 16,
+    "target": [
+     0,
+     0,
+     1.8
+    ],
+    "lens": 40
+   },
+   "sources": [
+    {
+     "text": "Source: About Amazon, 1 Dec; GPUs: press reports",
+     "at": {
+      "word": "two",
+      "offset": 0.2,
+      "occurrence": 1
+     }
+    }
+   ],
+   "cues": [
+    {
+     "at": {
+      "word": "Trainium,",
+      "offset": 0.3,
+      "occurrence": 1
+     },
+     "action": "thud"
+    },
+    {
+     "at": {
+      "word": "Graviton",
+      "offset": 0.3,
+      "occurrence": 1
+     },
+     "action": "thud"
+    },
+    {
+     "at": {
+      "word": "Nitro,",
+      "offset": 0.3,
+      "occurrence": 1
+     },
+     "action": "thud"
+    },
+    {
+     "at": {
+      "word": "two",
+      "offset": -0.1,
+      "occurrence": 1
+     },
+     "action": "ticks"
+    }
+   ],
+   "objective": "Blender: chip slabs labelled Trainium3SR / Graviton5 / Nitro v7 slide into a rack; '+2,000,000 Nvidia GPUs' rolls up, 'reported, 2027-28'",
+   "audio_lead": 0.3,
+   "hud": {
+    "steps": [
+     "Model",
+     "Control",
+     "Security",
+     "Data",
+     "Compute",
+     "Partners"
+    ],
+    "from": 4,
+    "to": 5,
+    "glow": [
+     5
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "title": "Partners",
+   "treatment": "motion",
+   "effect": "dev_scene",
+   "transition": "cut",
+   "pad_start": 0.0,
+   "pad_end": 0.32,
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "The governed agent: each line adds one layer.",
+   "kind": "ck_partners",
+   "tin": "mask",
+   "focus_in": [
+    540,
+    820
+   ],
+   "wipe_out": true,
+   "s_gpt6": "Announced",
+   "s_claude": "Announced",
+   "sources": [
+    {
+     "text": "Source: About Amazon re:Invent briefing, 2 Dec",
+     "at": {
+      "word": "OpenAI's",
+      "offset": 0.4,
+      "occurrence": 1
+     }
+    }
+   ],
+   "cues": [
+    {
+     "at": {
+      "word": "OpenAI's",
+      "offset": -0.2,
+      "occurrence": 1
+     },
+     "action": "whoosh_soft"
+    },
+    {
+     "at": {
+      "word": "OpenAI's",
+      "offset": 0.3,
+      "occurrence": 1
+     },
+     "action": "thud"
+    },
+    {
+     "at": {
+      "word": "Claude",
+      "offset": -0.2,
+      "occurrence": 1
+     },
+     "action": "whoosh_soft"
+    },
+    {
+     "at": {
+      "word": "Claude",
+      "offset": 0.3,
+      "occurrence": 1
+     },
+     "action": "thud"
+    },
+    {
+     "at": {
+      "word": "on-premises.",
+      "offset": 0.3,
+      "occurrence": 1
+     },
+     "action": "soft"
+    }
+   ],
+   "objective": "Two partner cards dock to the core: OpenAI GPT-6 Cyber (eligible customers), GPT-6.2 Cyber coming to Bedrock (reported); Anthropic Claude on-premises via AWS AI Factories, a building whose doors close: inside your data center",
+   "audio_lead": 0.3,
+   "hud": {
+    "steps": [
+     "Model",
+     "Control",
+     "Security",
+     "Data",
+     "Compute",
+     "Partners"
+    ],
+    "from": 5,
+    "to": 6,
+    "glow": [
+     6
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "title": "Pattern",
+   "treatment": "motion",
+   "effect": "dev_scene",
+   "transition": "cut",
+   "pad_start": 0.0,
+   "pad_end": 0.32,
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "The governed agent: each line adds one layer.",
+   "kind": "ck_pattern",
+   "wipe_in": true,
+   "freeze": [
+    {
+     "at": {
+      "word": "guardrails",
+      "offset": 0.35,
+      "occurrence": 1
+     },
+     "frames": 7
+    }
+   ],
+   "leaks": [
+    {
+     "word": "building",
+     "offset": 0.0,
+     "occurrence": 1
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.2,
+     "action": "whoosh_soft"
+    },
+    {
+     "at": {
+      "word": "betting",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "soft"
+    },
+    {
+     "at": {
+      "word": "guardrails",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "highlight"
+    },
+    {
+     "at": {
+      "word": "guardrails",
+      "offset": 0.35,
+      "occurrence": 1
+     },
+     "action": "thud"
+    },
+    {
+     "at": {
+      "word": "guardrails",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "score:major"
+    }
+   ],
+   "objective": "The camera pulls back: the core wrapped in six layers (model, control, security, data, compute, partners); 'Don't trust the model. Build the guardrails.' with a freeze on 'guardrails'",
+   "audio_lead": 0.3,
+   "hud": {
+    "steps": [
+     "Model",
+     "Control",
+     "Security",
+     "Data",
+     "Compute",
+     "Partners"
+    ],
+    "from": 6.0,
+    "to": 6.0,
+    "glow": []
+   }
+  },
+  {
+   "id": "s9",
+   "title": "Summary",
+   "treatment": "motion",
+   "effect": "dev_scene",
+   "transition": "slide",
+   "pad_start": 0.0,
+   "pad_end": 0.6,
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "The governed agent: each line adds one layer.",
+   "kind": "ck_summary",
+   "cues": [
+    {
+     "at": 0.3,
+     "action": "score:fade"
+    },
+    {
+     "at": {
+      "word": "Here's",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "whoosh_soft"
+    },
+    {
+     "at": 0.03,
+     "action": "packet"
+    },
+    {
+     "at": 0.33,
+     "action": "packet"
+    },
+    {
+     "at": 0.63,
+     "action": "packet"
+    },
+    {
+     "at": 0.93,
+     "action": "packet"
+    },
+    {
+     "at": 1.23,
+     "action": "packet"
+    },
+    {
+     "at": 1.53,
+     "action": "packet"
+    },
+    {
+     "at": {
+      "word": "Save",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "soft"
+    }
+   ],
+   "objective": "One-page infographic: re:Invent 2026, six rows with product names and status chips, drawn with line 9; holds about 2 s",
+   "audio_lead": 0.3,
+   "hud": {
+    "steps": [
+     "Model",
+     "Control",
+     "Security",
+     "Data",
+     "Compute",
+     "Partners"
+    ],
+    "from": 6.0,
+    "to": 6.0,
+    "glow": []
+   }
+  }
+ ]
+}

@@ -18,7 +18,7 @@ SUBSET = ("iconflow", "stat", "cards-benefits", "kinetic")
 
 
 def test_seventeen_styles_with_three_planned():
-    assert len(styles.STYLES) == 23                       # + proof-noir (2026-12-01)
+    assert len(styles.STYLES) == 24                       # + proof-noir (2026-12-01), cloud-keynote (2026-12-03)
     assert set(styles.PLANNED) == {"stick-figure-story", "paper-cutout-puppet", "hand-puppet-theatre"}
     for n in styles.PLANNED:
         assert styles.STYLES[n].why_planned and n not in design.TEMPLATES, "planned styles are not offered as templates"

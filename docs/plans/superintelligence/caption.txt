@@ -1,0 +1,9 @@
+Musk says superintelligence has arrived. Here's what actually happened.
+
+On 22 Nov, Elon Musk posted that superintelligence had arrived. Two days earlier, Anthropic mathematician Levent Alpöge announced a proof of the Riemann hypothesis found with Claude: about 17 million lines of Lean, certified by the Lean FRO and Mathlib Initiative on 21 Nov. Human review continues and the Clay prize has not been awarded. Yann LeCun replied that we still don't have level-5 autonomous driving. The lesson for engineers: verification.
+
+Sources: Elon Musk on X (22 Nov 2026, as reported by NewsBytes and El Cronista); Lean FRO and Mathlib joint statement (21 Nov); Scientific American; Clay Mathematics Institute (read 1 Dec 2026); Yann LeCun on X.
+
+Illustrations of public figures are for commentary only; no endorsement implied.
+
+#AI #Lean #FormalVerification #SoftwareEngineering #TechHub

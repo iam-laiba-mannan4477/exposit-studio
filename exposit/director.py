@@ -424,7 +424,7 @@ def run_produce(pid: str, ctx: Ctx) -> bool:
         if s.get("end_slide"):                                # a soft sound as each line appears
             events = [{"t": round(sc.cue_time(l["at"]) or 0.0, 3), "action": "line"} for l in s["spec"]["lines"]]
         man_scenes.append({"id": s["id"], "title": s["title"], "audio_hash": s["audio_hash"], "clip_hash": s["clip_hash"], "start": round(t0, 3),
-                           "duration": round(round(sc.dur * rs["fps"]) / rs["fps"], 3), "pad_start": sc.pad0, "treatment": s["spec"].get("treatment"), "transition": s["spec"].get("transition", "fade"),
+                           "duration": round(round(sc.dur * rs["fps"]) / rs["fps"], 3), "pad_start": sc.pad0, "audio_lead": float(s["spec"].get("audio_lead", 0.0)), "treatment": s["spec"].get("treatment"), "transition": s["spec"].get("transition", "fade"),
                            "events": events, **({"end_slide": True, "locked": True} if s.get("end_slide") else {})})
         t0 += man_scenes[-1]["duration"]
     store.write_json(pid, "export/manifest.json", {"scenes": man_scenes, "duration": round(t0, 3), "settings": rs, "final_hash": ""})
@@ -506,7 +506,9 @@ def run_export(pid: str, ctx: Ctx) -> bool:
     ctx.say("Joining scenes", 0.91)
     compose.concat([str(d / "clips" / f"{s['clip_hash']}.mp4") for s in man["scenes"]], str(ex / "silent.mp4"))
     ctx.say("Audio Producer: mixing narration, music and effects", 0.93)
-    narr = [(s["start"] + s["pad_start"], str(d / "audio" / f"{s['id']}.wav")) for s in man["scenes"]]
+    # "audio_lead" (J-cut): the scene's narration starts that many seconds before its picture does (it must stay within the
+    # previous scene's end padding, which the storyboard guarantees)
+    narr = [(s["start"] + s["pad_start"] - float(s.get("audio_lead", 0.0)), str(d / "audio" / f"{s['id']}.wav")) for s in man["scenes"]]
     recorded = [(s["start"], footage_audio(pid, s)) for s in man["scenes"] if s.get("treatment") == "footage"]
     recorded = [r for r in recorded if r[1]]
     events = []
@@ -517,7 +519,7 @@ def run_export(pid: str, ctx: Ctx) -> bool:
     score = score_for(man) if rs.get("score") and rs["music"] else None
     mixinfo = sound.mix(narr, events, man["duration"], str(ex / "mix.wav"), rs["music"], rs["sfx"], recorded, score=score)
     ctx.say("Encoding the final MP4", 0.95)
-    compose.mux(str(ex / "silent.mp4"), str(ex / "mix.wav"), str(ex / "video.mp4"))
+    compose.mux(str(ex / "silent.mp4"), str(ex / "mix.wav"), str(ex / "video.mp4"), normalize=score is None)
     timings = [(s["start"] + s["pad_start"], json.loads((d / "audio" / f"{s['id']}.timing.json").read_text(encoding="utf-8"))) for s in man["scenes"]]
     srt, vtt = compose.subtitles(timings)
     (ex / "subtitles.srt").write_text(srt, encoding="utf-8")

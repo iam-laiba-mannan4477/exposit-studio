@@ -305,7 +305,25 @@ box("cube", (1.4, 1.4, 1.4), (0, 0, 0.7), mat("m", P["accent"]))
 anchor("cube", (0, 0, 0), parent=bpy.data.objects["cube"])
 ''',
  "layers3d": r'''
-L = A["params"].get("layers", [{"name": "top"}, {"name": "middle", "glow": True}, {"name": "bottom"}])
+RG = A["params"].get("rings")
+if RG:                                                # cloud-keynote "control": translucent rings lock around a glowing core
+    core = sphere("core", 0.9, (0, 0, 1.2), mat("core", P["accent"], emit=1.4), seg=32)
+    sphere("core_in", 0.6, (0, 0, 1.2), mat("core_in", "#FFE2B0", emit=2.0), seg=24)
+    key(core, "scale", [(1, (1, 1, 1)), (F // 2, (1.06, 1.06, 1.06)), (F, (1, 1, 1))])
+    anchor("core", (0, 0, 0), parent=core)
+    for i, r in enumerate(RG):
+        bpy.ops.mesh.primitive_torus_add(major_radius=1.5 + 0.6 * i, minor_radius=0.08 + 0.015 * i, major_segments=96, minor_segments=16,
+                                         location=(0, 0, 1.2))
+        o = bpy.context.active_object
+        o.name = "ring%d" % i
+        o.data.materials.append(mat("ring%d" % i, r.get("color", P["glow"]), emit=r.get("emit", 1.6), alpha=0.55))
+        f_lock = max(2, min(F - 2, int(r.get("lock_f", F * (0.25 + 0.2 * i)))))
+        f0 = max(1, f_lock - 14)
+        tilt = (math.radians(70 - 18 * i), math.radians(25 * (1 if i % 2 else -1)), 0)
+        key(o, "scale", [(1, (0.001, 0.001, 0.001)), (f0, (1.8, 1.8, 1.8)), (f_lock, (1, 1, 1))])
+        key(o, "rotation_euler", [(f0, (tilt[0] + 1.2, tilt[1] - 0.8, 0.0)), (f_lock, tilt), (F, (tilt[0], tilt[1], math.radians(30 + 10 * i)))])
+        anchor("ring%d" % i, (1.5 + 0.6 * i, 0, 0), parent=o)
+L = [] if RG else A["params"].get("layers", [{"name": "top"}, {"name": "middle", "glow": True}, {"name": "bottom"}])
 n = len(L)
 for i, l in enumerate(L):
     m = mat("slab%d" % i, l.get("color", P["glow"] if l.get("glow") else P["base"]), emit=1.0 if l.get("glow") else 0.0,
@@ -315,7 +333,7 @@ for i, l in enumerate(L):
     key(o, "location", [(1, (0, 0, z_end * 0.45)), (int(F * 0.45), (0, 0, z_end))])     # gentle separation
     anchor(l["name"], (2.4, -1.5, 0.0), parent=o)            # inside the slab's front-right corner
 bottom = (0, 0, 0)
-for j in range(A["params"].get("sink", 7)):          # tangled tool blocks sink into the bottom slab
+for j in range(0 if RG else A["params"].get("sink", 7)):   # tangled tool blocks sink into the bottom slab
     ang = j * 2.39996
     loc0 = (math.cos(ang) * 1.6, math.sin(ang) * 1.0, 2.6 + 0.35 * j)
     o = box("tool%d" % j, (0.36, 0.36, 0.36), loc0, mat("tool%d" % j, P["rim"], noise=0.1), bevel=0.04)
@@ -471,6 +489,21 @@ elif kind == "laptop":
     face.parent = lid
     key(lid, "rotation_euler", [(1, (math.radians(-95), 0, 0)), (int(F * 0.5), (math.radians(-8), 0, 0))])
     anchor("device", (0, 0, 0), parent=scr)
+elif A["params"].get("chips"):                       # cloud-keynote "compute": chip slabs slide into an open rack
+    CH = A["params"]["chips"]
+    rack = box("rack", (2.4, 1.6, 0.12), (0, 0, 0.06), mat("rack", P["base"], rough=0.35), bevel=0.04)
+    for side in (-1, 1):
+        box("post%d" % side, (0.12, 1.6, 3.4), (side * 1.2, 0, 1.76), mat("post", P["base"], rough=0.35), bevel=0.03)
+    box("top", (2.4, 1.6, 0.12), (0, 0, 3.46), mat("rack", P["base"], rough=0.35), bevel=0.04)
+    for i, ch in enumerate(CH):
+        z = 2.8 - i * 1.0
+        f_in = max(2, min(F - 2, int(ch.get("in_f", F * (0.2 + 0.15 * i)))))
+        o = box("chip%d" % i, (2.1, 1.4, 0.34), (0, -4.5, z), mat("chip%d" % i, P["rim"] if i % 2 else P["glow"], emit=0.5, rough=0.3), bevel=0.05)
+        for d in range(6):
+            sphere("led%d_%d" % (i, d), 0.04, (-0.8 + d * 0.32, -0.72, 0.0), mat("led", P["accent"], emit=6.0), seg=8).parent = o
+        key(o, "location", [(1, (0, -4.5, z)), (max(1, f_in - 12), (0, -4.5, z)), (f_in, (0, 0, z))])
+        anchor("chip%d" % i, (1.05, -0.7, 0.0), parent=o)
+    anchor("device", (0, 0, 1.8), parent=rack)
 else:
     rack = box("rack", (1.6, 1.4, 3.6), (0, 0, 1.8), mat("rack", P["base"], rough=0.35), bevel=0.05)
     for u in range(8):

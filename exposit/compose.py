@@ -30,9 +30,16 @@ def concat(clips: list[str], out: str) -> None:
         raise RuntimeError("Joining clips failed: " + o[-400:])
 
 
-def mux(video: str, audio: str, out: str) -> None:
-    o = _run(["-y", "-i", video, "-i", audio, "-c:v", "copy", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "48000",
-              "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out])
+# The final export's video encode: H.264 CRF 23 capped at 6 Mbit/s (about 30-50 MB for a minute-long Reel).
+EXPORT_VIDEO = ["-c:v", "libx264", "-preset", "medium", "-crf", "23", "-maxrate", "6M", "-bufsize", "12M", "-pix_fmt", "yuv420p"]
+MAX_EXPORT_MB = 80.0
+
+
+def mux(video: str, audio: str, out: str, normalize: bool = True) -> None:
+    """normalize=False keeps an already mastered mix as it is (the generated-score path: -14 LUFS, -1.5 dBFS)."""
+    af = ["-af", "loudnorm=I=-16:TP=-1.5:LRA=11"] if normalize else []
+    o = _run(["-y", "-i", video, "-i", audio, *EXPORT_VIDEO, *af, "-ar", "48000",
+              "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", out])
     if not Path(out).exists():
         raise RuntimeError("Muxing failed: " + o[-400:])
 
@@ -114,6 +121,9 @@ def checks(path: str, expect: dict) -> list[dict]:
         res.append({"name": "No empty frames", "passed": not runs,
                     "detail": ("Near-empty content at " + ", ".join(f"{a:.2f}-{b:.2f} s" for a, b in runs)) if runs else "None found (sampled every 0.25 s)"})
     res.append({"name": "Plays outside the studio", "passed": p["vcodec"] == "h264" and p["acodec"] == "aac", "detail": f"{p['vcodec']} video, {p['acodec']} audio, MP4"})
+    if Path(path).exists():
+        mb = Path(path).stat().st_size / 1e6
+        res.append({"name": "File size at most 80 MB", "passed": mb <= MAX_EXPORT_MB, "detail": f"{mb:.1f} MB"})
     if expect.get("end_slide"):
         a, b = expect["end_slide"]
         o2 = _run(["-ss", f"{a:.3f}", "-t", f"{max(0.1, b - a):.3f}", "-i", path, "-af", "volumedetect", "-vn", "-f", "null", "-"])

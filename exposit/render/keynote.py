@@ -16,14 +16,15 @@ from .hud import roll, callout
 from .proof import word_span, hl_k, check_mark, breathe
 
 K = dict(bg="#0B1626", panel="#122238", border="#24364F", text="#F4F1EA", text2="#A9B4C2", amber="#FF9F1C",
-         cyan="#3DD6D0", green="#7FB77E", grey="#8A94A3", red="#E5604D")
+         cyan="#3DD6D0", green="#7FB77E", grey="#8A94A3", red="#E5604D", blue="#7F95B2")
 HUDP = dict(bg=K["bg"], border=K["border"], text=K["text"], text2=K["text2"], orange=K["amber"], teal=K["cyan"], red=K["red"])
 CX, CY = 540.0, 880.0                                    # where the agent core lives
 
 
 # ------------------------------------------------------------------ shared pieces
 def chip(c, x, y, status, k=1.0, align="left"):
-    """A status chip: GA (green fill), Preview / Gated preview (amber outline), Coming (grey). Returns its width."""
+    """A status chip: GA (green fill), Preview / Gated preview (amber outline), Announced (grey-blue), Coming (grey).
+    Returns its width."""
     if k <= 0 or not status:
         return 0.0
     f = D.make_font(30, "SemiBold")
@@ -33,6 +34,10 @@ def chip(c, x, y, status, k=1.0, align="left"):
     if status == "GA":
         c.drawRRect(r, D.paint(col(K["green"], k)))
         D.put_text(c, status, x0 + 16, y + 11, f, col(K["bg"], k))
+    elif status == "Announced":                            # neutral: announced, no official availability status
+        c.drawRRect(r, D.paint(col(K["blue"], 0.22 * k)))
+        c.drawRRect(r, D.paint(col(K["blue"], k), 2))
+        D.put_text(c, status, x0 + 16, y + 11, f, col("#C9D6E8", k))
     elif status == "Coming":
         c.drawRRect(r, D.paint(col(K["grey"], 0.18 * k)))
         c.drawRRect(r, D.paint(col(K["grey"], k), 2))
@@ -112,56 +117,52 @@ def leader_label(self, c, t, tx, ty, lx, ly, text, word, colr=None, align="left"
     callout(c, tx, ty, lx, ly, text, io((t - t0) / 0.45), colr or K["amber"], HUDP, align=align)
 
 
-# ------------------------------------------------------------------ S1 hook: agents overtake humans
-def _land(x, y):
-    """A crude dot-matrix world: True where a dot belongs (a few soft continents, deterministic)."""
-    u, v = x / 1080.0, (y - 520) / 620.0
-    blobs = ((0.22, 0.30, 0.15, 0.20), (0.30, 0.70, 0.08, 0.20), (0.52, 0.28, 0.09, 0.14), (0.55, 0.62, 0.10, 0.22),
-             (0.74, 0.32, 0.20, 0.18), (0.86, 0.74, 0.08, 0.08))
-    return any(((u - bx) / bw) ** 2 + ((v - by) / bh) ** 2 < 1.0 for bx, by, bw, bh in blobs)
-
-
-DOTS = [(x, y) for y in range(540, 1140, 22) for x in range(40, 1060, 22) if _land(x, y)]
+# ------------------------------------------------------------------ S1 hook: five days on a calendar strip
+DAYS = [("MON", "30", "NOV"), ("TUE", "1", "DEC"), ("WED", "2", "DEC"), ("THU", "3", "DEC"), ("FRI", "4", "DEC")]
 
 
 def ck_hook(self, c, t):
-    if t < 0.25:                                           # black, then the map
+    if t < 0.2:                                            # black, then the strip
         return
-    t_most = self.w("most", 2.2)
-    t_so = self.w("So", 4.2)
-    t_end = self.dur
-    zoom_t0 = t_end - 0.9                                  # the push into one dot (speed ramp: slow, then fast)
-    zk = clamp((t - zoom_t0) / 0.9) ** 2.6
-    target = DOTS[len(DOTS) // 2]
-    c.save()
-    z = lerp(1.0, 22.0, zk)
-    c.translate(target[0], target[1]); c.scale(z, z); c.translate(-target[0], -target[1])
-    km = io((t - 0.25) / 0.5)
-    headline(c, "Who uses the internet?", 440, km * (1 - zk))
-    for i, (x, y) in enumerate(DOTS):                      # the map: faint human-grey dots
-        c.drawCircle(x, y, 3.0, D.paint(col(K["grey"], 0.45 * km)))
-    # the flood: agent dots light up across the map, fastest around "most"
-    n_ag = int(len(DOTS) * clamp((t - 0.6) / max(0.5, t_most + 0.6 - 0.6)))
-    for i in range(n_ag):
-        j = (i * 7919) % len(DOTS)
-        x, y = DOTS[j]
-        tw_ = 0.6 + 0.4 * math.sin(t * 6 + j)
-        c.drawCircle(x, y, 4.2, D.paint(col(K["amber"], 0.85 * tw_ * (1 - zk * 0.3))))
-    # the share bars: "humans" vs "agents" (no numbers: the source gives none)
-    kb = io((t - 0.8) / 0.4) * (1 - zk)
-    if kb > 0:
-        q = io((t - 0.9) / max(0.6, t_most + 0.5 - 0.9))
-        h_share, a_share = lerp(0.8, 0.45, q), lerp(0.2, 0.55, q)
-        txt(c, "Share of internet traffic", 90, 1250, K["text2"], kb, 30, "SemiBold")
-        for r, (name, v, colr) in enumerate((("humans", h_share, K["grey"]), ("agents", a_share, K["amber"]))):
-            y = 1300 + r * 90
-            txt(c, name, 90, y + 40, colr, kb, 34, "SemiBold", mono=True)
-            box(c, 300, y + 10, 690, 40, 20, K["panel"], None, 0, kb)
-            box(c, 300, y + 10, 690 * v, 40, 20, colr, None, 0, kb)
-        if t > t_most + 0.5:
-            txt(c, "agents now lead", 990, 1500, K["amber"], kb * io((t - t_most - 0.5) / 0.3), 30, "SemiBold", align="right")
-    c.restore()
-    core(c, CX, CY, lerp(4, 70, zk), t, zk)                # the dot becomes the core (the match cut into S2)
+    k0 = io((t - 0.2) / 0.4)
+    txt(c, "AWS re:Invent 2026", 90, 520, K["amber"], k0, 36, "SemiBold", mono=True)
+    t_five = self.w("five", 1.8)
+    t_hap = self.w("happened", 1.0)
+    # the 5-day strip flips in quickly, one tile at a time
+    x0, tw_, gap, y0, th = 70.0, 176.0, 15.0, 640.0, 270.0
+    for i, (wd, dn, mo) in enumerate(DAYS):
+        ti = 0.3 + i * 0.16
+        k = clamp((t - ti) / 0.3)
+        if k <= 0:
+            continue
+        x = x0 + i * (tw_ + gap)
+        lit = clamp((t - t_five - i * 0.08) / 0.25)       # on "five days" the tiles light in sequence
+        sy = spring(k)
+        c.save(); c.translate(x + tw_ / 2, y0 + th / 2); c.scale(1.0, max(0.02, sy) * breathe(t + i, 3.0, 0.006)); c.translate(-(x + tw_ / 2), -(y0 + th / 2))
+        box(c, x, y0, tw_, th, 18, K["panel"], K["amber"] if lit > 0 else K["border"], 2.5, min(1.0, k * 1.5), shadow=True)
+        c.drawRect(skia.Rect.MakeXYWH(x, y0, tw_, 58), D.paint(col(K["amber"] if lit > 0 else K["border"], (0.25 + 0.6 * lit) * k)))
+        txt(c, wd, x + tw_ / 2, y0 + 42, K["text"], k, 30, "SemiBold", mono=True, align="center")
+        txt(c, dn, x + tw_ / 2, y0 + 175, K["amber"] if lit > 0 else K["text"], k, 88, "Bold", align="center")
+        txt(c, mo, x + tw_ / 2, y0 + 235, K["text2"], k, 30, "SemiBold", mono=True, align="center")
+        c.restore()
+    # the counter rolls up on "five days" (only what the official page states: Nov 30 - Dec 4)
+    kc = io((t - t_five + 0.1) / 0.4)
+    if kc > 0:
+        v = roll(5, t, t_five, 0.7)
+        txt(c, "{:.0f}".format(max(1.0, v)), 90, 1110, K["amber"], kc, 120, "Bold", mono=True)
+        txt(c, "days", 190, 1110, K["text"], kc, 56, "Bold")
+        txt(c, "Nov 30 - Dec 4, Las Vegas", 90, 1170, K["text2"], kc, 32)
+    for j, (n, label, at) in enumerate(self.sp.get("counters", [])):   # optional extra counters (verified figures only)
+        tj = self.at(at, 2.5)
+        kj = io((t - tj) / 0.4)
+        if kj > 0:
+            txt(c, "{:,.0f}".format(roll(float(n), t, tj, 0.9)) + label, 560, 1110 + j * 70, K["text"], kj, 48, "Bold", mono=True)
+    # "the whole week in one minute": a thin bar sweeps under the strip
+    t_w = self.w("whole", 3.9)
+    kw = io((t - t_w) / 0.9)
+    if kw > 0:
+        c.drawRoundRect(skia.Rect.MakeXYWH(70, 950, 940 * kw, 8), 4, 4, D.paint(col(K["cyan"], 0.9)))
+        txt(c, "the whole week, 1 minute", 1010, 1010, K["cyan"], io((t - t_w - 0.3) / 0.3), 30, "SemiBold", align="right")
 
 
 # ------------------------------------------------------------------ S2 model: Ergo
@@ -208,11 +209,12 @@ def ck_model(self, c, t):
             v = "{:.0f}".format(roll(float(num), t, ti, 0.8))
         txt(c, v + unit, x + 30, y + 92, K["amber"] if i in (0, 3) else K["text"], k, 72, "Bold", mono=True)
         txt(c, label, x + 30, y + 146, K["text2"], k, 30)
-    product(c, "Amazon Ergo", CX, 885, io((t - t_e) / 0.4), self.sp.get("status", "GA"), 40, align="center")
+    product(c, "Amazon Ergo", CX, 885, io((t - t_e) / 0.4), self.sp.get("status", "Announced"), 40, align="center")
 
 
-# ------------------------------------------------------------------ S4 security: Continuum
-CODE = ["def handler(event):", "    q = event['query']", "    run(f\"SELECT * WHERE {q}\")", "    return ok()"]
+# ------------------------------------------------------------------ S4 security: Continuum, find -> validate -> fix
+STEPS4 = [("Find", "risky query in handler()", "finds,", "cyan"), ("Validate", "risk confirmed", "validates", "red"),
+          ("Fix", "patch applied", "fixes", "green")]
 
 
 def ck_security(self, c, t):
@@ -220,53 +222,39 @@ def ck_security(self, c, t):
     kicker(c, 3, "Security", k0)
     headline(c, "Find. Validate. Fix.", 470, k0)
     t_c = self.w("Continuum", 1.0)
-    t_f = self.w("finds,", 1.6)
-    t_v = self.w("validates", 2.2)
-    t_x = self.w("fixes", 2.7)
-    # the code block is pulled into a glass box
-    pull = io((t - t_c + 0.3) / 0.7)
-    bx, by, bw, bh = 110, 720, 860, 470
-    cx0 = lerp(150, bx + 40, pull)
-    cy0 = lerp(1300, by + 70, pull)
-    for i, ln in enumerate(CODE):
-        bad = i == 2
-        y = cy0 + 40 + i * 70
-        if bad and t > t_f + 0.4:
-            c.drawRect(skia.Rect.MakeXYWH(cx0 - 10, y - 40, 780, 56), D.paint(col(K["red"] if t < t_x + 0.4 else K["green"], 0.22)))
-        s = ln if not (bad and t > t_x + 0.4) else "    run(\"SELECT * WHERE id = ?\", q)"
-        txt(c, s, cx0, y, K["text"] if not bad else (K["red"] if t_f + 0.4 < t < t_x + 0.4 else K["text"]), 1.0, 32, mono=True)
-    kg = io((t - t_c) / 0.4)                               # the glass box closes around it (the "seal")
-    if kg > 0:
-        r = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(bx, by, bw, bh), 26, 26)
-        c.drawRRect(r, D.paint(col(K["cyan"], 0.07 * kg)))
-        c.drawRRect(r, D.paint(col(K["cyan"], 0.8 * kg), 3))
-        c.drawRect(skia.Rect.MakeXYWH(bx, by + bh * (1 - kg), bw, 4), D.paint(col(K["cyan"], kg)))
-        txt(c, "isolated check", bx + 24, by - 22, K["cyan"], kg, 30, "SemiBold", mono=True)
-    if t_f <= t < t_f + 1.2:                               # the scanner sweep
-        q = io((t - t_f) / 1.0)
-        y = lerp(by + 10, by + bh - 10, q)
-        D.halo(c, bx + bw / 2, y, 200, K["cyan"], 0.25)
-        c.drawRect(skia.Rect.MakeXYWH(bx + 10, y - 3, bw - 20, 6), D.paint(col(K["cyan"])))
-    kf = io((t - t_f - 0.5) / 0.35)                        # red flag
-    if kf > 0 and t < t_x + 0.6:
-        fx, fy = 900, cy0 + 40 + 2 * 70 - 20
-        c.drawLine(fx, fy - 60, fx, fy + 30, D.paint(col(K["red"], kf), 4))
-        p = skia.Path(); p.moveTo(fx, fy - 60); p.lineTo(fx + 56, fy - 42); p.lineTo(fx, fy - 24); p.close()
-        c.drawPath(p, D.paint(col(K["red"], kf)))
-    kv = io((t - t_v) / 0.35) * (1 - io((t - t_x - 0.2) / 0.3))
-    if kv > 0:
-        callout(c, 760, cy0 + 40 + 2 * 70 - 14, 600, by + bh + 80, "risk confirmed", kv, K["red"], HUDP)
-    kp = io((t - t_x) / 0.5)                               # the patch slides in, then a green check
-    if kp > 0:
-        px = lerp(1100, 560, kp)
-        box(c, px, by + bh + 40, 420, 80, 18, K["panel"], K["green"], 2.5, kp)
-        txt(c, "patch applied", px + 26, by + bh + 92, K["green"], kp, 32, "SemiBold", mono=True)
-    kc = clamp((t - t_x - 0.5) / 0.4)
-    if kc > 0:
-        D.halo(c, 230, by + bh + 80, 70, K["green"], 0.3 * kc)
-        c.drawCircle(230, by + bh + 80, 46, D.paint(col(K["green"], kc), 4))
-        check_mark(c, 230, by + bh + 80, 52, K["green"], kc)
-    product(c, "AWS Continuum", 90, 580, io((t - t_c) / 0.4), self.sp.get("status", "GA"), 40)
+    product(c, "AWS Continuum", 90, 580, io((t - t_c) / 0.4), self.sp.get("status", "Announced"), 40)
+    for i, (title, sub, word, tone) in enumerate(STEPS4):
+        ti = self.w(word, 1.6 + i * 0.6)
+        y = 700 + i * 250
+        k = io((t - (t_c + 0.15 * i)) / 0.45)              # the flow appears with the name, each step lights on its word
+        if k <= 0:
+            continue
+        on = clamp((t - ti) / 0.35)
+        colr = K[tone]
+        box(c, 90, y, 900, 180, 22, K["panel"], colr if on > 0 else K["border"], 2.5, k, shadow=True)
+        if on > 0:
+            D.halo(c, 180, y + 90, 80, colr, 0.25 * on)
+        c.drawCircle(180, y + 90, 44, D.paint(col(colr if on > 0 else K["border"], k), 4))
+        if i == 0 and on > 0:                              # a magnifier
+            c.drawCircle(174, y + 84, 18, D.paint(col(colr, on), 4))
+            c.drawLine(187, y + 97, 200, y + 110, D.paint(col(colr, on), 5))
+        elif i == 1 and on > 0:                            # a flag
+            c.drawLine(168, y + 64, 168, y + 118, D.paint(col(colr, on), 4))
+            p = skia.Path(); p.moveTo(168, y + 64); p.lineTo(204, y + 76); p.lineTo(168, y + 88); p.close()
+            c.drawPath(p, D.paint(col(colr, on)))
+        elif i == 2:
+            check_mark(c, 180, y + 90, 46, colr, on)
+        txt(c, title, 260, y + 78, colr if on > 0 else K["text"], k, 48, "Bold")
+        txt(c, sub, 260, y + 132, K["text2"] if on <= 0 else K["text"], k, 32, mono=True)
+        if i == 0 and 0 < t - ti < 1.1:                    # the scan line sweeps the first card
+            q = io((t - ti) / 1.0)
+            c.drawRect(skia.Rect.MakeXYWH(lerp(110, 960, q), y + 12, 6, 156), D.paint(col(K["cyan"], 0.9)))
+        if i < 2:                                          # the arrow down to the next step
+            ka = clamp((t - self.w(STEPS4[i + 1][2], 2.0) + 0.3) / 0.3)
+            c.drawLine(540, y + 184, 540, y + 184 + 62 * ka, D.paint(col(K["text2"], k), 4))
+            if ka > 0.95:
+                p = skia.Path(); p.moveTo(526, y + 232); p.lineTo(540, y + 248); p.lineTo(554, y + 232)
+                c.drawPath(p, D.paint(col(K["text2"], k), 4))
 
 
 # ------------------------------------------------------------------ S5 data: DuckDB + Athena | Aurora branching
@@ -370,9 +358,9 @@ def ck_partners(self, c, t):
     t_o = self.w("OpenAI's", 0.8)
     t_c = self.w("Claude", 3.0)
     for i, (t0, y, name, lines) in enumerate(
-            ((t_o, 950, "OpenAI", [("GPT-6 Cyber", self.sp.get("s_gpt6", "GA"), "eligible customers"),
+            ((t_o, 950, "OpenAI", [("GPT-6 Cyber", self.sp.get("s_gpt6", "Announced"), "eligible customers"),
                                     ("GPT-6.2 Cyber", "Coming", "to Bedrock (reported)")]),
-             (t_c, 1250, "Anthropic", [("Claude on-premises", self.sp.get("s_claude", "GA"), "via AWS AI Factories")]))):
+             (t_c, 1250, "Anthropic", [("Claude on-premises", self.sp.get("s_claude", "Announced"), "via AWS AI Factories")]))):
         k = io((t - t0 + 0.2) / 0.6)
         if k <= 0:
             continue
@@ -423,12 +411,12 @@ def ck_pattern(self, c, t):
 
 
 # ------------------------------------------------------------------ S9 one-page summary
-ROWS = [("Model", [("Amazon Ergo", "GA")]),
-        ("Control", [("IAM agent identity", "Preview"), ("Greenlight", "Preview"), ("Bedrock Gateway", "Gated preview")]),
-        ("Security", [("AWS Continuum", "GA")]),
-        ("Data", [("Athena on DuckDB", "Preview"), ("Aurora branching", "Preview"), ("AWS Context", "GA")]),
-        ("Compute", [("Trainium3SR · Graviton5 · Nitro v7", None)]),
-        ("Partners", [("GPT-6 Cyber", "GA"), ("Claude on-premises", "GA")])]
+ROWS = [("Model", "Tue, CEO keynote", [("Amazon Ergo", "Announced")]),
+        ("Control", "Tue, CEO keynote", [("IAM agent identity", "Preview"), ("Greenlight", "Preview"), ("Bedrock Gateway", "Gated preview")]),
+        ("Security", "Tue, CEO keynote", [("AWS Continuum", "Announced")]),
+        ("Data", "Tue-Wed, CEO + Data & AI", [("Athena on DuckDB", "Preview"), ("Aurora branching", "Preview"), ("AWS Context", "GA")]),
+        ("Compute", "Tue, CEO keynote", [("Trainium3SR · Graviton5 · Nitro v7", "Announced")]),
+        ("Partners", "Tue-Wed, CEO + Data & AI", [("GPT-6 Cyber", "Announced"), ("Claude on-premises", "Announced")])]
 
 
 def ck_summary(self, c, t):
@@ -439,21 +427,22 @@ def ck_summary(self, c, t):
     t0, t1 = word_span(self, "Here's", "page.")
     span = max(1.2, t1 - t0)
     y = 540
-    for i, (group, items) in enumerate(rows):
+    for i, (group, day, items) in enumerate(rows):
         k = io((t - t0 - i * span / len(rows)) / 0.4)
         h = 62 + 52 * len(items)
         if k > 0:
             box(c, 70, y, 940, h - 14, 18, K["panel"], K["border"], 2, k)
             c.drawRect(skia.Rect.MakeXYWH(70, y, 8, h - 14), D.paint(col(K["amber"], k)))
             txt(c, group.upper(), 100, y + 44, K["amber"], k, 30, "SemiBold", mono=True)
+            txt(c, day, 985, y + 44, K["text2"], k, 30, align="right")      # the day tag: which keynote announced it
             for j, (name, st) in enumerate(items):
                 product(c, name, 100, y + 94 + j * 52, k, st, 32)
         y += h
     leg = io((t - t1) / 0.4)
     if leg > 0:
         x = 90
-        for st in ("GA", "Preview", "Gated preview", "Coming"):
-            x += chip(c, x, 1545, st, leg) + 16
+        for st in ("GA", "Preview", "Gated preview", "Announced", "Coming"):
+            x += chip(c, x, 1545, st, leg) + 12
 
 
 # ------------------------------------------------------------------ overlays on the two Blender shots (shot3d hook)
@@ -520,6 +509,7 @@ def shot_overlay(self, c, t, f):
             a = _anchor(self, f"chip{i}", f)
             if a and k > 0:
                 callout(c, a[0], a[1], 90, 600 + i * 90, name, k, K["amber"], HUDP)
+                chip(c, 90 + D.make_font(30, "SemiBold").measureText(name) + 56, 600 + i * 90, "Announced", clamp((k - 0.5) / 0.5))
         t_g = self.cue_t(fx.get("gpu_at"), 4.0)
         kg = io((t - t_g) / 0.4)
         if kg > 0:

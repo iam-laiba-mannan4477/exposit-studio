@@ -23,23 +23,24 @@ def wt(sid, word, occ=1):
         if norm_word(x["w"]) == norm_word(word):
             n += 1
             if n == occ:
-                return PAD0 + x["s"]
+                return (PAD0 if sid == "s1" else 0.0) + x["s"]
     raise KeyError((sid, word))
 
 
 src = lambda text, at: {"text": text, "at": at}
 CK = {"bg": "#0B1626", "base": "#24364F", "accent": "#FF9F1C", "glow": "#3DD6D0", "rim": "#FF9F1C", "text": "#F4F1EA"}
 SC = {
- "s1": dict(kind="ck_hook", glitch_out=4,
-            freeze=[{"at": w("traffic.", 0.35), "frames": 7}],
-            pops=[{"text": "Agents lead the traffic", "at": w("traffic.", 0.3), "y": 1190, "size": 64, "hold": 1.0}],
-            push=[{"at": 0.4, "x": 540, "y": 840, "z": 1.05, "hold": 3.5}],
-            sources=[src("Source: About Amazon re:Invent briefing, 1 Dec", w("most"))],
-            cues=[{"at": 0.3, "action": "whoosh_soft"}, *[{"at": round(0.7 + i * 0.32, 2), "action": "packet"} for i in range(6)],
-                  {"at": w("most"), "action": "highlight"}, {"at": w("traffic.", 0.3), "action": "thud"},
-                  {"at": w("So"), "action": "score:swell"}, {"at": w("them.", 0.2), "action": "whoosh_soft"}],
-            objective="Black, then agent dots flood a dot-matrix world map; a share bar 'agents' overtakes 'humans'; freeze + pop on 'most internet traffic'; the camera pushes into one dot, which becomes the agent core; 4-frame glitch"),
- "s2": dict(kind="ck_model", transition="cut", tout="push", focus_out=[540, 900], status="GA",
+ "s1": dict(kind="ck_hook", tout="whip",
+            freeze=[{"at": w("days", 0.3), "frames": 7}],
+            pops=[{"text": "What actually happened?", "at": w("re:Invent?", 0.5), "y": 1400, "size": 64, "hold": 0.9}],
+            push=[{"at": 0.3, "x": 540, "y": 800, "z": 1.05, "hold": 2.6}],
+            sources=[src("Source: About Amazon, re:Invent news, Nov 30 - Dec 4", w("days", 0.4))],
+            cues=[{"at": 0.25, "action": "whoosh_soft"}, *[{"at": round(0.3 + i * 0.16, 2), "action": "type"} for i in range(5)],
+                  {"at": w("five"), "action": "highlight"}, {"at": w("days", 0.3), "action": "thud"},
+                  {"at": w("re:Invent?", 0.5), "action": "enter"}, {"at": w("Here's"), "action": "score:swell"},
+                  {"at": w("whole"), "action": "whoosh_soft"}],
+            objective="A 5-day calendar strip (Mon 30 Nov to Fri 4 Dec) flips in; '5 days' rolls up with a freeze on 'five days'; pop 'What actually happened?'; a bar sweeps 'the whole week, 1 minute'; whip into S2"),
+ "s2": dict(kind="ck_model", transition="cut", tin="whip", tout="push", focus_out=[540, 900], status="Announced",
             leaks=[w("Ergo:", 0.1)],
             sources=[src("Source: Amazon Ergo model card, Hugging Face", w("trillion", 0.3))],
             cues=[{"at": w("Ergo:"), "action": "chime"}, {"at": w("open"), "action": "enter"},
@@ -57,12 +58,12 @@ SC = {
             cues=[{"at": w("IAM,"), "action": "ticks"}, {"at": w("Greenlight"), "action": "ticks"}, {"at": w("Bedrock"), "action": "ticks"},
                   {"at": w("can't", 0.3), "action": "buzz"}, {"at": w("can't"), "action": "highlight"}],
             objective="Blender: three translucent rings lock around the core on their words (identity, rules, spend cap); a red rogue arrow hits the rule fence and bounces off"),
- "s4": dict(kind="ck_security", transition="cut", tin="zoom", focus_in=[540, 950], tout="whip", status="GA",
+ "s4": dict(kind="ck_security", transition="cut", tin="zoom", focus_in=[540, 950], tout="whip", status="Announced",
             push=[{"at": w("fixes", -0.2), "x": 540, "y": 1150, "z": 1.05, "hold": 1.6}],
             sources=[src("Source: About Amazon, AWS Continuum, 1 Dec", w("validates"))],
             cues=[{"at": w("Continuum"), "action": "thud"}, {"at": w("finds,"), "action": "whoosh_soft"},
                   {"at": w("finds,", 0.5), "action": "buzz"}, {"at": w("fixes"), "action": "whoosh_soft"}, {"at": w("fixes", 0.5), "action": "chime"}],
-            objective="A code block is pulled into a glass box that seals; a scanner sweeps; a red flag on the risky line; 'risk confirmed'; a patch slides in; green check: AWS Continuum"),
+            objective="A plain 3-step flow: Find (a scan line) -> Validate (a red flag, risk confirmed) -> Fix (patch applied, green check): AWS Continuum"),
  "s5": dict(kind="ck_data", transition="cut", tin="whip", wipe_out=True,
             push=[{"at": w("Athena", -0.2), "x": 300, "y": 950, "z": 1.05, "hold": 2.2}, {"at": w("Aurora", -0.2), "x": 780, "y": 1000, "z": 1.05, "hold": 2.6}],
             sources=[src("Source: About Amazon, Athena, 1 Dec", w("twice", 0.4)), src("Source: About Amazon + SiliconANGLE, 2 Dec", w("minute.", 0.1))],
@@ -78,7 +79,7 @@ SC = {
             cues=[{"at": w("Trainium,", 0.3), "action": "thud"}, {"at": w("Graviton", 0.3), "action": "thud"}, {"at": w("Nitro,", 0.3), "action": "thud"},
                   {"at": w("two", -0.1), "action": "ticks"}],
             objective="Blender: chip slabs labelled Trainium3SR / Graviton5 / Nitro v7 slide into a rack; '+2,000,000 Nvidia GPUs' rolls up, 'reported, 2027-28'"),
- "s7": dict(kind="ck_partners", transition="cut", tin="mask", focus_in=[540, 820], wipe_out=True, s_gpt6="GA", s_claude="GA",
+ "s7": dict(kind="ck_partners", transition="cut", tin="mask", focus_in=[540, 820], wipe_out=True, s_gpt6="Announced", s_claude="Announced",
             sources=[src("Source: About Amazon re:Invent briefing, 2 Dec", w("OpenAI's", 0.4))],
             cues=[{"at": w("OpenAI's", -0.2), "action": "whoosh_soft"}, {"at": w("OpenAI's", 0.3), "action": "thud"},
                   {"at": w("Claude", -0.2), "action": "whoosh_soft"}, {"at": w("Claude", 0.3), "action": "thud"}, {"at": w("on-premises.", 0.3), "action": "soft"}],
@@ -88,7 +89,7 @@ SC = {
             cues=[{"at": 0.2, "action": "whoosh_soft"}, {"at": w("betting"), "action": "soft"}, {"at": w("guardrails"), "action": "highlight"},
                   {"at": w("guardrails", 0.35), "action": "thud"}, {"at": w("guardrails"), "action": "score:major"}],
             objective="The camera pulls back: the core wrapped in six layers (model, control, security, data, compute, partners); 'Don't trust the model. Build the guardrails.' with a freeze on 'guardrails'"),
- "s9": dict(kind="ck_summary", transition="slide", pad_end=2.0,
+ "s9": dict(kind="ck_summary", transition="slide", pad_end=0.6,
             cues=[{"at": 0.3, "action": "score:fade"}, {"at": w("Here's"), "action": "whoosh_soft"},
                   *[{"at": round(wt("s9", "Here's") + i * 0.3, 2), "action": "packet"} for i in range(6)], {"at": w("Save"), "action": "soft"}],
             objective="One-page infographic: re:Invent 2026, six rows with product names and status chips, drawn with line 9; holds about 2 s"),
@@ -97,7 +98,7 @@ SC = {
 scenes = []
 for s in script["scenes"]:
     sp = {"id": s["id"], "title": s["title"], "treatment": "motion", "effect": "dev_scene", "transition": "cut",
-          "pad_start": PAD0, "pad_end": 0.15, "tier": "hypothesis", "recipes": [], "reason": "The governed agent: each line adds one layer."}
+          "pad_start": PAD0 if s["id"] == "s1" else 0.0, "pad_end": 0.15, "tier": "hypothesis", "recipes": [], "reason": "The governed agent: each line adds one layer."}
     sp.update(SC[s["id"]])
     if sp["treatment"] == "blender3d":
         sp.pop("effect", None)
@@ -109,7 +110,7 @@ for s in script["scenes"]:
 # which is raised to at least LEAD + 0.1 s so lines never overlap)
 for prev, sp in zip(scenes, scenes[1:]):
     sp["audio_lead"] = LEAD
-    prev["pad_end"] = max(float(prev["pad_end"]), LEAD + 0.05)
+    prev["pad_end"] = max(float(prev["pad_end"]), LEAD + 0.02)
 
 # Beat-synced cuts (96 BPM, the score's tempo): a cut moves onto the beat grid when within 0.15 s of it
 BEAT = 60 / 96
@@ -118,7 +119,7 @@ for sp in scenes:
     d = float(sp["pad_start"]) + float(TM[sp["id"]]["duration"]) + float(sp["pad_end"])
     end = t_abs + d
     nb = round(end / BEAT) * BEAT
-    if sp["id"] != "s9" and abs(nb - end) <= 0.15 and float(sp["pad_end"]) + (nb - end) >= LEAD + 0.05:
+    if sp["id"] != "s9" and abs(nb - end) <= 0.15 and float(sp["pad_end"]) + (nb - end) >= LEAD + 0.02:
         sp["pad_end"] = round(float(sp["pad_end"]) + (nb - end), 3)
         sp["beat_cut"] = True
         end = nb
@@ -144,7 +145,7 @@ def _dur(sp):
 S = lambda title, url, kind="secondary": {"title": f"{title} (read 2026-12-03)", "url": url, "kind": kind}
 BRIEF = S("About Amazon: 2026 AWS re:Invent News Briefing", "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates", "primary")
 claims = [
- ("c1", "About Amazon's re:Invent 2026 briefing: \"Agents already account for most traffic on the public internet and that share is growing daily.\"", [BRIEF]),
+ ("c1", "AWS re:Invent 2026 ran November 30 to December 4 in Las Vegas.", [S("About Amazon: re:Invent 2026 news", "https://www.aboutamazon.com/aws-reinvent-news-updates", "primary")]),
  ("c2", "Amazon Ergo: open-weights model for software engineering and agentic workflows; 1.1T total parameters (MoE), 55B active, 1M-token context; on Hugging Face and Amazon Bedrock at $1 / $3 per million input / output tokens.",
   [S("Hugging Face: Amazon-FMR/Ergo model card", "https://huggingface.co/Amazon-FMR/Ergo", "primary"), S("AWS: Amazon Ergo product page", "https://aws.amazon.com/products/ergo", "primary")]),
  ("c3", "IAM agent and workload identity (preview): each agent or workload gets its own identity building on existing IAM roles.",
@@ -183,7 +184,7 @@ strategy = {
                  "accuracy_risk": "rights: no keynote imagery", "feasibility": "not allowed", "verdict": "Rejected."},
                 {"name": "C. List of headlines", "shape": "text cards", "engagement": "low", "teaching_fit": "medium", "accuracy_risk": "low", "feasibility": "easy", "verdict": "Rejected."}],
  "chosen": "A. The governed agent",
- "hook": "Agent dots flood a world map and overtake humans; the camera pushes into one dot, which becomes the core.",
+ "hook": "A 5-day calendar strip flips in: what actually happened in five days at re:Invent?",
  "narrative_structure": "Hook; model; control; security; data; compute; partners; pattern; one-page summary to save.",
  "visual_direction": "cloud-keynote: navy dotted grid, amber highlights, cyan data, status chips (green GA, amber-outline preview, grey coming); no logos.",
  "narration_approach": "Calm and precise; every preview called a preview.",

@@ -7,17 +7,17 @@
    "effect": "dev_scene",
    "transition": "fade",
    "pad_start": 0.1,
-   "pad_end": 0.429,
+   "pad_end": 0.398,
    "tier": "hypothesis",
    "recipes": [],
    "reason": "The governed agent: each line adds one layer.",
    "kind": "ck_hook",
-   "glitch_out": 4,
+   "tout": "whip",
    "freeze": [
     {
      "at": {
-      "word": "traffic.",
-      "offset": 0.35,
+      "word": "days",
+      "offset": 0.3,
       "occurrence": 1
      },
      "frames": 7
@@ -25,68 +25,64 @@
    ],
    "pops": [
     {
-     "text": "Agents lead the traffic",
+     "text": "What actually happened?",
      "at": {
-      "word": "traffic.",
-      "offset": 0.3,
+      "word": "re:Invent?",
+      "offset": 0.5,
       "occurrence": 1
      },
-     "y": 1190,
+     "y": 1400,
      "size": 64,
-     "hold": 1.0
+     "hold": 0.9
     }
    ],
    "push": [
     {
-     "at": 0.4,
+     "at": 0.3,
      "x": 540,
-     "y": 840,
+     "y": 800,
      "z": 1.05,
-     "hold": 3.5
+     "hold": 2.6
     }
    ],
    "sources": [
     {
-     "text": "Source: About Amazon re:Invent briefing, 1 Dec",
+     "text": "Source: About Amazon, re:Invent news, Nov 30 - Dec 4",
      "at": {
-      "word": "most",
-      "offset": 0.0,
+      "word": "days",
+      "offset": 0.4,
       "occurrence": 1
      }
     }
    ],
    "cues": [
     {
-     "at": 0.3,
+     "at": 0.25,
      "action": "whoosh_soft"
     },
     {
-     "at": 0.7,
-     "action": "packet"
+     "at": 0.3,
+     "action": "type"
     },
     {
-     "at": 1.02,
-     "action": "packet"
+     "at": 0.46,
+     "action": "type"
     },
     {
-     "at": 1.34,
-     "action": "packet"
+     "at": 0.62,
+     "action": "type"
     },
     {
-     "at": 1.66,
-     "action": "packet"
+     "at": 0.78,
+     "action": "type"
     },
     {
-     "at": 1.98,
-     "action": "packet"
-    },
-    {
-     "at": 2.3,
-     "action": "packet"
+     "at": 0.94,
+     "action": "type"
     },
     {
      "at": {
-      "word": "most",
+      "word": "five",
       "offset": 0.0,
       "occurrence": 1
      },
@@ -94,7 +90,7 @@
     },
     {
      "at": {
-      "word": "traffic.",
+      "word": "days",
       "offset": 0.3,
       "occurrence": 1
      },
@@ -102,7 +98,15 @@
     },
     {
      "at": {
-      "word": "So",
+      "word": "re:Invent?",
+      "offset": 0.5,
+      "occurrence": 1
+     },
+     "action": "enter"
+    },
+    {
+     "at": {
+      "word": "Here's",
       "offset": 0.0,
       "occurrence": 1
      },
@@ -110,14 +114,14 @@
     },
     {
      "at": {
-      "word": "them.",
-      "offset": 0.2,
+      "word": "whole",
+      "offset": 0.0,
       "occurrence": 1
      },
      "action": "whoosh_soft"
     }
    ],
-   "objective": "Black, then agent dots flood a dot-matrix world map; a share bar 'agents' overtakes 'humans'; freeze + pop on 'most internet traffic'; the camera pushes into one dot, which becomes the agent core; 4-frame glitch",
+   "objective": "A 5-day calendar strip (Mon 30 Nov to Fri 4 Dec) flips in; '5 days' rolls up with a freeze on 'five days'; pop 'What actually happened?'; a bar sweeps 'the whole week, 1 minute'; whip into S2",
    "beat_cut": true,
    "hud": {
     "steps": [
@@ -139,18 +143,19 @@
    "treatment": "motion",
    "effect": "dev_scene",
    "transition": "cut",
-   "pad_start": 0.1,
-   "pad_end": 0.456,
+   "pad_start": 0.0,
+   "pad_end": 0.32,
    "tier": "hypothesis",
    "recipes": [],
    "reason": "The governed agent: each line adds one layer.",
    "kind": "ck_model",
+   "tin": "whip",
    "tout": "push",
    "focus_out": [
     540,
     900
    ],
-   "status": "GA",
+   "status": "Announced",
    "leaks": [
     {
      "word": "Ergo:",
@@ -228,7 +233,6 @@
    ],
    "objective": "The core lights up as 'Ergo'; 'open weights' tag and a download arrow; four tiles roll up: 1.1T parameters, 55B active, 1M token context, $1 per 1M input tokens; light leak on the reveal",
    "audio_lead": 0.3,
-   "beat_cut": true,
    "hud": {
     "steps": [
      "Model",
@@ -250,8 +254,8 @@
    "title": "Control",
    "treatment": "blender3d",
    "transition": "push",
-   "pad_start": 0.1,
-   "pad_end": 0.35,
+   "pad_start": 0.0,
+   "pad_end": 0.32,
    "tier": "hypothesis",
    "recipes": [],
    "reason": "The governed agent: each line adds one layer.",
@@ -270,17 +274,17 @@
      {
       "color": "#F4F1EA",
       "emit": 1.2,
-      "lock_f": 46
+      "lock_f": 43
      },
      {
       "color": "#FF9F1C",
       "emit": 1.8,
-      "lock_f": 152
+      "lock_f": 149
      },
      {
       "color": "#3DD6D0",
       "emit": 1.6,
-      "lock_f": 249
+      "lock_f": 246
      }
     ]
    },
@@ -402,8 +406,8 @@
    "treatment": "motion",
    "effect": "dev_scene",
    "transition": "cut",
-   "pad_start": 0.1,
-   "pad_end": 0.35,
+   "pad_start": 0.0,
+   "pad_end": 0.417,
    "tier": "hypothesis",
    "recipes": [],
    "reason": "The governed agent: each line adds one layer.",
@@ -414,7 +418,7 @@
     950
    ],
    "tout": "whip",
-   "status": "GA",
+   "status": "Announced",
    "push": [
     {
      "at": {
@@ -480,8 +484,9 @@
      "action": "chime"
     }
    ],
-   "objective": "A code block is pulled into a glass box that seals; a scanner sweeps; a red flag on the risky line; 'risk confirmed'; a patch slides in; green check: AWS Continuum",
+   "objective": "A plain 3-step flow: Find (a scan line) -> Validate (a red flag, risk confirmed) -> Fix (patch applied, green check): AWS Continuum",
    "audio_lead": 0.3,
+   "beat_cut": true,
    "hud": {
     "steps": [
      "Model",
@@ -504,8 +509,8 @@
    "treatment": "motion",
    "effect": "dev_scene",
    "transition": "cut",
-   "pad_start": 0.1,
-   "pad_end": 0.463,
+   "pad_start": 0.0,
+   "pad_end": 0.337,
    "tier": "hypothesis",
    "recipes": [],
    "reason": "The governed agent: each line adds one layer.",
@@ -628,8 +633,8 @@
    "title": "Compute",
    "treatment": "blender3d",
    "transition": "crossfade",
-   "pad_start": 0.1,
-   "pad_end": 0.35,
+   "pad_start": 0.0,
+   "pad_end": 0.32,
    "tier": "hypothesis",
    "recipes": [],
    "reason": "The governed agent: each line adds one layer.",
@@ -647,13 +652,13 @@
     "device": "rack",
     "chips": [
      {
-      "in_f": 52
+      "in_f": 49
      },
      {
-      "in_f": 79
+      "in_f": 76
      },
      {
-      "in_f": 110
+      "in_f": 107
      }
     ]
    },
@@ -762,8 +767,8 @@
    "treatment": "motion",
    "effect": "dev_scene",
    "transition": "cut",
-   "pad_start": 0.1,
-   "pad_end": 0.35,
+   "pad_start": 0.0,
+   "pad_end": 0.32,
    "tier": "hypothesis",
    "recipes": [],
    "reason": "The governed agent: each line adds one layer.",
@@ -774,8 +779,8 @@
     820
    ],
    "wipe_out": true,
-   "s_gpt6": "GA",
-   "s_claude": "GA",
+   "s_gpt6": "Announced",
+   "s_claude": "Announced",
    "sources": [
     {
      "text": "Source: About Amazon re:Invent briefing, 2 Dec",
@@ -852,8 +857,8 @@
    "treatment": "motion",
    "effect": "dev_scene",
    "transition": "cut",
-   "pad_start": 0.1,
-   "pad_end": 0.469,
+   "pad_start": 0.0,
+   "pad_end": 0.32,
    "tier": "hypothesis",
    "recipes": [],
    "reason": "The governed agent: each line adds one layer.",
@@ -916,7 +921,6 @@
    ],
    "objective": "The camera pulls back: the core wrapped in six layers (model, control, security, data, compute, partners); 'Don't trust the model. Build the guardrails.' with a freeze on 'guardrails'",
    "audio_lead": 0.3,
-   "beat_cut": true,
    "hud": {
     "steps": [
      "Model",
@@ -937,8 +941,8 @@
    "treatment": "motion",
    "effect": "dev_scene",
    "transition": "slide",
-   "pad_start": 0.1,
-   "pad_end": 2.0,
+   "pad_start": 0.0,
+   "pad_end": 0.6,
    "tier": "hypothesis",
    "recipes": [],
    "reason": "The governed agent: each line adds one layer.",
@@ -957,27 +961,27 @@
      "action": "whoosh_soft"
     },
     {
-     "at": 0.13,
+     "at": 0.03,
      "action": "packet"
     },
     {
-     "at": 0.43,
+     "at": 0.33,
      "action": "packet"
     },
     {
-     "at": 0.73,
+     "at": 0.63,
      "action": "packet"
     },
     {
-     "at": 1.03,
+     "at": 0.93,
      "action": "packet"
     },
     {
-     "at": 1.33,
+     "at": 1.23,
      "action": "packet"
     },
     {
-     "at": 1.63,
+     "at": 1.53,
      "action": "packet"
     },
     {

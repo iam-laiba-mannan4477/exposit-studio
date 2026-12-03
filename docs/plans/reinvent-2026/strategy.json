@@ -32,7 +32,7 @@
   }
  ],
  "chosen": "A. The governed agent",
- "hook": "Agent dots flood a world map and overtake humans; the camera pushes into one dot, which becomes the core.",
+ "hook": "A 5-day calendar strip flips in: what actually happened in five days at re:Invent?",
  "narrative_structure": "Hook; model; control; security; data; compute; partners; pattern; one-page summary to save.",
  "visual_direction": "cloud-keynote: navy dotted grid, amber highlights, cyan data, status chips (green GA, amber-outline preview, grey coming); no logos.",
  "narration_approach": "Calm and precise; every preview called a preview.",
@@ -41,21 +41,21 @@
    "title": "Hook",
    "treatment": "motion",
    "effect": "dev_scene:ck_hook",
-   "seconds": 7.5,
-   "purpose": "Black, then agent dots flood a dot-matrix world map; a share bar 'agents' overtakes 'humans'; freeze + pop on 'most internet traffic'; the camera pushes into one dot, which becomes the agent core; 4-frame glitch"
+   "seconds": 6.2,
+   "purpose": "A 5-day calendar strip (Mon 30 Nov to Fri 4 Dec) flips in; '5 days' rolls up with a freeze on 'five days'; pop 'What actually happened?'; a bar sweeps 'the whole week, 1 minute'; whip into S2"
   },
   {
    "title": "Model",
    "treatment": "motion",
    "effect": "dev_scene:ck_model",
-   "seconds": 8.8,
+   "seconds": 8.5,
    "purpose": "The core lights up as 'Ergo'; 'open weights' tag and a download arrow; four tiles roll up: 1.1T parameters, 55B active, 1M token context, $1 per 1M input tokens; light leak on the reveal"
   },
   {
    "title": "Control",
    "treatment": "blender3d",
    "effect": "layers3d",
-   "seconds": 10.4,
+   "seconds": 10.3,
    "purpose": "Blender: three translucent rings lock around the core on their words (identity, rules, spend cap); a red rogue arrow hits the rule fence and bounces off"
   },
   {
@@ -63,41 +63,41 @@
    "treatment": "motion",
    "effect": "dev_scene:ck_security",
    "seconds": 5.6,
-   "purpose": "A code block is pulled into a glass box that seals; a scanner sweeps; a red flag on the risky line; 'risk confirmed'; a patch slides in; green check: AWS Continuum"
+   "purpose": "A plain 3-step flow: Find (a scan line) -> Validate (a red flag, risk confirmed) -> Fix (patch applied, green check): AWS Continuum"
   },
   {
    "title": "Data",
    "treatment": "motion",
    "effect": "dev_scene:ck_data",
-   "seconds": 10.9,
+   "seconds": 10.6,
    "purpose": "Left: an abstract query bolt speeds an Athena bar to 2x (Preview). Right: an Aurora cylinder splits into a branch; a timer rolls to ~1 min; an agent plays on the branch while production stays green"
   },
   {
    "title": "Compute",
    "treatment": "blender3d",
    "effect": "device3d",
-   "seconds": 8.3,
+   "seconds": 8.2,
    "purpose": "Blender: chip slabs labelled Trainium3SR / Graviton5 / Nitro v7 slide into a rack; '+2,000,000 Nvidia GPUs' rolls up, 'reported, 2027-28'"
   },
   {
    "title": "Partners",
    "treatment": "motion",
    "effect": "dev_scene:ck_partners",
-   "seconds": 7.4,
+   "seconds": 7.2,
    "purpose": "Two partner cards dock to the core: OpenAI GPT-6 Cyber (eligible customers), GPT-6.2 Cyber coming to Bedrock (reported); Anthropic Claude on-premises via AWS AI Factories, a building whose doors close: inside your data center"
   },
   {
    "title": "Pattern",
    "treatment": "motion",
    "effect": "dev_scene:ck_pattern",
-   "seconds": 6.8,
+   "seconds": 6.6,
    "purpose": "The camera pulls back: the core wrapped in six layers (model, control, security, data, compute, partners); 'Don't trust the model. Build the guardrails.' with a freeze on 'guardrails'"
   },
   {
    "title": "Summary",
    "treatment": "motion",
    "effect": "dev_scene:ck_summary",
-   "seconds": 5.2,
+   "seconds": 3.7,
    "purpose": "One-page infographic: re:Invent 2026, six rows with product names and status chips, drawn with line 9; holds about 2 s"
   }
  ],

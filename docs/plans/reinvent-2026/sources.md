@@ -51,3 +51,10 @@ Status: pending review. The studio API (127.0.0.1:8600) was not reachable, so no
 - Ergo numbers confirmed on Amazon's official model card, https://huggingface.co/Amazon-FMR/Ergo ("1.1 trillion parameter mixture-of-experts model with 55 billion active parameters and a 1M-token context window"; "$1 per million input tokens ... $3 per million output tokens"), and on https://aws.amazon.com/products/ergo. Line 2 kept; source = model card.
 - Technical Innovations keynote (Matt Wood, 3 Dec): no announcement from it appears on the official pages read (About Amazon briefing updated 3 Dec; re:Invent news page). The What's New 2026 index returned 404. Left out.
 - Narration: approved text 80.32 s; trimmed text 63.95 s (pending owner OK before rendering).
+
+## Update 2026-12-04 (new hook)
+- Line 1 replaced: "What actually happened in five days at AWS re:Invent? Here's the whole week in one minute."
+- "2,200+ sessions" and "5 keynotes": NOT stated on About Amazon (https://www.aboutamazon.com/aws-reinvent-news-updates, https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates). Left off screen. Official: "happening November 30-December 4".
+- Official status re-check: only AWS Context says "generally available". Ergo, Continuum (base), GPT-6 Cyber, Claude on-premises, Trainium3SR / Graviton5 / Nitro v7: no status term -> "Announced".
+- Day tags (S9): About Amazon dates most items Dec 1 (Ergo, Greenlight, Continuum, Athena DuckDB, AWS Context, Trainium3SR/Graviton5/Nitro v7). The keynote attribution (CEO keynote Tue; Data & AI keynote Wed for Aurora branching and Claude on-premises) comes from press coverage (iTWire day 3, logicata, dev.to), not from AWS pages.
+- Narration 63.52 s; board 66.97 s before the end slide.

@@ -3,11 +3,11 @@
  "claims": [
   {
    "id": "c1",
-   "text": "About Amazon's re:Invent 2026 briefing: \"Agents already account for most traffic on the public internet and that share is growing daily.\"",
+   "text": "AWS re:Invent 2026 ran November 30 to December 4 in Las Vegas.",
    "sources": [
     {
-     "title": "About Amazon: 2026 AWS re:Invent News Briefing (read 2026-12-03)",
-     "url": "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates",
+     "title": "About Amazon: re:Invent 2026 news (read 2026-12-03)",
+     "url": "https://www.aboutamazon.com/aws-reinvent-news-updates",
      "kind": "primary"
     }
    ],

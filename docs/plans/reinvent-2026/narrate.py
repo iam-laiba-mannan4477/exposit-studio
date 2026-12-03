@@ -23,7 +23,7 @@ LINES = [
 # Approved text measured 80.32 s (over the 66 s limit); trimmed version below, approved 2026-12-03 with three tweaks (L3, L6, L7).
 LINES_APPROVED = LINES
 LINES = [
- ("s1", "Hook", ["AWS says AI agents now drive most internet traffic.", "So re:Invent rebuilt the cloud around them."]),
+ ("s1", "Hook", ["What actually happened in five days at AWS re:Invent?", "Here's the whole week in one minute."]),
  ("s2", "Model", ["First, the model.", "Amazon Ergo: open weights, 1.1 trillion parameters, one dollar per million input tokens."]),
  ("s3", "Control", ["Second, control.", "IAM, in preview, gives each agent an identity.", "Greenlight enforces rules agents can't bypass.", "Bedrock Gateway caps spending."]),
  ("s4", "Security", ["Third, security.", "Continuum finds, validates and fixes risks on its own."]),

@@ -1,0 +1,15 @@
+What happened in 5 days at AWS re:Invent 2026 (30 Nov - 4 Dec), on one page.
+
+Model: Amazon Ergo, open weights, 1.1T parameters (55B active), $1 per million input tokens. Announced.
+Control: IAM agent identity, Greenlight and Bedrock Gateway. All in preview (Gateway: gated preview).
+Security: AWS Continuum finds and validates security risks and recommends fixes. Preview.
+Data: DuckDB's creators joined AWS. Athena on DuckDB runs up to 2x faster than Athena engine v3 (preview). Aurora PostgreSQL branching for safe testing (preview). AWS Context is generally available.
+Compute: Trainium3SR (limited preview), Graviton5 and Nitro v7 (announced), plus 2 million more Nvidia GPUs in 2027-28.
+Partners: OpenAI's cyber security models on AWS, and Claude on-premises through AWS AI Factories (announced).
+
+Save the summary at the end.
+
+Sources: About Amazon re:Invent 2026 briefing and announcement pages (1-2 Dec 2026), AWS What's New, Amazon Ergo model card on Hugging Face, About Amazon AWS-NVIDIA (26 Aug 2026).
+Not affiliated with AWS.
+
+#AWS #reInvent #CloudComputing #AIAgents #SoftwareEngineering

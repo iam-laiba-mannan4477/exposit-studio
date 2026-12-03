@@ -213,8 +213,8 @@ def ck_model(self, c, t):
 
 
 # ------------------------------------------------------------------ S4 security: Continuum, find -> validate -> fix
-STEPS4 = [("Find", "risky query in handler()", "finds,", "cyan"), ("Validate", "risk confirmed", "validates", "red"),
-          ("Fix", "patch applied", "fixes", "green")]
+STEPS4 = [("Find", "risky query in handler()", "finds", "cyan"), ("Validate", "risk confirmed", "validates", "red"),
+          ("Recommend fix", "fix recommended", "recommends", "green")]
 
 
 def ck_security(self, c, t):
@@ -222,7 +222,7 @@ def ck_security(self, c, t):
     kicker(c, 3, "Security", k0)
     headline(c, "Find. Validate. Fix.", 470, k0)
     t_c = self.w("Continuum", 1.0)
-    product(c, "AWS Continuum", 90, 580, io((t - t_c) / 0.4), self.sp.get("status", "Announced"), 40)
+    product(c, "AWS Continuum", 90, 580, io((t - t_c) / 0.4), self.sp.get("status", "Preview"), 40)
     for i, (title, sub, word, tone) in enumerate(STEPS4):
         ti = self.w(word, 1.6 + i * 0.6)
         y = 700 + i * 250
@@ -308,11 +308,11 @@ def ck_data(self, c, t):
     duck_bolt(c, lerp(-60, 300, fly), 1000 - 40 * math.sin(fly * math.pi), 1.2, kd * (1 - io((t - t_2 - 0.6) / 0.4)), K["amber"])
     hk = clamp((t - t_2) / 0.6)
     say(c, "up to twice as fast", 90, 1130, kd, 32, K["text"], "twice as fast", hk)
-    txt(c, "queries of 100 GB+", 90, 1185, K["text2"], kd, 30)
+    txt(c, "vs Athena engine v3", 90, 1185, K["text2"], kd, 30)
     txt(c, "DuckDB's makers joined AWS", 90, 1260, K["text2"], kd, 30)
     # right: Aurora branches a production database
-    t_b = self.w("branches", 5.0)
-    t_m = self.w("minute.", 6.0)
+    t_b = self.w("branch", 5.0)
+    t_m = self.w("safe", 6.0)
     kb = io((t - t_b + 0.6) / 0.4)
     txt(c, "Aurora", 600, 600, K["text"], kb, 40, mono=True)
     chip(c, 600, 660, "Preview", kb)
@@ -328,14 +328,13 @@ def ck_data(self, c, t):
         ax, ay = x2 + 75 + math.cos(a) * 50, 900 + math.sin(a * 1.3) * 60
         c.drawCircle(ax, ay, 12, D.paint(col(K["amber"], split)))
         D.halo(c, ax, ay, 34, K["amber"], 0.4 * split)
-    km = io((t - t_m + 0.6) / 0.4)
-    if km > 0:
-        sec = roll(60, t, t_m - 0.6, 0.9)
-        box(c, 600, 1180, 380, 90, 18, K["panel"], K["cyan"], 2.5, km)
-        txt(c, "~{:.0f} s".format(sec) if sec < 59.5 else "~1 min", 790, 1240, K["cyan"], km, 44, "Bold", align="center", mono=True)
+    km = io((t - t_m + 0.3) / 0.4)
+    if km > 0:                                             # production stays green and untouched while the agent tests
+        box(c, 600, 1180, 380, 90, 18, K["panel"], K["green"], 2.5, km)
+        txt(c, "prod untouched", 790, 1238, K["green"], km, 34, "SemiBold", align="center", mono=True)
         check_mark(c, 700, 1005, 50, K["green"], clamp((t - t_m) / 0.4))
-    say(c, "about a minute", 600, 1340, km, 32, K["text"], "about a minute", clamp((t - t_m + 0.5) / 0.5))
-    txt(c, "copy-on-write", 600, 1395, K["text2"], km, 30, mono=True)
+    say(c, "safe testing", 600, 1340, km, 32, K["text"], "safe testing", clamp((t - t_m) / 0.5))
+    txt(c, "writable branch copy", 600, 1395, K["text2"], km, 30, mono=True)
 
 
 # ------------------------------------------------------------------ S7 partners
@@ -358,14 +357,13 @@ def ck_partners(self, c, t):
     t_o = self.w("OpenAI's", 0.8)
     t_c = self.w("Claude", 3.0)
     for i, (t0, y, name, lines) in enumerate(
-            ((t_o, 950, "OpenAI", [("GPT-6 Cyber", self.sp.get("s_gpt6", "Announced"), "eligible customers"),
-                                    ("GPT-6.2 Cyber", "Coming", "to Bedrock (reported)")]),
+            ((t_o, 990, "OpenAI", [("cyber security models", self.sp.get("s_openai", "Announced"), "on AWS")]),
              (t_c, 1250, "Anthropic", [("Claude on-premises", self.sp.get("s_claude", "Announced"), "via AWS AI Factories")]))):
         k = io((t - t0 + 0.2) / 0.6)
         if k <= 0:
             continue
         x = lerp(-900 if i == 0 else 1100, 90, spring(k) if k < 1 else 1.0)
-        h = 270 if i == 0 else 190
+        h = 190
         box(c, x, y, 900, h, 22, K["panel"], K["amber"], 2.5, min(1, k * 1.5), shadow=True)
         c.drawLine(540, 820 + 70, x + 450, y, D.paint(col(K["amber"], 0.6 * k), 3))     # docked to the core
         txt(c, name, x + 30, y + 54, K["text2"], k, 30, "SemiBold")
@@ -413,10 +411,10 @@ def ck_pattern(self, c, t):
 # ------------------------------------------------------------------ S9 one-page summary
 ROWS = [("Model", "1 Dec", [("Amazon Ergo", "Announced")]),
         ("Control", "1 Dec", [("IAM agent identity", "Preview"), ("Greenlight", "Preview"), ("Bedrock Gateway", "Gated preview")]),
-        ("Security", "1 Dec", [("AWS Continuum", "Announced")]),
+        ("Security", "1 Dec", [("AWS Continuum", "Preview")]),
         ("Data", "1-2 Dec", [("Athena on DuckDB", "Preview"), ("Aurora branching", "Preview"), ("AWS Context", "GA")]),
-        ("Compute", "1 Dec", [("Trainium3SR · Graviton5 · Nitro v7", "Announced")]),
-        ("Partners", "1-2 Dec", [("GPT-6 Cyber", "Announced"), ("Claude on-premises", "Announced")])]
+        ("Compute", "1 Dec", [("Trainium3SR", "Limited preview"), ("Graviton5 · Nitro v7", "Announced")]),
+        ("Partners", "1-2 Dec", [("OpenAI cyber security models", "Announced"), ("Claude on-premises", "Announced")])]
 
 
 def ck_summary(self, c, t):
@@ -429,20 +427,22 @@ def ck_summary(self, c, t):
     y = 540
     for i, (group, day, items) in enumerate(rows):
         k = io((t - t0 - i * span / len(rows)) / 0.4)
-        h = 62 + 52 * len(items)
+        h = 58 + 46 * len(items)
         if k > 0:
             box(c, 70, y, 940, h - 14, 18, K["panel"], K["border"], 2, k)
             c.drawRect(skia.Rect.MakeXYWH(70, y, 8, h - 14), D.paint(col(K["amber"], k)))
             txt(c, group.upper(), 100, y + 44, K["amber"], k, 30, "SemiBold", mono=True)
             txt(c, day, 985, y + 44, K["text2"], k, 30, align="right")      # the day tag: the date it was announced
             for j, (name, st) in enumerate(items):
-                product(c, name, 100, y + 94 + j * 52, k, st, 32)
+                product(c, name, 100, y + 90 + j * 46, k, st, 32)
         y += h
     leg = io((t - t1) / 0.4)
     if leg > 0:
         x = 90
-        for st in ("GA", "Preview", "Gated preview", "Announced", "Coming"):
-            x += chip(c, x, 1545, st, leg) + 12
+        for j, st in enumerate(("GA", "Preview", "Limited preview", "Gated preview", "Announced")):   # two rows: fits 1080
+            if j == 3:
+                x = 90
+            x += chip(c, x, 1490 if j < 3 else 1546, st, leg) + 12
 
 
 # ------------------------------------------------------------------ overlays on the two Blender shots (shot3d hook)
@@ -509,7 +509,7 @@ def shot_overlay(self, c, t, f):
             a = _anchor(self, f"chip{i}", f)
             if a and k > 0:
                 callout(c, a[0], a[1], 90, 600 + i * 90, name, k, K["amber"], HUDP)
-                chip(c, 90 + D.make_font(30, "SemiBold").measureText(name) + 56, 600 + i * 90, "Announced", clamp((k - 0.5) / 0.5))
+                chip(c, 90 + D.make_font(30, "SemiBold").measureText(name) + 56, 600 + i * 90, "Limited preview" if i == 0 else "Announced", clamp((k - 0.5) / 0.5))
         t_g = self.cue_t(fx.get("gpu_at"), 4.0)
         kg = io((t - t_g) / 0.4)
         if kg > 0:
@@ -517,7 +517,7 @@ def shot_overlay(self, c, t, f):
             box(c, 70, 1230, 940, 200, 22, K["bg"], K["amber"], 2.5, 0.95 * kg)
             txt(c, "+{:,.0f}".format(v), 110, 1330, K["amber"], kg, 80, "Bold", mono=True)
             txt(c, "Nvidia GPUs", 110, 1392, K["text"], kg, 36, "SemiBold")
-            txt(c, "reported, 2027-28", 980, 1392, K["text2"], kg, 30, align="right")
+            txt(c, "2027-28", 980, 1392, K["text2"], kg, 30, align="right")
     _sources(self, c, t)
 
 

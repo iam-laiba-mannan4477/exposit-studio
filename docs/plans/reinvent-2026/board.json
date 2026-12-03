@@ -275,7 +275,7 @@
    "treatment": "blender3d",
    "transition": "push",
    "pad_start": 0.0,
-   "pad_end": 0.32,
+   "pad_end": 0.431,
    "tier": "hypothesis",
    "recipes": [],
    "reason": "The governed agent: each line adds one layer.",
@@ -294,24 +294,24 @@
      {
       "color": "#F4F1EA",
       "emit": 1.2,
-      "lock_f": 43
+      "lock_f": 69
      },
      {
       "color": "#FF9F1C",
       "emit": 1.8,
-      "lock_f": 149
+      "lock_f": 142
      },
      {
       "color": "#3DD6D0",
       "emit": 1.6,
-      "lock_f": 246
+      "lock_f": 247
      }
     ]
    },
    "fx": {
     "ring_at": [
      {
-      "word": "IAM,",
+      "word": "IAM",
       "offset": 0.0,
       "occurrence": 1
      },
@@ -363,7 +363,7 @@
    "cues": [
     {
      "at": {
-      "word": "IAM,",
+      "word": "IAM",
       "offset": 0.0,
       "occurrence": 1
      },
@@ -404,6 +404,7 @@
    ],
    "objective": "Blender: three translucent rings lock around the core on their words (identity, rules, spend cap); a red rogue arrow hits the rule fence and bounces off",
    "audio_lead": 0.3,
+   "beat_cut": true,
    "hud": {
     "steps": [
      "Model",
@@ -427,7 +428,7 @@
    "effect": "dev_scene",
    "transition": "cut",
    "pad_start": 0.0,
-   "pad_end": 0.417,
+   "pad_end": 0.32,
    "tier": "hypothesis",
    "recipes": [],
    "reason": "The governed agent: each line adds one layer.",
@@ -438,11 +439,11 @@
     950
    ],
    "tout": "whip",
-   "status": "Announced",
+   "status": "Preview",
    "push": [
     {
      "at": {
-      "word": "fixes",
+      "word": "recommends",
       "offset": -0.2,
       "occurrence": 1
      },
@@ -465,7 +466,7 @@
    "cues": [
     {
      "at": {
-      "word": "Continuum",
+      "word": "Continuum,",
       "offset": 0.0,
       "occurrence": 1
      },
@@ -473,7 +474,7 @@
     },
     {
      "at": {
-      "word": "finds,",
+      "word": "finds",
       "offset": 0.0,
       "occurrence": 1
      },
@@ -481,15 +482,15 @@
     },
     {
      "at": {
-      "word": "finds,",
-      "offset": 0.5,
+      "word": "validates",
+      "offset": 0.0,
       "occurrence": 1
      },
      "action": "buzz"
     },
     {
      "at": {
-      "word": "fixes",
+      "word": "recommends",
       "offset": 0.0,
       "occurrence": 1
      },
@@ -497,16 +498,15 @@
     },
     {
      "at": {
-      "word": "fixes",
+      "word": "recommends",
       "offset": 0.5,
       "occurrence": 1
      },
      "action": "chime"
     }
    ],
-   "objective": "A plain 3-step flow: Find (a scan line) -> Validate (a red flag, risk confirmed) -> Fix (patch applied, green check): AWS Continuum",
+   "objective": "A plain 3-step flow: Find (a scan line) -> Validate (a red flag, risk confirmed) -> Recommend fix (green check): AWS Continuum, Preview",
    "audio_lead": 0.3,
-   "beat_cut": true,
    "hud": {
     "steps": [
      "Model",
@@ -530,7 +530,7 @@
    "effect": "dev_scene",
    "transition": "cut",
    "pad_start": 0.0,
-   "pad_end": 0.337,
+   "pad_end": 0.32,
    "tier": "hypothesis",
    "recipes": [],
    "reason": "The governed agent: each line adds one layer.",
@@ -573,7 +573,7 @@
     {
      "text": "Source: About Amazon + SiliconANGLE, 2 Dec",
      "at": {
-      "word": "minute.",
+      "word": "safe",
       "offset": 0.1,
       "occurrence": 1
      }
@@ -606,7 +606,7 @@
     },
     {
      "at": {
-      "word": "branches",
+      "word": "branch",
       "offset": 0.0,
       "occurrence": 1
      },
@@ -614,24 +614,15 @@
     },
     {
      "at": {
-      "word": "about",
+      "word": "safe",
       "offset": 0.0,
       "occurrence": 1
      },
      "action": "highlight"
-    },
-    {
-     "at": {
-      "word": "minute.",
-      "offset": -0.6,
-      "occurrence": 1
-     },
-     "action": "ticks"
     }
    ],
-   "objective": "Left: an abstract query bolt speeds an Athena bar to 2x (Preview). Right: an Aurora cylinder splits into a branch; a timer rolls to ~1 min; an agent plays on the branch while production stays green",
+   "objective": "Left: an abstract query bolt speeds an Athena bar to 2x (Preview). Right: an Aurora cylinder splits into a writable branch; an agent tests on the branch while production stays green: safe testing",
    "audio_lead": 0.3,
-   "beat_cut": true,
    "hud": {
     "steps": [
      "Model",
@@ -672,13 +663,13 @@
     "device": "rack",
     "chips": [
      {
-      "in_f": 49
+      "in_f": 48
      },
      {
-      "in_f": 76
+      "in_f": 75
      },
      {
-      "in_f": 107
+      "in_f": 105
      }
     ]
    },
@@ -721,7 +712,7 @@
    },
    "sources": [
     {
-     "text": "Source: About Amazon, 1 Dec; GPUs: press reports",
+     "text": "Source: About Amazon, 1 Dec; GPUs: About Amazon, 26 Aug",
      "at": {
       "word": "two",
       "offset": 0.2,
@@ -763,7 +754,7 @@
      "action": "ticks"
     }
    ],
-   "objective": "Blender: chip slabs labelled Trainium3SR / Graviton5 / Nitro v7 slide into a rack; '+2,000,000 Nvidia GPUs' rolls up, 'reported, 2027-28'",
+   "objective": "Blender: chip slabs labelled Trainium3SR / Graviton5 / Nitro v7 slide into a rack; '+2,000,000 Nvidia GPUs' rolls up, '2027-28'",
    "audio_lead": 0.3,
    "hud": {
     "steps": [
@@ -799,7 +790,7 @@
     820
    ],
    "wipe_out": true,
-   "s_gpt6": "Announced",
+   "s_openai": "Announced",
    "s_claude": "Announced",
    "sources": [
     {
@@ -853,7 +844,7 @@
      "action": "soft"
     }
    ],
-   "objective": "Two partner cards dock to the core: OpenAI GPT-6 Cyber (eligible customers), GPT-6.2 Cyber coming to Bedrock (reported); Anthropic Claude on-premises via AWS AI Factories, a building whose doors close: inside your data center",
+   "objective": "Two partner cards dock to the core: OpenAI cyber security models on AWS; Anthropic Claude on-premises via AWS AI Factories, a building whose doors close: inside your data center",
    "audio_lead": 0.3,
    "hud": {
     "steps": [

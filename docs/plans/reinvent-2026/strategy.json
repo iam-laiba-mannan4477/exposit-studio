@@ -55,36 +55,36 @@
    "title": "Control",
    "treatment": "blender3d",
    "effect": "layers3d",
-   "seconds": 10.3,
+   "seconds": 10.9,
    "purpose": "Blender: three translucent rings lock around the core on their words (identity, rules, spend cap); a red rogue arrow hits the rule fence and bounces off"
   },
   {
    "title": "Security",
    "treatment": "motion",
    "effect": "dev_scene:ck_security",
-   "seconds": 5.6,
-   "purpose": "A plain 3-step flow: Find (a scan line) -> Validate (a red flag, risk confirmed) -> Fix (patch applied, green check): AWS Continuum"
+   "seconds": 7.0,
+   "purpose": "A plain 3-step flow: Find (a scan line) -> Validate (a red flag, risk confirmed) -> Recommend fix (green check): AWS Continuum, Preview"
   },
   {
    "title": "Data",
    "treatment": "motion",
    "effect": "dev_scene:ck_data",
-   "seconds": 10.6,
-   "purpose": "Left: an abstract query bolt speeds an Athena bar to 2x (Preview). Right: an Aurora cylinder splits into a branch; a timer rolls to ~1 min; an agent plays on the branch while production stays green"
+   "seconds": 11.5,
+   "purpose": "Left: an abstract query bolt speeds an Athena bar to 2x (Preview). Right: an Aurora cylinder splits into a writable branch; an agent tests on the branch while production stays green: safe testing"
   },
   {
    "title": "Compute",
    "treatment": "blender3d",
    "effect": "device3d",
-   "seconds": 8.2,
-   "purpose": "Blender: chip slabs labelled Trainium3SR / Graviton5 / Nitro v7 slide into a rack; '+2,000,000 Nvidia GPUs' rolls up, 'reported, 2027-28'"
+   "seconds": 7.2,
+   "purpose": "Blender: chip slabs labelled Trainium3SR / Graviton5 / Nitro v7 slide into a rack; '+2,000,000 Nvidia GPUs' rolls up, '2027-28'"
   },
   {
    "title": "Partners",
    "treatment": "motion",
    "effect": "dev_scene:ck_partners",
-   "seconds": 7.2,
-   "purpose": "Two partner cards dock to the core: OpenAI GPT-6 Cyber (eligible customers), GPT-6.2 Cyber coming to Bedrock (reported); Anthropic Claude on-premises via AWS AI Factories, a building whose doors close: inside your data center"
+   "seconds": 5.9,
+   "purpose": "Two partner cards dock to the core: OpenAI cyber security models on AWS; Anthropic Claude on-premises via AWS AI Factories, a building whose doors close: inside your data center"
   },
   {
    "title": "Pattern",
@@ -121,7 +121,7 @@
   },
   {
    "key": "neutral",
-   "choice": "status chip on every product; reported items marked 'reported'",
+   "choice": "status chip on every product; statuses spoken for previews; every sentence cites its claim",
    "reason": "User rule.",
    "tier": "preference"
   },

@@ -6,11 +6,15 @@
    "sentences": [
     {
      "text": "What actually happened in five days at AWS re:Invent?",
-     "claims": []
+     "claims": [
+      "c1"
+     ]
     },
     {
      "text": "Here's the whole week in one minute.",
-     "claims": []
+     "claims": [
+      "c1"
+     ]
     }
    ],
    "terms": []
@@ -21,11 +25,15 @@
    "sentences": [
     {
      "text": "First, the model.",
-     "claims": []
+     "claims": [
+      "c2"
+     ]
     },
     {
      "text": "Amazon Ergo: open weights, 1.1 trillion parameters, one dollar per million input tokens.",
-     "claims": []
+     "claims": [
+      "c2"
+     ]
     }
    ],
    "terms": []
@@ -35,20 +43,20 @@
    "title": "Control",
    "sentences": [
     {
-     "text": "Second, control.",
-     "claims": []
+     "text": "Second, control, all in preview.",
+     "claims": [
+      "c3",
+      "c4",
+      "c5"
+     ]
     },
     {
-     "text": "IAM, in preview, gives each agent an identity.",
-     "claims": []
-    },
-    {
-     "text": "Greenlight enforces rules agents can't bypass.",
-     "claims": []
-    },
-    {
-     "text": "Bedrock Gateway caps spending.",
-     "claims": []
+     "text": "IAM gives each agent an identity, Greenlight enforces rules agents can't bypass, and Bedrock Gateway caps spending.",
+     "claims": [
+      "c3",
+      "c4",
+      "c5"
+     ]
     }
    ],
    "terms": []
@@ -59,11 +67,15 @@
    "sentences": [
     {
      "text": "Third, security.",
-     "claims": []
+     "claims": [
+      "c6"
+     ]
     },
     {
-     "text": "Continuum finds, validates and fixes risks on its own.",
-     "claims": []
+     "text": "Continuum, in preview, finds and validates security risks, and recommends fixes.",
+     "claims": [
+      "c6"
+     ]
     }
    ],
    "terms": []
@@ -74,15 +86,23 @@
    "sentences": [
     {
      "text": "Fourth, data.",
-     "claims": []
+     "claims": [
+      "c7",
+      "c8"
+     ]
     },
     {
-     "text": "DuckDB's creators joined AWS, and Athena runs up to twice as fast.",
-     "claims": []
+     "text": "DuckDB's creators joined AWS.",
+     "claims": [
+      "c7"
+     ]
     },
     {
-     "text": "Aurora branches a production database in about a minute.",
-     "claims": []
+     "text": "In preview, Athena runs up to twice as fast, and Aurora can branch a production database for safe testing.",
+     "claims": [
+      "c7",
+      "c8"
+     ]
     }
    ],
    "terms": []
@@ -93,11 +113,16 @@
    "sentences": [
     {
      "text": "Fifth, compute.",
-     "claims": []
+     "claims": [
+      "c9"
+     ]
     },
     {
-     "text": "New Trainium, Graviton and Nitro, plus a reported two million more Nvidia GPUs.",
-     "claims": []
+     "text": "New Trainium, Graviton and Nitro, plus two million more Nvidia GPUs.",
+     "claims": [
+      "c9",
+      "c12"
+     ]
     }
    ],
    "terms": []
@@ -107,8 +132,11 @@
    "title": "Partners",
    "sentences": [
     {
-     "text": "And partners: OpenAI's GPT-6 Cyber for security teams, and Claude running on-premises.",
-     "claims": []
+     "text": "And partners: OpenAI's cyber security models, and Claude running on-premises.",
+     "claims": [
+      "c10",
+      "c11"
+     ]
     }
    ],
    "terms": []
@@ -119,11 +147,15 @@
    "sentences": [
     {
      "text": "The pattern: AWS isn't betting that models will behave.",
-     "claims": []
+     "claims": [
+      "c13"
+     ]
     },
     {
      "text": "It's building the guardrails around them.",
-     "claims": []
+     "claims": [
+      "c13"
+     ]
     }
    ],
    "terms": []
@@ -134,11 +166,15 @@
    "sentences": [
     {
      "text": "Here's all of re:Invent on one page.",
-     "claims": []
+     "claims": [
+      "c1"
+     ]
     },
     {
      "text": "Save it.",
-     "claims": []
+     "claims": [
+      "c1"
+     ]
     }
    ],
    "terms": []

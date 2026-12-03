@@ -58,3 +58,13 @@ Status: pending review. The studio API (127.0.0.1:8600) was not reachable, so no
 - Official status re-check: only AWS Context says "generally available". Ergo, Continuum (base), GPT-6 Cyber, Claude on-premises, Trainium3SR / Graviton5 / Nitro v7: no status term -> "Announced".
 - Day tags (S9): About Amazon dates most items Dec 1 (Ergo, Greenlight, Continuum, Athena DuckDB, AWS Context, Trainium3SR/Graviton5/Nitro v7). The keynote attribution (CEO keynote Tue; Data & AI keynote Wed for Aurora branching and Claude on-premises) comes from press coverage (iTWire day 3, logicata, dev.to), not from AWS pages.
 - Narration 63.52 s; board 66.97 s before the end slide.
+
+## Update 2026-12-04 (after the independent review failed)
+- Every scripted sentence now cites claim ids (c1-c13, research.json).
+- Trainium3SR: "available today in limited preview" - https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip (1 Dec 2026).
+- Nvidia GPUs: "AWS will deploy 2 million additional NVIDIA GPUs across its global infrastructure in 2027-2028" - https://www.aboutamazon.com/news/aws/aws-nvidia-2-million-gpus-ai (26 Aug 2026; not a re:Invent announcement). "reported" removed.
+- Claude on-premises: "For the first time, Claude models are available on-premises in AWS AI Factories, through Amazon Bedrock" - https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents (2 Dec 2026). No GA/preview label: chip "Announced".
+- Continuum: capabilities in preview; recommends fixes where human approval is needed - https://www.aboutamazon.com/news/aws/aws-continuum-end-to-end-security-ai-agents.
+- c7 corrected: up to 2x vs Athena engine v3; the 100 GB+ condition belongs to the up-to-50% cost saving.
+- OpenAI models not named (AWS pages name them differently); GPT-6.2 Cyber removed everywhere.
+- Narration 64.04 s; board 67.49 s before the end slide.

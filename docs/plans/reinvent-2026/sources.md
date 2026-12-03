@@ -46,3 +46,8 @@ Status: pending review. The studio API (127.0.0.1:8600) was not reachable, so no
 - L4: "Continuum finds risky code and tests it in isolation before fixing it." -> "Continuum finds, validates and fixes security risks on its own."
 - L5: "AWS bought DuckDB, and Athena gets up to twice as fast." -> "DuckDB's creators joined AWS, and Athena, in preview, gets up to twice as fast."
 - L6, L7: unchanged in speech; on-screen "+2,000,000 Nvidia GPUs, 2027-28" and "Daybreak" dropped; GPT-6.2 card marked "Coming (reported)".
+
+## Update 2026-12-03 (second check)
+- Ergo numbers confirmed on Amazon's official model card, https://huggingface.co/Amazon-FMR/Ergo ("1.1 trillion parameter mixture-of-experts model with 55 billion active parameters and a 1M-token context window"; "$1 per million input tokens ... $3 per million output tokens"), and on https://aws.amazon.com/products/ergo. Line 2 kept; source = model card.
+- Technical Innovations keynote (Matt Wood, 3 Dec): no announcement from it appears on the official pages read (About Amazon briefing updated 3 Dec; re:Invent news page). The What's New 2026 index returned 404. Left out.
+- Narration: approved text 80.32 s; trimmed text 63.95 s (pending owner OK before rendering).

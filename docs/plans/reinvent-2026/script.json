@@ -1,0 +1,147 @@
+{
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook",
+   "sentences": [
+    {
+     "text": "AWS says AI agents now drive most internet traffic.",
+     "claims": []
+    },
+    {
+     "text": "So re:Invent rebuilt the cloud around them.",
+     "claims": []
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s2",
+   "title": "Model",
+   "sentences": [
+    {
+     "text": "First, the model.",
+     "claims": []
+    },
+    {
+     "text": "Amazon Ergo: open weights, 1.1 trillion parameters, one dollar per million input tokens.",
+     "claims": []
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s3",
+   "title": "Control",
+   "sentences": [
+    {
+     "text": "Second, control.",
+     "claims": []
+    },
+    {
+     "text": "IAM, in preview, gives each agent an identity.",
+     "claims": []
+    },
+    {
+     "text": "Greenlight enforces rules it can't bypass.",
+     "claims": []
+    },
+    {
+     "text": "Bedrock Gateway caps spending.",
+     "claims": []
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s4",
+   "title": "Security",
+   "sentences": [
+    {
+     "text": "Third, security.",
+     "claims": []
+    },
+    {
+     "text": "Continuum finds, validates and fixes risks on its own.",
+     "claims": []
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s5",
+   "title": "Data",
+   "sentences": [
+    {
+     "text": "Fourth, data.",
+     "claims": []
+    },
+    {
+     "text": "DuckDB's creators joined AWS, and Athena runs up to twice as fast.",
+     "claims": []
+    },
+    {
+     "text": "Aurora branches a production database in about a minute.",
+     "claims": []
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s6",
+   "title": "Compute",
+   "sentences": [
+    {
+     "text": "Fifth, compute.",
+     "claims": []
+    },
+    {
+     "text": "New Trainium, Graviton and Nitro, plus two million more Nvidia GPUs.",
+     "claims": []
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s7",
+   "title": "Partners",
+   "sentences": [
+    {
+     "text": "And partners: OpenAI's GPT-6 Cyber for security teams, and Claude on-premises, for the first time.",
+     "claims": []
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s8",
+   "title": "Pattern",
+   "sentences": [
+    {
+     "text": "The pattern: AWS isn't betting that models will behave.",
+     "claims": []
+    },
+    {
+     "text": "It's building the guardrails around them.",
+     "claims": []
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s9",
+   "title": "Summary",
+   "sentences": [
+    {
+     "text": "Here's all of re:Invent on one page.",
+     "claims": []
+    },
+    {
+     "text": "Save it.",
+     "claims": []
+    }
+   ],
+   "terms": []
+  }
+ ]
+}

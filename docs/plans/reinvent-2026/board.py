@@ -13,7 +13,7 @@ from exposit.render.engine import norm_word
 script = json.loads((H / "script.json").read_text(encoding="utf-8"))
 TM = {s["id"]: json.loads((H / "audio" / f"{s['id']}.timing.json").read_text(encoding="utf-8")) for s in script["scenes"]}
 PAD0 = 0.1
-LEAD = 0.3                                                 # J-cut: the next line's voice starts 0.3 s before its picture
+LEAD = 0.2                                                 # J-cut: the next line's voice starts 0.2 s before its picture
 w = lambda x, off=0.0, occ=1: {"word": x, "offset": off, "occurrence": occ}
 
 

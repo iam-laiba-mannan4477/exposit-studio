@@ -41,21 +41,21 @@
    "title": "Hook",
    "treatment": "motion",
    "effect": "dev_scene:ck_hook",
-   "seconds": 6.2,
+   "seconds": 6.1,
    "purpose": "A 5-day calendar strip (Mon 30 Nov to Fri 4 Dec) flips in; '5 days' rolls up with a freeze on 'five days'; pop 'What actually happened?'; a bar sweeps 'the whole week, 1 minute'; whip into S2"
   },
   {
    "title": "Model",
    "treatment": "motion",
    "effect": "dev_scene:ck_model",
-   "seconds": 8.5,
+   "seconds": 8.4,
    "purpose": "The core lights up as 'Ergo'; 'open weights' tag and a download arrow; four tiles roll up: 1.1T parameters, 55B active, 1M token context, $1 per 1M input tokens; light leak on the reveal"
   },
   {
    "title": "Control",
    "treatment": "motion",
    "effect": "dev_scene:ck_control",
-   "seconds": 10.4,
+   "seconds": 10.3,
    "purpose": "2D (Blender skipped to save time): three rings lock around the core on their words (identity, rules, spend cap); a red rogue arrow hits the rule ring and bounces off"
   },
   {
@@ -69,28 +69,28 @@
    "title": "Data",
    "treatment": "motion",
    "effect": "dev_scene:ck_data",
-   "seconds": 12.4,
+   "seconds": 12.3,
    "purpose": "Left: an abstract query bolt speeds an Athena bar to 2x (Preview). Right: an Aurora cylinder splits into a writable branch; an agent tests on the branch while production stays green: safe testing"
   },
   {
    "title": "Compute",
    "treatment": "motion",
    "effect": "dev_scene:ck_compute",
-   "seconds": 9.3,
+   "seconds": 9.2,
    "purpose": "2D (Blender skipped to save time): chip cards Trainium3SR / Graviton5 / Nitro v7 slide into a rack, each with its status and a label under it: AI inference / instances / network card"
   },
   {
    "title": "Partners",
    "treatment": "motion",
    "effect": "dev_scene:ck_partners",
-   "seconds": 5.9,
+   "seconds": 5.8,
    "purpose": "Two partner cards dock to the core: OpenAI cyber security models on AWS; Anthropic Claude on-premises via AWS AI Factories, a building whose doors close: inside your data center"
   },
   {
    "title": "Pattern",
    "treatment": "motion",
    "effect": "dev_scene:ck_pattern",
-   "seconds": 6.5,
+   "seconds": 6.3,
    "purpose": "The camera pulls back: the core wrapped in six layers (model, control, security, data, compute, partners); 'Don't trust the model. Build the guardrails.' with a freeze on 'guardrails'"
   },
   {

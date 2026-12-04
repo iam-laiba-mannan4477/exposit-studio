@@ -288,12 +288,14 @@ def duck_bolt(c, x, y, s, k, colr):
 def ck_data(self, c, t):
     k0 = io(t / 0.35)
     kicker(c, 4, "Data", k0)
+    headline(c, "Faster queries. Safe copies.", 470, k0, size=56)
     c.drawLine(540, 560, 540, 1440, D.paint(col(K["border"], k0), 2))
     # left: DuckDB bolt speeds up an Athena bar
     t_d = self.w("DuckDB's", 1.0)
     t_a = self.w("Athena", 2.4)
     t_2 = self.w("twice", 3.2)
     kd = io((t - t_d) / 0.4)
+    core(c, CX, 1000, 80, t, 1 - kd, "data")          # the agent core holds the frame until the first product lands
     txt(c, "Athena", 90, 600, K["text"], kd, 40, mono=True)
     chip(c, 90, 660, "Preview", kd)
     for r, (name, v) in enumerate((("engine v3", 1.0), ("DuckDB engine", 2.0))):

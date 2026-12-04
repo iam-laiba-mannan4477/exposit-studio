@@ -567,8 +567,8 @@ def assemble(pid: str, man: dict, out: Path, silent: Path, mixwav: Path, ctx: Ct
     if ctx:
         ctx.say("Encoding the final MP4", 0.95)
     compose.mux(str(silent), str(mixwav), str(out), normalize=score is None)
-    silent.unlink(missing_ok=True)
-    mixwav.unlink(missing_ok=True)
+    for f in (silent, silent.with_suffix(".txt"), mixwav):   # intermediates (the join list too)
+        f.unlink(missing_ok=True)
     return mixinfo
 
 
@@ -589,7 +589,7 @@ def run_export(pid: str, ctx: Ctx) -> bool:
         mixes[key] = assemble(pid, vman, ex / VARIANTS[key][1], ex / f"{key}-silent.mp4", ex / f"{key}-mix.wav", ctx)
     mixinfo = mixes["instagram"]
     shutil.copyfile(ex / VARIANTS["instagram"][1], ex / "video.mp4")      # the studio's player and older tools read video.mp4
-    for f in ("silent.mp4", "mix.wav", "video-youtube-short.mp4", "thumbnail-youtube.png", "youtube.txt"):
+    for f in ("silent.mp4", "silent.txt", "mix.wav", "video-youtube-short.mp4", "thumbnail-youtube.png", "youtube.txt"):
         if f.startswith(("silent", "mix")) or "youtube_short" not in variants:
             (ex / f).unlink(missing_ok=True)
     timings = [(s["start"] + s["pad_start"], json.loads((d / "audio" / f"{s['id']}.timing.json").read_text(encoding="utf-8"))) for s in man["scenes"]]
@@ -720,7 +720,10 @@ def write_post_texts(pid: str, youtube: bool = True) -> None:
     body = b.get("caption_instagram") or (p["title"] + "\n\n" + "\n".join(
         " ".join(x["text"] for x in s["sentences"]) for s in script["scenes"]))
     srcs, seen = [], set()
+    cited = {cid for s in script["scenes"] for x in s["sentences"] for cid in x.get("claims", [])}
     for c in facts.get("claims", []):
+        if cited and c.get("id") not in cited:             # only what the video actually says
+            continue
         for s in c.get("sources", []):
             if s.get("url") and s["url"] not in seen:
                 seen.add(s["url"])

@@ -41,7 +41,7 @@
    "title": "Hook",
    "treatment": "motion",
    "effect": "dev_scene:ck_hook",
-   "seconds": 6.1,
+   "seconds": 6.2,
    "purpose": "A 5-day calendar strip (Mon 30 Nov to Fri 4 Dec) flips in; '5 days' rolls up with a freeze on 'five days'; pop 'What actually happened?'; a bar sweeps 'the whole week, 1 minute'; whip into S2"
   },
   {
@@ -55,21 +55,21 @@
    "title": "Control",
    "treatment": "motion",
    "effect": "dev_scene:ck_control",
-   "seconds": 10.3,
+   "seconds": 10.6,
    "purpose": "2D (Blender skipped to save time): three rings lock around the core on their words (identity, rules, spend cap); a red rogue arrow hits the rule ring and bounces off"
   },
   {
    "title": "Security",
    "treatment": "motion",
    "effect": "dev_scene:ck_security",
-   "seconds": 7.7,
+   "seconds": 7.6,
    "purpose": "A plain 3-step flow: Find (a scan line) -> Validate (a red flag, risk confirmed) -> Recommend next steps (green check): AWS Continuum, Preview"
   },
   {
    "title": "Data",
    "treatment": "motion",
    "effect": "dev_scene:ck_data",
-   "seconds": 12.3,
+   "seconds": 12.4,
    "purpose": "Left: an abstract query bolt speeds an Athena bar to 2x (Preview). Right: an Aurora cylinder splits into a writable branch; an agent tests on the branch while production stays green: safe testing"
   },
   {
@@ -90,14 +90,14 @@
    "title": "Pattern",
    "treatment": "motion",
    "effect": "dev_scene:ck_pattern",
-   "seconds": 6.3,
+   "seconds": 6.5,
    "purpose": "The camera pulls back: the core wrapped in six layers (model, control, security, data, compute, partners); 'Don't trust the model. Build the guardrails.' with a freeze on 'guardrails'"
   },
   {
    "title": "Summary",
    "treatment": "motion",
    "effect": "dev_scene:ck_summary",
-   "seconds": 3.7,
+   "seconds": 3.3,
    "purpose": "One-page infographic: re:Invent 2026, six rows with product names and status chips, drawn with line 9; holds about 2 s"
   }
  ],

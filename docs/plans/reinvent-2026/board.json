@@ -357,7 +357,7 @@
    "effect": "dev_scene",
    "transition": "cut",
    "pad_start": 0.0,
-   "pad_end": 0.308,
+   "pad_end": 0.22,
    "tier": "hypothesis",
    "recipes": [],
    "reason": "The governed agent: each line adds one layer.",
@@ -436,7 +436,6 @@
    ],
    "objective": "A plain 3-step flow: Find (a scan line) -> Validate (a red flag, risk confirmed) -> Recommend next steps (green check): AWS Continuum, Preview",
    "audio_lead": 0.2,
-   "beat_cut": true,
    "hud": {
     "steps": [
      "Model",
@@ -827,7 +826,7 @@
    "effect": "dev_scene",
    "transition": "slide",
    "pad_start": 0.0,
-   "pad_end": 0.6,
+   "pad_end": 0.22,
    "tier": "hypothesis",
    "recipes": [],
    "reason": "The governed agent: each line adds one layer.",

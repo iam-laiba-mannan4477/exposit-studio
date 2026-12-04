@@ -101,3 +101,13 @@ def test_post_texts_are_written(client):
     n = len(yt.rsplit("Hashtags: ", 1)[1].split())
     assert 3 <= n <= 5
     assert (ex / "caption-instagram.txt").read_text(encoding="utf-8").strip()
+
+
+def test_youtube_sources_are_only_the_cited_claims(client):
+    pid = _prod()
+    facts = store.read_json(pid, "research/facts.json")
+    facts["claims"].append({"id": "c_unused", "text": "x", "sources": [{"title": "Unused", "url": "https://example.com/unused"}]})
+    store.write_json(pid, "research/facts.json", facts)
+    (store.pdir(pid) / "export").mkdir(exist_ok=True)
+    director.write_post_texts(pid, True)
+    assert "example.com/unused" not in (store.pdir(pid) / "export" / "youtube.txt").read_text(encoding="utf-8")

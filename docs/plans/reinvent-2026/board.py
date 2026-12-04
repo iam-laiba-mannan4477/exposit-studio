@@ -81,7 +81,7 @@ SC = {
             cues=[{"at": 0.2, "action": "whoosh_soft"}, {"at": w("betting"), "action": "soft"}, {"at": w("guardrails"), "action": "highlight"},
                   {"at": w("guardrails", 0.35), "action": "thud"}, {"at": w("guardrails"), "action": "score:major"}],
             objective="The camera pulls back: the core wrapped in six layers (model, control, security, data, compute, partners); 'Don't trust the model. Build the guardrails.' with a freeze on 'guardrails'"),
- "s9": dict(kind="ck_summary", transition="slide", pad_end=0.6,
+ "s9": dict(kind="ck_summary", transition="slide", pad_end=0.22,
             cues=[{"at": 0.3, "action": "score:fade"}, {"at": w("Here's"), "action": "whoosh_soft"},
                   *[{"at": round(wt("s9", "Here's") + i * 0.3, 2), "action": "packet"} for i in range(6)], {"at": w("Save"), "action": "soft"}],
             objective="One-page infographic: re:Invent 2026, six rows with product names and status chips, drawn with line 9; holds about 2 s"),
@@ -111,7 +111,7 @@ for sp in scenes:
     d = float(sp["pad_start"]) + float(TM[sp["id"]]["duration"]) + float(sp["pad_end"])
     end = t_abs + d
     nb = round(end / BEAT) * BEAT
-    if sp["id"] != "s9" and abs(nb - end) <= 0.15 and float(sp["pad_end"]) + (nb - end) >= LEAD + 0.02:
+    if sp["id"] != "s9" and 0 < end - nb <= 0.15 and float(sp["pad_end"]) + (nb - end) >= LEAD + 0.02:
         sp["pad_end"] = round(float(sp["pad_end"]) + (nb - end), 3)
         sp["beat_cut"] = True
         end = nb

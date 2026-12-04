@@ -12,12 +12,13 @@ _kokoro = None
 
 PRONUNCIATION = {  # written form -> spoken form, applied before synthesis only
     "NGINX": "engine X", "nginx": "engine X", "kubectl": "kube control", "DNS": "D N S", "NLB": "N L B",
-    "HTTP": "H T T P", "HTTPS": "H T T P S", "AWS": "A W S", "IP": "I P", "URL": "U R L",
+    "HTTP": "H T T P", "HTTPS": "H T T P S", "AWS": "eh double-you ess", "IP": "I P", "URL": "U R L",
     "CI/CD": "C I C D", "LLMOps": "L L M ops", "DevSecOps": "dev sec ops", "AI": "eh eye", "IaC": "eye eh see", "us-east-1": "U S East 1", "CDN": "C D N", "CDNs": "C D Ns",
     "CLAUDE.local.md": "Claude dot local dot M D", "CLAUDE.md": "Claude dot M D", ".mcp.json": "dot M C P dot jay-son",
     "settings.local.json": "settings dot local dot jay-son", "settings.json": "settings dot jay-son", ".claude": "dot Claude",
     ".gitignore": "dot git-ignore", "JSON": "jay-son", "PS5": "P S five", "Elon": "Eelonn", "Riemann": "Ree-mahn", "Mathlib": "math-lib", "167-year-old": "one-hundred-and-sixty-seven-year-old",
-    "re:Invent": "ree-in-vent", "IAM": "I A M", "Ergo": "Er-go", "Nitro": "Nye-tro", "Graviton": "Grav-ih-ton", "Trainium": "Tray-nee-um", "DuckDB": "duck D B", "Aurora": "uh-roar-uh", "GPT-6": "G P T six",   # spelled so the tokenizer reads eɪ aɪ / aɪ eɪ siː
+    # a lone "A" is read as the article "uh", so AWS and IAM spell their A as "eh"
+    "re:Invent": "ree-in-vent", "IAM": "eye eh em", "Ergo": "Er-go", "Nitro": "Nye-tro", "Graviton": "Grav-ih-ton", "Trainium": "Tray-nee-um", "DuckDB": "duck D B", "Aurora": "uh-roar-uh", "GPT-6": "G P T six",   # spelled so the tokenizer reads eɪ aɪ / aɪ eɪ siː
 }
 
 

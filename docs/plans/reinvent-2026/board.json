@@ -442,7 +442,7 @@
    "push": [
     {
      "at": {
-      "word": "recommends",
+      "word": "recommend",
       "offset": -0.2,
       "occurrence": 1
      },
@@ -456,7 +456,7 @@
     {
      "text": "Source: About Amazon, AWS Continuum, 1 Dec",
      "at": {
-      "word": "validates",
+      "word": "validate",
       "offset": 0.0,
       "occurrence": 1
      }
@@ -465,7 +465,7 @@
    "cues": [
     {
      "at": {
-      "word": "Continuum,",
+      "word": "Continuum",
       "offset": 0.0,
       "occurrence": 1
      },
@@ -473,7 +473,7 @@
     },
     {
      "at": {
-      "word": "finds",
+      "word": "find",
       "offset": 0.0,
       "occurrence": 1
      },
@@ -481,7 +481,7 @@
     },
     {
      "at": {
-      "word": "validates",
+      "word": "validate",
       "offset": 0.0,
       "occurrence": 1
      },
@@ -489,7 +489,7 @@
     },
     {
      "at": {
-      "word": "recommends",
+      "word": "recommend",
       "offset": 0.0,
       "occurrence": 1
      },
@@ -497,7 +497,7 @@
     },
     {
      "at": {
-      "word": "recommends",
+      "word": "recommend",
       "offset": 0.5,
       "occurrence": 1
      },
@@ -529,7 +529,7 @@
    "effect": "dev_scene",
    "transition": "cut",
    "pad_start": 0.0,
-   "pad_end": 0.32,
+   "pad_end": 0.4,
    "tier": "hypothesis",
    "recipes": [],
    "reason": "The governed agent: each line adds one layer.",
@@ -622,6 +622,7 @@
    ],
    "objective": "Left: an abstract query bolt speeds an Athena bar to 2x (Preview). Right: an Aurora cylinder splits into a writable branch; an agent tests on the branch while production stays green: safe testing",
    "audio_lead": 0.3,
+   "beat_cut": true,
    "hud": {
     "steps": [
      "Model",
@@ -662,13 +663,13 @@
     "device": "rack",
     "chips": [
      {
-      "in_f": 48
+      "in_f": 47
      },
      {
-      "in_f": 75
+      "in_f": 72
      },
      {
-      "in_f": 105
+      "in_f": 99
      }
     ]
    },
@@ -685,16 +686,16 @@
       "occurrence": 1
      },
      {
-      "word": "Nitro,",
+      "word": "Nitro",
       "offset": 0.0,
       "occurrence": 1
      }
     ],
-    "gpu_at": {
-     "word": "two",
-     "offset": -0.1,
-     "occurrence": 1
-    }
+    "chip_sub": [
+     "AI chip",
+     "CPU",
+     "network"
+    ]
    },
    "camera": {
     "orbit": 24,
@@ -711,9 +712,9 @@
    },
    "sources": [
     {
-     "text": "Source: About Amazon, 1 Dec; GPUs: About Amazon, 26 Aug",
+     "text": "Source: About Amazon, 1 Dec",
      "at": {
-      "word": "two",
+      "word": "built",
       "offset": 0.2,
       "occurrence": 1
      }
@@ -738,22 +739,14 @@
     },
     {
      "at": {
-      "word": "Nitro,",
+      "word": "Nitro",
       "offset": 0.3,
       "occurrence": 1
      },
      "action": "thud"
-    },
-    {
-     "at": {
-      "word": "two",
-      "offset": -0.1,
-      "occurrence": 1
-     },
-     "action": "ticks"
     }
    ],
-   "objective": "Blender: chip slabs labelled Trainium3SR / Graviton5 / Nitro v7 slide into a rack; '+2,000,000 Nvidia GPUs' rolls up, '2027-28'",
+   "objective": "Blender: chip slabs labelled Trainium3SR / Graviton5 / Nitro v7 slide into a rack, each with one word under it: AI chip / CPU / network",
    "audio_lead": 0.3,
    "hud": {
     "steps": [
@@ -778,7 +771,7 @@
    "effect": "dev_scene",
    "transition": "cut",
    "pad_start": 0.0,
-   "pad_end": 0.32,
+   "pad_end": 0.413,
    "tier": "hypothesis",
    "recipes": [],
    "reason": "The governed agent: each line adds one layer.",
@@ -845,6 +838,7 @@
    ],
    "objective": "Two partner cards dock to the core: OpenAI cyber security models on AWS; Anthropic Claude on-premises via AWS AI Factories, a building whose doors close: inside your data center",
    "audio_lead": 0.3,
+   "beat_cut": true,
    "hud": {
     "steps": [
      "Model",

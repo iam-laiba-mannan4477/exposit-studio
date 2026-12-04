@@ -28,12 +28,12 @@ LINES = [
  ("s2", "Model", [("First, the model.", ["c2"]), ("Amazon Ergo: open weights, 1.1 trillion parameters, one dollar per million input tokens.", ["c2"])]),
  ("s3", "Control", [("Second, control, all in preview.", ["c3", "c4", "c5"]),
                     ("IAM gives each agent an identity.", ["c3"]), ("Greenlight enforces rules agents can't bypass, and Bedrock Gateway caps spending.", ["c4", "c5"])]),
- ("s4", "Security", [("Third, security.", ["c6"]), ("Continuum, in preview, finds and validates security risks, and recommends fixes.", ["c6"])]),
+ ("s4", "Security", [("Third, security.", ["c6"]), ("New Continuum capabilities, in preview, find and validate risks, and recommend fixes.", ["c6"])]),
  ("s5", "Data", [("Fourth, data.", ["c7", "c8"]), ("DuckDB's creators joined AWS.", ["c7"]),
                  ("In preview, Athena runs up to twice as fast as before, and Aurora can branch a production database for safe testing.", ["c7", "c8"])]),
- ("s6", "Compute", [("Fifth, compute.", ["c9"]), ("New Trainium, Graviton and Nitro, plus two million more Nvidia GPUs.", ["c9", "c12"])]),
+ ("s6", "Compute", [("Fifth, compute.", ["c9"]), ("New Trainium, Graviton and Nitro chips, built for agent workloads.", ["c9"])]),
  ("s7", "Partners", [("And partners: OpenAI's cyber security models, and Claude running on-premises.", ["c10"])]),
- ("s8", "Pattern", [("The pattern: AWS isn't betting that models will behave.", ["c13"]), ("It's building the guardrails around them.", ["c13"])]),
+ ("s8", "Pattern", [("Our take: AWS isn't betting that models will behave.", ["c13"]), ("It's building the guardrails around them.", ["c13"])]),
  ("s9", "Summary", [("Here's all of re:Invent on one page.", ["c1"]), ("Save it.", ["c1"])]),
 ]
 

@@ -508,10 +508,14 @@ def shot_overlay(self, c, t, f):
             k = io((t - t_i) / 0.4)
             a = _anchor(self, f"chip{i}", f)
             if a and k > 0:
-                callout(c, a[0], a[1], 90, 600 + i * 90, name, k, K["amber"], HUDP)
-                chip(c, 90 + D.make_font(30, "SemiBold").measureText(name) + 56, 600 + i * 90, "Limited preview" if i == 0 else "Announced", clamp((k - 0.5) / 0.5))
-        t_g = self.cue_t(fx.get("gpu_at"), 4.0)
-        kg = io((t - t_g) / 0.4)
+                y = 600 + i * 125
+                callout(c, a[0], a[1], 90, y, name, k, K["amber"], HUDP)
+                chip(c, 90 + D.make_font(30, "SemiBold").measureText(name) + 56, y, "Limited preview" if i == 0 else "Announced", clamp((k - 0.5) / 0.5))
+                subs = fx.get("chip_sub") or []
+                if i < len(subs):
+                    txt(c, subs[i], 90, y + 52, K["text2"], k, 30)     # one word under each chip
+        t_g = self.cue_t(fx.get("gpu_at"), 4.0) if fx.get("gpu_at") else None
+        kg = io((t - t_g) / 0.4) if t_g is not None else 0
         if kg > 0:
             v = roll(2_000_000, t, t_g, 1.4)
             box(c, 70, 1230, 940, 200, 22, K["bg"], K["amber"], 2.5, 0.95 * kg)

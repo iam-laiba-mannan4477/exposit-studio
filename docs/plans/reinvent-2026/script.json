@@ -77,7 +77,7 @@
      ]
     },
     {
-     "text": "Continuum, in preview, finds and validates security risks, and recommends fixes.",
+     "text": "New Continuum capabilities, in preview, find and validate risks, and recommend fixes.",
      "claims": [
       "c6"
      ]
@@ -123,10 +123,9 @@
      ]
     },
     {
-     "text": "New Trainium, Graviton and Nitro, plus two million more Nvidia GPUs.",
+     "text": "New Trainium, Graviton and Nitro chips, built for agent workloads.",
      "claims": [
-      "c9",
-      "c12"
+      "c9"
      ]
     }
    ],
@@ -150,7 +149,7 @@
    "title": "Pattern",
    "sentences": [
     {
-     "text": "The pattern: AWS isn't betting that models will behave.",
+     "text": "Our take: AWS isn't betting that models will behave.",
      "claims": [
       "c13"
      ]

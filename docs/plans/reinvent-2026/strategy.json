@@ -62,35 +62,35 @@
    "title": "Security",
    "treatment": "motion",
    "effect": "dev_scene:ck_security",
-   "seconds": 7.0,
+   "seconds": 7.4,
    "purpose": "A plain 3-step flow: Find (a scan line) -> Validate (a red flag, risk confirmed) -> Recommend fix (green check): AWS Continuum, Preview"
   },
   {
    "title": "Data",
    "treatment": "motion",
    "effect": "dev_scene:ck_data",
-   "seconds": 12.4,
+   "seconds": 12.5,
    "purpose": "Left: an abstract query bolt speeds an Athena bar to 2x (Preview). Right: an Aurora cylinder splits into a writable branch; an agent tests on the branch while production stays green: safe testing"
   },
   {
    "title": "Compute",
    "treatment": "blender3d",
    "effect": "device3d",
-   "seconds": 7.2,
-   "purpose": "Blender: chip slabs labelled Trainium3SR / Graviton5 / Nitro v7 slide into a rack; '+2,000,000 Nvidia GPUs' rolls up, '2027-28'"
+   "seconds": 6.5,
+   "purpose": "Blender: chip slabs labelled Trainium3SR / Graviton5 / Nitro v7 slide into a rack, each with one word under it: AI chip / CPU / network"
   },
   {
    "title": "Partners",
    "treatment": "motion",
    "effect": "dev_scene:ck_partners",
-   "seconds": 5.9,
+   "seconds": 6.0,
    "purpose": "Two partner cards dock to the core: OpenAI cyber security models on AWS; Anthropic Claude on-premises via AWS AI Factories, a building whose doors close: inside your data center"
   },
   {
    "title": "Pattern",
    "treatment": "motion",
    "effect": "dev_scene:ck_pattern",
-   "seconds": 6.6,
+   "seconds": 6.4,
    "purpose": "The camera pulls back: the core wrapped in six layers (model, control, security, data, compute, partners); 'Don't trust the model. Build the guardrails.' with a freeze on 'guardrails'"
   },
   {
@@ -142,7 +142,7 @@
   {
    "where": "s6 compute",
    "why": "Hardware names",
-   "countermeasure": "Chips slide in on their words; the GPU counter rolls up"
+   "countermeasure": "Chips slide in on their words, each with a one-word label"
   }
  ],
  "experiment": "Does a layered single-picture recap hold viewers through a 60-second announcement list?",

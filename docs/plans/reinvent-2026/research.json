@@ -73,7 +73,7 @@
   },
   {
    "id": "c6",
-   "text": "AWS Continuum (new capabilities in preview): it finds and validates security risks, and recommends fixes or gives actionable next steps where human approval is needed; customers can give it more autonomy.",
+   "text": "About Amazon (1 Dec 2026): 'AWS today is announcing three new capabilities of AWS Continuum, its autonomous security service that continuously discovers, prioritizes, validates, and remediates security risks at machine speed.' 'The new Continuum capabilities are available today in preview.' Together they 'discover vulnerabilities in code, recommend fixes' and 'validate that the fix works'.",
    "sources": [
     {
      "title": "About Amazon: AWS Continuum, 1 Dec 2026 (read 2026-12-03)",
@@ -141,18 +141,6 @@
     {
      "title": "About Amazon: AWS and Anthropic bring Claude on-premises via AI Factories, 2 Dec 2026 (read 2026-12-03)",
      "url": "https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents",
-     "kind": "primary"
-    }
-   ],
-   "confidence": "high"
-  },
-  {
-   "id": "c12",
-   "text": "About Amazon (26 Aug 2026): 'AWS will deploy 2 million additional NVIDIA GPUs across its global infrastructure in 2027-2028.' Announced before re:Invent; included as compute context.",
-   "sources": [
-    {
-     "title": "About Amazon: AWS and NVIDIA expand partnership, 26 Aug 2026 (read 2026-12-03)",
-     "url": "https://www.aboutamazon.com/news/aws/aws-nvidia-2-million-gpus-ai",
      "kind": "primary"
     }
    ],

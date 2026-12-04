@@ -295,7 +295,7 @@ function Export({ p, reload }) {
     {p.final === 'approved' && <div className="banner ok" style={{ borderRadius: 8, border: 0 }}><b>You approved this video on {fmtTime(p.approved_at)}.</b></div>}
     <div className="row" style={{ alignItems: 'flex-start' }}>
       <div className="col" style={{ flex: '2 1 520px' }}>
-        {p.has_video ? <video className={'thumb' + (p.brief.format === '9:16' ? ' tall' : '')} controls preload="metadata" poster={`/api/productions/${p.id}/media/still/${p.board?.scenes[2]?.id || 's1'}`} src={`/api/productions/${p.id}/media/video?v=${p.manifest?.final_hash}`} /> : <div className="thumb ph">No video yet. Run production from the Scenes tab.</div>}
+        {p.has_video ? <Outputs p={p} /> : <div className="thumb ph">No video yet. Run production from the Scenes tab.</div>}
         {g ? <GateCard gate={g} title="Automated checks on the final video" /> : <Card title="Automated checks"><span className="sec">Checks run after the video is encoded.</span></Card>}
       </div>
       <div className="col" style={{ flex: '1 1 320px' }}>
@@ -350,4 +350,47 @@ export default function Production() {
         {error ? <div className="pad"><ErrorBox error={error} retry={reload} /></div> : loading && !p ? <div className="pad"><Loading rows={5} /></div> : body}
       </div></div>
   </Shell>
+}
+
+
+// The two exports (standing rule): Instagram Reel and YouTube Short, each with its image, its post text and downloads.
+// Every URL carries the file's own version (modified time + size), and each <video> is keyed on it, so a re-export
+// never plays an old cached copy.
+function Outputs({ p }) {
+  const outs = (p.outputs || []).filter(o => o.video)
+  const tall = p.brief.format === '9:16'
+  if (!outs.length) return <div className="thumb ph">No video yet. Run production from the Scenes tab.</div>
+  return <div className="row" style={{ alignItems: 'flex-start', gap: 16, flexWrap: 'wrap' }}>
+    {outs.map(o => <OutputCard key={o.key} p={p} o={o} tall={tall} />)}
+  </div>
+}
+
+function OutputCard({ p, o, tall }) {
+  const [copied, setCopied] = useState(false)
+  const base = `/api/productions/${p.id}`
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(o.text) } catch {
+      const t = document.createElement('textarea'); t.value = o.text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove()
+    }
+    setCopied(true); setTimeout(() => setCopied(false), 1500)
+  }
+  return <Card title={o.label} right={<span className="muted">{fmtSize(o.video_size)}</span>}>
+    <div className="col" style={{ flex: '1 1 260px', minWidth: 240 }}>
+      <video key={o.video_v} className={'thumb' + (tall ? ' tall' : '')} controls preload="metadata"
+        poster={o.image ? `${base}/media/output/${o.image}?v=${o.image_v}` : undefined}
+        src={`${base}/media/output/${o.video}?v=${o.video_v}`} />
+      <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
+        <a className="btn sm" href={`${base}/file/${o.video}?v=${o.video_v}`}>Download video</a>
+        {o.image && <a className="btn sm" href={`${base}/file/${o.image}?v=${o.image_v}`}>Download {o.key === 'youtube_short' ? 'thumbnail' : 'cover'}</a>}
+      </div>
+      {o.image && <img alt={o.key === 'youtube_short' ? 'YouTube thumbnail' : 'Instagram cover'} src={`${base}/media/output/${o.image}?v=${o.image_v}`}
+        style={{ width: '100%', maxWidth: tall ? 160 : 320, borderRadius: 8, display: 'block' }} />}
+      {o.text_name ? <>
+        <textarea readOnly value={o.text} rows={8} style={{ width: '100%', fontSize: 12 }} />
+        <div className="row" style={{ gap: 8 }}>
+          <Btn sm onClick={copy}>{copied ? 'Copied' : 'Copy ' + (o.key === 'youtube_short' ? 'YouTube text' : 'caption')}</Btn>
+          <a className="btn sm" href={`${base}/file/${o.text_name}`}>Download {o.text_name}</a>
+        </div></> : <span className="sec">The post text is written with every export.</span>}
+    </div>
+  </Card>
 }

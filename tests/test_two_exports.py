@@ -111,3 +111,24 @@ def test_youtube_sources_are_only_the_cited_claims(client):
     (store.pdir(pid) / "export").mkdir(exist_ok=True)
     director.write_post_texts(pid, True)
     assert "example.com/unused" not in (store.pdir(pid) / "export" / "youtube.txt").read_text(encoding="utf-8")
+
+
+def test_page_lists_both_outputs_and_never_serves_a_stale_copy(client):
+    pid = _prod()
+    ex = store.pdir(pid) / "export"
+    ex.mkdir(exist_ok=True)
+    for name, data in (("video-instagram.mp4", b"ig"), ("video-youtube-short.mp4", b"yt"), ("cover.png", b"c"),
+                       ("thumbnail-youtube.png", b"t"), ("caption-instagram.txt", "Caption"), ("youtube.txt", "Title: x")):
+        (ex / name).write_bytes(data if isinstance(data, bytes) else data.encode())
+    p = client.get(f"/api/productions/{pid}").json()
+    outs = {o["key"]: o for o in p["outputs"]}
+    assert outs["instagram"]["video"] == "video-instagram.mp4" and outs["instagram"]["image"] == "cover.png"
+    assert outs["instagram"]["text"] == "Caption" and outs["youtube_short"]["text"] == "Title: x"
+    assert outs["youtube_short"]["video"] == "video-youtube-short.mp4" and outs["youtube_short"]["image"] == "thumbnail-youtube.png"
+    r = client.get(f"/api/productions/{pid}/media/output/video-youtube-short.mp4")
+    assert r.status_code == 200 and r.content == b"yt" and r.headers["cache-control"] == "no-cache" and r.headers["etag"]
+    assert "attachment" not in r.headers.get("content-disposition", "")
+    assert client.get(f"/api/productions/{pid}/media/output/manifest.json").status_code == 404
+    v1 = outs["youtube_short"]["video_v"]
+    (ex / "video-youtube-short.mp4").write_bytes(b"new short")
+    assert client.get(f"/api/productions/{pid}").json()["outputs"][1]["video_v"] != v1, "a new export gets a new URL"

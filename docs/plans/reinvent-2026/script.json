@@ -77,7 +77,7 @@
      ]
     },
     {
-     "text": "New Continuum capabilities, in preview, find and validate risks, and recommend fixes.",
+     "text": "New Continuum capabilities, in preview, find and validate risks, and recommend next steps.",
      "claims": [
       "c6"
      ]
@@ -123,7 +123,7 @@
      ]
     },
     {
-     "text": "New Trainium, Graviton and Nitro chips, built for agent workloads.",
+     "text": "New Trainium for faster AI inference, in limited preview, plus new Graviton instances and Nitro cards.",
      "claims": [
       "c9"
      ]

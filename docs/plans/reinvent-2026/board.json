@@ -529,7 +529,7 @@
    "effect": "dev_scene",
    "transition": "cut",
    "pad_start": 0.0,
-   "pad_end": 0.4,
+   "pad_end": 0.32,
    "tier": "hypothesis",
    "recipes": [],
    "reason": "The governed agent: each line adds one layer.",
@@ -622,7 +622,6 @@
    ],
    "objective": "Left: an abstract query bolt speeds an Athena bar to 2x (Preview). Right: an Aurora cylinder splits into a writable branch; an agent tests on the branch while production stays green: safe testing",
    "audio_lead": 0.3,
-   "beat_cut": true,
    "hud": {
     "steps": [
      "Model",
@@ -663,20 +662,20 @@
     "device": "rack",
     "chips": [
      {
-      "in_f": 47
+      "in_f": 48
      },
      {
-      "in_f": 72
+      "in_f": 189
      },
      {
-      "in_f": 99
+      "in_f": 237
      }
     ]
    },
    "fx": {
     "chip_at": [
      {
-      "word": "Trainium,",
+      "word": "Trainium",
       "offset": 0.0,
       "occurrence": 1
      },
@@ -692,9 +691,9 @@
      }
     ],
     "chip_sub": [
-     "AI chip",
-     "CPU",
-     "network"
+     "AI inference",
+     "instances",
+     "network card"
     ]
    },
    "camera": {
@@ -714,7 +713,7 @@
     {
      "text": "Source: About Amazon, 1 Dec",
      "at": {
-      "word": "built",
+      "word": "inference",
       "offset": 0.2,
       "occurrence": 1
      }
@@ -723,7 +722,7 @@
    "cues": [
     {
      "at": {
-      "word": "Trainium,",
+      "word": "Trainium",
       "offset": 0.3,
       "occurrence": 1
      },
@@ -746,7 +745,7 @@
      "action": "thud"
     }
    ],
-   "objective": "Blender: chip slabs labelled Trainium3SR / Graviton5 / Nitro v7 slide into a rack, each with one word under it: AI chip / CPU / network",
+   "objective": "Blender: chip slabs labelled Trainium3SR / Graviton5 / Nitro v7 slide into a rack, each with a label under it: AI inference / instances / network card",
    "audio_lead": 0.3,
    "hud": {
     "steps": [
@@ -771,7 +770,7 @@
    "effect": "dev_scene",
    "transition": "cut",
    "pad_start": 0.0,
-   "pad_end": 0.413,
+   "pad_end": 0.32,
    "tier": "hypothesis",
    "recipes": [],
    "reason": "The governed agent: each line adds one layer.",
@@ -783,6 +782,7 @@
    ],
    "wipe_out": true,
    "s_openai": "Announced",
+   "openai_note": "Daybreak enrollment required",
    "s_claude": "Announced",
    "sources": [
     {
@@ -838,7 +838,6 @@
    ],
    "objective": "Two partner cards dock to the core: OpenAI cyber security models on AWS; Anthropic Claude on-premises via AWS AI Factories, a building whose doors close: inside your data center",
    "audio_lead": 0.3,
-   "beat_cut": true,
    "hud": {
     "steps": [
      "Model",
@@ -862,7 +861,7 @@
    "effect": "dev_scene",
    "transition": "cut",
    "pad_start": 0.0,
-   "pad_end": 0.32,
+   "pad_end": 0.364,
    "tier": "hypothesis",
    "recipes": [],
    "reason": "The governed agent: each line adds one layer.",
@@ -925,6 +924,7 @@
    ],
    "objective": "The camera pulls back: the core wrapped in six layers (model, control, security, data, compute, partners); 'Don't trust the model. Build the guardrails.' with a freeze on 'guardrails'",
    "audio_lead": 0.3,
+   "beat_cut": true,
    "hud": {
     "steps": [
      "Model",

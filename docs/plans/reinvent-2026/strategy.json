@@ -48,56 +48,56 @@
    "title": "Model",
    "treatment": "motion",
    "effect": "dev_scene:ck_model",
-   "seconds": 8.5,
+   "seconds": 8.4,
    "purpose": "The core lights up as 'Ergo'; 'open weights' tag and a download arrow; four tiles roll up: 1.1T parameters, 55B active, 1M token context, $1 per 1M input tokens; light leak on the reveal"
   },
   {
    "title": "Control",
-   "treatment": "blender3d",
-   "effect": "layers3d",
-   "seconds": 10.3,
-   "purpose": "Blender: three translucent rings lock around the core on their words (identity, rules, spend cap); a red rogue arrow hits the rule fence and bounces off"
+   "treatment": "motion",
+   "effect": "dev_scene:ck_control",
+   "seconds": 10.6,
+   "purpose": "2D (Blender skipped to save time): three rings lock around the core on their words (identity, rules, spend cap); a red rogue arrow hits the rule ring and bounces off"
   },
   {
    "title": "Security",
    "treatment": "motion",
    "effect": "dev_scene:ck_security",
-   "seconds": 5.6,
-   "purpose": "A plain 3-step flow: Find (a scan line) -> Validate (a red flag, risk confirmed) -> Fix (patch applied, green check): AWS Continuum"
+   "seconds": 7.6,
+   "purpose": "A plain 3-step flow: Find (a scan line) -> Validate (a red flag, risk confirmed) -> Recommend next steps (green check): AWS Continuum, Preview"
   },
   {
    "title": "Data",
    "treatment": "motion",
    "effect": "dev_scene:ck_data",
-   "seconds": 10.6,
-   "purpose": "Left: an abstract query bolt speeds an Athena bar to 2x (Preview). Right: an Aurora cylinder splits into a branch; a timer rolls to ~1 min; an agent plays on the branch while production stays green"
+   "seconds": 12.4,
+   "purpose": "Left: an abstract query bolt speeds an Athena bar to 2x (Preview). Right: an Aurora cylinder splits into a writable branch; an agent tests on the branch while production stays green: safe testing"
   },
   {
    "title": "Compute",
-   "treatment": "blender3d",
-   "effect": "device3d",
-   "seconds": 8.2,
-   "purpose": "Blender: chip slabs labelled Trainium3SR / Graviton5 / Nitro v7 slide into a rack; '+2,000,000 Nvidia GPUs' rolls up, 'reported, 2027-28'"
+   "treatment": "motion",
+   "effect": "dev_scene:ck_compute",
+   "seconds": 9.2,
+   "purpose": "2D (Blender skipped to save time): chip cards Trainium3SR / Graviton5 / Nitro v7 slide into a rack, each with its status and a label under it: AI inference / instances / network card"
   },
   {
    "title": "Partners",
    "treatment": "motion",
    "effect": "dev_scene:ck_partners",
-   "seconds": 7.2,
-   "purpose": "Two partner cards dock to the core: OpenAI GPT-6 Cyber (eligible customers), GPT-6.2 Cyber coming to Bedrock (reported); Anthropic Claude on-premises via AWS AI Factories, a building whose doors close: inside your data center"
+   "seconds": 5.8,
+   "purpose": "Two partner cards dock to the core: OpenAI cyber security models on AWS; Anthropic Claude on-premises via AWS AI Factories, a building whose doors close: inside your data center"
   },
   {
    "title": "Pattern",
    "treatment": "motion",
    "effect": "dev_scene:ck_pattern",
-   "seconds": 6.6,
+   "seconds": 6.5,
    "purpose": "The camera pulls back: the core wrapped in six layers (model, control, security, data, compute, partners); 'Don't trust the model. Build the guardrails.' with a freeze on 'guardrails'"
   },
   {
    "title": "Summary",
    "treatment": "motion",
    "effect": "dev_scene:ck_summary",
-   "seconds": 3.7,
+   "seconds": 3.3,
    "purpose": "One-page infographic: re:Invent 2026, six rows with product names and status chips, drawn with line 9; holds about 2 s"
   }
  ],
@@ -115,13 +115,13 @@
   },
   {
    "key": "3d",
-   "choice": "two Blender shots (S3 rings, S6 chip rack)",
-   "reason": "User's limit: two.",
+   "choice": "none: S3 and S6 use the 2D fallback scenes",
+   "reason": "User's choice: skip Blender to save time.",
    "tier": "preference"
   },
   {
    "key": "neutral",
-   "choice": "status chip on every product; reported items marked 'reported'",
+   "choice": "status chip on every product; statuses spoken for previews; every sentence cites its claim",
    "reason": "User rule.",
    "tier": "preference"
   },
@@ -142,7 +142,7 @@
   {
    "where": "s6 compute",
    "why": "Hardware names",
-   "countermeasure": "Chips slide in on their words; the GPU counter rolls up"
+   "countermeasure": "Chips slide in on their words, each with a one-word label"
   }
  ],
  "experiment": "Does a layered single-picture recap hold viewers through a 60-second announcement list?",

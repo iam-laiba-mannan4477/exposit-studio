@@ -120,6 +120,22 @@ def spec_icons(spec: dict) -> list[str]:
     return out
 
 
+TEMPLATE_SCENE_PREFIXES = ("pn_", "ck_")                  # proof-noir and cloud-keynote scene types (render/proof.py, keynote.py)
+
+
+def motion_vocabulary(strategy: dict) -> list[str]:
+    """The motion devices a strategy's scene breakdown uses beyond its declared effects: each Blender 3D shot type
+    ("blender3d:<shot>") and each template scene type ("dev_scene:pn_*" / "dev_scene:ck_*")."""
+    out = []
+    for sc in strategy.get("scene_breakdown", []):
+        fx = str(sc.get("effect") or "")
+        if sc.get("treatment") == "blender3d" and fx:
+            out.append("blender3d:" + fx)
+        elif fx.startswith("dev_scene:") and fx.split(":", 1)[1].startswith(TEMPLATE_SCENE_PREFIXES):
+            out.append(fx)
+    return sorted(set(out))
+
+
 def style_criteria(strategy: dict, previous: list[dict]) -> list[dict]:
     """Strategy checks for the animation style and motion effects: known and available, 2-6 effects, requirements met,
     and not the same style-and-effects combination as the previous video (the variety rule)."""
@@ -128,13 +144,14 @@ def style_criteria(strategy: dict, previous: list[dict]) -> list[dict]:
     st = styles.STYLES.get(style)
     known = (not style) or (style in design.TEMPLATES and not (st and st.status != "ready"))
     bad_fx = [e for e in effects if e not in motion.EFFECTS]
+    used = set(effects) | set(motion_vocabulary(strategy))   # Blender shots and template scene types count too
     req_ok = not (st and st.requires and st.requires not in effects)
     prev = previous[0] if previous else None
     same = bool(prev and style and prev.get("style") == style and sorted(prev.get("effects", [])) == sorted(effects))
     return [
         _crit("Animation style is known and available", known, style or "Not chosen: the brief's template is used"),
-        _crit("Two to six known motion effects, with a reason", 2 <= len(effects) <= 6 and not bad_fx and bool(strategy.get("effects_reason", "").strip()),
-              ("Unknown: " + ", ".join(bad_fx)) if bad_fx else f"{len(effects)} effects"),
+        _crit("Two to six known motion effects, with a reason", len(used) >= 2 and len(effects) <= 6 and not bad_fx and bool(strategy.get("effects_reason", "").strip()),
+              ("Unknown: " + ", ".join(bad_fx)) if bad_fx else f"{len(effects)} declared; {len(used)} counting Blender shots and template scenes"),
         _crit("Style requirements are met", req_ok, f"{style} needs {st.requires}" if not req_ok else ""),
         _crit("Not the same style and effects as the previous video", not same,
               f"Previous: {prev.get('title')} ({prev.get('style')}, {', '.join(prev.get('effects', []))})" if same else ""),

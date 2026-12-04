@@ -99,6 +99,21 @@ DEFAULT_SETTINGS = {
         {"text": "& Follow", "at": "follow", "accent": True},
         {"text": "TechHub", "at": "Hub", "accent": False, "brand": True},
     ],
+    # Standing rule: every production exports two videos with identical content, differing only in the end slide.
+    # The end slide above is the Instagram Reel's; this one is the YouTube Short's.
+    "youtube_brand": "Tech with Laiba",
+    "youtube_end_slide_spoken": ["If you want tech to make sense to you,", "Like.", "Share.", "And subscribe to Tech with Laiba."],
+    "youtube_end_slide_lines": [
+        {"text": "If you want tech", "at": "If", "accent": False},
+        {"text": "to make sense to you", "at": "make", "accent": False},
+        {"text": "Like", "at": "Like", "accent": True},
+        {"text": "Share", "at": "Share", "accent": True},
+        {"text": "Subscribe", "at": "subscribe", "accent": True},
+        {"text": "Tech with Laiba", "at": "Laiba", "accent": False, "brand": True},
+    ],
+    # where the YouTube Short's end-slide text may go (1080x1920): clear of the action buttons on the right and the
+    # title / channel area at the bottom
+    "youtube_safe_area": {"x0": 70, "x1": 880, "top": 300, "bottom": 1300},
 }
 
 

@@ -266,14 +266,26 @@ def scene_hashes(pid: str) -> list[dict]:
             extra.append(("no_fade_out",))
         if extra:
             o["clip_hash"] = store.sha("clip+", base[i], extra)
+        o["base_hash"] = base[i]
     return out
+
+
+def youtube_end(pid: str, cur: list[dict] | None = None) -> dict | None:
+    """The YouTube Short's end slide, hashed like the Instagram one (it follows the same last content scene)."""
+    cur = scene_hashes(pid) if cur is None else cur
+    content = [s for s in cur if not s.get("end_slide")]
+    yt = end_slide(render_settings(pid), content[-1]["spec"] if content else None, pid, "youtube_short")
+    if yt and content and engine.needs_prev(yt["spec"]):
+        yt["clip_hash"] = store.sha("clip+", yt["clip_hash"], [("prev", content[-1].get("base_hash", content[-1]["clip_hash"]))])
+    return yt
 
 
 END_ID = "end"
 END_GAP = 0.55                                            # pause between the end slide's spoken lines
 
 
-def end_slide_spec(lines: list[dict], spoken: list[str], transition: str = "crossfade") -> dict:
+def end_slide_spec(lines: list[dict], spoken: list[str], transition: str = "crossfade", end_id: str = "end",
+                   safe_area: dict | None = None) -> dict:
     """The end slide as a kinetic scene: each line appears on its spoken word (or in turn, when the word is not said);
     plain lines in the text colour, accent lines in the accent colour, the brand line last and largest."""
     said = {engine.norm_word(w) for s in spoken for w in s.split()}
@@ -284,9 +296,12 @@ def end_slide_spec(lines: list[dict], spoken: list[str], transition: str = "cros
         at = {"word": l["at"]} if l.get("at") and engine.norm_word(l["at"]) in said else 0.3 + 0.6 * i
         size = 120 if l.get("brand") else (96 if l.get("accent") else 84)
         out.append({"text": l["text"], "at": at, "accent": bool(l.get("accent")), "brand": bool(l.get("brand")), "keep": True, "size": size})
-    return {"id": END_ID, "title": "End slide", "treatment": "kinetic", "lines": out, "cues": [], "locked": True,
+    spec = {"id": end_id, "title": "End slide", "treatment": "kinetic", "lines": out, "cues": [], "locked": True,
             "end_slide": True, "pad_start": 0.4, "pad_end": 1.8, "transition": transition,
             "reason": "Added at export from Settings; not part of the AI script."}
+    if safe_area:
+        spec["safe_area"] = dict(safe_area)
+    return spec
 
 
 def audio_hash(pid: str, sid: str, parts: tuple, sentences: list[str]) -> str:
@@ -301,24 +316,36 @@ def audio_hash(pid: str, sid: str, parts: tuple, sentences: list[str]) -> str:
     return new
 
 
-def end_slide(rs: dict, last_spec: dict | None, pid: str = "") -> dict | None:
-    """The end slide entry for scene_hashes, or None when it is switched off. Its narration and clip are hashed from
-    the end-slide settings and the production's voice, speed, template, format and captions only."""
+# Standing rule: every production exports two videos with identical content, differing only in the end slide.
+# key -> (end-slide id, output file, settings prefix). The Instagram Reel is the main export (also video.mp4).
+VARIANTS = {"instagram": (END_ID, "video-instagram.mp4", ""), "youtube_short": ("end-yt", "video-youtube-short.mp4", "youtube_")}
+SHORTS_MAX_SECONDS = 180.0
+
+
+def end_slide(rs: dict, last_spec: dict | None, pid: str = "", variant: str = "instagram") -> dict | None:
+    """The end slide entry for scene_hashes (Instagram) or for the YouTube Short, or None when it is switched off. Its
+    narration and clip are hashed from the end-slide settings and the production's voice, speed, template, format and
+    captions only."""
     s = store.get_settings()
     if not s.get("end_slide", True):
         return None
-    spoken = [x.strip() for x in s.get("end_slide_spoken", []) if str(x).strip()]
+    sid, _, pre = VARIANTS[variant]
+    d = getattr(store, "DEFAULT_SETTINGS", {})
+    spoken = [x.strip() for x in s.get(pre + "end_slide_spoken", []) if str(x).strip()]
     if not spoken:                                       # every video's end slide is narrated: fall back to the default
-        spoken = list(store.DEFAULT_SETTINGS["end_slide_spoken"]) if hasattr(store, "DEFAULT_SETTINGS") else []
+        spoken = list(d.get(pre + "end_slide_spoken", []))
     if not spoken:
         return None
     tr = (last_spec or {}).get("transition", "fade")
-    spec = end_slide_spec(s.get("end_slide_lines", []), spoken, tr if tr in engine.TRANSITIONS[1:] else "crossfade")
-    ah = audio_hash(pid, END_ID, ("audio-end", spoken, rs["voice"], rs["speed"], END_GAP), spoken)
+    safe = (s.get("youtube_safe_area") or d.get("youtube_safe_area")) if variant == "youtube_short" and rs["h"] > rs["w"] else None
+    spec = end_slide_spec(s.get(pre + "end_slide_lines") or d.get(pre + "end_slide_lines", []), spoken,
+                          tr if tr in engine.TRANSITIONS[1:] else "crossfade", sid, safe)
+    ah = audio_hash(pid, sid, (("audio-end", spoken, rs["voice"], rs["speed"], END_GAP) if sid == END_ID else
+                               ("audio-" + sid, spoken, rs["voice"], rs["speed"], END_GAP)), spoken)
     ch = store.sha("clip", spec, ah, rs["w"], rs["h"], rs["fps"], rs["theme"], rs["captions"], rs["engine"],
                    *([rs["caption_style"]] if rs["caption_style"] != "phrase" else []))
-    return {"id": END_ID, "title": "End slide", "audio_hash": ah, "clip_hash": ch, "sentences": spoken, "spec": spec,
-            "gap": END_GAP, "end_slide": True}
+    return {"id": sid, "title": "End slide" + ("" if variant == "instagram" else " (YouTube Short)"), "audio_hash": ah, "clip_hash": ch,
+            "sentences": spoken, "spec": spec, "gap": END_GAP, "end_slide": True, "variant": variant}
 
 
 def resolve_template(pid: str, b: dict) -> str:
@@ -358,7 +385,9 @@ def plan(pid: str) -> dict:
 def final_hash(pid: str, cur: list[dict] | None = None) -> str:
     rs = render_settings(pid)
     cur = cur or scene_hashes(pid)
-    return store.sha("final", [(s["id"], s["clip_hash"]) for s in cur], rs["music"], rs["sfx"], *([rs["score"]] if rs.get("score") else []))
+    yt = youtube_end(pid, cur)
+    return store.sha("final", [(s["id"], s["clip_hash"]) for s in cur], rs["music"], rs["sfx"], *([rs["score"]] if rs.get("score") else []),
+                     *([("youtube_short", yt["clip_hash"])] if yt else []))
 
 
 def prepare_3d(pid: str, s: dict, rs: dict, ctx: Ctx) -> dict:
@@ -387,9 +416,11 @@ def run_produce(pid: str, ctx: Ctx) -> bool:
     rs = render_settings(pid)
     d = store.pdir(pid)
     cur = scene_hashes(pid)
+    yt = youtube_end(pid, cur)
+    work = cur + ([yt] if yt else [])                     # the YouTube Short's end slide: narrated and rendered once more
     man_scenes, t0 = [], 0.0
-    n = len(cur)
-    for i, s in enumerate(cur):
+    n = len(work)
+    for i, s in enumerate(work):
         wav = d / "audio" / f"{s['id']}.wav"
         hfile = d / "audio" / f"{s['id']}.hash"
         if not (wav.exists() and hfile.exists() and hfile.read_text() == s["audio_hash"]):
@@ -400,15 +431,24 @@ def run_produce(pid: str, ctx: Ctx) -> bool:
         if s["spec"].get("treatment") == "footage":
             s["spec"] = align_footage(s["spec"], s["timing"])
     tts.unload()  # free the voice model before rendering
-    for i, s in enumerate(cur):
+    n_main = len(cur)
+    variants = {}
+    for i, s in enumerate(work):
+        if s.get("variant") == "youtube_short":         # follows the last content scene, like the Instagram end slide
+            content = [x for x in cur if not x.get("end_slide")]
+            prev_s = content[-1] if content else None
+            nxt_spec = {}
+        else:
+            prev_s = cur[i - 1] if i > 0 else None
+            nxt_spec = cur[i + 1]["spec"] if i + 1 < n_main else {}
         clip = d / "clips" / f"{s['clip_hash']}.mp4"
         if not clip.exists():
             base = 0.55 + 0.35 * i / n
             ctx.say(f"Animation Producer: rendering scene {i + 1} of {n} ({s['spec'].get('treatment')})", base)
             t_start = time.time()
             tmp = clip.with_suffix(".part.mp4")
-            prev = {"spec": cur[i - 1]["spec"], "timing": cur[i - 1]["timing"]} if i > 0 else None
-            nxt = cur[i + 1]["spec"] if i + 1 < n else {}
+            prev = {"spec": prev_s["spec"], "timing": prev_s["timing"]} if prev_s else None
+            nxt = nxt_spec
             fade_out = not (nxt and (engine.needs_prev(nxt) or nxt.get("transition") == "cut")) and not s.get("end_slide")  # the end slide holds
             spec_r = prepare_3d(pid, s, rs, ctx)
             info = engine.render_clip(spec_r, s["timing"], str(tmp), rs["w"], rs["h"], rs["fps"], rs["theme"], rs["captions"],
@@ -423,11 +463,19 @@ def run_produce(pid: str, ctx: Ctx) -> bool:
         events = [{"t": round(e["t"], 3), "action": e["action"]} for e in sc.events]
         if s.get("end_slide"):                                # a soft sound as each line appears
             events = [{"t": round(sc.cue_time(l["at"]) or 0.0, 3), "action": "line"} for l in s["spec"]["lines"]]
-        man_scenes.append({"id": s["id"], "title": s["title"], "audio_hash": s["audio_hash"], "clip_hash": s["clip_hash"], "start": round(t0, 3),
-                           "duration": round(round(sc.dur * rs["fps"]) / rs["fps"], 3), "pad_start": sc.pad0, "audio_lead": float(s["spec"].get("audio_lead", 0.0)), "treatment": s["spec"].get("treatment"), "transition": s["spec"].get("transition", "fade"),
-                           "events": events, **({"end_slide": True, "locked": True} if s.get("end_slide") else {})})
-        t0 += man_scenes[-1]["duration"]
-    store.write_json(pid, "export/manifest.json", {"scenes": man_scenes, "duration": round(t0, 3), "settings": rs, "final_hash": ""})
+        entry = {"id": s["id"], "title": s["title"], "audio_hash": s["audio_hash"], "clip_hash": s["clip_hash"], "start": round(t0, 3),
+                 "duration": round(round(sc.dur * rs["fps"]) / rs["fps"], 3), "pad_start": sc.pad0, "audio_lead": float(s["spec"].get("audio_lead", 0.0)), "treatment": s["spec"].get("treatment"), "transition": s["spec"].get("transition", "fade"),
+                 "events": events, **({"end_slide": True, "locked": True} if s.get("end_slide") else {})}
+        if s.get("variant") == "youtube_short":
+            variants["youtube_short"] = entry
+            continue
+        man_scenes.append(entry)
+        t0 += entry["duration"]
+    if "youtube_short" in variants:                    # it replaces the Instagram end slide (or follows the content)
+        content_end = sum(x["duration"] for x in man_scenes if not x.get("end_slide"))
+        variants["youtube_short"]["start"] = round(content_end, 3)
+    store.write_json(pid, "export/manifest.json", {"scenes": man_scenes, "duration": round(t0, 3), "settings": rs, "final_hash": "",
+                                                   "variants": variants})
     return True
 
 
@@ -497,15 +545,13 @@ def score_for(man: dict):
     return music.score(man["duration"], score_markers(man), mood)
 
 
-def run_export(pid: str, ctx: Ctx) -> bool:
+def assemble(pid: str, man: dict, out: Path, silent: Path, mixwav: Path, ctx: Ctx | None = None) -> dict:
+    """Joins a manifest's clips (no re-render), mixes its narration, music and effects, and encodes `out`."""
     d = store.pdir(pid)
-    p = store.get_production(pid)
-    man = store.read_json(pid, "export/manifest.json")
     rs = man["settings"]
-    ex = d / "export"
-    ctx.say("Joining scenes", 0.91)
-    compose.concat([str(d / "clips" / f"{s['clip_hash']}.mp4") for s in man["scenes"]], str(ex / "silent.mp4"))
-    ctx.say("Audio Producer: mixing narration, music and effects", 0.93)
+    compose.concat([str(d / "clips" / f"{s['clip_hash']}.mp4") for s in man["scenes"]], str(silent))
+    if ctx:
+        ctx.say("Audio Producer: mixing narration, music and effects", 0.93)
     # "audio_lead" (J-cut): the scene's narration starts that many seconds before its picture does (it must stay within the
     # previous scene's end padding, which the storyboard guarantees)
     narr = [(s["start"] + s["pad_start"] - float(s.get("audio_lead", 0.0)), str(d / "audio" / f"{s['id']}.wav")) for s in man["scenes"]]
@@ -517,9 +563,35 @@ def run_export(pid: str, ctx: Ctx) -> bool:
             events.append((s["start"], "transition"))
         events += [(s["start"] + e["t"], SFX_FOR[e["action"]]) for e in s["events"] if e["action"] in SFX_FOR]
     score = score_for(man) if rs.get("score") and rs["music"] else None
-    mixinfo = sound.mix(narr, events, man["duration"], str(ex / "mix.wav"), rs["music"], rs["sfx"], recorded, score=score)
-    ctx.say("Encoding the final MP4", 0.95)
-    compose.mux(str(ex / "silent.mp4"), str(ex / "mix.wav"), str(ex / "video.mp4"), normalize=score is None)
+    mixinfo = sound.mix(narr, events, man["duration"], str(mixwav), rs["music"], rs["sfx"], recorded, score=score)
+    if ctx:
+        ctx.say("Encoding the final MP4", 0.95)
+    compose.mux(str(silent), str(mixwav), str(out), normalize=score is None)
+    for f in (silent, silent.with_suffix(".txt"), mixwav):   # intermediates (the join list too)
+        f.unlink(missing_ok=True)
+    return mixinfo
+
+
+def run_export(pid: str, ctx: Ctx) -> bool:
+    d = store.pdir(pid)
+    p = store.get_production(pid)
+    man = store.read_json(pid, "export/manifest.json")
+    rs = man["settings"]
+    ex = d / "export"
+    variants = {"instagram": man}
+    if (man.get("variants") or {}).get("youtube_short"):   # same content clips, only the end slide differs
+        yt_scenes = [s for s in man["scenes"] if not s.get("end_slide")] + [man["variants"]["youtube_short"]]
+        variants["youtube_short"] = dict(man, scenes=yt_scenes, duration=round(sum(s["duration"] for s in yt_scenes), 3))
+    mixes = {}
+    for key, vman in variants.items():
+        label = "Instagram Reel" if key == "instagram" else "YouTube Short"
+        ctx.say(f"Joining scenes ({label})", 0.91)
+        mixes[key] = assemble(pid, vman, ex / VARIANTS[key][1], ex / f"{key}-silent.mp4", ex / f"{key}-mix.wav", ctx)
+    mixinfo = mixes["instagram"]
+    shutil.copyfile(ex / VARIANTS["instagram"][1], ex / "video.mp4")      # the studio's player and older tools read video.mp4
+    for f in ("silent.mp4", "silent.txt", "mix.wav", "video-youtube-short.mp4", "thumbnail-youtube.png", "youtube.txt"):
+        if f.startswith(("silent", "mix")) or "youtube_short" not in variants:
+            (ex / f).unlink(missing_ok=True)
     timings = [(s["start"] + s["pad_start"], json.loads((d / "audio" / f"{s['id']}.timing.json").read_text(encoding="utf-8"))) for s in man["scenes"]]
     srt, vtt = compose.subtitles(timings)
     (ex / "subtitles.srt").write_text(srt, encoding="utf-8")
@@ -536,15 +608,27 @@ def run_export(pid: str, ctx: Ctx) -> bool:
             f.write(f"{chr(10)}## Imagery credit{chr(10)}{chr(10)}{earth.CREDIT}{chr(10)}")
     try:                                                   # the cover never blocks an export, and a failure is logged
         write_cover(pid, rs, man)
+        if "youtube_short" in variants:
+            write_cover(pid, rs, man, "youtube_short")
     except Exception as e:                                 # noqa: BLE001
         store.job_log(ctx.job_id, f"Cover not written: {e}") if ctx.job_id else None
+    write_post_texts(pid, "youtube_short" in variants)
     ctx.say("Quality Reviewer: automated checks on the final video", 0.97)
     brief = _brief(pid)
-    tail = sum(s["duration"] for s in man["scenes"] if s.get("end_slide"))
-    checks = compose.checks(str(ex / "video.mp4"), {"width": rs["w"], "height": rs["h"], "fps": rs["fps"], "duration": _target_seconds(brief),
-                                                    "tolerance": max(3.0, 0.08 * _target_seconds(brief)), "exclude_tail": tail,
-                                                    "empty_skip": empty_skip(man),
-                                                    "end_slide": next(([s["start"], s["start"] + s["duration"]] for s in man["scenes"] if s.get("end_slide")), None)})
+    checks = []
+    for key, vman in variants.items():
+        tail = sum(s["duration"] for s in vman["scenes"] if s.get("end_slide"))
+        cs = compose.checks(str(ex / VARIANTS[key][1]), {"width": rs["w"], "height": rs["h"], "fps": rs["fps"], "duration": _target_seconds(brief),
+                                                         "tolerance": max(3.0, 0.08 * _target_seconds(brief)), "exclude_tail": tail,
+                                                         "empty_skip": empty_skip(vman),
+                                                         "end_slide": next(([s["start"], s["start"] + s["duration"]] for s in vman["scenes"] if s.get("end_slide")), None)})
+        if key == "youtube_short":
+            full = compose.probe(str(ex / VARIANTS[key][1]))["duration"]
+            cs.append({"name": "Under 3 minutes", "passed": full < SHORTS_MAX_SECONDS, "detail": f"{full:.1f} s (YouTube Shorts limit {SHORTS_MAX_SECONDS:.0f} s)"})
+            cs.append({"name": "Same content as the Instagram Reel", "passed": [s["clip_hash"] for s in vman["scenes"] if not s.get("end_slide")] ==
+                       [s["clip_hash"] for s in man["scenes"] if not s.get("end_slide")], "detail": "Only the end slide differs"})
+            cs = [dict(c, name="YouTube Short: " + c["name"]) for c in cs]
+        checks += cs
     treatments = sorted({s["treatment"] for s in man["scenes"] if not s.get("end_slide")})
     checks.append({"name": "No paid service was used", "passed": not any(j["paid"] for j in store.list_jobs(500, pid)), "detail": "Job log shows local tools only"})
     gate = {"gate": "final", "passed": all(c["passed"] for c in checks), "criteria": checks, "treatments": treatments, "mix": mixinfo}
@@ -554,7 +638,8 @@ def run_export(pid: str, ctx: Ctx) -> bool:
     write_record(pid)
     with zipfile.ZipFile(ex / "project.zip", "w", zipfile.ZIP_DEFLATED) as z:
         for f in d.rglob("*"):
-            if f.is_file() and f.name != "project.zip" and "clips" not in f.parts and f.suffix not in (".part",) and f.name not in ("silent.mp4", "mix.wav"):
+            if f.is_file() and f.name != "project.zip" and "clips" not in f.parts and f.suffix not in (".part",) and f.name not in (
+                    "instagram-silent.mp4", "instagram-mix.wav", "youtube_short-silent.mp4", "youtube_short-mix.wav", "video.mp4"):
                 z.write(f, f.relative_to(d))
     save_version(pid, "Export", auto=True)
     p = store.get_production(pid)
@@ -563,7 +648,7 @@ def run_export(pid: str, ctx: Ctx) -> bool:
     return True
 
 
-def write_cover(pid: str, rs: dict, man: dict) -> Path:
+def write_cover(pid: str, rs: dict, man: dict, variant: str = "instagram") -> Path:
     """export/cover.png in the production's template: the brand (the end slide's brand line) as the kicker, the
     production title as the headline, and the first iconflow or cards scene as the visual."""
     d = store.pdir(pid)
@@ -580,12 +665,82 @@ def write_cover(pid: str, rs: dict, man: dict) -> Path:
             shot = d / "shots" / vis["id"] / "3d" / blender3d.shot_hash(spec3, w3, h3, rs["fps"])
             if (shot / "done.json").exists():
                 visual = (dict(spec3, _shot_dir=str(shot)), visual[1])
-    brand = next((l.get("text", "") for l in store.get_settings().get("end_slide_lines", []) if isinstance(l, dict) and l.get("brand")), "")
+    st = store.get_settings()
+    if variant == "youtube_short":                        # the YouTube thumbnail carries the channel's own brand
+        brand = st.get("youtube_brand") or store.DEFAULT_SETTINGS["youtube_brand"]
+    else:
+        brand = next((l.get("text", "") for l in st.get("end_slide_lines", []) if isinstance(l, dict) and l.get("brand")), "")
     headline = (_brief(pid).get("cover_headline") or "").strip() or p["title"]
     png = engine.render_cover(rs["theme"], headline, brand, visual, rs["h"] > rs["w"], brand)
-    out = d / "export" / "cover.png"
+    out = d / "export" / ("thumbnail-youtube.png" if variant == "youtube_short" else "cover.png")
     out.write_bytes(png)
     return out
+
+
+YOUTUBE_TITLE_MAX = 70
+DEFAULT_DISCLAIMERS = ["Statuses and figures as published by the sources on the dates shown; check them for updates.",
+                       "Product names belong to their owners. Not affiliated with or endorsed by them."]
+
+
+def _tags(raw, need_shorts: bool) -> list[str]:
+    tags = []
+    for t in raw or []:
+        t = "#" + str(t).strip().lstrip("#").replace(" ", "")
+        if len(t) > 1 and t.lower() not in [x.lower() for x in tags]:
+            tags.append(t)
+    if need_shorts:
+        tags = ["#Shorts"] + [t for t in tags if t.lower() != "#shorts"]
+        for t in ("#Tech", "#Explained", "#TechNews"):          # YouTube: 3-5 hashtags
+            if len(tags) >= 3:
+                break
+            if t.lower() not in [x.lower() for x in tags]:
+                tags.append(t)
+        tags = tags[:5]
+    return tags
+
+
+def youtube_title(title: str) -> str:
+    """Under 70 characters: the brief's title, cut at a word boundary with an ellipsis when it is longer."""
+    title = " ".join(title.split())
+    if len(title) < YOUTUBE_TITLE_MAX:
+        return title
+    cut = title[:YOUTUBE_TITLE_MAX - 2].rsplit(" ", 1)[0].rstrip(" ,:;-")
+    return cut + "…"
+
+
+def write_post_texts(pid: str, youtube: bool = True) -> None:
+    """export/caption-instagram.txt and export/youtube.txt (title, description, sources, disclaimers, 3-5 hashtags
+    with #Shorts). The brief may supply caption_instagram, youtube_title, youtube_description, disclaimers, hashtags;
+    otherwise they are built from the script and the facts."""
+    d = store.pdir(pid)
+    p = store.get_production(pid)
+    b = _brief(pid)
+    script = store.read_json(pid, "script/script.json", {"scenes": []})
+    facts = store.read_json(pid, "research/facts.json", {"claims": []})
+    body = b.get("caption_instagram") or (p["title"] + "\n\n" + "\n".join(
+        " ".join(x["text"] for x in s["sentences"]) for s in script["scenes"]))
+    srcs, seen = [], set()
+    cited = {cid for s in script["scenes"] for x in s["sentences"] for cid in x.get("claims", [])}
+    for c in facts.get("claims", []):
+        if cited and c.get("id") not in cited:             # only what the video actually says
+            continue
+        for s in c.get("sources", []):
+            if s.get("url") and s["url"] not in seen:
+                seen.add(s["url"])
+                srcs.append(f"- {s.get('title', '')}: {s['url']}")
+    disc = [x for x in (b.get("disclaimers") or DEFAULT_DISCLAIMERS) if str(x).strip()]
+    ig_tags = _tags(b.get("hashtags"), False)
+    ex = d / "export"
+    if not b.get("caption_instagram"):
+        body += "\n\nSources are listed in sources.md.\n" + "\n".join(disc)
+    (ex / "caption-instagram.txt").write_text(body.rstrip() + ("\n\n" + " ".join(ig_tags) if ig_tags else "") + "\n", encoding="utf-8")
+    if not youtube:
+        return
+    title = youtube_title(b.get("youtube_title") or p["title"])
+    desc = b.get("youtube_description") or " ".join(" ".join(x["text"] for x in s["sentences"]) for s in script["scenes"])
+    yt = (f"Title: {title}\n\nDescription:\n{desc.strip()}\n\nSources:\n" + ("\n".join(srcs) or "- (none)") +
+          "\n\nDisclaimers:\n" + "\n".join(f"- {x}" for x in disc) + "\n\nHashtags: " + " ".join(_tags(b.get("hashtags"), True)) + "\n")
+    (ex / "youtube.txt").write_text(yt, encoding="utf-8")
 
 
 def write_record(pid: str) -> None:

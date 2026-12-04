@@ -1,6 +1,6 @@
 """TechHub Reel: "AWS re:Invent 2026: everything that matters, in 60 seconds" (cloud-keynote, 9:16).
 Facts checked 2026-12-03 (sources.md). Visual story "the governed agent": one agent core; each announcement adds a layer.
-Two Blender shots: S3 (layers3d rings) and S6 (device3d chip rack). No logos, no faces, no keynote imagery.
+S3 and S6 use 2D scenes (ck_control, ck_compute); Blender skipped to save time. No logos, no faces, no keynote imagery.
 Writes board.json, research.json and strategy.json next to this file. Run narrate.py first (word timings)."""
 import json, sys
 from pathlib import Path
@@ -13,7 +13,7 @@ from exposit.render.engine import norm_word
 script = json.loads((H / "script.json").read_text(encoding="utf-8"))
 TM = {s["id"]: json.loads((H / "audio" / f"{s['id']}.timing.json").read_text(encoding="utf-8")) for s in script["scenes"]}
 PAD0 = 0.1
-LEAD = 0.3                                                 # J-cut: the next line's voice starts 0.3 s before its picture
+LEAD = 0.2                                                 # J-cut: the next line's voice starts 0.2 s before its picture
 w = lambda x, off=0.0, occ=1: {"word": x, "offset": off, "occurrence": occ}
 
 
@@ -49,48 +49,39 @@ SC = {
                   {"at": w("parameters,", 0.5), "action": "type"}, {"at": w("dollar", -0.1), "action": "type"},
                   {"at": w("tokens.", 0.3), "action": "whoosh_soft"}],
             objective="The core lights up as 'Ergo'; 'open weights' tag and a download arrow; four tiles roll up: 1.1T parameters, 55B active, 1M token context, $1 per 1M input tokens; light leak on the reveal"),
- "s3": dict(treatment="blender3d", shot="layers3d", transition="push", palette=CK,
-            params={"keynote": "control", "rings": [{"color": "#F4F1EA", "emit": 1.2, "lock_f": int(30 * wt("s3", "IAM,"))},
-                                                    {"color": "#FF9F1C", "emit": 1.8, "lock_f": int(30 * wt("s3", "Greenlight"))},
-                                                    {"color": "#3DD6D0", "emit": 1.6, "lock_f": int(30 * wt("s3", "Bedrock"))}]},
-            fx={"ring_at": [w("IAM,"), w("Greenlight"), w("Bedrock")], "rogue_at": w("can't", -0.2), "bypass_at": w("can't")},
-            camera={"orbit": 26, "orbit_from": -13, "dolly": 1.4, "distance": 11.5, "elevation": 22, "target": [0, 0, -0.4], "lens": 40},
+ "s3": dict(kind="ck_control", transition="push",
             sources=[src("Source: AWS What's New + About Amazon, 1 Dec", w("Bedrock", 0.3))],
-            cues=[{"at": w("IAM,"), "action": "ticks"}, {"at": w("Greenlight"), "action": "ticks"}, {"at": w("Bedrock"), "action": "ticks"},
+            cues=[{"at": w("IAM"), "action": "ticks"}, {"at": w("Greenlight"), "action": "ticks"}, {"at": w("Bedrock"), "action": "ticks"},
                   {"at": w("can't", 0.3), "action": "buzz"}, {"at": w("can't"), "action": "highlight"}],
-            objective="Blender: three translucent rings lock around the core on their words (identity, rules, spend cap); a red rogue arrow hits the rule fence and bounces off"),
- "s4": dict(kind="ck_security", transition="cut", tin="zoom", focus_in=[540, 950], tout="whip", status="Announced",
-            push=[{"at": w("fixes", -0.2), "x": 540, "y": 1150, "z": 1.05, "hold": 1.6}],
-            sources=[src("Source: About Amazon, AWS Continuum, 1 Dec", w("validates"))],
-            cues=[{"at": w("Continuum"), "action": "thud"}, {"at": w("finds,"), "action": "whoosh_soft"},
-                  {"at": w("finds,", 0.5), "action": "buzz"}, {"at": w("fixes"), "action": "whoosh_soft"}, {"at": w("fixes", 0.5), "action": "chime"}],
-            objective="A plain 3-step flow: Find (a scan line) -> Validate (a red flag, risk confirmed) -> Fix (patch applied, green check): AWS Continuum"),
+            objective="2D (Blender skipped to save time): three rings lock around the core on their words (identity, rules, spend cap); a red rogue arrow hits the rule ring and bounces off"),
+ "s4": dict(kind="ck_security", transition="cut", tin="zoom", focus_in=[540, 950], tout="whip", status="Preview",
+            push=[{"at": w("recommend", -0.2), "x": 540, "y": 1150, "z": 1.05, "hold": 1.6}],
+            sources=[src("Source: About Amazon, AWS Continuum, 1 Dec", w("validate"))],
+            cues=[{"at": w("Continuum"), "action": "thud"}, {"at": w("find"), "action": "whoosh_soft"},
+                  {"at": w("validate"), "action": "buzz"}, {"at": w("recommend"), "action": "whoosh_soft"}, {"at": w("recommend", 0.5), "action": "chime"}],
+            objective="A plain 3-step flow: Find (a scan line) -> Validate (a red flag, risk confirmed) -> Recommend next steps (green check): AWS Continuum, Preview"),
  "s5": dict(kind="ck_data", transition="cut", tin="whip", wipe_out=True,
             push=[{"at": w("Athena", -0.2), "x": 300, "y": 950, "z": 1.05, "hold": 2.2}, {"at": w("Aurora", -0.2), "x": 780, "y": 1000, "z": 1.05, "hold": 2.6}],
-            sources=[src("Source: About Amazon, Athena, 1 Dec", w("twice", 0.4)), src("Source: About Amazon + SiliconANGLE, 2 Dec", w("minute.", 0.1))],
+            sources=[src("Source: About Amazon, Athena, 1 Dec", w("twice", 0.4)), src("Source: About Amazon + SiliconANGLE, 2 Dec", w("safe", 0.1))],
             cues=[{"at": w("DuckDB's"), "action": "whoosh_soft"}, {"at": w("twice"), "action": "highlight"}, {"at": w("twice"), "action": "type"},
-                  {"at": w("branches"), "action": "transition"}, {"at": w("about"), "action": "highlight"}, {"at": w("minute.", -0.6), "action": "ticks"}],
-            objective="Left: an abstract query bolt speeds an Athena bar to 2x (Preview). Right: an Aurora cylinder splits into a branch; a timer rolls to ~1 min; an agent plays on the branch while production stays green"),
- "s6": dict(treatment="blender3d", shot="device3d", transition="crossfade", palette=CK,
-            params={"keynote": "compute", "device": "rack", "chips": [{"in_f": int(30 * wt("s6", "Trainium,"))}, {"in_f": int(30 * wt("s6", "Graviton"))},
-                                                                      {"in_f": int(30 * wt("s6", "Nitro,"))}]},
-            fx={"chip_at": [w("Trainium,"), w("Graviton"), w("Nitro,")], "gpu_at": w("two", -0.1)},
-            camera={"orbit": 24, "orbit_from": -16, "dolly": 1.4, "distance": 8.6, "elevation": 16, "target": [0, 0, 1.8], "lens": 40},
-            sources=[src("Source: About Amazon, 1 Dec; GPUs: press reports", w("two", 0.2))],
-            cues=[{"at": w("Trainium,", 0.3), "action": "thud"}, {"at": w("Graviton", 0.3), "action": "thud"}, {"at": w("Nitro,", 0.3), "action": "thud"},
-                  {"at": w("two", -0.1), "action": "ticks"}],
-            objective="Blender: chip slabs labelled Trainium3SR / Graviton5 / Nitro v7 slide into a rack; '+2,000,000 Nvidia GPUs' rolls up, 'reported, 2027-28'"),
- "s7": dict(kind="ck_partners", transition="cut", tin="mask", focus_in=[540, 820], wipe_out=True, s_gpt6="Announced", s_claude="Announced",
+                  {"at": w("branch"), "action": "transition"}, {"at": w("safe"), "action": "highlight"}],
+            objective="Left: an abstract query bolt speeds an Athena bar to 2x (Preview). Right: an Aurora cylinder splits into a writable branch; an agent tests on the branch while production stays green: safe testing"),
+ "s6": dict(kind="ck_compute", transition="crossfade",
+            chip_sub=["AI inference", "instances", "network card"], chip_status=["Limited preview", "Announced", "Announced"],
+            sources=[src("Source: About Amazon, 1 Dec", w("inference", 0.2))],
+            cues=[{"at": w("Trainium", 0.3), "action": "thud"}, {"at": w("Graviton", 0.3), "action": "thud"}, {"at": w("Nitro", 0.3), "action": "thud"}],
+            objective="2D (Blender skipped to save time): chip cards Trainium3SR / Graviton5 / Nitro v7 slide into a rack, each with its status and a label under it: AI inference / instances / network card"),
+ "s7": dict(kind="ck_partners", transition="cut", tin="mask", focus_in=[540, 820], wipe_out=True, s_openai="Announced", openai_note="Daybreak enrollment required", s_claude="Announced",
             sources=[src("Source: About Amazon re:Invent briefing, 2 Dec", w("OpenAI's", 0.4))],
             cues=[{"at": w("OpenAI's", -0.2), "action": "whoosh_soft"}, {"at": w("OpenAI's", 0.3), "action": "thud"},
                   {"at": w("Claude", -0.2), "action": "whoosh_soft"}, {"at": w("Claude", 0.3), "action": "thud"}, {"at": w("on-premises.", 0.3), "action": "soft"}],
-            objective="Two partner cards dock to the core: OpenAI GPT-6 Cyber (eligible customers), GPT-6.2 Cyber coming to Bedrock (reported); Anthropic Claude on-premises via AWS AI Factories, a building whose doors close: inside your data center"),
+            objective="Two partner cards dock to the core: OpenAI cyber security models on AWS; Anthropic Claude on-premises via AWS AI Factories, a building whose doors close: inside your data center"),
  "s8": dict(kind="ck_pattern", transition="cut", wipe_in=True,
             freeze=[{"at": w("guardrails", 0.35), "frames": 7}], leaks=[w("building")],
             cues=[{"at": 0.2, "action": "whoosh_soft"}, {"at": w("betting"), "action": "soft"}, {"at": w("guardrails"), "action": "highlight"},
                   {"at": w("guardrails", 0.35), "action": "thud"}, {"at": w("guardrails"), "action": "score:major"}],
             objective="The camera pulls back: the core wrapped in six layers (model, control, security, data, compute, partners); 'Don't trust the model. Build the guardrails.' with a freeze on 'guardrails'"),
- "s9": dict(kind="ck_summary", transition="slide", pad_end=0.6,
+ "s9": dict(kind="ck_summary", transition="slide", pad_end=0.22,
             cues=[{"at": 0.3, "action": "score:fade"}, {"at": w("Here's"), "action": "whoosh_soft"},
                   *[{"at": round(wt("s9", "Here's") + i * 0.3, 2), "action": "packet"} for i in range(6)], {"at": w("Save"), "action": "soft"}],
             objective="One-page infographic: re:Invent 2026, six rows with product names and status chips, drawn with line 9; holds about 2 s"),
@@ -120,7 +111,7 @@ for sp in scenes:
     d = float(sp["pad_start"]) + float(TM[sp["id"]]["duration"]) + float(sp["pad_end"])
     end = t_abs + d
     nb = round(end / BEAT) * BEAT
-    if sp["id"] != "s9" and abs(nb - end) <= 0.15 and float(sp["pad_end"]) + (nb - end) >= LEAD + 0.02:
+    if sp["id"] != "s9" and 0 < end - nb <= 0.15 and float(sp["pad_end"]) + (nb - end) >= LEAD + 0.02:
         sp["pad_end"] = round(float(sp["pad_end"]) + (nb - end), 3)
         sp["beat_cut"] = True
         end = nb
@@ -156,17 +147,18 @@ claims = [
   [S("About Amazon: AWS Greenlight", "https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents", "primary")]),
  ("c5", "Amazon Bedrock Gateway and smart routing, both in gated preview: dollar limits per user, group or IAM role.",
   [S("About Amazon: Bedrock Gateway and smart routing", "https://www.aboutamazon.com/news/aws/amazon-bedrock-gateway-smart-routing-reduced-ai-costs", "primary")]),
- ("c6", "AWS Continuum: autonomous security service that continuously discovers, prioritizes, validates and remediates security risks.", [BRIEF]),
- ("c7", "DuckLabs, the team that created DuckDB, is now part of AWS; Athena on DuckDB (preview) runs queries up to twice as fast as engine v3 on queries of 100 GB or more.",
+ ("c6", "About Amazon (1 Dec 2026): 'AWS today is announcing three new capabilities of AWS Continuum, its autonomous security service that continuously discovers, prioritizes, validates, and remediates security risks at machine speed.' 'The new Continuum capabilities are available today in preview.' Together they 'discover vulnerabilities in code, recommend fixes' and 'validate that the fix works'.",
+  [S("About Amazon: AWS Continuum, 1 Dec 2026", "https://www.aboutamazon.com/news/aws/aws-continuum-end-to-end-security-ai-agents", "primary"), BRIEF]),
+ ("c7", "DuckLabs, the team that created DuckDB, is now part of AWS. Athena on DuckDB (preview) runs queries up to twice as fast as the previous Athena engine (engine version 3); the 100 GB condition applies only to the up-to-50% cost saving.",
   [S("About Amazon: Athena on DuckDB", "https://www.aboutamazon.com/news/aws/amazon-athena-duckdb-faster-analytics-queries", "primary")]),
- ("c8", "Amazon Aurora PostgreSQL database branching (preview): writable copies of production in about a minute with copy-on-write.",
+ ("c8", "Amazon Aurora PostgreSQL database branching (preview) creates isolated, writable copies of a production database for testing. (Press, not narrated: creation in about a minute, copy-on-write.)",
   [BRIEF, S("SiliconANGLE: Aurora features for AI agents", "https://siliconangle.com/2026/12/02/aws-adds-four-features-that-adapt-the-aurora-database-to-the-demands-of-ai-agents/")]),
- ("c9", "Trainium3SR, six new Graviton5 instances and Nitro v7 announced (no availability status stated: shown as \"Announced\"); press reports AWS plans two million more Nvidia GPUs across 2027 and 2028.",
-  [S("About Amazon: Trainium3SR", "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip", "primary"),
-   S("TechResearchOnline: re:Invent announcements", "https://techresearchonline.com/news/aws-reinvent-announcements/")]),
- ("c10", "OpenAI GPT-6 Cyber available to eligible customers; GPT-6.2 Cyber reported as coming to Bedrock. AWS AI Factories brings Anthropic's Claude models on-premises.",
-  [BRIEF, S("eWeek: re:Invent 2026 keynote", "https://www.eweek.com/news/aws-reinvent-2026-keynote-ai/")]),
- ("c11", "Interpretation (the video's view): AWS's agent announcements focus on controls around models rather than trust in model behaviour.", [BRIEF]),
+ ("c9", "About Amazon (1 Dec 2026): 'Trainium3SR is available today in limited preview'; six new Graviton5 instances and Nitro v7 were announced with no availability status (shown as \"Announced\").",
+  [S("About Amazon: Trainium3SR, 1 Dec 2026", "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip", "primary")]),
+ ("c10", "Partners: AWS's OpenAI page lists OpenAI's cyber security models on Amazon Bedrock, 'Daybreak Red: GPT-6 Cyber' and 'Daybreak Blue: GPT-6 Sol' / 'GPT-6 Luna', each noting 'Requires enrollment in Daybreak access' (no GA or preview label; shown as 'Announced'). About Amazon (2 Dec 2026): 'For the first time, Claude models are available on-premises in AWS AI Factories, through Amazon Bedrock' (no GA or preview label; shown as 'Announced').",
+  [S("AWS: OpenAI on Amazon Bedrock", "https://aws.amazon.com/bedrock/openai/", "primary"),
+   S("About Amazon: AWS and Anthropic bring Claude on-premises via AI Factories, 2 Dec 2026", "https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents", "primary")]),
+ ("c13", "The video's own interpretation, not a reported fact: taken together, the announcements in c3-c6 put controls (identity, rules, spend limits, security checks) around agents rather than relying on model behaviour.", [BRIEF]),
 ]
 research = {"arrangement": "One agent core; each announcement group adds a layer: model, control, security, data, compute, partners.",
             "claims": [{"id": i, "text": t, "sources": s, "confidence": "high" if any(x["kind"] == "primary" for x in s) else "medium"} for i, t, s in claims],
@@ -194,11 +186,11 @@ strategy = {
                       "seconds": round(_dur(sp), 1), "purpose": sp["objective"]} for sp in scenes],
  "tools": ["Exposit renderer", "Kokoro voice", "Blender (optional 3D)"],
  "decisions": [{"key": "template", "choice": "cloud-keynote", "reason": "User's choice.", "tier": "preference"},
-               {"key": "3d", "choice": "two Blender shots (S3 rings, S6 chip rack)", "reason": "User's limit: two.", "tier": "preference"},
-               {"key": "neutral", "choice": "status chip on every product; reported items marked 'reported'", "reason": "User rule.", "tier": "preference"},
+               {"key": "3d", "choice": "none: S3 and S6 use the 2D fallback scenes", "reason": "User's choice: skip Blender to save time.", "tier": "preference"},
+               {"key": "neutral", "choice": "status chip on every product; statuses spoken for previews; every sentence cites its claim", "reason": "User rule.", "tier": "preference"},
                {"key": "music", "choice": "generated score, uplifting (D major, 96 BPM), restrained", "reason": "User's choice.", "tier": "preference"},
                {"key": "status", "choice": "chips: GA only where an official page says GA; 'Announced' where no status is stated", "reason": "User rule: never call a preview launched.", "tier": "preference"}],
- "dropoff": [{"where": "s6 compute", "why": "Hardware names", "countermeasure": "Chips slide in on their words; the GPU counter rolls up"}],
+ "dropoff": [{"where": "s6 compute", "why": "Hardware names", "countermeasure": "Chips slide in on their words, each with a one-word label"}],
  "experiment": "Does a layered single-picture recap hold viewers through a 60-second announcement list?", "recipes_used": [],
  "template": "cloud-keynote", "template_reason": "User's choice for this video.",
  "effects": ["dev_scene"], "effects_reason": "2D scenes (dev_scene) for most lines; two blender3d shots (a treatment, not a motion effect) for depth."}

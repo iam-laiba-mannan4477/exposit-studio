@@ -545,6 +545,11 @@ class Kinetic(Treatment):
         times = [sc.cue_time(l.get("at")) or 0.0 for l in lines]
         blocks = []
         col_w = 780 if (st and st.intertitles) else 940      # inside the intertitle card's border
+        safe = sc.spec.get("safe_area")                     # e.g. the YouTube Short's end slide: clear of the platform UI
+        cx = 540.0
+        if safe:
+            col_w = min(col_w, float(safe["x1"]) - float(safe["x0"]))
+            cx = (float(safe["x0"]) + float(safe["x1"])) / 2
         for l in lines:                                     # each line wraps to the column
             wt = "Bold" if l.get("accent") or l.get("brand") else "SemiBold"
             size = design.fit_size(l["text"], col_w, max(96, min(l.get("size", 120), 132)), 84, wt)
@@ -552,7 +557,15 @@ class Kinetic(Treatment):
             blocks.append((f, size, wrap(l["text"], f, col_w)))
         total = sum(len(r) * size * 1.14 + 30 for _, size, r in blocks)
         top = 560.0 if ui else design.PORTRAIT_BAND[0]
-        y = top + (design.band_bottom(self.sc) - top - total) / 2
+        bottom = design.band_bottom(self.sc)
+        if safe:
+            top, bottom = max(top, float(safe["top"])), min(bottom, float(safe["bottom"]))
+            if total > bottom - top:                       # shrink every line until the block fits the safe area
+                s = (bottom - top) / total
+                blocks = [(font(max(40, int(size * s)), "Bold" if l.get("accent") or l.get("brand") else "SemiBold"), max(40, int(size * s)), rows)
+                          for l, (_f, size, rows) in zip(lines, blocks)]
+                total = sum(len(r) * size * 1.14 + 30 for _, size, r in blocks)
+        y = top + (bottom - top - total) / 2
         if ui:
             a = ease(t / 0.5)
             r = skia.Rect.MakeXYWH(60, 330, 960, 104)
@@ -575,7 +588,7 @@ class Kinetic(Treatment):
                 k = ease((t - times[i]) / 0.45)
                 older = any(t >= tt for tt in times[i + 1:])
                 for j, row in enumerate(rows):
-                    text(c, row, 540, y + j * size * 1.14 + size * 0.82 + (1 - k) * 36, f, col(self._line_color(l, older), k), "center")
+                    text(c, row, cx, y + j * size * 1.14 + size * 0.82 + (1 - k) * 36, f, col(self._line_color(l, older), k), "center")
             y += len(rows) * size * 1.14 + 30
 
 

@@ -213,16 +213,16 @@ def ck_model(self, c, t):
 
 
 # ------------------------------------------------------------------ S4 security: Continuum, find -> validate -> fix
-STEPS4 = [("Find", "risky query in handler()", "finds,", "cyan"), ("Validate", "risk confirmed", "validates", "red"),
-          ("Fix", "patch applied", "fixes", "green")]
+STEPS4 = [("Find", "risky query in handler()", "find", "cyan"), ("Validate", "risk confirmed", "validate", "red"),
+          ("Recommend", "next steps recommended", "recommend", "green")]
 
 
 def ck_security(self, c, t):
     k0 = io(t / 0.35)
     kicker(c, 3, "Security", k0)
-    headline(c, "Find. Validate. Fix.", 470, k0)
+    headline(c, "Find. Validate. Recommend.", 470, k0, size=56)
     t_c = self.w("Continuum", 1.0)
-    product(c, "AWS Continuum", 90, 580, io((t - t_c) / 0.4), self.sp.get("status", "Announced"), 40)
+    product(c, "AWS Continuum", 90, 580, io((t - t_c) / 0.4), self.sp.get("status", "Preview"), 40)
     for i, (title, sub, word, tone) in enumerate(STEPS4):
         ti = self.w(word, 1.6 + i * 0.6)
         y = 700 + i * 250
@@ -288,12 +288,14 @@ def duck_bolt(c, x, y, s, k, colr):
 def ck_data(self, c, t):
     k0 = io(t / 0.35)
     kicker(c, 4, "Data", k0)
+    headline(c, "Faster queries. Safe copies.", 470, k0, size=56)
     c.drawLine(540, 560, 540, 1440, D.paint(col(K["border"], k0), 2))
     # left: DuckDB bolt speeds up an Athena bar
     t_d = self.w("DuckDB's", 1.0)
     t_a = self.w("Athena", 2.4)
     t_2 = self.w("twice", 3.2)
     kd = io((t - t_d) / 0.4)
+    core(c, CX, 1000, 80, t, 1 - kd, "data")          # the agent core holds the frame until the first product lands
     txt(c, "Athena", 90, 600, K["text"], kd, 40, mono=True)
     chip(c, 90, 660, "Preview", kd)
     for r, (name, v) in enumerate((("engine v3", 1.0), ("DuckDB engine", 2.0))):
@@ -308,11 +310,11 @@ def ck_data(self, c, t):
     duck_bolt(c, lerp(-60, 300, fly), 1000 - 40 * math.sin(fly * math.pi), 1.2, kd * (1 - io((t - t_2 - 0.6) / 0.4)), K["amber"])
     hk = clamp((t - t_2) / 0.6)
     say(c, "up to twice as fast", 90, 1130, kd, 32, K["text"], "twice as fast", hk)
-    txt(c, "queries of 100 GB+", 90, 1185, K["text2"], kd, 30)
+    txt(c, "vs Athena engine v3", 90, 1185, K["text2"], kd, 30)
     txt(c, "DuckDB's makers joined AWS", 90, 1260, K["text2"], kd, 30)
     # right: Aurora branches a production database
-    t_b = self.w("branches", 5.0)
-    t_m = self.w("minute.", 6.0)
+    t_b = self.w("branch", 5.0)
+    t_m = self.w("safe", 6.0)
     kb = io((t - t_b + 0.6) / 0.4)
     txt(c, "Aurora", 600, 600, K["text"], kb, 40, mono=True)
     chip(c, 600, 660, "Preview", kb)
@@ -328,14 +330,13 @@ def ck_data(self, c, t):
         ax, ay = x2 + 75 + math.cos(a) * 50, 900 + math.sin(a * 1.3) * 60
         c.drawCircle(ax, ay, 12, D.paint(col(K["amber"], split)))
         D.halo(c, ax, ay, 34, K["amber"], 0.4 * split)
-    km = io((t - t_m + 0.6) / 0.4)
-    if km > 0:
-        sec = roll(60, t, t_m - 0.6, 0.9)
-        box(c, 600, 1180, 380, 90, 18, K["panel"], K["cyan"], 2.5, km)
-        txt(c, "~{:.0f} s".format(sec) if sec < 59.5 else "~1 min", 790, 1240, K["cyan"], km, 44, "Bold", align="center", mono=True)
+    km = io((t - t_m + 0.3) / 0.4)
+    if km > 0:                                             # production stays green and untouched while the agent tests
+        box(c, 600, 1180, 380, 90, 18, K["panel"], K["green"], 2.5, km)
+        txt(c, "prod untouched", 790, 1238, K["green"], km, 34, "SemiBold", align="center", mono=True)
         check_mark(c, 700, 1005, 50, K["green"], clamp((t - t_m) / 0.4))
-    say(c, "about a minute", 600, 1340, km, 32, K["text"], "about a minute", clamp((t - t_m + 0.5) / 0.5))
-    txt(c, "copy-on-write", 600, 1395, K["text2"], km, 30, mono=True)
+    say(c, "safe testing", 600, 1340, km, 32, K["text"], "safe testing", clamp((t - t_m) / 0.5))
+    txt(c, "writable branch copy", 600, 1395, K["text2"], km, 30, mono=True)
 
 
 # ------------------------------------------------------------------ S7 partners
@@ -358,14 +359,13 @@ def ck_partners(self, c, t):
     t_o = self.w("OpenAI's", 0.8)
     t_c = self.w("Claude", 3.0)
     for i, (t0, y, name, lines) in enumerate(
-            ((t_o, 950, "OpenAI", [("GPT-6 Cyber", self.sp.get("s_gpt6", "Announced"), "eligible customers"),
-                                    ("GPT-6.2 Cyber", "Coming", "to Bedrock (reported)")]),
+            ((t_o, 990, "OpenAI", [("cyber security models", self.sp.get("s_openai", "Announced"), self.sp.get("openai_note", "Daybreak access required"))]),
              (t_c, 1250, "Anthropic", [("Claude on-premises", self.sp.get("s_claude", "Announced"), "via AWS AI Factories")]))):
         k = io((t - t0 + 0.2) / 0.6)
         if k <= 0:
             continue
         x = lerp(-900 if i == 0 else 1100, 90, spring(k) if k < 1 else 1.0)
-        h = 270 if i == 0 else 190
+        h = 190
         box(c, x, y, 900, h, 22, K["panel"], K["amber"], 2.5, min(1, k * 1.5), shadow=True)
         c.drawLine(540, 820 + 70, x + 450, y, D.paint(col(K["amber"], 0.6 * k), 3))     # docked to the core
         txt(c, name, x + 30, y + 54, K["text2"], k, 30, "SemiBold")
@@ -413,10 +413,10 @@ def ck_pattern(self, c, t):
 # ------------------------------------------------------------------ S9 one-page summary
 ROWS = [("Model", "1 Dec", [("Amazon Ergo", "Announced")]),
         ("Control", "1 Dec", [("IAM agent identity", "Preview"), ("Greenlight", "Preview"), ("Bedrock Gateway", "Gated preview")]),
-        ("Security", "1 Dec", [("AWS Continuum", "Announced")]),
+        ("Security", "1 Dec", [("AWS Continuum", "Preview")]),
         ("Data", "1-2 Dec", [("Athena on DuckDB", "Preview"), ("Aurora branching", "Preview"), ("AWS Context", "GA")]),
-        ("Compute", "1 Dec", [("Trainium3SR · Graviton5 · Nitro v7", "Announced")]),
-        ("Partners", "1-2 Dec", [("GPT-6 Cyber", "Announced"), ("Claude on-premises", "Announced")])]
+        ("Compute", "1 Dec", [("Trainium3SR", "Limited preview"), ("Graviton5 · Nitro v7", "Announced")]),
+        ("Partners", "1-2 Dec", [("OpenAI cyber security models", "Announced"), ("Claude on-premises", "Announced")])]
 
 
 def ck_summary(self, c, t):
@@ -429,20 +429,22 @@ def ck_summary(self, c, t):
     y = 540
     for i, (group, day, items) in enumerate(rows):
         k = io((t - t0 - i * span / len(rows)) / 0.4)
-        h = 62 + 52 * len(items)
+        h = 58 + 46 * len(items)
         if k > 0:
             box(c, 70, y, 940, h - 14, 18, K["panel"], K["border"], 2, k)
             c.drawRect(skia.Rect.MakeXYWH(70, y, 8, h - 14), D.paint(col(K["amber"], k)))
             txt(c, group.upper(), 100, y + 44, K["amber"], k, 30, "SemiBold", mono=True)
             txt(c, day, 985, y + 44, K["text2"], k, 30, align="right")      # the day tag: the date it was announced
             for j, (name, st) in enumerate(items):
-                product(c, name, 100, y + 94 + j * 52, k, st, 32)
+                product(c, name, 100, y + 90 + j * 46, k, st, 32)
         y += h
     leg = io((t - t1) / 0.4)
     if leg > 0:
         x = 90
-        for st in ("GA", "Preview", "Gated preview", "Announced", "Coming"):
-            x += chip(c, x, 1545, st, leg) + 12
+        for j, st in enumerate(("GA", "Preview", "Limited preview", "Gated preview", "Announced")):   # two rows: fits 1080
+            if j == 3:
+                x = 90
+            x += chip(c, x, 1490 if j < 3 else 1546, st, leg) + 12
 
 
 # ------------------------------------------------------------------ overlays on the two Blender shots (shot3d hook)
@@ -508,18 +510,86 @@ def shot_overlay(self, c, t, f):
             k = io((t - t_i) / 0.4)
             a = _anchor(self, f"chip{i}", f)
             if a and k > 0:
-                callout(c, a[0], a[1], 90, 600 + i * 90, name, k, K["amber"], HUDP)
-                chip(c, 90 + D.make_font(30, "SemiBold").measureText(name) + 56, 600 + i * 90, "Announced", clamp((k - 0.5) / 0.5))
-        t_g = self.cue_t(fx.get("gpu_at"), 4.0)
-        kg = io((t - t_g) / 0.4)
+                y = 600 + i * 125
+                callout(c, a[0], a[1], 90, y, name, k, K["amber"], HUDP)
+                chip(c, 90 + D.make_font(30, "SemiBold").measureText(name) + 56, y, "Limited preview" if i == 0 else "Announced", clamp((k - 0.5) / 0.5))
+                subs = fx.get("chip_sub") or []
+                if i < len(subs):
+                    txt(c, subs[i], 90, y + 52, K["text2"], k, 30)     # one word under each chip
+        t_g = self.cue_t(fx.get("gpu_at"), 4.0) if fx.get("gpu_at") else None
+        kg = io((t - t_g) / 0.4) if t_g is not None else 0
         if kg > 0:
             v = roll(2_000_000, t, t_g, 1.4)
             box(c, 70, 1230, 940, 200, 22, K["bg"], K["amber"], 2.5, 0.95 * kg)
             txt(c, "+{:,.0f}".format(v), 110, 1330, K["amber"], kg, 80, "Bold", mono=True)
             txt(c, "Nvidia GPUs", 110, 1392, K["text"], kg, 36, "SemiBold")
-            txt(c, "reported, 2027-28", 980, 1392, K["text2"], kg, 30, align="right")
+            txt(c, "2027-28", 980, 1392, K["text2"], kg, 30, align="right")
     _sources(self, c, t)
 
 
+# ------------------------------------------------------------------ S3 / S6 2D versions (no Blender)
+def ck_control(self, c, t):
+    """Three rings lock around the agent core on their words (identity, rules, spend cap); a rogue arrow bounces off."""
+    k0 = io(t / 0.35)
+    kicker(c, 2, "Control", k0)
+    headline(c, "Rules around the agent", 470, k0)
+    core(c, CX, 820, 56, t, 1.0)
+    rings = [("IAM agent identity", "Preview", "identity", "IAM", K["text"]), ("Greenlight", "Preview", "rules", "Greenlight", K["amber"]),
+             ("Bedrock Gateway", "Gated preview", "spend cap", "Bedrock", K["cyan"])]
+    for i, (name, st, sub, word, colr) in enumerate(rings):
+        ti = self.w(word, 1.5 + i)
+        k = io((t - ti) / 0.4)
+        if k <= 0:
+            continue
+        r = 120 + i * 60
+        rr = lerp(r * 1.8, r, k)
+        p = D.paint(col(colr, 0.85 * k), 5)
+        if st.startswith("Gated"):
+            p.setPathEffect(skia.DashPathEffect.Make([18.0, 10.0], 0.0))
+        c.drawCircle(CX, 820, rr, p)
+        txt(c, sub, CX + rr * 0.72 + 8, 820 + (rr * 0.72 + 30 if i == 0 else -rr * 0.72), colr, k, 28, "SemiBold", mono=True)
+        product(c, name, 90, 1150 + i * 105 + 50, k, st, 34)
+    t_r = self.w("can't", 6.0) - 0.2
+    q = (t - t_r) / 1.0
+    fx, fy = CX + 180 * 0.7, 820 - 180 * 0.7
+    if 0 <= q <= 1.2:
+        if q < 0.5:
+            x, y = lerp(1060, fx + 20, io(q / 0.5)), lerp(560, fy - 10, io(q / 0.5))
+        else:
+            bq = io((q - 0.5) / 0.7)
+            x, y = lerp(fx + 20, 1060, bq), lerp(fy - 10, fy + 240, bq)
+        a = 1 - clamp((q - 1.0) / 0.2)
+        c.drawLine(x, y, x + 60, y - 28, D.paint(col(K["red"], a), 6))
+        c.drawCircle(x, y, 12, D.paint(col(K["red"], a)))
+        if q >= 0.5:
+            D.halo(c, fx + 20, fy - 10, 90, K["red"], 0.5 * (1 - clamp((q - 0.5) / 0.5)))
+            txt(c, "blocked", fx + 40, fy - 70, K["red"], a, 32, "SemiBold", mono=True)
+    hk = clamp((t - self.w("can't", 5.0)) / 0.5)
+    say(c, "rules agents can't bypass", 90, 560, k0, 32, K["text"], "can't bypass", hk)
+
+
+def ck_compute(self, c, t):
+    """Three chip cards slide into a rack on their words, each with its status and a label under it."""
+    k0 = io(t / 0.35)
+    kicker(c, 5, "Compute", k0)
+    headline(c, "New silicon", 470, k0)
+    subs = self.sp.get("chip_sub") or ["", "", ""]
+    sts = self.sp.get("chip_status") or ["Limited preview", "Announced", "Announced"]
+    box(c, 70, 620, 940, 840, 26, K["bg"], K["border"], 2.5, k0)
+    for i, (name, word) in enumerate((("Trainium3SR", "Trainium"), ("Graviton5", "Graviton"), ("Nitro v7", "Nitro"))):
+        ti = self.w(word, 1.2 + i * 0.5)
+        k = io((t - ti) / 0.45)
+        if k <= 0:
+            continue
+        y = 660 + i * 260
+        x = lerp(1100, 110, spring(k) if k < 1 else 1.0)
+        box(c, x, y, 860, 220, 20, K["panel"], K["amber"] if i == 0 else K["border"], 2.5, min(1, k * 1.5), shadow=True)
+        for j in range(8):                                 # chip pins
+            c.drawRect(skia.Rect.MakeXYWH(x + 40 + j * 22, y + 30, 10, 26), D.paint(col(K["text2"], 0.6 * k)))
+        txt(c, name, x + 30, y + 115, K["text"], k, 48, "Bold", mono=True)
+        chip(c, x + 830, y + 47, sts[i], clamp((k - 0.5) / 0.5), align="right")
+        txt(c, subs[i] if i < len(subs) else "", x + 30, y + 175, K["amber"] if i == 0 else K["text2"], k, 34, "SemiBold")
+
+
 SCENES = dict(ck_hook=ck_hook, ck_model=ck_model, ck_security=ck_security, ck_data=ck_data, ck_partners=ck_partners,
-              ck_pattern=ck_pattern, ck_summary=ck_summary)
+              ck_pattern=ck_pattern, ck_summary=ck_summary, ck_control=ck_control, ck_compute=ck_compute)

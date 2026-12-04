@@ -50,3 +50,25 @@ true, at most 2-3 shots per 60 s, and never put readable text in the 3D scene.
 - Never commit secrets (`.env`), the render cache, `data/` (productions and their media), or large MP4/WAV/PNG render
   outputs (`docs/plans/*/out/`, `*.mp4`, `*.wav` are in `.gitignore`). Source code, specs, prompts, docs, tests and
   small files under `assets/` are committed.
+
+## 4. Two exports per production (standing rule from the channel owner)
+
+Every production exports TWO videos with identical content, differing only in the end slide. The content is
+rendered once; only the end slide is rendered twice, and each video is joined from the same clips
+(`director.VARIANTS`, `director.youtube_end`, `director.assemble`).
+
+1. **Instagram Reel** -> `export/video-instagram.mp4` (the TechHub end slide, from the `end_slide_*` settings;
+   also copied to `video.mp4` for the studio's player) + `cover.png` (TechHub badge) + `caption-instagram.txt`.
+2. **YouTube Short** -> `export/video-youtube-short.mp4`:
+   - end slide narrated (same voice, 0.55 s pauses): "If you want tech to make sense to you," / "Like." / "Share." /
+     "And subscribe to Tech with Laiba." On screen, line by line as spoken: "If you want tech" / "to make sense to
+     you" / "Like" / "Share" / "Subscribe" / "Tech with Laiba" (`youtube_end_slide_*` settings);
+   - "Laiba" is pronounced LAI-bah (pronunciation table: "Lye-bah");
+   - 9:16, 1080x1920, under 3 minutes; end-slide text inside `youtube_safe_area` (clear of the right-side buttons
+     and the bottom title area);
+   - `thumbnail-youtube.png` with "Tech with Laiba" branding instead of the TechHub badge;
+   - `youtube.txt`: title under 70 characters, description, sources, disclaimers, 3-5 hashtags including #Shorts.
+     A brief may set `youtube_title`, `youtube_description`, `caption_instagram`, `disclaimers`, `hashtags`.
+
+Both videos must pass all final checks (narrated end slide, under 80 MB, ...); the YouTube Short's checks are listed
+with the prefix "YouTube Short:" in the final gate.

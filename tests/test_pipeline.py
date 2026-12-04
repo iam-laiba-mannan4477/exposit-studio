@@ -47,6 +47,15 @@ def test_exports_are_real_files(client):
     for need in ("brief.json", "research/facts.json", "strategy/strategy.json", "script/script.json", "storyboard/board.json"):
         assert any(n.endswith(need) for n in names), need
     assert client.get(f"/api/productions/{pid}/media/still/s3").headers["content-type"].startswith("image/")
+    from exposit import store, compose
+    ex = store.pdir(pid) / "export"
+    for f in ("video-instagram.mp4", "video-youtube-short.mp4", "cover.png", "thumbnail-youtube.png", "caption-instagram.txt", "youtube.txt"):
+        assert (ex / f).exists() and (ex / f).stat().st_size > 0, f
+    a, b = compose.probe(str(ex / "video-instagram.mp4")), compose.probe(str(ex / "video-youtube-short.mp4"))
+    assert (a["width"], a["height"]) == (b["width"], b["height"]) and b["duration"] < 180
+    gate = store.read_json(pid, "gates/final.json")
+    names = [c["name"] for c in gate["criteria"]]
+    assert "YouTube Short: End slide is narrated" in names and "YouTube Short: Under 3 minutes" in names
     assert client.get(f"/api/productions/{pid}/file/../../exposit.db").status_code in (400, 404)
 
 

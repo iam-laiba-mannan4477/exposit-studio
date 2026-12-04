@@ -53,44 +53,44 @@
   },
   {
    "title": "Control",
-   "treatment": "blender3d",
-   "effect": "layers3d",
+   "treatment": "motion",
+   "effect": "dev_scene:ck_control",
    "seconds": 10.4,
-   "purpose": "Blender: three translucent rings lock around the core on their words (identity, rules, spend cap); a red rogue arrow hits the rule fence and bounces off"
+   "purpose": "2D (Blender skipped to save time): three rings lock around the core on their words (identity, rules, spend cap); a red rogue arrow hits the rule ring and bounces off"
   },
   {
    "title": "Security",
    "treatment": "motion",
    "effect": "dev_scene:ck_security",
-   "seconds": 7.4,
-   "purpose": "A plain 3-step flow: Find (a scan line) -> Validate (a red flag, risk confirmed) -> Recommend fix (green check): AWS Continuum, Preview"
+   "seconds": 7.7,
+   "purpose": "A plain 3-step flow: Find (a scan line) -> Validate (a red flag, risk confirmed) -> Recommend next steps (green check): AWS Continuum, Preview"
   },
   {
    "title": "Data",
    "treatment": "motion",
    "effect": "dev_scene:ck_data",
-   "seconds": 12.5,
+   "seconds": 12.4,
    "purpose": "Left: an abstract query bolt speeds an Athena bar to 2x (Preview). Right: an Aurora cylinder splits into a writable branch; an agent tests on the branch while production stays green: safe testing"
   },
   {
    "title": "Compute",
-   "treatment": "blender3d",
-   "effect": "device3d",
-   "seconds": 6.5,
-   "purpose": "Blender: chip slabs labelled Trainium3SR / Graviton5 / Nitro v7 slide into a rack, each with one word under it: AI chip / CPU / network"
+   "treatment": "motion",
+   "effect": "dev_scene:ck_compute",
+   "seconds": 9.3,
+   "purpose": "2D (Blender skipped to save time): chip cards Trainium3SR / Graviton5 / Nitro v7 slide into a rack, each with its status and a label under it: AI inference / instances / network card"
   },
   {
    "title": "Partners",
    "treatment": "motion",
    "effect": "dev_scene:ck_partners",
-   "seconds": 6.0,
+   "seconds": 5.9,
    "purpose": "Two partner cards dock to the core: OpenAI cyber security models on AWS; Anthropic Claude on-premises via AWS AI Factories, a building whose doors close: inside your data center"
   },
   {
    "title": "Pattern",
    "treatment": "motion",
    "effect": "dev_scene:ck_pattern",
-   "seconds": 6.4,
+   "seconds": 6.5,
    "purpose": "The camera pulls back: the core wrapped in six layers (model, control, security, data, compute, partners); 'Don't trust the model. Build the guardrails.' with a freeze on 'guardrails'"
   },
   {
@@ -115,8 +115,8 @@
   },
   {
    "key": "3d",
-   "choice": "two Blender shots (S3 rings, S6 chip rack)",
-   "reason": "User's limit: two.",
+   "choice": "none: S3 and S6 use the 2D fallback scenes",
+   "reason": "User's choice: skip Blender to save time.",
    "tier": "preference"
   },
   {

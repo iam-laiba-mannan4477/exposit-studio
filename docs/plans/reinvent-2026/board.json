@@ -272,84 +272,15 @@
   {
    "id": "s3",
    "title": "Control",
-   "treatment": "blender3d",
+   "treatment": "motion",
+   "effect": "dev_scene",
    "transition": "push",
    "pad_start": 0.0,
    "pad_end": 0.32,
    "tier": "hypothesis",
    "recipes": [],
    "reason": "The governed agent: each line adds one layer.",
-   "shot": "layers3d",
-   "palette": {
-    "bg": "#0B1626",
-    "base": "#24364F",
-    "accent": "#FF9F1C",
-    "glow": "#3DD6D0",
-    "rim": "#FF9F1C",
-    "text": "#F4F1EA"
-   },
-   "params": {
-    "keynote": "control",
-    "rings": [
-     {
-      "color": "#F4F1EA",
-      "emit": 1.2,
-      "lock_f": 69
-     },
-     {
-      "color": "#FF9F1C",
-      "emit": 1.8,
-      "lock_f": 146
-     },
-     {
-      "color": "#3DD6D0",
-      "emit": 1.6,
-      "lock_f": 241
-     }
-    ]
-   },
-   "fx": {
-    "ring_at": [
-     {
-      "word": "IAM",
-      "offset": 0.0,
-      "occurrence": 1
-     },
-     {
-      "word": "Greenlight",
-      "offset": 0.0,
-      "occurrence": 1
-     },
-     {
-      "word": "Bedrock",
-      "offset": 0.0,
-      "occurrence": 1
-     }
-    ],
-    "rogue_at": {
-     "word": "can't",
-     "offset": -0.2,
-     "occurrence": 1
-    },
-    "bypass_at": {
-     "word": "can't",
-     "offset": 0.0,
-     "occurrence": 1
-    }
-   },
-   "camera": {
-    "orbit": 26,
-    "orbit_from": -13,
-    "dolly": 1.4,
-    "distance": 11.5,
-    "elevation": 22,
-    "target": [
-     0,
-     0,
-     -0.4
-    ],
-    "lens": 40
-   },
+   "kind": "ck_control",
    "sources": [
     {
      "text": "Source: AWS What's New + About Amazon, 1 Dec",
@@ -402,7 +333,7 @@
      "action": "highlight"
     }
    ],
-   "objective": "Blender: three translucent rings lock around the core on their words (identity, rules, spend cap); a red rogue arrow hits the rule fence and bounces off",
+   "objective": "2D (Blender skipped to save time): three rings lock around the core on their words (identity, rules, spend cap); a red rogue arrow hits the rule ring and bounces off",
    "audio_lead": 0.3,
    "hud": {
     "steps": [
@@ -504,7 +435,7 @@
      "action": "chime"
     }
    ],
-   "objective": "A plain 3-step flow: Find (a scan line) -> Validate (a red flag, risk confirmed) -> Recommend fix (green check): AWS Continuum, Preview",
+   "objective": "A plain 3-step flow: Find (a scan line) -> Validate (a red flag, risk confirmed) -> Recommend next steps (green check): AWS Continuum, Preview",
    "audio_lead": 0.3,
    "hud": {
     "steps": [
@@ -641,74 +572,25 @@
   {
    "id": "s6",
    "title": "Compute",
-   "treatment": "blender3d",
+   "treatment": "motion",
+   "effect": "dev_scene",
    "transition": "crossfade",
    "pad_start": 0.0,
    "pad_end": 0.32,
    "tier": "hypothesis",
    "recipes": [],
    "reason": "The governed agent: each line adds one layer.",
-   "shot": "device3d",
-   "palette": {
-    "bg": "#0B1626",
-    "base": "#24364F",
-    "accent": "#FF9F1C",
-    "glow": "#3DD6D0",
-    "rim": "#FF9F1C",
-    "text": "#F4F1EA"
-   },
-   "params": {
-    "keynote": "compute",
-    "device": "rack",
-    "chips": [
-     {
-      "in_f": 48
-     },
-     {
-      "in_f": 189
-     },
-     {
-      "in_f": 237
-     }
-    ]
-   },
-   "fx": {
-    "chip_at": [
-     {
-      "word": "Trainium",
-      "offset": 0.0,
-      "occurrence": 1
-     },
-     {
-      "word": "Graviton",
-      "offset": 0.0,
-      "occurrence": 1
-     },
-     {
-      "word": "Nitro",
-      "offset": 0.0,
-      "occurrence": 1
-     }
-    ],
-    "chip_sub": [
-     "AI inference",
-     "instances",
-     "network card"
-    ]
-   },
-   "camera": {
-    "orbit": 24,
-    "orbit_from": -16,
-    "dolly": 1.4,
-    "distance": 8.6,
-    "elevation": 16,
-    "target": [
-     0,
-     0,
-     1.8
-    ],
-    "lens": 40
-   },
+   "kind": "ck_compute",
+   "chip_sub": [
+    "AI inference",
+    "instances",
+    "network card"
+   ],
+   "chip_status": [
+    "Limited preview",
+    "Announced",
+    "Announced"
+   ],
    "sources": [
     {
      "text": "Source: About Amazon, 1 Dec",
@@ -745,7 +627,7 @@
      "action": "thud"
     }
    ],
-   "objective": "Blender: chip slabs labelled Trainium3SR / Graviton5 / Nitro v7 slide into a rack, each with a label under it: AI inference / instances / network card",
+   "objective": "2D (Blender skipped to save time): chip cards Trainium3SR / Graviton5 / Nitro v7 slide into a rack, each with its status and a label under it: AI inference / instances / network card",
    "audio_lead": 0.3,
    "hud": {
     "steps": [

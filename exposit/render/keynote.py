@@ -213,14 +213,14 @@ def ck_model(self, c, t):
 
 
 # ------------------------------------------------------------------ S4 security: Continuum, find -> validate -> fix
-STEPS4 = [("Find", "risky query in handler()", "finds", "cyan"), ("Validate", "risk confirmed", "validates", "red"),
-          ("Recommend fix", "fix recommended", "recommends", "green")]
+STEPS4 = [("Find", "risky query in handler()", "find", "cyan"), ("Validate", "risk confirmed", "validate", "red"),
+          ("Recommend", "next steps recommended", "recommend", "green")]
 
 
 def ck_security(self, c, t):
     k0 = io(t / 0.35)
     kicker(c, 3, "Security", k0)
-    headline(c, "Find. Validate. Fix.", 470, k0)
+    headline(c, "Find. Validate. Recommend.", 470, k0, size=56)
     t_c = self.w("Continuum", 1.0)
     product(c, "AWS Continuum", 90, 580, io((t - t_c) / 0.4), self.sp.get("status", "Preview"), 40)
     for i, (title, sub, word, tone) in enumerate(STEPS4):
@@ -525,5 +525,69 @@ def shot_overlay(self, c, t, f):
     _sources(self, c, t)
 
 
+# ------------------------------------------------------------------ S3 / S6 2D versions (no Blender)
+def ck_control(self, c, t):
+    """Three rings lock around the agent core on their words (identity, rules, spend cap); a rogue arrow bounces off."""
+    k0 = io(t / 0.35)
+    kicker(c, 2, "Control", k0)
+    headline(c, "Rules around the agent", 470, k0)
+    core(c, CX, 820, 56, t, 1.0)
+    rings = [("IAM agent identity", "Preview", "identity", "IAM", K["text"]), ("Greenlight", "Preview", "rules", "Greenlight", K["amber"]),
+             ("Bedrock Gateway", "Gated preview", "spend cap", "Bedrock", K["cyan"])]
+    for i, (name, st, sub, word, colr) in enumerate(rings):
+        ti = self.w(word, 1.5 + i)
+        k = io((t - ti) / 0.4)
+        if k <= 0:
+            continue
+        r = 120 + i * 60
+        rr = lerp(r * 1.8, r, k)
+        p = D.paint(col(colr, 0.85 * k), 5)
+        if st.startswith("Gated"):
+            p.setPathEffect(skia.DashPathEffect.Make([18.0, 10.0], 0.0))
+        c.drawCircle(CX, 820, rr, p)
+        txt(c, sub, CX + rr * 0.72 + 8, 820 + (rr * 0.72 + 30 if i == 0 else -rr * 0.72), colr, k, 28, "SemiBold", mono=True)
+        product(c, name, 90, 1150 + i * 105 + 50, k, st, 34)
+    t_r = self.w("can't", 6.0) - 0.2
+    q = (t - t_r) / 1.0
+    fx, fy = CX + 180 * 0.7, 820 - 180 * 0.7
+    if 0 <= q <= 1.2:
+        if q < 0.5:
+            x, y = lerp(1060, fx + 20, io(q / 0.5)), lerp(560, fy - 10, io(q / 0.5))
+        else:
+            bq = io((q - 0.5) / 0.7)
+            x, y = lerp(fx + 20, 1060, bq), lerp(fy - 10, fy + 240, bq)
+        a = 1 - clamp((q - 1.0) / 0.2)
+        c.drawLine(x, y, x + 60, y - 28, D.paint(col(K["red"], a), 6))
+        c.drawCircle(x, y, 12, D.paint(col(K["red"], a)))
+        if q >= 0.5:
+            D.halo(c, fx + 20, fy - 10, 90, K["red"], 0.5 * (1 - clamp((q - 0.5) / 0.5)))
+            txt(c, "blocked", fx + 40, fy - 70, K["red"], a, 32, "SemiBold", mono=True)
+    hk = clamp((t - self.w("can't", 5.0)) / 0.5)
+    say(c, "rules agents can't bypass", 90, 560, k0, 32, K["text"], "can't bypass", hk)
+
+
+def ck_compute(self, c, t):
+    """Three chip cards slide into a rack on their words, each with its status and a label under it."""
+    k0 = io(t / 0.35)
+    kicker(c, 5, "Compute", k0)
+    headline(c, "New silicon", 470, k0)
+    subs = self.sp.get("chip_sub") or ["", "", ""]
+    sts = self.sp.get("chip_status") or ["Limited preview", "Announced", "Announced"]
+    box(c, 70, 620, 940, 840, 26, K["bg"], K["border"], 2.5, k0)
+    for i, (name, word) in enumerate((("Trainium3SR", "Trainium"), ("Graviton5", "Graviton"), ("Nitro v7", "Nitro"))):
+        ti = self.w(word, 1.2 + i * 0.5)
+        k = io((t - ti) / 0.45)
+        if k <= 0:
+            continue
+        y = 660 + i * 260
+        x = lerp(1100, 110, spring(k) if k < 1 else 1.0)
+        box(c, x, y, 860, 220, 20, K["panel"], K["amber"] if i == 0 else K["border"], 2.5, min(1, k * 1.5), shadow=True)
+        for j in range(8):                                 # chip pins
+            c.drawRect(skia.Rect.MakeXYWH(x + 40 + j * 22, y + 30, 10, 26), D.paint(col(K["text2"], 0.6 * k)))
+        txt(c, name, x + 30, y + 115, K["text"], k, 48, "Bold", mono=True)
+        chip(c, x + 830, y + 47, sts[i], clamp((k - 0.5) / 0.5), align="right")
+        txt(c, subs[i] if i < len(subs) else "", x + 30, y + 175, K["amber"] if i == 0 else K["text2"], k, 34, "SemiBold")
+
+
 SCENES = dict(ck_hook=ck_hook, ck_model=ck_model, ck_security=ck_security, ck_data=ck_data, ck_partners=ck_partners,
-              ck_pattern=ck_pattern, ck_summary=ck_summary)
+              ck_pattern=ck_pattern, ck_summary=ck_summary, ck_control=ck_control, ck_compute=ck_compute)

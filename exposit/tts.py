@@ -18,7 +18,7 @@ PRONUNCIATION = {  # written form -> spoken form, applied before synthesis only
     "settings.local.json": "settings dot local dot jay-son", "settings.json": "settings dot jay-son", ".claude": "dot Claude",
     ".gitignore": "dot git-ignore", "JSON": "jay-son", "PS5": "P S five", "Elon": "Eelonn", "Riemann": "Ree-mahn", "Mathlib": "math-lib", "167-year-old": "one-hundred-and-sixty-seven-year-old",
     # a lone "A" is read as the article "uh", so AWS and IAM spell their A as "eh"
-    "re:Invent": "ree-in-vent", "IAM": "eye eh em", "Ergo": "Er-go", "Nitro": "Nye-tro", "Graviton": "Grav-ih-ton", "Trainium": "Tray-nee-um", "DuckDB": "duck D B", "Aurora": "uh-roar-uh", "GPT-6": "G P T six",   # spelled so the tokenizer reads eɪ aɪ / aɪ eɪ siː
+    "re:Invent": "ree-in-vent", "IAM": "eye eh em", "Ergo": "Er-go", "Nitro": "Nye-tro", "Graviton": "Grav-ih-ton", "Trainium": "Tray-nee-um", "DuckDB": "duck D B", "Aurora": "uh-roar-uh", "GPT-6": "G P T six", "Laiba": "Lye-bah",   # spelled so the tokenizer reads eɪ aɪ / aɪ eɪ siː
 }
 
 

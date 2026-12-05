@@ -181,6 +181,8 @@ def outputs(pid: str) -> list[dict]:
         v, i, t = ex / video, ex / image, ex / text
         if not v.exists() and key == "instagram" and (ex / "video.mp4").exists():   # exported before the two-video rule
             v = ex / "video.mp4"
+        if not t.exists() and key == "instagram" and (ex / "caption.txt").exists():   # older productions' caption
+            t = ex / "caption.txt"
         out.append({"key": key, "label": label,
                     "video": v.name if v.exists() else None, "video_size": v.stat().st_size if v.exists() else 0,
                     "video_v": f"{int(v.stat().st_mtime)}-{v.stat().st_size}" if v.exists() else "",

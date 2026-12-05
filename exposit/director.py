@@ -708,7 +708,7 @@ def youtube_title(title: str) -> str:
     return cut + "…"
 
 
-def write_post_texts(pid: str, youtube: bool = True) -> None:
+def write_post_texts(pid: str, youtube: bool = True, instagram: bool = True) -> None:
     """export/caption-instagram.txt and export/youtube.txt (title, description, sources, disclaimers, 3-5 hashtags
     with #Shorts). The brief may supply caption_instagram, youtube_title, youtube_description, disclaimers, hashtags;
     otherwise they are built from the script and the facts."""
@@ -733,7 +733,8 @@ def write_post_texts(pid: str, youtube: bool = True) -> None:
     ex = d / "export"
     if not b.get("caption_instagram"):
         body += "\n\nSources are listed in sources.md.\n" + "\n".join(disc)
-    (ex / "caption-instagram.txt").write_text(body.rstrip() + ("\n\n" + " ".join(ig_tags) if ig_tags else "") + "\n", encoding="utf-8")
+    if instagram:
+        (ex / "caption-instagram.txt").write_text(body.rstrip() + ("\n\n" + " ".join(ig_tags) if ig_tags else "") + "\n", encoding="utf-8")
     if not youtube:
         return
     title = youtube_title(b.get("youtube_title") or p["title"])

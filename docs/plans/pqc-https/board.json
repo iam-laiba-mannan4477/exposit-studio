@@ -1,0 +1,1111 @@
+{
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook",
+   "treatment": "motion",
+   "effect": "dev_scene",
+   "transition": "fade",
+   "pad_start": 0.1,
+   "pad_end": 0.22,
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "Correct the premise: HTTPS stays, its key exchange changes.",
+   "kind": "ln_hook",
+   "glitch_out": 4,
+   "freeze": [
+    {
+     "at": {
+      "word": "wrong.",
+      "offset": 0.1,
+      "occurrence": 1
+     },
+     "frames": 7
+    }
+   ],
+   "push": [
+    {
+     "at": {
+      "word": "Half",
+      "offset": -0.2,
+      "occurrence": 1
+     },
+     "x": 540,
+     "y": 800,
+     "z": 1.06,
+     "hold": 1.6
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.05,
+     "action": "thud"
+    },
+    {
+     "at": {
+      "word": "RSA?",
+      "offset": -0.1,
+      "occurrence": 1
+     },
+     "action": "thud"
+    },
+    {
+     "at": {
+      "word": "Half",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "stamp"
+    },
+    {
+     "at": {
+      "word": "wrong.",
+      "offset": 0.15,
+      "occurrence": 1
+     },
+     "action": "stamp"
+    },
+    {
+     "at": {
+      "word": "wrong.",
+      "offset": 0.55,
+      "occurrence": 1
+     },
+     "action": "glitch"
+    }
+   ],
+   "objective": "Two headline cards slam in (HTTPS is dying / RSA is dead); on 'Half of that is wrong' a red MYTH stamp and an amber NOT YET stamp land; freeze with a chromatic edge; 4-frame glitch out",
+   "hud": {
+    "steps": [
+     "Myth",
+     "Threat",
+     "Fix",
+     "Status",
+     "Deadline"
+    ],
+    "from": 0,
+    "to": 1,
+    "glow": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "title": "Not going anywhere",
+   "treatment": "motion",
+   "effect": "dev_scene",
+   "transition": "match",
+   "pad_start": 0.0,
+   "pad_end": 0.22,
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "Correct the premise: HTTPS stays, its key exchange changes.",
+   "kind": "ln_padlock",
+   "push": [
+    {
+     "at": {
+      "word": "changing",
+      "offset": 0.1,
+      "occurrence": 1
+     },
+     "x": 540,
+     "y": 990,
+     "z": 1.1,
+     "hold": 3.0
+    }
+   ],
+   "sources": [
+    {
+     "text": "Source: IETF RFC 10024, Aug 2026",
+     "at": {
+      "word": "key",
+      "offset": 0.1,
+      "occurrence": 1
+     }
+    }
+   ],
+   "cues": [
+    {
+     "at": {
+      "word": "isn't",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "highlight"
+    },
+    {
+     "at": {
+      "word": "changing",
+      "offset": 0.2,
+      "occurrence": 1
+     },
+     "action": "whoosh_soft"
+    },
+    {
+     "at": {
+      "word": "agrees",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "soft"
+    }
+   ],
+   "objective": "A solid padlock; highlighter on 'isn't going anywhere'; the camera zooms into the keyhole and an amber 'key exchange' gear turns inside, with a leader-line callout",
+   "audio_lead": 0.2,
+   "hud": {
+    "steps": [
+     "Myth",
+     "Threat",
+     "Fix",
+     "Status",
+     "Deadline"
+    ],
+    "from": 1,
+    "to": 1,
+    "glow": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "title": "The threat",
+   "treatment": "motion",
+   "effect": "dev_scene",
+   "transition": "match",
+   "pad_start": 0.0,
+   "pad_end": 0.22,
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "Correct the premise: HTTPS stays, its key exchange changes.",
+   "kind": "ln_handshake",
+   "tout": "whip",
+   "push": [
+    {
+     "at": {
+      "word": "quantum",
+      "offset": -0.2,
+      "occurrence": 1
+     },
+     "x": 540,
+     "y": 1100,
+     "z": 1.06,
+     "hold": 2.0
+    }
+   ],
+   "sources": [
+    {
+     "text": "Source: NIST IR 8547, Oct 2026",
+     "at": {
+      "word": "both.",
+      "offset": 0.1,
+      "occurrence": 1
+     }
+    }
+   ],
+   "cues": [
+    {
+     "at": {
+      "word": "elliptic",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "type"
+    },
+    {
+     "at": {
+      "word": "elliptic",
+      "offset": 0.45,
+      "occurrence": 1
+     },
+     "action": "type"
+    },
+    {
+     "at": {
+      "word": "elliptic",
+      "offset": 0.9,
+      "occurrence": 1
+     },
+     "action": "type"
+    },
+    {
+     "at": {
+      "word": "elliptic",
+      "offset": 1.35,
+      "occurrence": 1
+     },
+     "action": "type"
+    },
+    {
+     "at": {
+      "word": "RSA.",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "enter"
+    },
+    {
+     "at": {
+      "word": "quantum",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "whoosh_soft"
+    },
+    {
+     "at": {
+      "word": "both.",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "buzz"
+    }
+   ],
+   "objective": "Browser and server exchange amber elliptic-curve key halves; an RSA certificate card; a ghosted red quantum chip labelled 'Shor's algorithm' appears and cracks run through both; whip pan out",
+   "audio_lead": 0.2,
+   "hud": {
+    "steps": [
+     "Myth",
+     "Threat",
+     "Fix",
+     "Status",
+     "Deadline"
+    ],
+    "from": 1,
+    "to": 2,
+    "glow": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "title": "Not yet",
+   "treatment": "motion",
+   "effect": "dev_scene",
+   "transition": "cut",
+   "pad_start": 0.0,
+   "pad_end": 0.22,
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "Correct the premise: HTTPS stays, its key exchange changes.",
+   "kind": "ln_estimates",
+   "tin": "whip",
+   "tout": "zoom",
+   "focus_out": [
+    540,
+    1000
+   ],
+   "sources": [
+    {
+     "text": "Source: arXiv 1905.09749 · 2505.15917 · 2602.11457",
+     "at": {
+      "word": "twenty",
+      "offset": 0.2,
+      "occurrence": 1
+     }
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.05,
+     "action": "stamp"
+    },
+    {
+     "at": {
+      "word": "estimates",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "whoosh_soft"
+    },
+    {
+     "at": {
+      "word": "twenty",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "ticks"
+    },
+    {
+     "at": {
+      "word": "million",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "ticks"
+    },
+    {
+     "at": {
+      "word": "hundred",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "ticks"
+    }
+   ],
+   "objective": "A red card 'No quantum computer has factored RSA-2048'; a log-scale bar chart: 20M (2019) -> <1M (2025) -> <100k (2026), numbers rolling as each bar shrinks from the last, a source tag under each",
+   "audio_lead": 0.2,
+   "hud": {
+    "steps": [
+     "Myth",
+     "Threat",
+     "Fix",
+     "Status",
+     "Deadline"
+    ],
+    "from": 2,
+    "to": 2,
+    "glow": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "title": "Harvest now",
+   "treatment": "blender3d",
+   "transition": "cut",
+   "pad_start": 0.0,
+   "pad_end": 0.22,
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "Correct the premise: HTTPS stays, its key exchange changes.",
+   "shot": "stack3d",
+   "palette": {
+    "bg": "#0D1117",
+    "base": "#1E2530",
+    "accent": "#2DD4BF",
+    "glow": "#F5B942",
+    "rim": "#6E7681",
+    "text": "#F4F1EA",
+    "red": "#E5604D"
+   },
+   "bloom": true,
+   "params": {
+    "lock": "vault",
+    "vault": {
+     "packets": 18
+    }
+   },
+   "camera": {
+    "orbit": 10,
+    "orbit_from": -18,
+    "dolly": 2.2,
+    "distance": 13.0,
+    "elevation": 10,
+    "target": [
+     0,
+     0,
+     1.6
+    ],
+    "lens": 38,
+    "dof": true
+   },
+   "leaks": [
+    {
+     "word": "decrypted"
+    }
+   ],
+   "sources": [
+    {
+     "text": "Source: NIST, What is post-quantum cryptography?",
+     "at": {
+      "word": "recorded",
+      "offset": 0.2,
+      "occurrence": 1
+     }
+    }
+   ],
+   "cues": [
+    {
+     "at": {
+      "word": "traffic",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "packet"
+    },
+    {
+     "at": {
+      "word": "recorded",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "packet"
+    },
+    {
+     "at": {
+      "word": "today",
+      "offset": 0.3,
+      "occurrence": 1
+     },
+     "action": "vault"
+    },
+    {
+     "at": {
+      "word": "decrypted",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "whoosh_soft"
+    },
+    {
+     "at": {
+      "word": "fix",
+      "offset": -0.2,
+      "occurrence": 1
+     },
+     "action": "buzz"
+    },
+    {
+     "at": 0.0,
+     "action": "score:swell"
+    }
+   ],
+   "objective": "Blender: amber packet cubes stream into a dark vault and stack; slow dolly in; the door shuts on 'today'; a time-warp of years to 'Q-day: future, date unknown'; the door cracks open with red light",
+   "audio_lead": 0.2,
+   "hud": {
+    "steps": [
+     "Myth",
+     "Threat",
+     "Fix",
+     "Status",
+     "Deadline"
+    ],
+    "from": 2,
+    "to": 2,
+    "glow": [
+     2
+    ]
+   },
+   "fallback": {
+    "id": "s5",
+    "title": "Harvest now",
+    "transition": "cut",
+    "pad_start": 0.0,
+    "pad_end": 0.22,
+    "tier": "hypothesis",
+    "recipes": [],
+    "reason": "Correct the premise: HTTPS stays, its key exchange changes.",
+    "sources": [
+     {
+      "text": "Source: NIST, What is post-quantum cryptography?",
+      "at": {
+       "word": "recorded",
+       "offset": 0.2,
+       "occurrence": 1
+      }
+     }
+    ],
+    "cues": [
+     {
+      "at": {
+       "word": "traffic",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "action": "packet"
+     },
+     {
+      "at": {
+       "word": "recorded",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "action": "packet"
+     },
+     {
+      "at": {
+       "word": "today",
+       "offset": 0.3,
+       "occurrence": 1
+      },
+      "action": "vault"
+     },
+     {
+      "at": {
+       "word": "decrypted",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "action": "whoosh_soft"
+     },
+     {
+      "at": {
+       "word": "fix",
+       "offset": -0.2,
+       "occurrence": 1
+      },
+      "action": "buzz"
+     },
+     {
+      "at": 0.0,
+      "action": "score:swell"
+     }
+    ],
+    "objective": "Blender: amber packet cubes stream into a dark vault and stack; slow dolly in; the door shuts on 'today'; a time-warp of years to 'Q-day: future, date unknown'; the door cracks open with red light",
+    "audio_lead": 0.2,
+    "hud": {
+     "steps": [
+      "Myth",
+      "Threat",
+      "Fix",
+      "Status",
+      "Deadline"
+     ],
+     "from": 2,
+     "to": 2,
+     "glow": [
+      2
+     ]
+    },
+    "treatment": "motion",
+    "effect": "dev_scene",
+    "kind": "ln_vault",
+    "leaks": [
+     {
+      "word": "decrypted",
+      "offset": 0.0,
+      "occurrence": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "title": "The fix",
+   "treatment": "blender3d",
+   "transition": "match",
+   "pad_start": 0.0,
+   "pad_end": 0.22,
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "Correct the premise: HTTPS stays, its key exchange changes.",
+   "shot": "device3d",
+   "palette": {
+    "bg": "#0D1117",
+    "base": "#1E2530",
+    "accent": "#2DD4BF",
+    "glow": "#F5B942",
+    "rim": "#6E7681",
+    "text": "#F4F1EA",
+    "red": "#E5604D"
+   },
+   "bloom": true,
+   "params": {
+    "lock": "hybrid",
+    "device": "padlock",
+    "padlock": {}
+   },
+   "camera": {
+    "orbit": 14,
+    "orbit_from": -7,
+    "dolly": 1.6,
+    "distance": 10.5,
+    "elevation": 8,
+    "target": [
+     0,
+     0,
+     1.6
+    ],
+    "lens": 42,
+    "dof": true
+   },
+   "leaks": [
+    {
+     "word": "both."
+    }
+   ],
+   "sources": [
+    {
+     "text": "Source: NIST FIPS 203 · IETF RFC 10024",
+     "at": {
+      "word": "ML-KEM,",
+      "offset": 0.3,
+      "occurrence": 1
+     }
+    }
+   ],
+   "cues": [
+    {
+     "at": {
+      "word": "ML-KEM,",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "keyclick"
+    },
+    {
+     "at": {
+      "word": "old",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "keyclick"
+    },
+    {
+     "at": {
+      "word": "old",
+      "offset": 0.5,
+      "occurrence": 1
+     },
+     "action": "clunk"
+    },
+    {
+     "at": {
+      "word": "protected",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "buzz"
+    },
+    {
+     "at": {
+      "word": "both.",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "highlight"
+    }
+   ],
+   "objective": "Blender: a padlock rotates in; amber X25519 and teal ML-KEM keys fly in and slot; the shackle clicks shut with a teal pulse; a red ghost chip pries, the amber key flickers, the teal key holds. 'post-quantum ≠ quantum encryption'",
+   "audio_lead": 0.2,
+   "hud": {
+    "steps": [
+     "Myth",
+     "Threat",
+     "Fix",
+     "Status",
+     "Deadline"
+    ],
+    "from": 2,
+    "to": 3,
+    "glow": [
+     3
+    ]
+   },
+   "fallback": {
+    "id": "s6",
+    "title": "The fix",
+    "transition": "match",
+    "pad_start": 0.0,
+    "pad_end": 0.22,
+    "tier": "hypothesis",
+    "recipes": [],
+    "reason": "Correct the premise: HTTPS stays, its key exchange changes.",
+    "sources": [
+     {
+      "text": "Source: NIST FIPS 203 · IETF RFC 10024",
+      "at": {
+       "word": "ML-KEM,",
+       "offset": 0.3,
+       "occurrence": 1
+      }
+     }
+    ],
+    "cues": [
+     {
+      "at": {
+       "word": "ML-KEM,",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "action": "keyclick"
+     },
+     {
+      "at": {
+       "word": "old",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "action": "keyclick"
+     },
+     {
+      "at": {
+       "word": "old",
+       "offset": 0.5,
+       "occurrence": 1
+      },
+      "action": "clunk"
+     },
+     {
+      "at": {
+       "word": "protected",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "action": "buzz"
+     },
+     {
+      "at": {
+       "word": "both.",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "action": "highlight"
+     }
+    ],
+    "objective": "Blender: a padlock rotates in; amber X25519 and teal ML-KEM keys fly in and slot; the shackle clicks shut with a teal pulse; a red ghost chip pries, the amber key flickers, the teal key holds. 'post-quantum ≠ quantum encryption'",
+    "audio_lead": 0.2,
+    "hud": {
+     "steps": [
+      "Myth",
+      "Threat",
+      "Fix",
+      "Status",
+      "Deadline"
+     ],
+     "from": 2,
+     "to": 3,
+     "glow": [
+      3
+     ]
+    },
+    "treatment": "motion",
+    "effect": "dev_scene",
+    "kind": "ln_hybrid",
+    "leaks": [
+     {
+      "word": "both.",
+      "offset": 0.0,
+      "occurrence": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "title": "Already live",
+   "treatment": "motion",
+   "effect": "dev_scene",
+   "transition": "cut",
+   "pad_start": 0.0,
+   "pad_end": 0.22,
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "Correct the premise: HTTPS stays, its key exchange changes.",
+   "kind": "ln_gauges",
+   "wipe_in": true,
+   "push": [
+    {
+     "at": {
+      "word": "seventy-three",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "x": 540,
+     "y": 860,
+     "z": 1.06,
+     "hold": 2.0
+    }
+   ],
+   "sources": [
+    {
+     "text": "Source: Cloudflare blog, 3 Dec + 29 Sept 2026",
+     "at": {
+      "word": "human",
+      "offset": 0.1,
+      "occurrence": 1
+     }
+    }
+   ],
+   "cues": [
+    {
+     "at": {
+      "word": "seventy-three",
+      "offset": -0.2,
+      "occurrence": 1
+     },
+     "action": "ticks"
+    },
+    {
+     "at": {
+      "word": "post-quantum.",
+      "offset": -0.2,
+      "occurrence": 1
+     },
+     "action": "ticks"
+    },
+    {
+     "at": {
+      "word": "post-quantum.",
+      "offset": 0.4,
+      "occurrence": 1
+     },
+     "action": "soft"
+    }
+   ],
+   "objective": "A 73% gauge rolls up (human connections to Cloudflare); a small ~15% gauge for origin servers (Sept 2026) with the callout 'the gap is behind the edge'",
+   "audio_lead": 0.2,
+   "hud": {
+    "steps": [
+     "Myth",
+     "Threat",
+     "Fix",
+     "Status",
+     "Deadline"
+    ],
+    "from": 3,
+    "to": 4,
+    "glow": [
+     4
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "title": "Deadlines",
+   "treatment": "motion",
+   "effect": "dev_scene",
+   "transition": "cut",
+   "pad_start": 0.0,
+   "pad_end": 0.22,
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "Correct the premise: HTTPS stays, its key exchange changes.",
+   "kind": "ln_timeline",
+   "tin": "push",
+   "tout": "push",
+   "focus_out": [
+    540,
+    900
+   ],
+   "push": [
+    {
+     "at": {
+      "word": "deprecates",
+      "offset": -0.2,
+      "occurrence": 1
+     },
+     "x": 540,
+     "y": 900,
+     "z": 1.05,
+     "hold": 3.0
+    }
+   ],
+   "sources": [
+    {
+     "text": "Source: NIST IR 8547 (final), Oct 2026",
+     "at": {
+      "word": "deprecates",
+      "offset": 0.2,
+      "occurrence": 1
+     }
+    }
+   ],
+   "cues": [
+    {
+     "at": {
+      "word": "Not",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "highlight"
+    },
+    {
+     "at": {
+      "word": "deprecates",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "enter"
+    },
+    {
+     "at": {
+      "word": "disallows",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "thud"
+    }
+   ],
+   "objective": "Timeline 2024 FIPS 203/204 -> 2030 deprecated -> 2035 disallowed; RSA and ECC chips ride along it and dim at 2035; highlighter on 'Not yet'",
+   "audio_lead": 0.2,
+   "hud": {
+    "steps": [
+     "Myth",
+     "Threat",
+     "Fix",
+     "Status",
+     "Deadline"
+    ],
+    "from": 4,
+    "to": 5,
+    "glow": [
+     5
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "title": "This week",
+   "treatment": "motion",
+   "effect": "dev_scene",
+   "transition": "cut",
+   "pad_start": 0.0,
+   "pad_end": 0.22,
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "Correct the premise: HTTPS stays, its key exchange changes.",
+   "kind": "ln_statements",
+   "tin": "mask",
+   "focus_in": [
+    540,
+    700
+   ],
+   "freeze": [
+    {
+     "at": {
+      "word": "locks",
+      "offset": 0.25,
+      "occurrence": 1
+     },
+     "frames": 7
+    }
+   ],
+   "leaks": [
+    {
+     "word": "locks",
+     "offset": 0.0,
+     "occurrence": 1
+    }
+   ],
+   "sources": [
+    {
+     "text": "Source: The Record (NSA) · CISA joint statement, 2 Dec",
+     "at": {
+      "word": "agencies",
+      "offset": 0.2,
+      "occurrence": 1
+     }
+    }
+   ],
+   "cues": [
+    {
+     "at": {
+      "word": "NSA",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "whoosh_soft"
+    },
+    {
+     "at": {
+      "word": "agencies",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "whoosh_soft"
+    },
+    {
+     "at": {
+      "word": "stays.",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "clunk"
+    },
+    {
+     "at": {
+      "word": "locks",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "keyclick"
+    },
+    {
+     "at": {
+      "word": "locks",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "score:major"
+    }
+   ],
+   "objective": "Two statement cards (NSA: 'immediately accelerate'; ONCD/NSA/CISA: 'not an immediate and widespread threat'), then the padlock returns and its key swaps from amber to teal; freeze on 'locks'",
+   "audio_lead": 0.2,
+   "hud": {
+    "steps": [
+     "Myth",
+     "Threat",
+     "Fix",
+     "Status",
+     "Deadline"
+    ],
+    "from": 5.0,
+    "to": 5.0,
+    "glow": []
+   }
+  },
+  {
+   "id": "s10",
+   "title": "Summary",
+   "treatment": "motion",
+   "effect": "dev_scene",
+   "transition": "crossfade",
+   "pad_start": 0.0,
+   "pad_end": 1.4,
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "Correct the premise: HTTPS stays, its key exchange changes.",
+   "kind": "ln_summary",
+   "leaks": [
+    0.3
+   ],
+   "cues": [
+    {
+     "at": 0.2,
+     "action": "score:fade"
+    },
+    {
+     "at": 0.2,
+     "action": "whoosh_soft"
+    },
+    {
+     "at": 0.15,
+     "action": "packet"
+    },
+    {
+     "at": 0.27,
+     "action": "packet"
+    },
+    {
+     "at": 0.39,
+     "action": "packet"
+    },
+    {
+     "at": 0.51,
+     "action": "packet"
+    },
+    {
+     "at": 0.63,
+     "action": "packet"
+    },
+    {
+     "at": {
+      "word": "Save",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "soft"
+    }
+   ],
+   "objective": "Pull-back reveal: one-page summary 'What changes / What doesn't'; holds about 2 s",
+   "audio_lead": 0.2,
+   "hud": {
+    "steps": [
+     "Myth",
+     "Threat",
+     "Fix",
+     "Status",
+     "Deadline"
+    ],
+    "from": 5.0,
+    "to": 5.0,
+    "glow": []
+   }
+  }
+ ]
+}

@@ -528,7 +528,8 @@ def footage_audio(pid: str, s: dict) -> str | None:
 
 SFX_FOR = {"packet": "packet", "highlight": "highlight", "callout": "callout", "count": "count", "enter": "enter", "type": "type",
            "line": "soft", "soft": "soft", "keys": "keys", "thud": "thud", "whoosh_soft": "whoosh_soft", "transition": "transition",
-           "ticks": "ticks", "rise": "rise", "chime": "chime", "buzz": "buzz"}
+           "ticks": "ticks", "rise": "rise", "chime": "chime", "buzz": "buzz",
+           "vault": "vault", "keyclick": "keyclick", "clunk": "clunk", "glitch": "glitch", "stamp": "stamp"}
 
 
 def score_markers(man: dict) -> list[tuple[float, str]]:

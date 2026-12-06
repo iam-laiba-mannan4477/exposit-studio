@@ -397,7 +397,49 @@ anchor("mover", (0, 0, 0), parent=mover)
 ''',
  "stack3d": r'''
 TW = A["params"].get("tower")
-if TW:                                               # a tall tower of thin code slabs (params.tower = {"slabs": n})
+VA = A["params"].get("vault")
+if VA:                                                # lock-noir "harvest now, decrypt later": a dark vault fills with packets
+    fd, fq = int(VA.get("door_f", F * 0.45)), int(VA.get("qday_f", F * 0.85))
+    dark = mat("vault", P["base"], rough=0.5, noise=0.05)
+    box("floor", (4.4, 3.6, 0.16), (0, 0, -0.08), dark, bevel=0.02)
+    back = box("back", (4.4, 0.2, 3.4), (0, 1.7, 1.7), dark, bevel=0.03)
+    for sx in (-1, 1):
+        box("wall%d" % sx, (0.2, 3.6, 3.4), (sx * 2.2, 0, 1.7), dark, bevel=0.03)
+    box("roof", (4.4, 3.6, 0.2), (0, 0, 3.4), dark, bevel=0.03)
+    shelf = mat("shelf", P["rim"], rough=0.45)
+    for s in range(3):
+        box("shelf%d" % s, (3.6, 0.9, 0.06), (0, 1.1, 0.6 + s * 0.95), shelf, bevel=0.01)
+    pk = mat("packet", P["glow"], emit=2.2, rough=0.3)                       # amber encrypted packets
+    n = int(VA.get("packets", 18))
+    for i in range(n):
+        sx, sz = -1.4 + (i % 6) * 0.56, 0.78 + (i // 6) * 0.95
+        f_in = 2 + int((fd - 6) * i / max(1, n - 1))
+        o = box("pk%d" % i, (0.36, 0.36, 0.3), (0.3, -7.0, 1.6), pk, bevel=0.04)
+        key(o, "location", [(1, (0.3, -7.0, 1.6)), (f_in, (0.3, -7.0, 1.6)), (f_in + 14, (sx, 1.1, sz))])
+    hinge = bpy.data.objects.new("hinge", None)                                # the door swings on its left hinge
+    hinge.location = (-1.6, -1.85, 0)
+    scn.collection.objects.link(hinge)
+    door = box("door", (3.2, 0.3, 3.0), (1.6, 0, 1.55), mat("door", P["rim"], rough=0.3, noise=0.04), bevel=0.05)
+    door.parent = hinge
+    wheel = bpy.ops.mesh.primitive_torus_add(major_radius=0.55, minor_radius=0.07, location=(1.6, -0.2, 1.55), rotation=(math.radians(90), 0, 0))
+    wh = bpy.context.active_object
+    wh.data.materials.append(mat("wheel", P["accent"], rough=0.3))
+    wh.parent = hinge
+    key(hinge, "rotation_euler", [(1, (0, 0, math.radians(-100))), (max(2, fd - 10), (0, 0, math.radians(-100))),
+                                  (fd, (0, 0, math.radians(2))), (fd + 4, (0, 0, 0)), (fq, (0, 0, 0)), (min(F, fq + 18), (0, 0, math.radians(-14)))])
+    key(wh, "rotation_euler", [(fd, (math.radians(90), 0, 0)), (min(F, fd + 20), (math.radians(90), math.radians(180), 0))])
+    red = bpy.data.lights.new("redlight", "POINT")                             # red light spills out when it cracks open
+    red.color = lin(VA.get("red", "#E5604D"))
+    rl = bpy.data.objects.new("redlight", red)
+    rl.location = (0, 0.6, 1.6)
+    scn.collection.objects.link(rl)
+    red.energy = 0.0
+    red.keyframe_insert("energy", frame=max(1, fq - 1))
+    red.energy = float(VA.get("red_energy", 1600.0))
+    red.keyframe_insert("energy", frame=min(F, fq + 18))
+    anchor("door", (0, -0.3, 0), parent=door)
+    anchor("vault", (0, -1.7, 0), parent=back)
+elif TW:                                               # a tall tower of thin code slabs (params.tower = {"slabs": n})
     n = int(TW.get("slabs", 160))
     th, gap = 0.04, 0.058
     mA = mat("slabA", P["base"], noise=0.05)
@@ -489,6 +531,50 @@ elif kind == "laptop":
     face.parent = lid
     key(lid, "rotation_euler", [(1, (math.radians(-95), 0, 0)), (int(F * 0.5), (math.radians(-8), 0, 0))])
     anchor("device", (0, 0, 0), parent=scr)
+elif kind == "padlock":                              # lock-noir hybrid lock: two keys slot in, the shackle clicks shut
+    PL = A["params"].get("padlock", {})
+    fs, fp = int(PL.get("slot_f", F * 0.5)), int(PL.get("pry_f", F * 0.8))
+    turn = bpy.data.objects.new("turn", None)
+    turn.location = (0, 0, 1.5)
+    scn.collection.objects.link(turn)
+    key(turn, "rotation_euler", [(1, (0, 0, math.radians(-55))), (int(F * 0.35), (0, 0, math.radians(-8))), (F, (0, 0, math.radians(6)))])
+    body = box("body", (2.6, 0.9, 2.1), (0, 0, 0), mat("body", P["base"], rough=0.25, noise=0.03), bevel=0.22)
+    body.parent = turn
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.85, minor_radius=0.16, major_segments=64, minor_segments=16,
+                                     location=(0, 0, 1.05), rotation=(math.radians(90), 0, 0))
+    sh = bpy.context.active_object
+    sh.data.materials.append(mat("shackle", P["rim"], rough=0.2))
+    cut = box("shcut", (2.4, 1.2, 1.1), (0, 0, 0.5), mat("cut", P["bg"]), bevel=0.0)   # hides the lower half of the ring
+    cut.hide_render = True
+    bo = sh.modifiers.new("half", "BOOLEAN"); bo.operation = "DIFFERENCE"; bo.object = cut
+    sh.parent = turn
+    key(sh, "location", [(1, (0, 0, 1.55)), (fs, (0, 0, 1.55)), (fs + 6, (0, 0, 1.0)), (fs + 9, (0, 0, 1.05))])
+    for side, colr, nm in ((-1, P["glow"], "classical"), (1, P["accent"], "pq")):
+        k = box("key_" + nm, (1.3, 0.12, 0.2), (side * 5.5, -0.5, 0.1), mat("key_" + nm, colr, emit=1.4, rough=0.3), bevel=0.04)
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.3, minor_radius=0.08, location=(side * 0.85, 0, 0), rotation=(math.radians(90), 0, 0))
+        bow = bpy.context.active_object
+        bow.data.materials.append(k.data.materials[0])
+        bow.parent = k
+        k.parent = turn
+        f0 = max(2, fs - 24 + (0 if side < 0 else 6))
+        key(k, "location", [(1, (side * 5.5, -0.5, 0.1 - 0.35 * side)), (f0, (side * 5.5, -0.5, 0.1 - 0.35 * side)),
+                            (fs - 2, (side * 1.6, -0.5, 0.1 - 0.35 * side))])
+        anchor("key_" + nm, (0, 0, 0), parent=k)
+        if side < 0:                                        # the classical key flickers when the attack pries
+            m = k.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
+            for j, ff in enumerate(range(fp, F, 4)):
+                m.default_value = 0.2 if j % 2 == 0 else 1.4
+                m.keyframe_insert("default_value", frame=ff)
+    ring = bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=0.04, location=(0, -0.6, 0), rotation=(math.radians(90), 0, 0))
+    pr = bpy.context.active_object
+    pr.data.materials.append(mat("pulse", P["accent"], emit=4.0, alpha=0.7))
+    pr.parent = turn
+    key(pr, "scale", [(1, (0.01, 0.01, 0.01)), (fs + 6, (0.01, 0.01, 0.01)), (fs + 8, (1, 1, 1)), (min(F, fs + 26), (3.2, 3.2, 3.2))])
+    key(pr, "location", [(min(F, fs + 26), (0, -0.6, 0)), (min(F, fs + 27), (0, -0.6, -40))])
+    ghost = box("ghost", (0.9, 0.12, 0.9), (-3.2, -1.2, 2.0), mat("ghost", P.get("red", "#E5604D"), emit=1.2, alpha=0.4), bevel=0.05)
+    key(ghost, "location", [(1, (-6.5, -1.2, 2.4)), (fp - 8, (-6.5, -1.2, 2.4)), (fp, (-2.0, -1.0, 1.4)), (F, (-1.7, -1.0, 1.3))])
+    anchor("lock", (0, -0.5, 0), parent=body)
+    anchor("ghost", (0, 0, 0), parent=ghost)
 elif A["params"].get("chips"):                       # cloud-keynote "compute": chip slabs slide into an open rack
     CH = A["params"]["chips"]
     rack = box("rack", (2.4, 1.6, 0.12), (0, 0, 0.06), mat("rack", P["base"], rough=0.35), bevel=0.04)

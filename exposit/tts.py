@@ -18,7 +18,10 @@ PRONUNCIATION = {  # written form -> spoken form, applied before synthesis only
     "settings.local.json": "settings dot local dot jay-son", "settings.json": "settings dot jay-son", ".claude": "dot Claude",
     ".gitignore": "dot git-ignore", "JSON": "jay-son", "PS5": "P S five", "Elon": "Eelonn", "Riemann": "Ree-mahn", "Mathlib": "math-lib", "167-year-old": "one-hundred-and-sixty-seven-year-old",
     # a lone "A" is read as the article "uh", so AWS and IAM spell their A as "eh"
-    "re:Invent": "ree-in-vent", "IAM": "eye eh em", "Ergo": "Er-go", "Nitro": "Nye-tro", "Graviton": "Grav-ih-ton", "Trainium": "Tray-nee-um", "DuckDB": "duck D B", "Aurora": "uh-roar-uh", "GPT-6": "G P T six", "Laiba": "Lye-bah",   # spelled so the tokenizer reads eɪ aɪ / aɪ eɪ siː
+    "re:Invent": "ree-in-vent", "IAM": "eye eh em", "Ergo": "Er-go", "Nitro": "Nye-tro", "Graviton": "Grav-ih-ton", "Trainium": "Tray-nee-um", "DuckDB": "duck D B", "Aurora": "uh-roar-uh", "GPT-6": "G P T six", "Laiba": "Lye-bah",
+    "RSA": "R S eh", "RSA-2048": "R S eh twenty forty-eight", "ML-KEM": "M L kem", "NIST": "nist", "NSA": "N S eh", "TLS": "T L S",
+    "Shor's": "shores", "qubits": "cue-bits", "U.S.": "U S", "2019": "twenty nineteen", "2025": "twenty twenty-five",
+    "2026": "twenty twenty-six", "2030": "twenty thirty", "2035": "twenty thirty-five",   # spelled so the tokenizer reads eɪ aɪ / aɪ eɪ siː
 }
 
 

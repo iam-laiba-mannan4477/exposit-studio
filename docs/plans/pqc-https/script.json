@@ -1,0 +1,195 @@
+{
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook",
+   "sentences": [
+    {
+     "text": "Is quantum computing killing HTTPS and RSA?",
+     "claims": []
+    },
+    {
+     "text": "Half of that is wrong.",
+     "claims": [
+      "c1",
+      "c3"
+     ]
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s2",
+   "title": "Not going anywhere",
+   "sentences": [
+    {
+     "text": "HTTPS isn't going anywhere.",
+     "claims": [
+      "c1"
+     ]
+    },
+    {
+     "text": "What's changing is how it agrees on a secret key.",
+     "claims": [
+      "c1",
+      "c8"
+     ]
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s3",
+   "title": "The threat",
+   "sentences": [
+    {
+     "text": "Today that uses elliptic curves, and many certificates use RSA.",
+     "claims": [
+      "c2"
+     ]
+    },
+    {
+     "text": "A big enough quantum computer could break both.",
+     "claims": [
+      "c2"
+     ]
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s4",
+   "title": "Not yet",
+   "sentences": [
+    {
+     "text": "No quantum computer has factored RSA-2048.",
+     "claims": [
+      "c3"
+     ]
+    },
+    {
+     "text": "But estimates fell from twenty million qubits to under a hundred thousand.",
+     "claims": [
+      "c4"
+     ]
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s5",
+   "title": "Harvest now",
+   "sentences": [
+    {
+     "text": "And traffic recorded today can be decrypted later.",
+     "claims": [
+      "c5"
+     ]
+    },
+    {
+     "text": "That's why the fix starts now.",
+     "claims": [
+      "c5"
+     ]
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s6",
+   "title": "The fix",
+   "sentences": [
+    {
+     "text": "The fix isn't quantum encryption.",
+     "claims": [
+      "c6"
+     ]
+    },
+    {
+     "text": "It's post-quantum maths, ML-KEM, paired with the old key exchange.",
+     "claims": [
+      "c6",
+      "c7",
+      "c8"
+     ]
+    },
+    {
+     "text": "You're protected by both.",
+     "claims": [
+      "c8"
+     ]
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s7",
+   "title": "Already live",
+   "sentences": [
+    {
+     "text": "It's already live: Cloudflare says seventy-three percent of human connections are post-quantum.",
+     "claims": [
+      "c9"
+     ]
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s8",
+   "title": "Deadlines",
+   "sentences": [
+    {
+     "text": "So is RSA dead? Not yet.",
+     "claims": [
+      "c10"
+     ]
+    },
+    {
+     "text": "NIST deprecates it after 2030, and disallows it after 2035.",
+     "claims": [
+      "c10"
+     ]
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s9",
+   "title": "This week",
+   "sentences": [
+    {
+     "text": "This week, the NSA said speed up,",
+     "claims": [
+      "c11"
+     ]
+    },
+    {
+     "text": "while U.S. agencies said: no immediate, widespread threat.",
+     "claims": [
+      "c12"
+     ]
+    },
+    {
+     "text": "HTTPS stays. Its locks are being changed.",
+     "claims": [
+      "c1",
+      "c13"
+     ]
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s10",
+   "title": "Summary",
+   "sentences": [
+    {
+     "text": "The whole migration, on one page. Save it.",
+     "claims": []
+    }
+   ],
+   "terms": []
+  }
+ ]
+}

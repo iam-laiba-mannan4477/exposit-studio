@@ -37,8 +37,8 @@
   },
   {
    "title": "Not going anywhere",
-   "treatment": "motion",
-   "effect": "dev_scene:ln_padlock",
+   "treatment": "blender3d",
+   "effect": "device3d",
    "seconds": 6.1,
    "purpose": "A solid padlock; highlighter on 'isn't going anywhere'; the camera zooms into the keyhole and an amber 'key exchange' gear turns inside, with a leader-line callout"
   },

@@ -1,6 +1,6 @@
 """TechHub Reel: "Is HTTPS dying? Is RSA dead? The post-quantum switch, explained" (lock-noir, 9:16).
-Facts checked 2026-12-06 (sources.md). S5 (vault) and S6 (hybrid lock) are Blender hero shots with 2D fallbacks
-(ln_vault, ln_hybrid); everything else is 2D. No logos. Writes board.json and strategy.json. Run narrate.py first."""
+Facts checked 2026-12-06 (sources.md). S2 (x-ray padlock), S5 (vault) and S6 (hybrid lock) are Blender shots with 2D fallbacks
+(ln_padlock, ln_vault, ln_hybrid); S2 and S6 share one padlock model; everything else is 2D. No logos. Writes board.json and strategy.json. Run narrate.py first."""
 import json, sys
 from pathlib import Path
 
@@ -14,6 +14,16 @@ TM = {s["id"]: json.loads((H / "audio" / f"{s['id']}.timing.json").read_text(enc
 PAD0, LEAD = 0.1, 0.2
 w = lambda x, off=0.0, occ=1: {"word": x, "offset": off, "occurrence": occ}
 src = lambda text, at: {"text": text, "at": at}
+
+
+def wt(sid, word, occ=1):
+    n = 0
+    for x in TM[sid]["words"]:
+        if norm_word(x["w"]) == norm_word(word):
+            n += 1
+            if n == occ:
+                return (PAD0 if sid == "s1" else 0.0) + x["s"]
+    raise KeyError((sid, word))
 LN = {"bg": "#0D1117", "base": "#1E2530", "accent": "#2DD4BF", "glow": "#F5B942", "rim": "#6E7681", "text": "#F4F1EA", "red": "#E5604D"}
 
 SC = {
@@ -23,8 +33,9 @@ SC = {
             cues=[{"at": 0.05, "action": "thud"}, {"at": w("RSA?", -0.1), "action": "thud"}, {"at": w("Half"), "action": "stamp"},
                   {"at": w("wrong.", 0.15), "action": "stamp"}, {"at": w("wrong.", 0.55), "action": "glitch"}],
             objective="Two headline cards slam in (HTTPS is dying / RSA is dead); on 'Half of that is wrong' a red MYTH stamp and an amber NOT YET stamp land; freeze with a chromatic edge; 4-frame glitch out"),
- "s2": dict(kind="ln_padlock", transition="match",
-            push=[{"at": w("changing", 0.1), "x": 540, "y": 990, "z": 1.1, "hold": 3.0}],
+ "s2": dict(treatment="blender3d", shot="device3d", transition="match", palette=LN, bloom=True,
+            params={"lock": "xray", "device": "padlock", "padlock": {"keys": False, "xray_f": None}},
+            camera={"orbit": 120, "orbit_from": -60, "dolly": 1.2, "distance": 10.5, "elevation": 10, "target": [0, 0, 1.6], "lens": 42, "dof": True},
             sources=[src("Source: IETF RFC 10024, Aug 2026", w("key", 0.1))],
             cues=[{"at": w("isn't"), "action": "highlight"}, {"at": w("changing", 0.2), "action": "whoosh_soft"}, {"at": w("agrees"), "action": "soft"}],
             objective="A solid padlock; highlighter on 'isn't going anywhere'; the camera zooms into the keyhole and an amber 'key exchange' gear turns inside, with a leader-line callout"),
@@ -112,11 +123,14 @@ for sp in scenes:
     sp["hud"] = {"steps": STEPS, "from": g - (1 if sp["id"] in ("s1", "s3", "s6", "s7", "s8") else 0), "to": g, "glow": [g]} if g else \
         {"steps": STEPS, "from": 5.0, "to": 5.0, "glow": []}
 
+S2 = next(sp for sp in scenes if sp["id"] == "s2")         # x-ray on "agrees": the frame number in the shot
+S2["params"]["padlock"]["xray_f"] = int(round(wt("s2", "agrees") * 30))
 for sp in scenes:                                          # the 2D version of each Blender shot (same cues, HUD, timing)
     if sp["treatment"] == "blender3d":
         keep = {k: v for k, v in sp.items() if k not in ("treatment", "shot", "palette", "params", "camera", "bloom", "leaks")}
-        sp["fallback"] = dict(keep, treatment="motion", effect="dev_scene", kind="ln_vault" if sp["id"] == "s5" else "ln_hybrid",
-                              leaks=[w("decrypted") if sp["id"] == "s5" else w("both.")])
+        sp["fallback"] = dict(keep, treatment="motion", effect="dev_scene", kind={"s2": "ln_padlock", "s5": "ln_vault", "s6": "ln_hybrid"}[sp["id"]],
+                              leaks={"s2": [], "s5": [w("decrypted")], "s6": [w("both.")]}[sp["id"]],
+                              **({"push": [{"at": w("changing", 0.1), "x": 540, "y": 990, "z": 1.1, "hold": 3.0}]} if sp["id"] == "s2" else {}))
 
 
 def _dur(sp):

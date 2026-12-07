@@ -27,12 +27,32 @@ def breathe(t, period=2.6, amt=0.025):
     return 1.0 + amt * math.sin(2 * math.pi * t / period)
 
 
+def mix_hex(a, b, k):
+    k = clamp(k)
+    ca, cb = [int(a[i:i + 2], 16) for i in (1, 3, 5)], [int(b[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#%02X%02X%02X" % tuple(int(round(lerp(x, y, k))) for x, y in zip(ca, cb))
+
+
+def speaking(self, t):
+    """0..1: how much the voice is speaking at t (eased), for focus pulls."""
+    sc = getattr(getattr(self, "ms", None), "sc", None)
+    if sc is None:
+        return 0.0
+    best = 0.0
+    for wd in sc.timing.get("words", []):
+        s, e = sc.pad0 + wd["s"], sc.pad0 + wd["e"]
+        if s - 0.25 <= t <= e + 0.25:
+            best = max(best, clamp(min(t - (s - 0.25), (e + 0.25) - t) / 0.25))
+    return best
+
+
 def depth(self, c, t, seed=3):
     """The far and near parallax layers: soft out-of-focus dust behind (depth-of-field blur), sharp specks in front.
-    They move against the camera's focus, so a push reads as depth."""
+    They move against the camera's focus, so a push reads as depth. Focus pull: the far layer blurs further while
+    the voice speaks (the foreground has the focus) and sharpens a little in the pauses."""
     z, fx, fy = getattr(self, "cam", (1.0, W / 2, 900.0))
     rnd = random.Random(seed)
-    far = D.blur(D.paint(col(K["teal"], 0.10)), 6.0)
+    far = D.blur(D.paint(col(K["teal"], 0.10)), 4.0 + 7.0 * speaking(self, t))
     for _ in range(16):
         x, y, r = rnd.uniform(0, W), rnd.uniform(300, 1600), rnd.uniform(10, 26)
         dx = (x - fx) * (z - 1) * -0.5 + 14 * math.sin(t * 0.3 + x)
@@ -167,7 +187,8 @@ def stamp(c, s, x, y, colr, t, t0, rot=-12, size=64):
 
 
 def card(c, x, y, w, h, k, border=None, t=0.0):
-    box(c, x, y, w, h, 22, K["panel"], border or K["border"], 2.5, k, shadow=True)
+    dy = 3.0 * math.sin(t * 1.3 + x * 0.01 + y * 0.003)        # idle micro-motion: a slow float
+    box(c, x, y + dy, w, h, 22, K["panel"], border or K["border"], 2.5, k, shadow=True)
 
 
 # ------------------------------------------------------------------ S1 hook: two headline cards, MYTH / NOT YET
@@ -201,13 +222,14 @@ def ln_padlock(self, c, t):
     highlighter(c, "HTTPS isn't going anywhere", 90, 470, 52, (t - self.w("isn't", 0.6)) / 0.9, K["teal"], "Bold", hot="isn't going anywhere")
     t_c = self.w("changing", 2.4)
     open_k = io((t - t_c - 0.2) / 0.8)
-    padlock(c, CX, 980, 1.6, k0, K["text"], 0.0, K["teal"] if t < t_c else None, t=t)
+    LY, LS = 1010, 1.28                                # shackle top = LY - 318 * LS = 603: 118 px under the headline
+    padlock(c, CX, LY + 4 * math.sin(t * 1.1), LS, k0, K["text"], 0.0, K["teal"] if t < t_c else None, t=t)
     if open_k <= 0:
-        keyhole(c, CX, 990, 1.6, K["text2"], k0)
+        keyhole(c, CX, LY + 8, LS, K["text2"], k0)
     else:                                              # zoom in: the body becomes a window onto the gear inside
-        gear(c, CX, 990, lerp(30, 120, open_k), t * 1.2, K["amber"], open_k)
-        D.halo(c, CX, 990, 220, K["amber"], 0.35 * open_k * breathe(t, 1.6, 0.1))
-        callout(c, CX + 120, 940, 640, 1330, "key exchange", clamp((t - self.w("agrees", t_c + 0.8)) / 0.4), K["amber"], HUDP, 34)
+        gear(c, CX, LY + 8, lerp(24, 96, open_k), t * 1.2, K["amber"], open_k)
+        D.halo(c, CX, LY + 8, 180, K["amber"], 0.35 * open_k * breathe(t, 1.6, 0.1))
+        callout(c, CX + 96, LY - 30, 640, 1330, "key exchange", clamp((t - self.w("agrees", t_c + 0.8)) / 0.4), K["amber"], HUDP, 34)
     chip(c, 90, 1330, "TLS", K["teal"], clamp((t - t_a) / 0.4))
     txt(c, "the padlock stays", 210, 1341, K["text2"], clamp((t - t_a) / 0.4), 32)
 
@@ -220,14 +242,30 @@ def ln_handshake(self, c, t):
         card(c, x, 560, 300, 200, k0)
         txt(c, lab, x + 150, 676, K["text"], k0, 40, "SemiBold", align="center")
     t_e = self.w("elliptic", 0.6)
-    for j in range(4):                                 # key shares cross on the link, a typing tick each
-        q = (t - t_e - j * 0.45) / 0.7
-        if 0 <= q <= 1:
-            x = lerp(400, 680, io(q)) if j % 2 == 0 else lerp(680, 400, io(q))
-            c.drawRoundRect(skia.Rect.MakeXYWH(x - 26, 640, 52, 40), 8, 8, D.paint(col(K["amber"], 0.95)))
-    c.drawLine(395, 660, 685, 660, D.paint(col(K["amber"], 0.5 * k0), 3))
+    c.drawLine(395, 660, 685, 660, D.paint(col(K["amber"], 0.3 * k0), 3))
+
+    def arc(q, j):                                     # a curved path above (out) or below (back) the link
+        a, b2 = (395.0, 685.0) if j % 2 == 0 else (685.0, 395.0)
+        x = lerp(a, b2, q)
+        return x, 660 + (-1 if j % 2 == 0 else 1) * 150 * math.sin(math.pi * q)
+    for j in range(2):                                 # each side sends its key share; trails follow
+        for tr in range(7):
+            q = io(clamp((t - t_e - j * 0.5 - tr * 0.035) / 0.8))
+            if 0 < q < 1:
+                x, y = arc(q, j)
+                c.drawCircle(x, y, 18 - tr * 2.0, D.paint(col(K["amber"], (0.95 if tr == 0 else 0.35) * (1 - tr / 8))))
+    km = io((t - t_e - 1.4) / 0.6)                     # the two halves combine in the middle into one shared secret
+    if km > 0:
+        for sgn in (-1, 1):
+            p = skia.Path(); r = 30
+            cx = CX + sgn * lerp(90, 0, km)
+            p.addArc(skia.Rect.MakeXYWH(cx - r, 660 - r, 2 * r, 2 * r), 90 if sgn < 0 else 270, 180)
+            p.close()
+            c.drawPath(p, D.paint(col(K["amber"], km)))
+        if km >= 1:
+            D.halo(c, CX, 660, 70, K["amber"], 0.4 * breathe(t, 1.2, 0.2))
     ke = clamp((t - t_e) / 0.4)
-    chip(c, 330, 830, "X25519 · elliptic curve", K["amber"], ke)
+    chip(c, 330, 860, "X25519 · elliptic curve", K["amber"], ke)
     t_r = self.w("RSA.", 2.6)
     kr = io((t - t_r + 0.3) / 0.5)
     if kr > 0:
@@ -236,8 +274,8 @@ def ln_handshake(self, c, t):
         txt(c, "RSA-2048 signature", 270, 1080, K["amber"], kr, 44, "SemiBold", mono=True)
     t_q = self.w("quantum", 4.0)
     kq = io((t - t_q) / 0.6)
-    qchip(c, CX, 1310, 0.8, kq, t)
-    txt(c, "Shor's algorithm", 640, 1330, K["red"], kq, 34, "SemiBold", mono=True)
+    qchip(c, 330, 1290, 0.7, kq, t)
+    txt(c, "Shor's algorithm", 482, 1302, K["red"], kq, 34, "SemiBold", mono=True)
     t_b = self.w("both.", 5.5)
     kb = (t - t_b) / 0.5
     crack(c, 540, 660, 120, kb, 4)
@@ -259,7 +297,7 @@ def ln_estimates(self, c, t):
     if ka <= 0:
         return
     # log axis 10^4 .. 10^8 physical qubits, bars from y 1300 up
-    y0, y1 = 1300.0, 700.0
+    y0, y1 = 1300.0, 760.0
     ly = lambda v: y0 - (math.log10(v) - 4) / 4 * (y0 - y1)
     for e in range(4, 9):
         yy = ly(10 ** e)
@@ -271,15 +309,17 @@ def ln_estimates(self, c, t):
         ti = self.w(words[i], t_e + 0.4 + 1.2 * i) - (0.3 if i == 1 else 0)
         if i == 2:
             ti -= 0.2
-        q = io((t - ti) / 0.6)
-        if q <= 0:
+        kq = clamp((t - ti) / 0.6)
+        q = spring(kq, 2.2) if kq < 1 else 1.0        # shrinks past its value and bounces back (squash)
+        if kq <= 0:
             continue
         prev = EST[i - 1][1] if i > 0 else v
         vv = 10 ** lerp(math.log10(prev), math.log10(v), q)       # the bar shrinks from the last estimate
         x = 240 + i * 260
         top = ly(vv)
         colr = K["amber"] if i < 2 else K["red"]
-        r = skia.Rect.MakeLTRB(x, top, x + 170, y0)
+        sq = 0.12 * math.sin(clamp((t - ti - 0.35) / 0.5) * math.pi) * (1 if t > ti + 0.35 else 0)
+        r = skia.Rect.MakeLTRB(x - 85 * sq, top, x + 170 + 85 * sq, y0)    # squash: wider as it lands
         c.drawRoundRect(r, 10, 10, D.paint(col(colr, 0.22)))
         c.drawRoundRect(r, 10, 10, D.paint(col(colr, 0.95), 3))
         num = vv / 1e6
@@ -288,7 +328,19 @@ def ln_estimates(self, c, t):
         txt(c, ("<" if i > 0 and done else "") + (lab.lstrip("<") if done else s), x + 85, top - 20, K["text"], 1, 44, "Bold", mono=True, align="center")
         txt(c, yr, x + 85, 1350, K["text"], 1, 34, "SemiBold", mono=True, align="center")
         txt(c, who, x + 85, 1395, K["text2"], 1, 28, align="center")
-    txt(c, "estimates under each paper's assumptions", 90, 1450, K["text2"], ka * 0.9, 26)
+        tap = clamp((t - ti + 0.25) / 0.25) * (1 - clamp((t - ti - 0.6) / 0.3))   # a pointer taps the spoken year
+        if tap > 0:
+            press = 1 - 0.18 * math.sin(clamp((t - ti) / 0.2) * math.pi)
+            px, py = x + 150, 1300
+            c.save(); c.translate(px, py); c.scale(press, press)
+            ptr = skia.Path(); ptr.moveTo(0, 0); ptr.lineTo(0, 44); ptr.lineTo(12, 33); ptr.lineTo(22, 54); ptr.lineTo(30, 50)
+            ptr.lineTo(20, 30); ptr.lineTo(36, 30); ptr.close()
+            c.drawPath(ptr, D.paint(col(K["text"], tap)))
+            c.drawPath(ptr, D.paint(col(K["bg"], tap), 2.5))
+            c.restore()
+            if 0 <= t - ti < 0.45:
+                c.drawCircle(px, py, lerp(6, 40, (t - ti) / 0.45), D.paint(col(K["text"], tap * (1 - (t - ti) / 0.45)), 3))
+    txt(c, "estimates under each paper's assumptions", 90, 696, K["text2"], ka * 0.9, 26)
 
 
 # ------------------------------------------------------------------ S5 harvest now, decrypt later (2D version of the Blender shot)
@@ -365,15 +417,15 @@ def hybrid_labels(self, c, t, slot_at, pry_at, overlay=False):
     kn = clamp((t - t_n) / 0.4)
     txt(c, "post-quantum ≠ quantum encryption", 90, 470, K["text"], kn, 44, "Bold")
     t_a = self.w("old", 2.8) - 0.6
-    chip(c, 90, 1320, "X25519", K["amber"], clamp((t - t_a) / 0.4))
-    txt(c, "classical", 90, 1380, K["amber"], clamp((t - t_a) / 0.4), 30)
+    wx = chip(c, 90, 1345, "X25519", K["amber"], clamp((t - t_a) / 0.4))
+    txt(c, "classical", 90 + (wx or 140) + 16, 1356, K["amber"], clamp((t - t_a) / 0.4), 30)
     t_m = self.w("ML-KEM,", 2.0)
     km = clamp((t - t_m) / 0.4)
     w = D.make_font(30, "SemiBold", mono=True).measureText("ML-KEM") + 32
-    chip(c, 990 - w, 1320, "ML-KEM", K["teal"], km)
-    txt(c, "post-quantum", 990, 1380, K["teal"], km, 30, align="right")
+    chip(c, 990 - w, 1345, "ML-KEM", K["teal"], km)
+    txt(c, "post-quantum", 990 - w - 16, 1356, K["teal"], km, 30, align="right")
     ks = clamp((t - slot_at - 0.3) / 0.4)
-    txt(c, "hybrid: X25519MLKEM768 · RFC 10024", CX, 1440, K["text2"], ks, 30, mono=True, align="center")
+    txt(c, "hybrid: X25519MLKEM768 · RFC 10024", CX, 1262, K["text2"], ks, 30, mono=True, align="center")
     t_b = self.w("both.", 6.5)
     highlighter(c, "protected by both", 90, 560, 44, (t - t_b + 0.3) / 0.6, K["teal"], "SemiBold", hot="both", a=clamp((t - t_b + 0.6) / 0.3))
 
@@ -387,7 +439,7 @@ def ln_hybrid(self, c, t):
     rot = lerp(-25, 0, io(t / 1.4))
     closed = io((t - slot_at - 0.2) / 0.35)
     c.save(); c.translate(CX, 1030); c.rotate(rot * 0.3); c.translate(-CX, -1030)
-    padlock(c, CX, 1050, 1.5, k0, K["text"], 1 - closed, K["teal"] if closed > 0.5 else None, t=t)
+    padlock(c, CX, 1030, 1.2, k0, K["text"], 1 - closed, K["teal"] if closed > 0.5 else None, t=t)
     c.restore()
     for side, colr, t_in in ((-1, K["amber"], slot_at - 1.0), (1, K["teal"], min(t_m + 0.2, slot_at - 0.6))):
         q = io((t - t_in) / 0.8)
@@ -397,12 +449,12 @@ def ln_hybrid(self, c, t):
         flick = 1.0
         if side < 0 and t > pry_at:                    # the attacker pries: the classical key flickers, the teal one holds
             flick = 0.45 + 0.55 * abs(math.sin((t - pry_at) * 22))
-        c.drawRoundRect(skia.Rect.MakeXYWH(x - 90 if side > 0 else x - 10, 1080, 100, 26), 8, 8, D.paint(col(colr, flick)))
-        c.drawCircle(x + side * 110, 1093, 34, D.paint(col(colr, flick), 9))
+        c.drawRoundRect(skia.Rect.MakeXYWH(x - 90 if side > 0 else x - 10, 1048, 100, 26), 8, 8, D.paint(col(colr, flick)))
+        c.drawCircle(x + side * 110, 1061, 34, D.paint(col(colr, flick), 9))
     if closed > 0:
         q = (t - slot_at - 0.4) / 0.9
         if 0 < q < 1:
-            c.drawCircle(CX, 1050, lerp(120, 420, q), D.paint(col(K["teal"], 1 - q), 6))
+            c.drawCircle(CX, 1030, lerp(120, 420, q), D.paint(col(K["teal"], 1 - q), 6))
     kq = io((t - pry_at) / 0.4)
     if kq > 0:
         qchip(c, CX - 330, 760, 0.55, kq * 0.85, t)
@@ -427,20 +479,29 @@ def ln_gauges(self, c, t):
     k0 = io(t / 0.35)
     kicker(c, 4, "Status", k0)
     t_s = self.w("seventy-three", 1.6)
-    v = roll(73, t, t_s - 0.2, 1.3)
+    ks = clamp((t - t_s + 0.2) / 1.0)
+    v = 73 * (spring(ks, 1.6) if ks < 1 else 1.0)    # the needle sweeps past 73 and settles
     gauge(c, CX, 790, 250, v / 100, K["teal"], k0)
-    txt(c, f"{v:.0f}%", CX, 820, K["text"], k0, 120, "Bold", mono=True, align="center")
-    txt(c, "of human connections to", CX, 1080, K["text"], k0, 36, "SemiBold", align="center")
-    txt(c, "Cloudflare are post-quantum", CX, 1126, K["text"], k0, 36, "SemiBold", align="center")
-    txt(c, "Cloudflare, 3 Dec 2026", CX, 1168, K["text2"], k0, 28, align="center")
+    ang = math.radians(135 + 270 * v / 100)
+    c.drawLine(CX, 790, CX + math.cos(ang) * 200, 790 + math.sin(ang) * 200, D.paint(col(K["text"], k0), 6))
+    c.drawCircle(CX, 790, 14, D.paint(col(K["text"], k0)))
+    for j in range(2):                                 # a ripple pulse on "seventy-three percent"
+        q = (t - t_s - 0.9 - j * 0.25) / 0.9
+        if 0 < q < 1:
+            c.drawCircle(CX, 790, lerp(250, 400, q), D.paint(col(K["teal"], 0.6 * (1 - q)), 4))
+    txt(c, f"{min(v, 73):.0f}%", CX, 1015, K["text"], k0, 96, "Bold", mono=True, align="center")
+    txt(c, "of human connections to", CX, 1110, K["text"], k0, 36, "SemiBold", align="center")
+    txt(c, "Cloudflare are post-quantum", CX, 1156, K["text"], k0, 36, "SemiBold", align="center")
+    txt(c, "Cloudflare, 3 Dec 2026", CX, 1198, K["text2"], k0, 28, align="center")
     t_o = self.w("post-quantum.", 4.6) - 0.2
     ko = io((t - t_o) / 0.5)
     if ko > 0:
-        v2 = roll(15, t, t_o, 0.9)
-        gauge(c, 200, 1300, 85, v2 / 100, K["amber"], ko, 16)
-        txt(c, f"~{v2:.0f}%", 200, 1316, K["text"], ko, 44, "Bold", mono=True, align="center")
-        txt(c, "origin servers (Sept 2026)", 320, 1285, K["amber"], ko, 30, "SemiBold")
-        txt(c, "the gap is behind the edge", 320, 1333, K["text2"], ko, 30)
+        ko2 = clamp((t - t_o) / 0.8)
+        v2 = 15 * (spring(ko2, 2.0) if ko2 < 1 else 1.0)
+        gauge(c, 200, 1320, 85, v2 / 100, K["amber"], ko, 16)
+        txt(c, f"~{min(v2, 15):.0f}%", 200, 1336, K["text"], ko, 44, "Bold", mono=True, align="center")
+        txt(c, "origin servers (Sept 2026)", 350, 1285, K["amber"], ko, 30, "SemiBold")
+        txt(c, "the gap is behind the edge", 350, 1333, K["text2"], ko, 30)
 
 
 # ------------------------------------------------------------------ S8 the NIST timeline
@@ -469,12 +530,16 @@ def ln_timeline(self, c, t):
         txt(c, sub, x, y + (-165 if up else 182), K["text2"], k, 28, align="center")
     # RSA and ECC chips ride the timeline toward 2035
     t_m = self.w("deprecates", 3.0) - 0.4
-    q = io((t - t_m) / 3.2)
+    t_d = self.w("disallows", 5.0)
+    yr = lerp(2024, 2030, io(clamp((t - 0.4) / max(0.1, t_m + 0.6 - 0.4)))) if t < t_m + 0.6 else \
+        lerp(2030, 2035.6, io(clamp((t - t_m - 0.6) / max(0.1, t_d + 0.4 - t_m - 0.6))))
+    px = yx(min(yr, 2035.6))                           # the playhead travels the timeline with the voice
+    c.drawLine(px, y + 30, px, y + 420, D.paint(col(K["text"], 0.55 * k0), 2.5))
+    tri = skia.Path(); tri.moveTo(px - 12, y + 44); tri.lineTo(px + 12, y + 44); tri.lineTo(px, y + 24); tri.close()
+    c.drawPath(tri, D.paint(col(K["text"], k0)))
+    grey = clamp((yr - 2030) / 0.6) * 0.5 + clamp((yr - 2035) / 0.6) * 0.5   # amber -> grey as they pass 2030, then 2035
     for j, (nm, dy) in enumerate((("RSA", 300), ("ECC", 380))):
-        x = lerp(yx(2025), yx(2034.4), q)
-        fade = 1 - 0.55 * clamp((t - self.w("disallows", 5.0) - 0.3) / 0.5)
-        chip(c, x - 50, y + dy, nm, K["amber"], k0 * fade)
-    txt(c, "NIST IR 8547, Oct 2026 · all key sizes", 90, 1450, K["text2"], k0, 28)
+        chip(c, px - 50 + 4 * math.sin(t * 2 + j), y + dy, nm, mix_hex(K["amber"], K["grey"], grey), k0)
 
 
 # ------------------------------------------------------------------ S9 this week: two statements, then the takeaway
@@ -548,7 +613,15 @@ class _W:
 def shot_overlay(self, c, t, f):
     kind = self.sc.spec["params"]["lock"]
     me = _W(self)
-    if kind == "vault":
+    if kind == "xray":                                 # S2 on the shared 3D padlock: the labels only
+        k0 = io(t / 0.4)
+        highlighter(c, "HTTPS isn't going anywhere", 90, 470, 52, (t - me.w("isn't", 0.6)) / 0.9, K["teal"], "Bold", hot="isn't going anywhere")
+        t_c = me.w("changing", 2.4)
+        callout(c, CX + 60, 1000, 640, 1330, "key exchange", clamp((t - me.w("agrees", t_c + 0.8)) / 0.4), K["amber"], HUDP, 34)
+        t_a = me.w("anywhere.", 1.4)
+        chip(c, 90, 1330, "TLS", K["teal"], clamp((t - t_a) / 0.4))
+        txt(c, "the padlock stays", 210, 1341, K["text2"], clamp((t - t_a) / 0.4), 32)
+    elif kind == "vault":
         harvest_labels(me, c, t, me.w("today", 1.6) + 0.3, me.w("decrypted", 2.4), me.w("fix", 3.6) - 0.2, True)
     elif kind == "hybrid":
         hybrid_labels(me, c, t, me.w("old", 2.8) + 0.3, me.w("protected", 6.0), True)

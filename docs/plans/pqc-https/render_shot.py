@@ -1,4 +1,4 @@
-r"""Renders one of this Reel's two Blender shots (s5 = vault, s6 = hybrid padlock) for its production
+r"""Renders one of this Reel's three Blender shots (s2 = x-ray padlock, s5 = vault, s6 = hybrid padlock; one padlock model for s2 and s6) for its production
 (pid.txt), exactly as the studio would (same spec and seconds, 720x1280 3D layer for a 1080x1920 video), into the
 production's shots/<sid>/3d/<hash> folder, so the studio's next render finds it cached. One Blender process, EEVEE,
 the memory watchdog and a timeout. Usage: .venv\Scripts\python.exe docs\plans\pqc-https\render_shot.py s5"""
@@ -9,7 +9,7 @@ sys.path.insert(0, str(R))
 from exposit.render import blender3d, engine
 H = Path(__file__).parent
 sid = sys.argv[1] if len(sys.argv) > 1 else ""
-assert sid in ("s5", "s6"), "usage: render_shot.py s5|s6"
+assert sid in ("s2", "s5", "s6"), "usage: render_shot.py s2|s5|s6"
 pid = (H / "pid.txt").read_text().strip()        # written when the production is created
 P = R / "data" / "productions" / pid
 board = json.loads((P / "storyboard" / "board.json").read_text(encoding="utf-8"))

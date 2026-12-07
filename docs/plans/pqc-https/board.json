@@ -93,28 +93,46 @@
   {
    "id": "s2",
    "title": "Not going anywhere",
-   "treatment": "motion",
-   "effect": "dev_scene",
+   "treatment": "blender3d",
    "transition": "match",
    "pad_start": 0.0,
    "pad_end": 0.22,
    "tier": "hypothesis",
    "recipes": [],
    "reason": "Correct the premise: HTTPS stays, its key exchange changes.",
-   "kind": "ln_padlock",
-   "push": [
-    {
-     "at": {
-      "word": "changing",
-      "offset": 0.1,
-      "occurrence": 1
-     },
-     "x": 540,
-     "y": 990,
-     "z": 1.1,
-     "hold": 3.0
+   "shot": "device3d",
+   "palette": {
+    "bg": "#0D1117",
+    "base": "#1E2530",
+    "accent": "#2DD4BF",
+    "glow": "#F5B942",
+    "rim": "#6E7681",
+    "text": "#F4F1EA",
+    "red": "#E5604D"
+   },
+   "bloom": true,
+   "params": {
+    "lock": "xray",
+    "device": "padlock",
+    "padlock": {
+     "keys": false,
+     "xray_f": 131
     }
-   ],
+   },
+   "camera": {
+    "orbit": 120,
+    "orbit_from": -60,
+    "dolly": 1.2,
+    "distance": 10.5,
+    "elevation": 10,
+    "target": [
+     0,
+     0,
+     1.6
+    ],
+    "lens": 42,
+    "dof": true
+   },
    "sources": [
     {
      "text": "Source: IETF RFC 10024, Aug 2026",
@@ -165,6 +183,85 @@
     "to": 1,
     "glow": [
      1
+    ]
+   },
+   "fallback": {
+    "id": "s2",
+    "title": "Not going anywhere",
+    "transition": "match",
+    "pad_start": 0.0,
+    "pad_end": 0.22,
+    "tier": "hypothesis",
+    "recipes": [],
+    "reason": "Correct the premise: HTTPS stays, its key exchange changes.",
+    "sources": [
+     {
+      "text": "Source: IETF RFC 10024, Aug 2026",
+      "at": {
+       "word": "key",
+       "offset": 0.1,
+       "occurrence": 1
+      }
+     }
+    ],
+    "cues": [
+     {
+      "at": {
+       "word": "isn't",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "action": "highlight"
+     },
+     {
+      "at": {
+       "word": "changing",
+       "offset": 0.2,
+       "occurrence": 1
+      },
+      "action": "whoosh_soft"
+     },
+     {
+      "at": {
+       "word": "agrees",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "action": "soft"
+     }
+    ],
+    "objective": "A solid padlock; highlighter on 'isn't going anywhere'; the camera zooms into the keyhole and an amber 'key exchange' gear turns inside, with a leader-line callout",
+    "audio_lead": 0.2,
+    "hud": {
+     "steps": [
+      "Myth",
+      "Threat",
+      "Fix",
+      "Status",
+      "Deadline"
+     ],
+     "from": 1,
+     "to": 1,
+     "glow": [
+      1
+     ]
+    },
+    "treatment": "motion",
+    "effect": "dev_scene",
+    "kind": "ln_padlock",
+    "leaks": [],
+    "push": [
+     {
+      "at": {
+       "word": "changing",
+       "offset": 0.1,
+       "occurrence": 1
+      },
+      "x": 540,
+      "y": 990,
+      "z": 1.1,
+      "hold": 3.0
+     }
     ]
    }
   },

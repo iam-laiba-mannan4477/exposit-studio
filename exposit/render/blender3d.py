@@ -548,8 +548,47 @@ elif kind == "padlock":                              # lock-noir hybrid lock: tw
     cut.hide_render = True
     bo = sh.modifiers.new("half", "BOOLEAN"); bo.operation = "DIFFERENCE"; bo.object = cut
     sh.parent = turn
-    key(sh, "location", [(1, (0, 0, 1.55)), (fs, (0, 0, 1.55)), (fs + 6, (0, 0, 1.0)), (fs + 9, (0, 0, 1.05))])
-    for side, colr, nm in ((-1, P["glow"], "classical"), (1, P["accent"], "pq")):
+    if PL.get("keys", True):
+        key(sh, "location", [(1, (0, 0, 1.55)), (fs, (0, 0, 1.55)), (fs + 6, (0, 0, 1.0)), (fs + 9, (0, 0, 1.05))])
+    else:                                                  # S2: the lock is closed throughout
+        sh.location = (0, 0, 1.05)
+    XR = PL.get("xray_f")                                # S2: the same lock turns x-ray and shows the key-exchange gear
+    if XR:
+        XR = int(XR)
+        bm = body.data.materials[0]
+        bm.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 1.0
+        for attr, val in (("surface_render_method", "BLENDED"), ("blend_method", "BLEND")):
+            try:
+                setattr(bm, attr, val)
+            except Exception:
+                pass
+        al = bm.node_tree.nodes["Principled BSDF"].inputs["Alpha"]
+        al.default_value = 1.0; al.keyframe_insert("default_value", frame=max(1, XR - 1))
+        al.default_value = 0.22; al.keyframe_insert("default_value", frame=min(F, XR + 14))
+        gm = mat("gear", P["glow"], emit=2.4, rough=0.3)
+        g = bpy.data.objects.new("gear", None)
+        g.location = (0, 0, 0)
+        scn.collection.objects.link(g)
+        g.parent = turn
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.42, depth=0.16, vertices=48, location=(0, 0, 0), rotation=(math.radians(90), 0, 0))
+        hub = bpy.context.active_object; hub.data.materials.append(gm); hub.parent = g
+        for i in range(10):
+            a = i * 2 * math.pi / 10
+            tth = box("tooth%d" % i, (0.16, 0.16, 0.2), (math.cos(a) * 0.5, 0, math.sin(a) * 0.5), gm, bevel=0.02)
+            tth.rotation_euler = (0, -a, 0)
+            tth.parent = g
+        g.scale = (0.01, 0.01, 0.01)
+        key(g, "scale", [(max(1, XR - 1), (0.01, 0.01, 0.01)), (min(F, XR + 10), (1, 1, 1))])
+        g.rotation_euler = (0, 0, 0)
+        g.keyframe_insert("rotation_euler", frame=XR)
+        g.rotation_euler = (0, math.radians(-200 * max(1, F - XR) / 30), 0)
+        g.keyframe_insert("rotation_euler", frame=F)
+        for fc in (g.animation_data.action.fcurves if g.animation_data and g.animation_data.action else []):
+            if fc.data_path == "rotation_euler":
+                for kp in fc.keyframe_points:
+                    kp.interpolation = "LINEAR"
+        anchor("gear", (0, 0, 0), parent=hub)
+    for side, colr, nm in (((-1, P["glow"], "classical"), (1, P["accent"], "pq")) if PL.get("keys", True) else ()):
         k = box("key_" + nm, (1.3, 0.12, 0.2), (side * 5.5, -0.5, 0.1), mat("key_" + nm, colr, emit=1.4, rough=0.3), bevel=0.04)
         bpy.ops.mesh.primitive_torus_add(major_radius=0.3, minor_radius=0.08, location=(side * 0.85, 0, 0), rotation=(math.radians(90), 0, 0))
         bow = bpy.context.active_object
@@ -565,16 +604,17 @@ elif kind == "padlock":                              # lock-noir hybrid lock: tw
             for j, ff in enumerate(range(fp, F, 4)):
                 m.default_value = 0.2 if j % 2 == 0 else 1.4
                 m.keyframe_insert("default_value", frame=ff)
-    ring = bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=0.04, location=(0, -0.6, 0), rotation=(math.radians(90), 0, 0))
-    pr = bpy.context.active_object
-    pr.data.materials.append(mat("pulse", P["accent"], emit=4.0, alpha=0.7))
-    pr.parent = turn
-    key(pr, "scale", [(1, (0.01, 0.01, 0.01)), (fs + 6, (0.01, 0.01, 0.01)), (fs + 8, (1, 1, 1)), (min(F, fs + 26), (3.2, 3.2, 3.2))])
-    key(pr, "location", [(min(F, fs + 26), (0, -0.6, 0)), (min(F, fs + 27), (0, -0.6, -40))])
-    ghost = box("ghost", (0.9, 0.12, 0.9), (-3.2, -1.2, 2.0), mat("ghost", P.get("red", "#E5604D"), emit=1.2, alpha=0.4), bevel=0.05)
-    key(ghost, "location", [(1, (-6.5, -1.2, 2.4)), (fp - 8, (-6.5, -1.2, 2.4)), (fp, (-2.0, -1.0, 1.4)), (F, (-1.7, -1.0, 1.3))])
     anchor("lock", (0, -0.5, 0), parent=body)
-    anchor("ghost", (0, 0, 0), parent=ghost)
+    if PL.get("keys", True):                              # the teal pulse and the prying ghost (S6 only)
+        ring = bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=0.04, location=(0, -0.6, 0), rotation=(math.radians(90), 0, 0))
+        pr = bpy.context.active_object
+        pr.data.materials.append(mat("pulse", P["accent"], emit=4.0, alpha=0.7))
+        pr.parent = turn
+        key(pr, "scale", [(1, (0.01, 0.01, 0.01)), (fs + 6, (0.01, 0.01, 0.01)), (fs + 8, (1, 1, 1)), (min(F, fs + 26), (3.2, 3.2, 3.2))])
+        key(pr, "location", [(min(F, fs + 26), (0, -0.6, 0)), (min(F, fs + 27), (0, -0.6, -40))])
+        ghost = box("ghost", (0.9, 0.12, 0.9), (-3.2, -1.2, 2.0), mat("ghost", P.get("red", "#E5604D"), emit=1.2, alpha=0.4), bevel=0.05)
+        key(ghost, "location", [(1, (-6.5, -1.2, 2.4)), (fp - 8, (-6.5, -1.2, 2.4)), (fp, (-2.0, -1.0, 1.4)), (F, (-1.7, -1.0, 1.3))])
+        anchor("ghost", (0, 0, 0), parent=ghost)
 elif A["params"].get("chips"):                       # cloud-keynote "compute": chip slabs slide into an open rack
     CH = A["params"]["chips"]
     rack = box("rack", (2.4, 1.6, 0.12), (0, 0, 0.06), mat("rack", P["base"], rough=0.35), bevel=0.04)

@@ -12,7 +12,10 @@ sid = sys.argv[1] if len(sys.argv) > 1 else ""
 assert sid in ("s2", "s5", "s6"), "usage: render_shot.py s2|s5|s6"
 pid = (H / "pid.txt").read_text().strip()        # written when the production is created
 P = R / "data" / "productions" / pid
-board = json.loads((P / "storyboard" / "board.json").read_text(encoding="utf-8"))
+bf = P / "storyboard" / "board.json"
+if not bf.exists():                                  # before the storyboard stage: the plan's board (the same specs)
+    bf = H / "board.json"
+board = json.loads(bf.read_text(encoding="utf-8"))
 spec = next(s for s in board["scenes"] if s["id"] == sid)
 assert spec.get("treatment") == "blender3d", f"the production's {sid} is not a Blender shot"
 tf = P / "audio" / f"{sid}.timing.json"

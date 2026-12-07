@@ -28,7 +28,7 @@ LN = {"bg": "#0D1117", "base": "#1E2530", "accent": "#2DD4BF", "glow": "#F5B942"
 
 SC = {
  "s1": dict(kind="ln_hook", glitch_out=4,
-            freeze=[{"at": w("wrong.", 0.1), "frames": 7}],
+            freeze=[{"at": w("wrong.", 0.1), "frames": 7}], shake_at=[w("Half"), w("wrong.", -0.1)],
             push=[{"at": w("Half", -0.2), "x": 540, "y": 800, "z": 1.06, "hold": 1.6}],
             cues=[{"at": 0.05, "action": "thud"}, {"at": w("RSA?", -0.1), "action": "thud"}, {"at": w("Half"), "action": "stamp"},
                   {"at": w("wrong.", 0.15), "action": "stamp"}, {"at": w("wrong.", 0.55), "action": "glitch"}],

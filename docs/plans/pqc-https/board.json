@@ -23,6 +23,18 @@
      "frames": 7
     }
    ],
+   "shake_at": [
+    {
+     "word": "Half",
+     "offset": 0.0,
+     "occurrence": 1
+    },
+    {
+     "word": "wrong.",
+     "offset": -0.1,
+     "occurrence": 1
+    }
+   ],
    "push": [
     {
      "at": {

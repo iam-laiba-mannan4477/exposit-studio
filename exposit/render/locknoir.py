@@ -22,6 +22,46 @@ HUDP = dict(bg=K["bg"], border=K["border"], text=K["text"], text2=K["text2"], or
 CX = 540.0
 
 
+# ------------------------------------------------------------------ the 3D-feeling camera (2.5D)
+FOCAL = 1800.0
+
+
+def persp(yaw=0.0, pitch=0.0, cx=CX, cy=960.0):
+    """A projective matrix that turns the flat layer by yaw (about the vertical axis) and pitch (about the horizontal
+    axis), in degrees, around (cx, cy), seen from FOCAL px away: the picture keeps its size at the pivot and
+    foreshortens toward the far side, as a camera arcing around it would see it."""
+    sy, sp = math.sin(math.radians(yaw)), math.sin(math.radians(pitch))
+    cyw, cpt = math.cos(math.radians(yaw)), math.cos(math.radians(pitch))
+    m = skia.Matrix.MakeAll(cyw, 0, 0, 0, cpt, 0, sy / FOCAL, -sp / FOCAL, 1)
+    return skia.Matrix.Concat(skia.Matrix.Translate(cx, cy), skia.Matrix.Concat(m, skia.Matrix.Translate(-cx, -cy)))
+
+
+# Each scene's move: (yaw from, yaw to, pitch from, pitch to, pivot y); never the same move twice in a row.
+# Angles stay at or under 16 degrees and ease to (near) flat by the scene's last second, so labels stay readable.
+MOVES = {"ln_hook": (0, 0, 14, 0, 900), "ln_padlock": (-14, 4, 0, 0, 1000), "ln_handshake": (12, -4, 0, 0, 800),
+         "ln_estimates": (0, 0, -12, 2, 1050), "ln_vault": (-10, 6, 6, 0, 920), "ln_hybrid": (14, -2, 0, 0, 1030),
+         "ln_gauges": (-16, 3, 0, 0, 900), "ln_timeline": (6, -10, 8, 0, 900), "ln_statements": (-8, 8, 0, 0, 850),
+         "ln_summary": (18, 0, 6, 0, 900)}
+
+
+def rig(fn, kind):
+    """Wraps a scene: an arc/orbit over the scene (ease in-out), a pull-back reveal in the first second, and a
+    parallax shift of the far and near layers against the yaw (depth())."""
+    y0, y1, p0, p1, py = MOVES[kind]
+
+    def run(self, c, t):
+        settle = max(0.1, self.dur - (2.0 if kind == "ln_summary" else 0.8))   # flat (or nearly) by the end
+        k = io(clamp(t / settle))
+        self.yaw, self.pitch = lerp(y0, y1, k), lerp(p0, p1, k)
+        z = lerp(1.07, 1.0, io(clamp(t / 1.0)))         # pull-back reveal
+        c.save()
+        c.concat(persp(self.yaw, self.pitch, CX, py))
+        c.translate(CX, py); c.scale(z, z); c.translate(-CX, -py)
+        fn(self, c, t)
+        c.restore()
+    return run
+
+
 # ------------------------------------------------------------------ shared pieces
 def breathe(t, period=2.6, amt=0.025):
     return 1.0 + amt * math.sin(2 * math.pi * t / period)
@@ -53,13 +93,14 @@ def depth(self, c, t, seed=3):
     z, fx, fy = getattr(self, "cam", (1.0, W / 2, 900.0))
     rnd = random.Random(seed)
     far = D.blur(D.paint(col(K["teal"], 0.10)), 4.0 + 7.0 * speaking(self, t))
+    yaw = getattr(self, "yaw", 0.0)
     for _ in range(16):
         x, y, r = rnd.uniform(0, W), rnd.uniform(300, 1600), rnd.uniform(10, 26)
-        dx = (x - fx) * (z - 1) * -0.5 + 14 * math.sin(t * 0.3 + x)
+        dx = (x - fx) * (z - 1) * -0.5 + 14 * math.sin(t * 0.3 + x) + yaw * 9.0      # far: moves against the orbit
         c.drawCircle(x + dx, y - 10 * t * 0.3 % 40, r, far)
     for _ in range(10):
         x, y = rnd.uniform(0, W), rnd.uniform(300, 1600)
-        dx = (x - fx) * (z - 1) * 0.6
+        dx = (x - fx) * (z - 1) * 0.6 - yaw * 6.0                                      # near: moves with it
         c.drawCircle(x + dx, y - (18 * t) % 120, 2.2, D.paint(col(K["text2"], 0.35)))
 
 
@@ -201,7 +242,10 @@ def ln_hook(self, c, t):
             continue
         sc = lerp(1.35, 1.0, spring(clamp(k))) if k < 1 else 1.0
         y = 560 + i * 380
-        c.save(); c.translate(CX, y + 110); c.scale(sc * breathe(t + i, 3.0, 0.006), sc); c.translate(-CX, -(y + 110))
+        tilt = lerp(38, 0, spring(clamp(k / 1.4))) if k < 1.4 else 0.0      # slams in tilted back, lands flat
+        c.save()
+        c.concat(persp((-1 if i else 1) * tilt * 0.35, tilt, CX, y + 110))
+        c.translate(CX, y + 110); c.scale(sc * breathe(t + i, 3.0, 0.006), sc); c.translate(-CX, -(y + 110))
         card(c, 90, y, 900, 220, clamp(k * 2), colr, t)
         txt(c, s, CX, y + 140, K["text"], clamp(k * 2), 86, "Bold", align="center")
         c.restore()
@@ -483,13 +527,13 @@ def ln_gauges(self, c, t):
     v = 73 * (spring(ks, 1.6) if ks < 1 else 1.0)    # the needle sweeps past 73 and settles
     gauge(c, CX, 790, 250, v / 100, K["teal"], k0)
     ang = math.radians(135 + 270 * v / 100)
-    c.drawLine(CX, 790, CX + math.cos(ang) * 200, 790 + math.sin(ang) * 200, D.paint(col(K["text"], k0), 6))
+    c.drawLine(CX, 790, CX + math.cos(ang) * 150, 790 + math.sin(ang) * 150, D.paint(col(K["text"], k0), 6))
     c.drawCircle(CX, 790, 14, D.paint(col(K["text"], k0)))
     for j in range(2):                                 # a ripple pulse on "seventy-three percent"
         q = (t - t_s - 0.9 - j * 0.25) / 0.9
         if 0 < q < 1:
             c.drawCircle(CX, 790, lerp(250, 400, q), D.paint(col(K["teal"], 0.6 * (1 - q)), 4))
-    txt(c, f"{min(v, 73):.0f}%", CX, 1015, K["text"], k0, 96, "Bold", mono=True, align="center")
+    txt(c, f"{min(v, 73):.0f}%", CX, 1030, K["text"], k0, 96, "Bold", mono=True, align="center")
     txt(c, "of human connections to", CX, 1110, K["text"], k0, 36, "SemiBold", align="center")
     txt(c, "Cloudflare are post-quantum", CX, 1156, K["text"], k0, 36, "SemiBold", align="center")
     txt(c, "Cloudflare, 3 Dec 2026", CX, 1198, K["text2"], k0, 28, align="center")
@@ -555,17 +599,31 @@ def ln_statements(self, c, t):
         if k <= 0:
             continue
         y = 520 + i * 330
-        x = lerp(-900 if i == 0 else 1100, 90, spring(clamp(k)) if k < 1 else 1.0)
+        x = 90
+        flip = lerp(90, 0, spring(clamp(k / 0.8))) if k < 0.8 else 0.0    # flips in like a 3D card, edge-on first
+        if flip > 80:
+            continue
+        c.save()
+        c.concat(persp((-1 if i == 0 else 1) * flip, 0, CX, y + 130))
         card(c, x, y, 900, 260, min(1, k * 1.5), colr, t)
         txt(c, who, x + 40, y + 70, colr, k, 32, "SemiBold", mono=True)
         txt(c, what, x + 40, y + 150, K["text"], k, 38, "SemiBold")
         txt(c, "national security systems" if i == 0 else "joint statement on AI-driven advances", x + 40, y + 210, K["text2"], k, 28)
+        c.restore()
     if out > 0:                                        # the takeaway: the padlock stays; its key swaps from amber to teal
         t_l = self.w("locks", t_s + 1.2)
         sw = io((t - t_l) / 0.6)
         colr = K["teal"] if sw > 0.5 else K["amber"]
         padlock(c, CX, 900, 1.5, out, K["text"], 0.0, colr, t=t)
         keyhole(c, CX, 910, 1.5, colr, out)
+        gb = (t - t_l - 0.3) / 0.8                     # the swap: a teal glow burst with short rays
+        if 0 < gb < 1:
+            D.halo(c, CX, 900, lerp(120, 420, gb), K["teal"], 0.6 * (1 - gb))
+            for r in range(12):
+                a = r * math.pi / 6 + 0.2
+                r0, r1 = lerp(150, 260, gb), lerp(190, 360, gb)
+                c.drawLine(CX + math.cos(a) * r0, 900 + math.sin(a) * r0, CX + math.cos(a) * r1, 900 + math.sin(a) * r1,
+                           D.paint(col(K["teal"], 0.8 * (1 - gb)), 5))
         txt(c, "HTTPS stays.", CX, 1300, K["text"], out, 64, "Bold", align="center")
         txt(c, "Its locks are being changed.", CX, 1380, K["teal"], clamp((t - t_l + 0.2) / 0.4), 48, "SemiBold", align="center")
 
@@ -596,8 +654,9 @@ def ln_summary(self, c, t):
     txt(c, "Sources: NIST, IETF, Cloudflare, ONCD/NSA/CISA, arXiv", 90, 1450, K["text2"], k0, 26)
 
 
-SCENES = dict(ln_hook=ln_hook, ln_padlock=ln_padlock, ln_handshake=ln_handshake, ln_estimates=ln_estimates, ln_vault=ln_vault,
+_RAW = dict(ln_hook=ln_hook, ln_padlock=ln_padlock, ln_handshake=ln_handshake, ln_estimates=ln_estimates, ln_vault=ln_vault,
               ln_hybrid=ln_hybrid, ln_gauges=ln_gauges, ln_timeline=ln_timeline, ln_statements=ln_statements, ln_summary=ln_summary)
+SCENES = {k: rig(f, k) for k, f in _RAW.items()}
 
 
 # ------------------------------------------------------------------ overlays on the two Blender hero shots (shot3d hook)

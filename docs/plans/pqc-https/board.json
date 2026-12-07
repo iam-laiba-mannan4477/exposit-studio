@@ -1114,7 +1114,7 @@
    "effect": "dev_scene",
    "transition": "cut",
    "pad_start": 0.35,
-   "pad_end": 0.495,
+   "pad_end": 0.5,
    "tier": "hypothesis",
    "recipes": [],
    "reason": "Correct the premise: HTTPS stays, its key exchange changes.",
@@ -1165,7 +1165,6 @@
    ],
    "objective": "Its own beat after a pause: the padlock alone on the grid, 'HTTPS stays.'; on 'locks' its key swaps from amber to teal with a teal burst; freeze on 'locks'",
    "audio_lead": 0.2,
-   "beat_cut": true,
    "hud": {
     "steps": [
      "Myth",

@@ -25,8 +25,9 @@ LINES_AS_WRITTEN = [
 # Reviewer fixes 2026-12-08 (tc8f07b5f41): "the key exchange", "known to", "on paper", "If either one holds" (RFC 10024),
 # "now use a post-quantum key exchange", the joint-statement line and c12 removed (it was about AI advances), the NSA
 # line names national security systems, and the takeaway gets its own beat (scene s10); the summary moves to s11.
+# Script-gate fixes 2026-12-08: the hook says "You've heard"; the summary names HTTPS and RSA (echoes the opening) and cites c1.
 LINES = [
- ("s1", "Hook", [("Everyone says quantum computing is killing HTTPS and RSA.", []), ("Half of that is wrong.", ["c1", "c3"])]),
+ ("s1", "Hook", [("You've heard quantum computing is killing HTTPS and RSA.", []), ("Half of that is wrong.", ["c1", "c3"])]),
  ("s2", "Not going anywhere", [("HTTPS isn't going anywhere.", ["c1"]), ("What's changing is how it agrees on a secret key.", ["c1", "c8"])]),
  ("s3", "The threat", [("Today the key exchange uses elliptic curves, and many certificates use RSA.", ["c2"]),
                        ("A big enough quantum computer could break both.", ["c2"])]),
@@ -40,5 +41,5 @@ LINES = [
  ("s8", "Deadlines", [("So is RSA dead? Not yet.", ["c10"]), ("NIST deprecates it after 2030, and disallows it after 2035.", ["c10"])]),
  ("s9", "This week", [("In early December, the NSA reportedly told national security systems to speed up the switch.", ["c11"])]),
  ("s10", "Takeaway", [("HTTPS stays. Its locks are being changed.", ["c1", "c13"])]),
- ("s11", "Summary", [("The whole migration, on one page. Save it.", [])]),
+ ("s11", "Summary", [("HTTPS and RSA: the whole migration, on one page. Save it.", ["c1"])]),
 ]

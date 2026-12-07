@@ -41,7 +41,7 @@
    "title": "Hook",
    "treatment": "motion",
    "effect": "dev_scene:ln_hook",
-   "seconds": 6.6,
+   "seconds": 6.3,
    "purpose": "Two headline cards slam in (HTTPS is dying / RSA is dead); on 'Half of that is wrong' a red MYTH stamp and an amber NOT YET stamp land; freeze with a chromatic edge; 4-frame glitch out"
   },
   {
@@ -111,7 +111,7 @@
    "title": "Summary",
    "treatment": "motion",
    "effect": "dev_scene:ln_summary",
-   "seconds": 4.1,
+   "seconds": 6.6,
    "purpose": "Pull-back reveal: one-page summary 'What changes / What doesn't'; holds about 2 s"
   }
  ],

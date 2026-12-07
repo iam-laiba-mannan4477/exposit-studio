@@ -282,6 +282,7 @@ def ln_padlock(self, c, t):
 def ln_handshake(self, c, t):
     depth(self, c, t, 3)
     k0 = io(t / 0.35)
+    headline(c, "Today's handshake", 470, k0)           # on screen from the first frame (final check: no empty frames)
     for x, lab in ((90, "browser"), (690, "server")):
         card(c, x, 560, 300, 200, k0)
         txt(c, lab, x + 150, 676, K["text"], k0, 40, "SemiBold", align="center")
@@ -589,8 +590,11 @@ def ln_timeline(self, c, t):
 # ------------------------------------------------------------------ S9 this week: the NSA's push (reported)
 def ln_statements(self, c, t):
     depth(self, c, t, 9)
+    k0 = io(t / 0.35)                                  # the spoken "In early December" is on screen before the card
+    kicker(c, 5, "This week", k0)
+    headline(c, "Early December", 470, k0)
     t_n = self.w("NSA", 0.6)
-    k = io((t - t_n + 0.2) / 0.5)
+    k = io((t - min(t_n - 0.2, 0.3)) / 0.5)            # the card flips in early: no near-empty frames before "NSA"
     if k > 0:
         y, x = 640, 90
         flip = lerp(90, 0, spring(clamp(k / 0.8))) if k < 0.8 else 0.0    # flips in like a 3D card, edge-on first

@@ -116,12 +116,55 @@ def buzz() -> np.ndarray:
     return (_lp(x, 700) * env * 0.4).astype(np.float32)
 
 
+def vault() -> np.ndarray:
+    """A deep vault-door thud: a 42 Hz body, a metallic ring and a low noise hit (generated)."""
+    t = np.arange(int(0.9 * SR)) / SR
+    body = np.sin(2 * np.pi * 42 * t) * np.exp(-t * 5) * 0.6
+    ring = (np.sin(2 * np.pi * 410 * t) * 0.10 + np.sin(2 * np.pi * 633 * t) * 0.06) * np.exp(-t * 6)
+    hit = _lp(np.random.default_rng(21).standard_normal(len(t)), 240) * np.exp(-t * 30) * 0.5
+    return (body + ring + hit).astype(np.float32)
+
+
+def keyclick() -> np.ndarray:
+    """A metallic key-slot click: two bright, very short partials (generated)."""
+    t = np.arange(int(0.12 * SR)) / SR
+    return ((np.sin(2 * np.pi * 3100 * t) * 0.25 + np.sin(2 * np.pi * 4700 * t) * 0.12) * np.exp(-t * 70)
+            + _lp(np.random.default_rng(4).standard_normal(len(t)), 6000) * np.exp(-t * 200) * 0.1).astype(np.float32)
+
+
+def clunk() -> np.ndarray:
+    """A lock clunk with a teal shimmer: a low knock, then a soft high shimmer (generated)."""
+    t = np.arange(int(0.8 * SR)) / SR
+    knock = np.sin(2 * np.pi * 95 * t) * np.exp(-t * 18) * 0.5 + _lp(np.random.default_rng(6).standard_normal(len(t)), 900) * np.exp(-t * 60) * 0.3
+    sh = sum(np.sin(2 * np.pi * f * t + i) for i, f in enumerate((1760, 2217, 2637))) / 3 * np.clip((t - 0.06) / 0.05, 0, 1) * np.exp(-t * 4) * 0.12
+    return (knock + sh).astype(np.float32)
+
+
+def glitch_fx() -> np.ndarray:
+    """A soft digital glitch: four short bit-crushed noise bursts (generated)."""
+    rng = np.random.default_rng(13)
+    out = np.zeros(int(0.16 * SR), dtype=np.float32)
+    for j in range(4):
+        n = int(0.025 * SR)
+        x = np.round(rng.standard_normal(n) * 3) / 3 * np.exp(-np.arange(n) / n * 3) * 0.12
+        out[int(j * 0.035 * SR):int(j * 0.035 * SR) + n] += x.astype(np.float32)
+    return out
+
+
+def stamp_fx() -> np.ndarray:
+    """A rubber-stamp hit: a dull low thump with a papery noise slap (generated)."""
+    t = np.arange(int(0.3 * SR)) / SR
+    return (np.sin(2 * np.pi * 120 * t) * np.exp(-t * 28) * 0.45
+            + _lp(np.random.default_rng(8).standard_normal(len(t)), 2500) * np.exp(-t * 45) * 0.3).astype(np.float32)
+
+
 FX_BELOW_VOICE_DB = 18.0                                  # every effect stays at least this far under the voice peak
 
 
 SFX = {"keys": keys, "thud": thud, "whoosh_soft": lambda: whoosh(0.5) * 0.5,"packet": lambda: blip(740), "highlight": lambda: blip(988, 0.18), "callout": lambda: blip(587, 0.3),
        "count": lambda: blip(1174, 0.16), "enter": lambda: blip(523, 0.3), "transition": whoosh, "type": tick,
        "soft": lambda: blip(660, 0.2) * 0.45, "ticks": ticks, "rise": rise, "chime": chime, "buzz": buzz}         # end-slide lines: quieter than cue sounds
+SFX.update(vault=vault, keyclick=keyclick, clunk=clunk, glitch=glitch_fx, stamp=stamp_fx)
 
 
 def mix(narration: list[tuple[float, str]], events: list[tuple[float, str]], duration: float, out_wav: str,

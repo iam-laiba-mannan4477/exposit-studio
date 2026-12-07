@@ -120,7 +120,7 @@ def spec_icons(spec: dict) -> list[str]:
     return out
 
 
-TEMPLATE_SCENE_PREFIXES = ("pn_", "ck_")                  # proof-noir and cloud-keynote scene types (render/proof.py, keynote.py)
+TEMPLATE_SCENE_PREFIXES = ("pn_", "ck_", "ln_")                 # proof-noir and cloud-keynote scene types (render/proof.py, keynote.py)
 
 
 def motion_vocabulary(strategy: dict) -> list[str]:

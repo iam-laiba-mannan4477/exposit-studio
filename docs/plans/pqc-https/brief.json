@@ -1,0 +1,23 @@
+{
+  "title": "Is HTTPS dying? Is RSA dead? The post-quantum switch, explained",
+  "topic": "The post-quantum switch: HTTPS is not being replaced, its key exchange is being upgraded to hybrid X25519 + ML-KEM because of harvest-now-decrypt-later; this is post-quantum cryptography (new maths on normal computers), not quantum encryption; RSA is not broken today; NIST deprecates quantum-vulnerable algorithms after 2030 and disallows them after 2035. Neutral; names as plain text; no logos.",
+  "audience": "Developers and tech-curious viewers. Senior-engineer tone: calm, precise, no hype, no fear-mongering, no emojis.",
+  "duration": 68,
+  "format": "9:16",
+  "quality": "1080p",
+  "fps": 30,
+  "language": "en",
+  "style": "decide",
+  "theme": "lock-noir",
+  "voice": "am_michael",
+  "voice_speed": 1.1,
+  "review_mode": "every_gate",
+  "budget_paid_usd": 0,
+  "objective": "Viewers know HTTPS stays, its key exchange is moving to hybrid post-quantum now, RSA is not broken today, and the NIST 2030/2035 deadlines.",
+  "cover_headline": "Is HTTPS dying?",
+  "disclaimers": ["Not affiliated with any company or agency mentioned."],
+  "three_d": "auto",
+  "music": true,
+  "captions": false,
+  "score": {"mood": "suspense-soft"}
+}

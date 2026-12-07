@@ -168,6 +168,29 @@ async def from_example(req: Request):
     return {"id": pid, "job": job}
 
 
+OUTPUTS = [("instagram", "Instagram Reel", "video-instagram.mp4", "cover.png", "caption-instagram.txt"),
+           ("youtube_short", "YouTube Short", "video-youtube-short.mp4", "thumbnail-youtube.png", "youtube.txt")]
+
+
+def outputs(pid: str) -> list[dict]:
+    """The two exports (standing rule): each video with its image and its post text; "v" changes whenever the file
+    does, so the browser never shows an old cached copy."""
+    ex = store.pdir(pid) / "export"
+    out = []
+    for key, label, video, image, text in OUTPUTS:
+        v, i, t = ex / video, ex / image, ex / text
+        if not v.exists() and key == "instagram" and (ex / "video.mp4").exists():   # exported before the two-video rule
+            v = ex / "video.mp4"
+        if not t.exists() and key == "instagram" and (ex / "caption.txt").exists():   # older productions' caption
+            t = ex / "caption.txt"
+        out.append({"key": key, "label": label,
+                    "video": v.name if v.exists() else None, "video_size": v.stat().st_size if v.exists() else 0,
+                    "video_v": f"{int(v.stat().st_mtime)}-{v.stat().st_size}" if v.exists() else "",
+                    "image": i.name if i.exists() else None, "image_v": f"{int(i.stat().st_mtime)}-{i.stat().st_size}" if i.exists() else "",
+                    "text_name": t.name if t.exists() else None, "text": t.read_text(encoding="utf-8") if t.exists() else ""})
+    return out
+
+
 @app.get("/api/productions/{pid}")
 def production(pid: str):
     p = need(pid)
@@ -180,8 +203,10 @@ def production(pid: str):
             "engagement": gates.engagement(script, None, target) if script else None,
             "plan": director.plan(pid) if rj("storyboard/board.json") else None,
             "uploads": [f.name for f in (store.pdir(pid) / "uploads").glob("*")],
-            "exports": [{"name": f.name, "size": f.stat().st_size} for f in sorted((store.pdir(pid) / "export").glob("*")) if (f.suffix in (".mp4", ".srt", ".vtt", ".md", ".zip") and f.name != "silent.mp4") or f.name == "cover.png"]
+            "exports": [{"name": f.name, "size": f.stat().st_size, "mtime": int(f.stat().st_mtime)} for f in sorted((store.pdir(pid) / "export").glob("*"))
+                        if (f.suffix in (".mp4", ".srt", ".vtt", ".md", ".zip", ".png", ".txt") and f.name not in ("silent.mp4", "video.mp4") and not f.stem.endswith("silent"))]
             + ([{"name": "strategy.md", "size": (store.pdir(pid) / "strategy" / "strategy.md").stat().st_size}] if (store.pdir(pid) / "strategy" / "strategy.md").exists() else []),
+            "outputs": outputs(pid),
             "all_jobs": store.list_jobs(20, pid)}
 
 
@@ -369,12 +394,23 @@ async def upload(pid: str, file: UploadFile = File(...)):
 def _file(path: Path, download: str = ""):
     if not path.exists():
         raise HTTPException(404, "Not found")
-    return FileResponse(str(path), media_type=mimetypes.guess_type(path.name)[0] or "application/octet-stream", filename=download or None)
+    st = path.stat()                                       # revalidate every time: a re-export replaces files in place
+    return FileResponse(str(path), media_type=mimetypes.guess_type(path.name)[0] or "application/octet-stream", filename=download or None,
+                        headers={"Cache-Control": "no-cache", "ETag": f'"{int(st.st_mtime_ns)}-{st.st_size}"'})
 
 
 @app.get("/api/productions/{pid}/media/video")
 def media_video(pid: str):
     return _file(store.pdir(pid) / "export" / "video.mp4")
+
+
+@app.get("/api/productions/{pid}/media/output/{name}")
+def media_output(pid: str, name: str):
+    """A video or image of one of the two exports, served inline (for the players) rather than as a download."""
+    name = Path(name).name
+    if name not in {x for o in OUTPUTS for x in o[2:4]} | {"video.mp4"}:
+        raise HTTPException(404, "Not an export")
+    return _file(store.pdir(pid) / "export" / name)
 
 
 @app.get("/api/productions/{pid}/media/clip/{sid}")

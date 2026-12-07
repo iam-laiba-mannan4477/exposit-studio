@@ -312,6 +312,10 @@ def use_palette(tpl_name: str) -> None:
         from .keynote import K
         P.update(bg=K["bg"], panel=K["panel"], border=K["border"], text=K["text"], text2=K["text2"], acc=K["amber"],
                  bright=K["amber"], ok=K["green"], bad=K["red"])
+    elif tpl_name == "lock-noir":
+        from .locknoir import K
+        P.update(bg=K["bg"], panel=K["panel"], border=K["border"], text=K["text"], text2=K["text2"], acc=K["teal"],
+                 bright=K["amber"], ok=K["teal"], bad=K["red"])
 
 
 def light_leak(c, t, t0, colr="#3DD6D0"):
@@ -366,8 +370,8 @@ class Scene:
         pc.translate(fx, fy); pc.scale(z, z); pc.translate(-fx, -fy)
         fn = getattr(self, "_" + self.kind, None)
         if fn is None:
-            from . import ide, story, launch, proof, keynote
-            fn = {**ide.SCENES, **story.SCENES, **launch.SCENES, **proof.SCENES, **keynote.SCENES}[self.kind].__get__(self)
+            from . import ide, story, launch, proof, keynote, locknoir
+            fn = {**ide.SCENES, **story.SCENES, **launch.SCENES, **proof.SCENES, **keynote.SCENES, **locknoir.SCENES}[self.kind].__get__(self)
         fn(pc, t)
         pc.restore()
         self._overlays(pc, t)
@@ -881,11 +885,13 @@ class Scene:
                 assets.draw_icon(c, "circle-check", 1000, y + 150, 44, P["ok"], 1, 2.6)
 
     def shake(self, t):
-        if self.sp.get("shake_at"):                       # a small camera shake on a cue (e.g. "denied")
-            t0 = self.at(self.sp["shake_at"], 1e9)
-            if 0 < t - t0 < 0.3:
-                a = (1 - (t - t0) / 0.3) * 9
-                return a * math.sin((t - t0) * 90), a * math.cos((t - t0) * 70)
+        if self.sp.get("shake_at"):                       # a small camera shake on a cue (e.g. "denied"); one cue or a list
+            cues = self.sp["shake_at"] if isinstance(self.sp["shake_at"], list) else [self.sp["shake_at"]]
+            for cue in cues:
+                t0 = self.at(cue, 1e9)
+                if 0 < t - t0 < 0.3:
+                    a = (1 - (t - t0) / 0.3) * 9
+                    return a * math.sin((t - t0) * 90), a * math.cos((t - t0) * 70)
             return 0.0, 0.0
         blk = self.w("block", 2.8)
         if self.kind == "hooks" and 0 < t - blk < 0.3:

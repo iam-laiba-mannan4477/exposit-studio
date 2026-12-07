@@ -583,7 +583,16 @@ elif kind == "padlock":                              # lock-noir hybrid lock: tw
         g.keyframe_insert("rotation_euler", frame=XR)
         g.rotation_euler = (0, math.radians(-200 * max(1, F - XR) / 30), 0)
         g.keyframe_insert("rotation_euler", frame=F)
-        for fc in (g.animation_data.action.fcurves if g.animation_data and g.animation_data.action else []):
+        act = g.animation_data.action if g.animation_data else None
+        curves = list(getattr(act, "fcurves", []) or []) if act else []
+        try:                                               # Blender 4.4+/5.x: layered actions keep curves in channel bags
+            for lay in act.layers:
+                for st in lay.strips:
+                    for cb in st.channelbags:
+                        curves += list(cb.fcurves)
+        except Exception:
+            pass
+        for fc in curves:
             if fc.data_path == "rotation_euler":
                 for kp in fc.keyframe_points:
                     kp.interpolation = "LINEAR"

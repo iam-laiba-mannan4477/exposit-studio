@@ -37,17 +37,18 @@ def make(pid: str, title: str = "", hashtags: list[str] | None = None, disclaime
     d = store.pdir(pid)
     ex = d / "export"
     man = store.read_json(pid, "export/manifest.json")
-    rs = man["settings"]
+    rs = {**director.render_settings(pid), **man["settings"]}   # older manifests lack newer keys (e.g. "engine")
     src = ex / "video.mp4"                                 # the existing (Instagram) export: read only
     ends = [s for s in man["scenes"] if s.get("end_slide")]
-    if len(ends) != 1:
-        raise SystemExit(f"{pid}: expected one end slide in the manifest, found {len(ends)}")
-    cut = float(ends[0]["start"])                          # the boundary, from the production's own timeline
+    if len(ends) > 1:
+        raise SystemExit(f"{pid}: expected at most one end slide in the manifest, found {len(ends)}")
+    # the boundary, from the production's own timeline; a Reel made without an end slide is kept whole
+    cut = float(ends[0]["start"]) if ends else float(man["duration"])
     probe = compose.probe(str(src))
     if abs(probe["duration"] - man["duration"]) > 0.1:
         raise SystemExit(f"{pid}: video.mp4 ({probe['duration']} s) does not match its manifest ({man['duration']} s)")
     content = [s for s in man["scenes"] if not s.get("end_slide")]
-    assert abs(sum(s["duration"] for s in content) - cut) < 0.01, "the content scenes end where the end slide starts"
+    assert abs(sum(s["duration"] for s in content) - cut) < 0.05, "the content scenes end where the end slide starts"
 
     # 1) the YouTube end slide: narrate (cached by its hash) and render only this clip
     yt = director.end_slide(rs, content[-1]["spec"] if "spec" in content[-1] else

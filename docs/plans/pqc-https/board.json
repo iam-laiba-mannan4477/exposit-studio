@@ -408,7 +408,7 @@
    ],
    "sources": [
     {
-     "text": "Source: arXiv 1905.09749 · 2505.15917 · 2602.11457",
+     "text": "Source: arXiv 1905.09749 · 2505.15917 · 2602.11457 (Webster et al., 2026)",
      "at": {
       "word": "twenty",
       "offset": 0.2,
@@ -454,7 +454,7 @@
      "action": "ticks"
     }
    ],
-   "objective": "A red card 'No quantum computer has factored RSA-2048'; a log-scale bar chart: 20M (2019) -> <1M (2025) -> <100k (2026), numbers rolling as each bar shrinks from the last, a source tag under each",
+   "objective": "A red card 'No quantum computer is known to have factored RSA-2048'; a log-scale bar chart: 20M (2019) -> <1M (2025) -> <100k (2026), numbers rolling as each bar shrinks from the last, a source tag under each",
    "audio_lead": 0.2,
    "hud": {
     "steps": [
@@ -724,7 +724,7 @@
    },
    "leaks": [
     {
-     "word": "both."
+     "word": "safe."
     }
    ],
    "sources": [
@@ -764,7 +764,7 @@
     },
     {
      "at": {
-      "word": "protected",
+      "word": "either",
       "offset": 0.0,
       "occurrence": 1
      },
@@ -772,14 +772,14 @@
     },
     {
      "at": {
-      "word": "both.",
+      "word": "safe.",
       "offset": 0.0,
       "occurrence": 1
      },
      "action": "highlight"
     }
    ],
-   "objective": "Blender: a padlock rotates in; amber X25519 and teal ML-KEM keys fly in and slot; the shackle clicks shut with a teal pulse; a red ghost chip pries, the amber key flickers, the teal key holds. 'post-quantum ≠ quantum encryption'",
+   "objective": "Blender: a padlock rotates in; amber X25519 and teal ML-KEM keys fly in and slot; the shackle clicks shut with a teal pulse; a red ghost chip pries, the amber key flickers, the teal key holds; 'safe if either holds'. 'post-quantum ≠ quantum encryption'",
    "audio_lead": 0.2,
    "hud": {
     "steps": [
@@ -841,7 +841,7 @@
      },
      {
       "at": {
-       "word": "protected",
+       "word": "either",
        "offset": 0.0,
        "occurrence": 1
       },
@@ -849,14 +849,14 @@
      },
      {
       "at": {
-       "word": "both.",
+       "word": "safe.",
        "offset": 0.0,
        "occurrence": 1
       },
       "action": "highlight"
      }
     ],
-    "objective": "Blender: a padlock rotates in; amber X25519 and teal ML-KEM keys fly in and slot; the shackle clicks shut with a teal pulse; a red ghost chip pries, the amber key flickers, the teal key holds. 'post-quantum ≠ quantum encryption'",
+    "objective": "Blender: a padlock rotates in; amber X25519 and teal ML-KEM keys fly in and slot; the shackle clicks shut with a teal pulse; a red ghost chip pries, the amber key flickers, the teal key holds; 'safe if either holds'. 'post-quantum ≠ quantum encryption'",
     "audio_lead": 0.2,
     "hud": {
      "steps": [
@@ -877,7 +877,7 @@
     "kind": "ln_hybrid",
     "leaks": [
      {
-      "word": "both.",
+      "word": "safe.",
       "offset": 0.0,
       "occurrence": 1
      }
@@ -931,7 +931,7 @@
     },
     {
      "at": {
-      "word": "post-quantum.",
+      "word": "exchange.",
       "offset": -0.2,
       "occurrence": 1
      },
@@ -939,14 +939,14 @@
     },
     {
      "at": {
-      "word": "post-quantum.",
+      "word": "exchange.",
       "offset": 0.4,
       "occurrence": 1
      },
      "action": "soft"
     }
    ],
-   "objective": "A 73% gauge rolls up (human connections to Cloudflare); a small ~15% gauge for origin servers (Sept 2026) with the callout 'the gap is behind the edge'",
+   "objective": "A 73% gauge rolls up (human connections to Cloudflare that use a post-quantum key exchange); a small ~15% gauge for origin servers (Cloudflare, 29 Sept 2026) with the callout 'the gap is behind the edge'",
    "audio_lead": 0.2,
    "hud": {
     "steps": [
@@ -1054,7 +1054,7 @@
    "effect": "dev_scene",
    "transition": "cut",
    "pad_start": 0.0,
-   "pad_end": 0.22,
+   "pad_end": 0.6,
    "tier": "hypothesis",
    "recipes": [],
    "reason": "Correct the premise: HTTPS stays, its key exchange changes.",
@@ -1064,6 +1064,62 @@
     540,
     700
    ],
+   "sources": [
+    {
+     "text": "Source: The Record, reporting the NSA, 2 Dec 2026",
+     "at": {
+      "word": "NSA",
+      "offset": 0.2,
+      "occurrence": 1
+     }
+    }
+   ],
+   "cues": [
+    {
+     "at": {
+      "word": "NSA",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "whoosh_soft"
+    },
+    {
+     "at": {
+      "word": "switch.",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "soft"
+    }
+   ],
+   "objective": "One statement card flips in: NSA (reported), national security systems told to speed up the switch to post-quantum cryptography; then a held pause",
+   "audio_lead": 0.2,
+   "hud": {
+    "steps": [
+     "Myth",
+     "Threat",
+     "Fix",
+     "Status",
+     "Deadline"
+    ],
+    "from": 5.0,
+    "to": 5.0,
+    "glow": []
+   }
+  },
+  {
+   "id": "s10",
+   "title": "Takeaway",
+   "treatment": "motion",
+   "effect": "dev_scene",
+   "transition": "cut",
+   "pad_start": 0.35,
+   "pad_end": 0.495,
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "Correct the premise: HTTPS stays, its key exchange changes.",
+   "kind": "ln_takeaway",
+   "tin": "push",
    "freeze": [
     {
      "at": {
@@ -1081,33 +1137,7 @@
      "occurrence": 1
     }
    ],
-   "sources": [
-    {
-     "text": "Source: The Record (NSA) · CISA joint statement, 2 Dec",
-     "at": {
-      "word": "agencies",
-      "offset": 0.2,
-      "occurrence": 1
-     }
-    }
-   ],
    "cues": [
-    {
-     "at": {
-      "word": "NSA",
-      "offset": 0.0,
-      "occurrence": 1
-     },
-     "action": "whoosh_soft"
-    },
-    {
-     "at": {
-      "word": "agencies",
-      "offset": 0.0,
-      "occurrence": 1
-     },
-     "action": "whoosh_soft"
-    },
     {
      "at": {
       "word": "stays.",
@@ -1133,8 +1163,9 @@
      "action": "score:major"
     }
    ],
-   "objective": "Two statement cards (NSA: 'immediately accelerate'; ONCD/NSA/CISA: 'not an immediate and widespread threat'), then the padlock returns and its key swaps from amber to teal; freeze on 'locks'",
+   "objective": "Its own beat after a pause: the padlock alone on the grid, 'HTTPS stays.'; on 'locks' its key swaps from amber to teal with a teal burst; freeze on 'locks'",
    "audio_lead": 0.2,
+   "beat_cut": true,
    "hud": {
     "steps": [
      "Myth",
@@ -1149,7 +1180,7 @@
    }
   },
   {
-   "id": "s10",
+   "id": "s11",
    "title": "Summary",
    "treatment": "motion",
    "effect": "dev_scene",

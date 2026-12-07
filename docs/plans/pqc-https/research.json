@@ -75,10 +75,10 @@
   },
   {
    "id": "c2",
-   "text": "NIST IR 8547: the elliptic-curve and RSA key-establishment and signature algorithms are 'vulnerable to Shor's Algorithm on a cryptanalytically relevant quantum computer'; RSA and ECDSA are widely used for signatures (certificates).",
+   "text": "NIST IR 8547 (final, Oct 2026), section 2.1.1, PDF p. 10, on ECDSA, RSA and EdDSA: 'These algorithms are vulnerable to Shor's Algorithm on a cryptanalytically relevant quantum computer.' Section 2.1.2, p. 11, on the key-establishment schemes (elliptic-curve DH/MQV and RSA): 'The key-establishment algorithms in both of these Special Publications are vulnerable to Shor's Algorithm on a cryptanalytically relevant quantum computer.' RSA and ECDSA are widely used for certificate signatures.",
    "sources": [
     {
-     "title": "NIST IR 8547 (final), Oct 2026, sections 2.1.1-2.1.2 and 3.1 (read 2026-12-06)",
+     "title": "NIST IR 8547 (final), Oct 2026, sections 2.1.1-2.1.2 (PDF pp. 10-11; text extracted 2026-12-08)",
      "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
      "kind": "primary"
     },
@@ -92,16 +92,16 @@
   },
   {
    "id": "c3",
-   "text": "No quantum computer has factored RSA-2048: the resource estimates below are for machines that do not exist (Gidney 2025: 'could be factored ... by a quantum computer with less than a million noisy qubits'). The joint ONCD/NSA/CISA statement says recent advances 'do not present an immediate and widespread threat'.",
+   "text": "No quantum computer is known to have factored RSA-2048. NIST: 'No one knows how long it will take to build a cryptographically relevant quantum computer' and asks 'If cryptographically relevant quantum computers don't exist yet, why is developing post-quantum encryption algorithms important now?'; Gidney 2025 is a resource estimate for a future machine: 'a 2048 bit RSA integer could be factored in less than a week by a quantum computer with less than a million noisy qubits'.",
    "sources": [
     {
-     "title": "Gidney, How to factor 2048 bit RSA integers with less than a million noisy qubits, arXiv:2505.15917 (read 2026-12-06)",
-     "url": "https://arxiv.org/abs/2505.15917",
+     "title": "NIST: What Is Post-Quantum Cryptography? (updated 27 Feb 2026, read 2026-12-08)",
+     "url": "https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography",
      "kind": "primary"
     },
     {
-     "title": "CISA: Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities, 2 Dec 2026 (read 2026-12-06)",
-     "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+     "title": "Gidney, How to factor 2048 bit RSA integers with less than a million noisy qubits, arXiv:2505.15917 (read 2026-12-08)",
+     "url": "https://arxiv.org/abs/2505.15917",
      "kind": "primary"
     }
    ],
@@ -109,7 +109,7 @@
   },
   {
    "id": "c4",
-   "text": "Estimates of physical qubits to factor RSA-2048 fell: 20 million noisy qubits (Gidney & Ekera 2019), less than a million (Gidney 2025), fewer than 100,000 physical qubits (Pinnacle architecture, Webster et al., Iceberg Quantum, 2026), each under its paper's hardware assumptions.",
+   "text": "Estimates of physical qubits to factor RSA-2048 fell: 20 million noisy qubits (Gidney & Ekera 2019), less than a million (Gidney 2025), fewer than 100,000 physical qubits (Pinnacle architecture, Webster et al., 2026), each under its paper's hardware assumptions.",
    "sources": [
     {
      "title": "Gidney & Ekera, How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits, arXiv:1905.09749 (read 2026-12-06)",
@@ -122,7 +122,7 @@
      "kind": "primary"
     },
     {
-     "title": "Webster et al. (Iceberg Quantum), The Pinnacle Architecture, arXiv:2602.11457 v2 (read 2026-12-06)",
+     "title": "Webster et al., 2026, The Pinnacle Architecture, arXiv:2602.11457 v2 (read 2026-12-06)",
      "url": "https://arxiv.org/abs/2602.11457",
      "kind": "primary"
     }
@@ -172,7 +172,7 @@
   },
   {
    "id": "c8",
-   "text": "RFC 10024 (Aug 2026, Proposed Standard) defines X25519MLKEM768, combining ML-KEM with an ECDHE exchange; it is on by default in Chrome 131+, Edge 131+, Firefox 132+ and Safari 26+ (Cloudflare's browser list).",
+   "text": "RFC 10024 (Aug 2026, Proposed Standard) defines X25519MLKEM768, combining ML-KEM with an ECDHE exchange; it is on by default in Chrome 131+, Edge 131+, Firefox 132+ and Safari 26+ (Cloudflare's browser list); a hybrid key agreement stays secure as long as either the ML-KEM or the ECDHE component is unbroken (RFC 10024), so 'if either one holds, you're safe'.",
    "sources": [
     {
      "title": "IETF RFC 10024 (read 2026-12-06)",
@@ -189,7 +189,7 @@
   },
   {
    "id": "c9",
-   "text": "Cloudflare, 3 Dec 2026: 'Today, 73% of human connections to Cloudflare's network use post-quantum encryption.' Origins: 'just about 15% of origins that Cloudflare connects to use hybrid ML-KEM' (29 Sept 2026).",
+   "text": "Cloudflare, 3 Dec 2026: 'Today, 73% of human connections to Cloudflare's network use post-quantum encryption.' (a post-quantum key exchange) Origins: 'just about 15% of origins that Cloudflare connects to use hybrid ML-KEM' (29 Sept 2026).",
    "sources": [
     {
      "title": "Cloudflare: Cloudflare will be fully post-quantum in 2027, 3 Dec 2026 (read 2026-12-06)",
@@ -206,10 +206,10 @@
   },
   {
    "id": "c10",
-   "text": "NIST IR 8547 final (27 Oct 2026): 'NIST will deprecate quantum-vulnerable public-key cryptography after 2030 and disallow its use under NIST standards and guidelines after 2035'; its tables list RSA, ECDSA and EdDSA as deprecated after 2030 and disallowed after 2035.",
+   "text": "NIST IR 8547 final (Oct 2026), PDF p. 20: 'NIST will deprecate quantum-vulnerable public-key cryptography after 2030 and disallow its use under NIST standards and guidelines after 2035.' Table 2, PDF p. 22, rows as printed: 'ECDSA [FIPS186] ≥ 112 bits of classical security strength Deprecated after 2030 Disallowed after 2035'; 'EdDSA [FIPS186] ≥ 128 bits of classical security strength Deprecated after 2030 Disallowed after 2035'; 'RSA [FIPS186] ≥ 112 bits of classical security strength Deprecated after 2030 Disallowed after 2035'. Table 4 (key establishment), PDF pp. 23-24: 'Finite Field DH and MQV [SP80056A] ≥ 112 bits of classical security strength Deprecated after 2030 Disallowed after 2035'; 'Elliptic Curve DH and MQV [SP80056A] ≥ 112 bits of classical security strength Deprecated after 2030 Disallowed after 2035'.",
    "sources": [
     {
-     "title": "NIST IR 8547 (final) PDF, Oct 2026 (read 2026-12-06)",
+     "title": "NIST IR 8547 (final) PDF, Oct 2026, section 4.1, Tables 2 and 4 (text extracted with pypdf 2026-12-08)",
      "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
      "kind": "primary"
     }
@@ -218,7 +218,7 @@
   },
   {
    "id": "c11",
-   "text": "NSA, 2 Dec 2026: told owners, operators and vendors of national security systems to 'immediately accelerate' the move to post-quantum cryptography (as reported by The Record; the NSA page refused automated access).",
+   "text": "NSA, 2 Dec 2026: told owners, operators and vendors of national security systems to 'immediately accelerate' the move to post-quantum cryptography, as reported by The Record (the NSA page refused automated access). The video says 'reportedly told national security systems to speed up the switch'.",
    "sources": [
     {
      "title": "The Record: Feds: AI firms disclosed 'recent discoveries' on cryptography; NSA wants quicker switch to quantum resistance, 2 Dec 2026 (read 2026-12-06)",
@@ -232,18 +232,6 @@
     }
    ],
    "confidence": "medium"
-  },
-  {
-   "id": "c12",
-   "text": "Joint ONCD / NSA / CISA statement, 2 Dec 2026: recent advances 'do not present an immediate and widespread threat to that cryptography'.",
-   "sources": [
-    {
-     "title": "CISA: Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities, 2 Dec 2026 (read 2026-12-06)",
-     "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
-     "kind": "primary"
-    }
-   ],
-   "confidence": "high"
   },
   {
    "id": "c13",

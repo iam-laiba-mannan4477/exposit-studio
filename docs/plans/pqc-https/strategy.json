@@ -33,7 +33,7 @@
  ],
  "chosen": "A. The padlock stays, the key changes",
  "hook": "Two headline cards slam in; half of them get stamped MYTH.",
- "narrative_structure": "Myth; what changes; threat; not today but estimates fell; harvest now; the hybrid fix; adoption; deadlines; this week's statements; summary.",
+ "narrative_structure": "Myth; what changes; threat; not known today but estimates fell on paper; harvest now; the hybrid fix; adoption; deadlines; this week's NSA push; the takeaway on its own beat; summary.",
  "visual_direction": "lock-noir: charcoal dotted grid, teal = post-quantum, amber = classical, red only for broken/attack; JetBrains Mono for algorithms; no logos.",
  "narration_approach": "Calm and precise; corrects the premise; no hype.",
  "scene_breakdown": [
@@ -41,7 +41,7 @@
    "title": "Hook",
    "treatment": "motion",
    "effect": "dev_scene:ln_hook",
-   "seconds": 5.7,
+   "seconds": 6.6,
    "purpose": "Two headline cards slam in (HTTPS is dying / RSA is dead); on 'Half of that is wrong' a red MYTH stamp and an amber NOT YET stamp land; freeze with a chromatic edge; 4-frame glitch out"
   },
   {
@@ -55,36 +55,36 @@
    "title": "The threat",
    "treatment": "motion",
    "effect": "dev_scene:ln_handshake",
-   "seconds": 7.3,
+   "seconds": 8.2,
    "purpose": "Browser and server exchange amber elliptic-curve key halves; an RSA certificate card; a ghosted red quantum chip labelled 'Shor's algorithm' appears and cracks run through both; whip pan out"
   },
   {
    "title": "Not yet",
    "treatment": "motion",
    "effect": "dev_scene:ln_estimates",
-   "seconds": 8.3,
-   "purpose": "A red card 'No quantum computer has factored RSA-2048'; a log-scale bar chart: 20M (2019) -> <1M (2025) -> <100k (2026), numbers rolling as each bar shrinks from the last, a source tag under each"
+   "seconds": 9.7,
+   "purpose": "A red card 'No quantum computer is known to have factored RSA-2048'; a log-scale bar chart: 20M (2019) -> <1M (2025) -> <100k (2026), numbers rolling as each bar shrinks from the last, a source tag under each"
   },
   {
    "title": "Harvest now",
    "treatment": "blender3d",
    "effect": "stack3d",
-   "seconds": 5.0,
+   "seconds": 5.1,
    "purpose": "Blender: amber packet cubes stream into a dark vault and stack; slow dolly in; the door shuts on 'today'; a time-warp of years to 'Q-day: future, date unknown'; the door cracks open with red light"
   },
   {
    "title": "The fix",
    "treatment": "blender3d",
    "effect": "device3d",
-   "seconds": 8.7,
-   "purpose": "Blender: a padlock rotates in; amber X25519 and teal ML-KEM keys fly in and slot; the shackle clicks shut with a teal pulse; a red ghost chip pries, the amber key flickers, the teal key holds. 'post-quantum ≠ quantum encryption'"
+   "seconds": 8.9,
+   "purpose": "Blender: a padlock rotates in; amber X25519 and teal ML-KEM keys fly in and slot; the shackle clicks shut with a teal pulse; a red ghost chip pries, the amber key flickers, the teal key holds; 'safe if either holds'. 'post-quantum ≠ quantum encryption'"
   },
   {
    "title": "Already live",
    "treatment": "motion",
    "effect": "dev_scene:ln_gauges",
-   "seconds": 5.8,
-   "purpose": "A 73% gauge rolls up (human connections to Cloudflare); a small ~15% gauge for origin servers (Sept 2026) with the callout 'the gap is behind the edge'"
+   "seconds": 8.4,
+   "purpose": "A 73% gauge rolls up (human connections to Cloudflare that use a post-quantum key exchange); a small ~15% gauge for origin servers (Cloudflare, 29 Sept 2026) with the callout 'the gap is behind the edge'"
   },
   {
    "title": "Deadlines",
@@ -97,8 +97,15 @@
    "title": "This week",
    "treatment": "motion",
    "effect": "dev_scene:ln_statements",
-   "seconds": 9.8,
-   "purpose": "Two statement cards (NSA: 'immediately accelerate'; ONCD/NSA/CISA: 'not an immediate and widespread threat'), then the padlock returns and its key swaps from amber to teal; freeze on 'locks'"
+   "seconds": 6.8,
+   "purpose": "One statement card flips in: NSA (reported), national security systems told to speed up the switch to post-quantum cryptography; then a held pause"
+  },
+  {
+   "title": "Takeaway",
+   "treatment": "motion",
+   "effect": "dev_scene:ln_takeaway",
+   "seconds": 4.4,
+   "purpose": "Its own beat after a pause: the padlock alone on the grid, 'HTTPS stays.'; on 'locks' its key swaps from amber to teal with a teal burst; freeze on 'locks'"
   },
   {
    "title": "Summary",
@@ -111,7 +118,7 @@
  "tools": [
   "Exposit renderer",
   "Kokoro voice",
-  "Blender (2 hero shots)"
+  "Blender (3 hero shots)"
  ],
  "decisions": [
   {
@@ -140,8 +147,8 @@
   },
   {
    "key": "sourcing",
-   "choice": "Say only what a dated primary source states: '73% of human connections to its network', origins '~15%, Cloudflare, 29 Sept 2026', NSA 'reportedly' (secondary only), joint statement quoted",
-   "reason": "Owner's script fixes (2026-12-07) and the accuracy rule: no figure without an official source and date.",
+   "choice": "Say only what a dated source states: '73% of human connections to its network now use a post-quantum key exchange', origins '~15%, Cloudflare, 29 Sept 2026', NSA 'reportedly' (secondary only), RSA-2048 'not known to' be factored; no joint-statement line (it concerned AI advances)",
+   "reason": "Owner's script fixes (2026-12-07) and the independent review (2026-12-08).",
    "tier": "preference"
   }
  ],
@@ -159,5 +166,5 @@
  "effects": [
   "dev_scene"
  ],
- "effects_reason": "2D scenes for most lines; two blender3d hero shots."
+ "effects_reason": "2D scenes for most lines; three blender3d hero shots."
 }

@@ -43,7 +43,7 @@
    "title": "The threat",
    "sentences": [
     {
-     "text": "Today that uses elliptic curves, and many certificates use RSA.",
+     "text": "Today the key exchange uses elliptic curves, and many certificates use RSA.",
      "claims": [
       "c2"
      ]
@@ -62,13 +62,13 @@
    "title": "Not yet",
    "sentences": [
     {
-     "text": "No quantum computer has factored RSA-2048.",
+     "text": "No quantum computer is known to have factored RSA-2048.",
      "claims": [
       "c3"
      ]
     },
     {
-     "text": "But estimates fell from twenty million qubits to under a hundred thousand.",
+     "text": "But on paper, estimates fell from twenty million qubits to under a hundred thousand.",
      "claims": [
       "c4"
      ]
@@ -114,7 +114,7 @@
      ]
     },
     {
-     "text": "You're protected by both.",
+     "text": "If either one holds, you're safe.",
      "claims": [
       "c8"
      ]
@@ -127,7 +127,7 @@
    "title": "Already live",
    "sentences": [
     {
-     "text": "It's already live: Cloudflare says seventy-three percent of human connections to its network are post-quantum.",
+     "text": "It's already live: Cloudflare says seventy-three percent of human connections to its network now use a post-quantum key exchange.",
      "claims": [
       "c9"
      ]
@@ -159,17 +159,18 @@
    "title": "This week",
    "sentences": [
     {
-     "text": "In early December, the NSA reportedly urged a faster switch,",
+     "text": "In early December, the NSA reportedly told national security systems to speed up the switch.",
      "claims": [
       "c11"
      ]
-    },
-    {
-     "text": "and in a joint statement, U.S. agencies said there's no immediate, widespread threat.",
-     "claims": [
-      "c12"
-     ]
-    },
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s10",
+   "title": "Takeaway",
+   "sentences": [
     {
      "text": "HTTPS stays. Its locks are being changed.",
      "claims": [
@@ -181,7 +182,7 @@
    "terms": []
   },
   {
-   "id": "s10",
+   "id": "s11",
    "title": "Summary",
    "sentences": [
     {

@@ -30,7 +30,7 @@ SC = {
  "s1": dict(kind="ln_hook", glitch_out=4,
             freeze=[{"at": w("wrong.", 0.1), "frames": 7}], shake_at=[w("Half"), w("wrong.", -0.1)],
             push=[{"at": w("Half", -0.2), "x": 540, "y": 800, "z": 1.06, "hold": 1.6}],
-            cues=[{"at": 0.05, "action": "thud"}, {"at": w("RSA?", -0.1), "action": "thud"}, {"at": w("Half"), "action": "stamp"},
+            cues=[{"at": 0.05, "action": "thud"}, {"at": w("RSA.", -0.1), "action": "thud"}, {"at": w("Half"), "action": "stamp"},
                   {"at": w("wrong.", 0.15), "action": "stamp"}, {"at": w("wrong.", 0.55), "action": "glitch"}],
             objective="Two headline cards slam in (HTTPS is dying / RSA is dead); on 'Half of that is wrong' a red MYTH stamp and an amber NOT YET stamp land; freeze with a chromatic edge; 4-frame glitch out"),
  "s2": dict(treatment="blender3d", shot="device3d", transition="match", palette=LN, bloom=True,

@@ -544,7 +544,7 @@ def ln_gauges(self, c, t):
         v2 = 15 * (spring(ko2, 2.0) if ko2 < 1 else 1.0)
         gauge(c, 200, 1320, 85, v2 / 100, K["amber"], ko, 16)
         txt(c, f"~{min(v2, 15):.0f}%", 200, 1336, K["text"], ko, 44, "Bold", mono=True, align="center")
-        txt(c, "origin servers (Sept 2026)", 350, 1285, K["amber"], ko, 30, "SemiBold")
+        txt(c, "origin servers · Cloudflare, 29 Sept 2026", 350, 1285, K["amber"], ko, 30, "SemiBold")
         txt(c, "the gap is behind the edge", 350, 1333, K["text2"], ko, 30)
 
 

@@ -5,7 +5,7 @@
    "title": "Hook",
    "sentences": [
     {
-     "text": "Is quantum computing killing HTTPS and RSA?",
+     "text": "Everyone says quantum computing is killing HTTPS and RSA.",
      "claims": []
     },
     {
@@ -81,7 +81,7 @@
    "title": "Harvest now",
    "sentences": [
     {
-     "text": "And traffic recorded today can be decrypted later.",
+     "text": "And traffic recorded today could be decrypted later.",
      "claims": [
       "c5"
      ]
@@ -127,7 +127,7 @@
    "title": "Already live",
    "sentences": [
     {
-     "text": "It's already live: Cloudflare says seventy-three percent of human connections are post-quantum.",
+     "text": "It's already live: Cloudflare says seventy-three percent of human connections to its network are post-quantum.",
      "claims": [
       "c9"
      ]
@@ -159,13 +159,13 @@
    "title": "This week",
    "sentences": [
     {
-     "text": "This week, the NSA said speed up,",
+     "text": "In early December, the NSA reportedly urged a faster switch,",
      "claims": [
       "c11"
      ]
     },
     {
-     "text": "while U.S. agencies said: no immediate, widespread threat.",
+     "text": "and in a joint statement, U.S. agencies said there's no immediate, widespread threat.",
      "claims": [
       "c12"
      ]

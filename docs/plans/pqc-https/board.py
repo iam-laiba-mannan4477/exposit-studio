@@ -11,7 +11,7 @@ from exposit.render.engine import norm_word
 
 script = json.loads((H / "script.json").read_text(encoding="utf-8"))
 TM = {s["id"]: json.loads((H / "audio" / f"{s['id']}.timing.json").read_text(encoding="utf-8")) for s in script["scenes"]}
-PAD0, LEAD = 0.1, 0.2
+PAD0, LEAD, GAP = 0.06, 0.12, 0.12     # tightened 2026-12-08: no words cut
 w = lambda x, off=0.0, occ=1: {"word": x, "offset": off, "occurrence": occ}
 src = lambda text, at: {"text": text, "at": at}
 
@@ -76,24 +76,24 @@ SC = {
             sources=[src("Source: NIST IR 8547 (final), Oct 2026", w("deprecates", 0.2))],
             cues=[{"at": w("Not"), "action": "highlight"}, {"at": w("deprecates"), "action": "enter"}, {"at": w("disallows"), "action": "thud"}],
             objective="Timeline 2024 FIPS 203/204 -> 2030 deprecated -> 2035 disallowed; RSA and ECC chips ride along it and dim at 2035; highlighter on 'Not yet'"),
- "s9": dict(kind="ln_statements", transition="cut", tin="mask", focus_in=[540, 700], pad_end=0.6,
-            sources=[src("Source: The Record, reporting the NSA, 2 Dec 2026", w("NSA", 0.2))],
+ "s9": dict(kind="ln_statements", transition="cut", tin="mask", focus_in=[540, 700], pad_end=0.35,
+            sources=[src("Source: classified & military networks · The Record", w("NSA", 0.2))],
             cues=[{"at": w("NSA"), "action": "whoosh_soft"}, {"at": w("switch."), "action": "soft"}],
-            objective="One statement card flips in: NSA (reported), national security systems told to speed up the switch to post-quantum cryptography; then a held pause"),
- "s10": dict(kind="ln_takeaway", transition="cut", tin="push", pad_start=0.35, pad_end=0.5,
+            objective="One statement card flips in: NSA, 2 Dec 2026 (reported): national security systems told to speed up the switch to post-quantum cryptography; source tag 'classified & military networks · The Record'; then a short held pause"),
+ "s10": dict(kind="ln_takeaway", transition="cut", tin="push", pad_start=0.2, pad_end=0.2,
             freeze=[{"at": w("locks", 0.25), "frames": 7}], leaks=[w("locks")],
             cues=[{"at": w("stays."), "action": "clunk"}, {"at": w("locks"), "action": "keyclick"}, {"at": w("locks"), "action": "score:major"}],
             objective="Its own beat after a pause: the padlock alone on the grid, 'HTTPS stays.'; on 'locks' its key swaps from amber to teal with a teal burst; freeze on 'locks'"),
- "s11": dict(kind="ln_summary", transition="crossfade", pad_end=1.4, leaks=[0.3],
+ "s11": dict(kind="ln_summary", transition="crossfade", pad_end=1.0, leaks=[0.3],
              cues=[{"at": 0.2, "action": "score:fade"}, {"at": 0.2, "action": "whoosh_soft"}, *[{"at": round(0.15 + i * 0.12, 2), "action": "packet"} for i in range(5)],
                    {"at": w("Save"), "action": "soft"}],
-             objective="Pull-back reveal: one-page summary 'What changes / What doesn't'; holds about 2 s"),
+             objective="Pull-back reveal: a page worth saving: the 3 steps (now: hybrid ML-KEM key exchange; later: certificates; RSA/ECC deprecated 2030, disallowed 2035), adoption gauges 73% and ~15% with Cloudflare dates, what doesn't change, sources; holds about 1 s"),
 }
 
 scenes = []
 for s in script["scenes"]:
     sp = {"id": s["id"], "title": s["title"], "treatment": "motion", "effect": "dev_scene", "transition": "cut",
-          "pad_start": PAD0 if s["id"] == "s1" else 0.0, "pad_end": 0.15, "tier": "hypothesis", "recipes": [],
+          "pad_start": PAD0 if s["id"] == "s1" else 0.0, "pad_end": 0.08, "sentence_gap": GAP, "tier": "hypothesis", "recipes": [],
           "reason": "Correct the premise: HTTPS stays, its key exchange changes."}
     sp.update(SC[s["id"]])
     if sp["treatment"] == "blender3d":

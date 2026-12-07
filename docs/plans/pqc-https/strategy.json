@@ -41,78 +41,78 @@
    "title": "Hook",
    "treatment": "motion",
    "effect": "dev_scene:ln_hook",
-   "seconds": 6.3,
+   "seconds": 6.1,
    "purpose": "Two headline cards slam in (HTTPS is dying / RSA is dead); on 'Half of that is wrong' a red MYTH stamp and an amber NOT YET stamp land; freeze with a chromatic edge; 4-frame glitch out"
   },
   {
    "title": "Not going anywhere",
    "treatment": "blender3d",
    "effect": "device3d",
-   "seconds": 6.1,
+   "seconds": 6.0,
    "purpose": "A solid padlock; highlighter on 'isn't going anywhere'; the camera zooms into the keyhole and an amber 'key exchange' gear turns inside, with a leader-line callout"
   },
   {
    "title": "The threat",
    "treatment": "motion",
    "effect": "dev_scene:ln_handshake",
-   "seconds": 8.2,
+   "seconds": 8.0,
    "purpose": "Browser and server exchange amber elliptic-curve key halves; an RSA certificate card; a ghosted red quantum chip labelled 'Shor's algorithm' appears and cracks run through both; whip pan out"
   },
   {
    "title": "Not yet",
    "treatment": "motion",
    "effect": "dev_scene:ln_estimates",
-   "seconds": 9.7,
+   "seconds": 9.5,
    "purpose": "A red card 'No quantum computer is known to have factored RSA-2048'; a log-scale bar chart: 20M (2019) -> <1M (2025) -> <100k (2026), numbers rolling as each bar shrinks from the last, a source tag under each"
   },
   {
    "title": "Harvest now",
    "treatment": "blender3d",
    "effect": "stack3d",
-   "seconds": 5.1,
+   "seconds": 4.9,
    "purpose": "Blender: amber packet cubes stream into a dark vault and stack; slow dolly in; the door shuts on 'today'; a time-warp of years to 'Q-day: future, date unknown'; the door cracks open with red light"
   },
   {
    "title": "The fix",
    "treatment": "blender3d",
    "effect": "device3d",
-   "seconds": 8.9,
+   "seconds": 8.6,
    "purpose": "Blender: a padlock rotates in; amber X25519 and teal ML-KEM keys fly in and slot; the shackle clicks shut with a teal pulse; a red ghost chip pries, the amber key flickers, the teal key holds; 'safe if either holds'. 'post-quantum ≠ quantum encryption'"
   },
   {
    "title": "Already live",
    "treatment": "motion",
    "effect": "dev_scene:ln_gauges",
-   "seconds": 8.4,
+   "seconds": 8.3,
    "purpose": "A 73% gauge rolls up (human connections to Cloudflare that use a post-quantum key exchange); a small ~15% gauge for origin servers (Cloudflare, 29 Sept 2026) with the callout 'the gap is behind the edge'"
   },
   {
    "title": "Deadlines",
    "treatment": "motion",
    "effect": "dev_scene:ln_timeline",
-   "seconds": 7.6,
+   "seconds": 7.5,
    "purpose": "Timeline 2024 FIPS 203/204 -> 2030 deprecated -> 2035 disallowed; RSA and ECC chips ride along it and dim at 2035; highlighter on 'Not yet'"
   },
   {
    "title": "This week",
    "treatment": "motion",
    "effect": "dev_scene:ln_statements",
-   "seconds": 6.8,
-   "purpose": "One statement card flips in: NSA (reported), national security systems told to speed up the switch to post-quantum cryptography; then a held pause"
+   "seconds": 6.5,
+   "purpose": "One statement card flips in: NSA, 2 Dec 2026 (reported): national security systems told to speed up the switch to post-quantum cryptography; source tag 'classified & military networks · The Record'; then a short held pause"
   },
   {
    "title": "Takeaway",
    "treatment": "motion",
    "effect": "dev_scene:ln_takeaway",
-   "seconds": 4.4,
+   "seconds": 3.9,
    "purpose": "Its own beat after a pause: the padlock alone on the grid, 'HTTPS stays.'; on 'locks' its key swaps from amber to teal with a teal burst; freeze on 'locks'"
   },
   {
    "title": "Summary",
    "treatment": "motion",
    "effect": "dev_scene:ln_summary",
-   "seconds": 6.6,
-   "purpose": "Pull-back reveal: one-page summary 'What changes / What doesn't'; holds about 2 s"
+   "seconds": 6.2,
+   "purpose": "Pull-back reveal: a page worth saving: the 3 steps (now: hybrid ML-KEM key exchange; later: certificates; RSA/ECC deprecated 2030, disallowed 2035), adoption gauges 73% and ~15% with Cloudflare dates, what doesn't change, sources; holds about 1 s"
   }
  ],
  "tools": [

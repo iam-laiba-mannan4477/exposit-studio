@@ -347,7 +347,7 @@ def ln_estimates(self, c, t):
         yy = ly(10 ** e)
         c.drawLine(140, yy, 990, yy, D.paint(col(K["border"], ka), 1.5))
         txt(c, f"10^{e}" if e < 6 else ("1M" if e == 6 else ("10M" if e == 7 else "100M")), 130, yy + 10, K["text2"], ka, 26, mono=True, align="right")
-    txt(c, "physical qubits to factor RSA-2048 (log scale)", 90, 650, K["text2"], ka, 30)
+    txt(c, "physical qubits, estimated (RSA-2048, log scale)", 90, 650, K["text2"], ka, 30)
     words = ("twenty", "million", "hundred")
     for i, (lab, v, yr, who) in enumerate(EST):
         ti = self.w(words[i], t_e + 0.4 + 1.2 * i) - (0.3 if i == 1 else 0)
@@ -598,10 +598,10 @@ def ln_statements(self, c, t):
             c.save()
             c.concat(persp(-flip, 0, CX, y + 150))
             card(c, x, y, 900, 300, min(1, k * 1.5), K["amber"], t)
-            txt(c, "NSA · 2 Dec 2026 (reported)", x + 40, y + 70, K["amber"], k, 32, "SemiBold", mono=True)
+            txt(c, "NSA · 2 Dec 2026", x + 40, y + 70, K["amber"], k, 32, "SemiBold", mono=True)
             txt(c, "national security systems:", x + 40, y + 145, K["text"], k, 38, "SemiBold")
             txt(c, "speed up the switch", x + 40, y + 200, K["text"], k, 38, "SemiBold")
-            txt(c, "to post-quantum cryptography", x + 40, y + 260, K["text2"], k, 28)
+            txt(c, "to post-quantum cryptography (reported)", x + 40, y + 260, K["text2"], k, 28)
             c.restore()
 
 
@@ -628,29 +628,40 @@ def ln_takeaway(self, c, t):
 
 
 # ------------------------------------------------------------------ S11 one page to save
-ROWS = [("Threat", "a future quantum computer (none known)", K["red"]),
-        ("Fix", "hybrid X25519 + ML-KEM key exchange", K["teal"]),
-        ("Adoption", "73% of human connections (Cloudflare)", K["teal"]),
-        ("Deadlines", "deprecated after 2030, disallowed 2035", K["amber"]),
-        ("Next", "post-quantum certificates", K["amber"])]
+STEPS3 = [("1", "NOW", "Key exchange", "hybrid X25519 + ML-KEM (RFC 10024)", K["teal"]),
+          ("2", "LATER", "Certificates", "post-quantum signatures (ML-DSA, FIPS 204)", K["amber"]),
+          ("3", "2030 / 2035", "RSA and ECC", "deprecated after 2030, disallowed after 2035", K["red"])]
 
 
 def ln_summary(self, c, t):
     k0 = io(t / 0.4)
-    txt(c, "The post-quantum switch", 90, 400, K["text"], k0, 56, "Bold")
-    txt(c, "What changes", 90, 500, K["teal"], k0, 36, "SemiBold")
-    for i, (a, b, colr) in enumerate(ROWS):
-        k = io((t - 0.15 - i * 0.12) / 0.4)
-        y = 540 + i * 118
-        box(c, 90, y, 900, 100, 16, K["panel"], K["border"], 2, k)
-        c.drawRect(skia.Rect.MakeXYWH(90, y, 8, 100), D.paint(col(colr, k)))
-        txt(c, a, 124, y + 44, colr, k, 30, "SemiBold", mono=True)
-        txt(c, b, 124, y + 84, K["text"], k, 32)
-    txt(c, "What doesn't", 90, 1160, K["amber"], k0, 36, "SemiBold")
-    for i, s in enumerate(("HTTPS and TLS stay", "the padlock stays", "RSA is not known to be broken")):
-        k = io((t - 0.9 - i * 0.12) / 0.4)
-        txt(c, "·  " + s, 110, 1225 + i * 56, K["text"], k, 34)
-    txt(c, "Sources: NIST, IETF, Cloudflare, The Record (NSA), arXiv", 90, 1450, K["text2"], k0, 26)
+    txt(c, "HTTPS and RSA:", 90, 380, K["text"], k0, 58, "Bold")
+    txt(c, "the post-quantum switch", 90, 446, K["teal"], k0, 46, "SemiBold")
+    txt(c, "3 steps", 90, 535, K["text2"], k0, 30, "SemiBold", mono=True)
+    for i, (n, when, what, how, colr) in enumerate(STEPS3):
+        k = io((t - 0.15 - i * 0.14) / 0.4)
+        y = 560 + i * 140
+        box(c, 90, y, 900, 122, 16, K["panel"], K["border"], 2, k)
+        c.drawRect(skia.Rect.MakeXYWH(90, y, 8, 122), D.paint(col(colr, k)))
+        c.drawCircle(158, y + 61, 30, D.paint(col(colr, 0.18 * k)))
+        c.drawCircle(158, y + 61, 30, D.paint(col(colr, k), 3))
+        txt(c, n, 158, y + 74, colr, k, 36, "Bold", mono=True, align="center")
+        txt(c, f"{when} · {what}", 214, y + 50, colr, k, 30, "SemiBold", mono=True)
+        txt(c, how, 214, y + 96, K["text"], k, 32)
+    ka = io((t - 0.6) / 0.4)
+    txt(c, "Adoption", 90, 1030, K["text2"], ka, 30, "SemiBold", mono=True)
+    for i, (v, lab, sub1, sub2, colr) in enumerate(((73, "73%", "of human connections", "Cloudflare, 3 Dec 2026", K["teal"]),
+                                                    (15, "~15%", "of origin servers", "Cloudflare, 29 Sept 2026", K["amber"]))):
+        k = io((t - 0.7 - i * 0.15) / 0.4)
+        gy = 1135 + i * 150                                # one row per number: gauge left, label right
+        gauge(c, 185, gy, 62, v / 100 * min(1.0, k * 1.2), colr, k, 14)
+        txt(c, lab, 185, gy + 14, K["text"], k, 34, "Bold", mono=True, align="center")
+        txt(c, sub1, 290, gy - 4, K["text"], k, 32, "SemiBold")
+        txt(c, sub2, 290, gy + 38, K["text2"], k, 26)
+    kd = io((t - 1.0) / 0.4)
+    txt(c, "Doesn't change", 90, 1470, K["text2"], kd, 30, "SemiBold", mono=True)
+    txt(c, "HTTPS stays · RSA is not known to be broken", 90, 1522, K["text"], kd, 34, "SemiBold")
+    txt(c, "Sources: NIST IR 8547, FIPS 203/204, IETF RFC 10024, Cloudflare", 90, 1600, K["text2"], k0, 26)
 
 
 _RAW = dict(ln_hook=ln_hook, ln_padlock=ln_padlock, ln_handshake=ln_handshake, ln_estimates=ln_estimates, ln_vault=ln_vault,

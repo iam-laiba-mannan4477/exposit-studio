@@ -30,8 +30,9 @@ from .devscenes import io
 W, H = 1080.0, 1920.0
 K = dict(paper="#F7F1E3", card="#FFFDF7", ink="#1B1A17", ink2="#5B564C", faint="#B9B1A0", red="#E5484D",
          blue="#2F6FEB", yellow="#FFD43B", green="#2F9E5B", shadow="#1B1A17")
-RECT = {"L": (55.0, 320.0, 470.0, 540.0), "R": (555.0, 320.0, 470.0, 540.0)}
-KIN_Y = 952.0
+RECT = {"L": (55.0, 342.0, 470.0, 540.0), "R": (555.0, 342.0, 470.0, 540.0)}
+KIN_X, KIN_Y, KIN_W = 330.0, 1190.0, 540.0     # kinetic text: left of Stick, below the panels
+PANEL_K = 0.955                          # the panel layer's scale about (540, 320)
 STICK_Y = 1500.0
 STICK_SCALE = 1.22
 PT_DUR = 0.42          # paper transitions, each side of the cut
@@ -47,8 +48,8 @@ PAIRS = {
 
 # anchors (fractions of the panel's diagram area, then mapped into the panel) that Stick points at
 ANCH = {
-    1: {"L:label": (0.5, 0.06), "R:label": (0.5, 0.06), "L:kernel": (0.5, 0.80), "L:apps": (0.5, 0.52), "L:watch": (0.5, 0.26),
-        "R:guestos": (0.5, 0.64), "R:hypervisor": (0.5, 0.80), "R:watch": (0.5, 0.26)},
+    1: {"L:label": (0.5, 0.06), "R:label": (0.5, 0.06), "L:kernel": (0.5, 0.623), "L:apps": (0.5, 0.343), "L:watch": (0.5, 0.26),
+        "R:guestos": (0.5, 0.463), "R:hypervisor": (0.5, 0.623), "R:watch": (0.5, 0.26)},     # stacks lifted 78 px (_p1_lift)
     2: {"L:label": (0.5, 0.06), "R:label": (0.5, 0.06), "L:image": (0.5, 0.30), "L:machine": (0.5, 0.74), "R:counter": (0.5, 0.22),
         "R:nodes": (0.5, 0.62), "R:fail": (0.5, 0.52)},
     3: {"L:label": (0.5, 0.06), "R:label": (0.5, 0.06), "L:server": (0.34, 0.70), "L:ceiling": (0.5, 0.26), "L:bars": (0.78, 0.70),
@@ -66,9 +67,8 @@ def anchor_xy(pair: int, name: str) -> tuple[float, float]:
     side = name[0]
     fx, fy = ANCH[pair][name]
     x, y, w, h = RECT[side]
-    if name.endswith(":label"):
-        return x + w / 2, y + 48
-    return x + fx * w, y + DIAG_TOP + fy * DIAG_H
+    px, py = (x + w / 2, y + 48) if name.endswith(":label") else (x + fx * w, y + DIAG_TOP + fy * DIAG_H)
+    return 540 + (px - 540) * PANEL_K, 342 + (py - 342) * PANEL_K          # the panel layer is scaled (frame())
 
 
 # ------------------------------------------------------------------ small drawing kit
@@ -226,7 +226,9 @@ class Ctx:
         sp = s.sp
         self.s = s
         self.pair = int(sp.get("pair", 1))
-        self.ev = {k: s.at(v, -1.0) for k, v in (sp.get("ev") or {}).items()}
+        # a fixed time ({"t": x}) may be negative (already done on frame 1); an unresolved cue is None
+        self.ev = {k: (float(v["t"]) if isinstance(v, dict) and "word" not in v and "t" in v else s.at(v, None))
+                   for k, v in (sp.get("ev") or {}).items()}
         self.kin = sorted(({"t": s.at(k["at"], 0.0), "text": k["text"], "hot": k.get("hot", "")} for k in sp.get("kin", [])),
                           key=lambda k: k["t"])
         st = sp.get("stick") or {}
@@ -248,12 +250,18 @@ class Ctx:
         if a is None:
             return None
         if isinstance(a, str):
-            return anchor_xy(self.pair, a)
+            x, y = anchor_xy(self.pair, a)
+            if a.endswith(":label"):
+                return x, y
+            # the pointer stops at the card's bottom edge under its target (the diagram highlights the target
+            # itself), so it never crosses the card's labels
+            r = RECT[a[0]]
+            return x, 342 + (r[1] + r[3] - 342) * PANEL_K + 16
         return tuple(a)
 
     def e(self, name, default=1e9):
         v = self.ev.get(name, default)
-        return default if v is None or v < 0 else v
+        return default if v is None else v
 
     def k(self, t, name, dur=0.45, off=0.0):
         return io((t - self.e(name) - off) / dur)
@@ -294,23 +302,23 @@ def hud(c, sp, t, s):
     done_at = s.at((sp.get("pe_hud") or {}).get("done_at"), 1e9) if (sp.get("pe_hud") or {}).get("done_at") is not None else 1e9
     n, cw, gap = 6, 118.0, 14.0
     x0 = (W - (n * cw + (n - 1) * gap)) / 2
-    y = 238.0
+    y = 240.0                                           # chips and their burst stay below the 230 px safe line
     for i in range(n):
         x = x0 + i * (cw + gap)
         num = i + 1
         filled = 1.0 if num < pair else (io((t - done_at) / 0.4) if num == pair else 0.0)
         cur = num == pair
-        rr = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x, y, cw, 52), 26, 26)
+        rr = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x, y, cw, 46), 23, 23)
         c.drawRRect(rr, fill(K["card"], 0.95))
         if filled > 0:
             c.save()
             c.clipRRect(rr, True)
-            c.drawRect(skia.Rect.MakeXYWH(x, y, cw * filled, 52), fill(K["ink"]))
+            c.drawRect(skia.Rect.MakeXYWH(x, y, cw * filled, 46), fill(K["ink"]))
             c.restore()
         c.drawRRect(rr, stroke(K["red"] if cur and filled < 1 else K["ink"], 4.5 if cur else 3))
         label = f"{num}/6"
         tc = K["card"] if filled > 0.5 else (K["ink"] if num <= pair else K["ink2"])
-        txt(c, label, x + cw / 2, y + 38, 31, tc, 1.0, "center")
+        txt(c, label, x + cw / 2, y + 33, 28, tc, 1.0, "center")
     if done_at < 1e8:                                  # a small burst on the chip as it completes
         k = (t - done_at - 0.35) / 0.5
         if 0 <= k <= 1:
@@ -318,8 +326,8 @@ def hud(c, sp, t, s):
             for j in range(8):
                 ang = j * math.pi / 4
                 r0, r1 = 40 + 30 * k, 52 + 40 * k
-                c.drawLine(x + math.cos(ang) * r0, y + 26 + math.sin(ang) * r0 * 0.7, x + math.cos(ang) * r1,
-                           y + 26 + math.sin(ang) * r1 * 0.7, stroke(K["ink"], 4, 1 - k))
+                c.drawLine(x + math.cos(ang) * r0, y + 23 + math.sin(ang) * r0 * 0.35, x + math.cos(ang) * r1,
+                           y + 23 + math.sin(ang) * r1 * 0.35, stroke(K["ink"], 4, 1 - k))
 
 
 def panel(c, side, label, color, t, k_in, k_slam, seed, dim=0.0):
@@ -357,8 +365,20 @@ def panel(c, side, label, color, t, k_in, k_slam, seed, dim=0.0):
     c.restore()
 
 
-def kinetic(c, items, t, cx=540.0, cy=KIN_Y, maxw=960.0):
-    """The active kinetic line: pops on its word, the hot word on a yellow marker; max 4 words."""
+def _lines(words, maxw, top=92, low=66):
+    """One line if it fits at >= `low` px, else two balanced lines; returns (rows, size)."""
+    one = " ".join(words)
+    if fit(one, maxw, top, low) > low or len(words) == 1:
+        return [words], fit(one, maxw, top, 48)
+    best = min(range(1, len(words)), key=lambda i: max(tw(" ".join(words[:i]), 80), tw(" ".join(words[i:]), 80)))
+    rows = [words[:best], words[best:]]
+    size = min(fit(" ".join(r), maxw, top, 48) for r in rows)
+    return rows, size
+
+
+def kinetic(c, items, t, cx=KIN_X, cy=KIN_Y, maxw=KIN_W):
+    """The active kinetic line (left of Stick, below the panels): pops on its word, the hot words on a yellow
+    marker; max 4 words; wraps to two lines when one line would get small."""
     cur = None
     for it in items:
         if t >= it["t"]:
@@ -368,23 +388,26 @@ def kinetic(c, items, t, cx=540.0, cy=KIN_Y, maxw=960.0):
     k = clamp((t - cur["t"]) / 0.32)
     words = cur["text"].split()
     assert len(words) <= 4, cur["text"]
-    hot = cur["hot"].split()
-    size = fit(cur["text"], maxw, 92, 52)
+    hot = [h.upper() for h in cur["hot"].split()]
+    rows, size = _lines(words, maxw)
+    lead = size * 1.12
     space = tw(" ", size)
-    widths = [tw(wd, size) for wd in words]
-    total = sum(widths) + space * (len(words) - 1)
     sc = spring(k, 2.2) if k < 1 else 1.0
     c.save()
     c.translate(cx, cy)
     c.scale(lerp(0.55, 1.0, sc), lerp(0.55, 1.0, sc))
     c.rotate(lerp(-4, -1.2, sc))
     c.translate(-cx, -cy)
-    x = cx - total / 2
-    for i, (wd, wv) in enumerate(zip(words, widths)):
-        if wd.strip(".,?!:").upper() in [h.upper() for h in hot] or wd.upper() in [h.upper() for h in hot]:
-            marker(c, x - 10, cy - size * 0.78, wv + 20, size * 0.98, clamp((t - cur["t"] - 0.1) / 0.3))
-        txt(c, wd, x, cy, size, K["ink"], clamp(k * 2.5))
-        x += wv + space
+    y0 = cy - (len(rows) - 1) * lead / 2
+    for r, row in enumerate(rows):
+        widths = [tw(wd, size) for wd in row]
+        x = cx - (sum(widths) + space * (len(row) - 1)) / 2
+        y = y0 + r * lead
+        for wd, wv in zip(row, widths):
+            if wd.upper() in hot or wd.strip(".,?!:").upper() in hot:
+                marker(c, x - 10, y - size * 0.78, wv + 20, size * 0.98, clamp((t - cur["t"] - 0.1) / 0.3))
+            txt(c, wd, x, y, size, K["ink"], clamp(k * 2.5))
+            x += wv + space
     c.restore()
 
 
@@ -412,8 +435,16 @@ def pop(t, t0, d=0.35):
     return spring(clamp((t - t0) / d), 2.0) if t >= t0 else 0.0
 
 
+def _p1_lift(cx, t, intro):
+    """The stacks sit centred in the card; they slide down when the stopwatch race needs the top (no half-empty card)."""
+    if intro:
+        return -78.0
+    return -78.0 * (1 - io((t - (cx.e("seconds") - 0.9)) / 0.5))
+
+
 def p1_container(cx, c, t, intro):
     w, h = local(c, "L")
+    c.translate(0, _p1_lift(cx, t, intro))
     t0 = (cx.e("lslam", 0.0) + 0.15 if intro else -10.0)          # explanation: already built in the intro
     for i, (lab, yy) in enumerate((("Hardware", 388), ("Host OS + kernel", 340), ("Container runtime", 292))):
         k = io((t - t0 - 0.12 * i) / 0.35)
@@ -440,6 +471,7 @@ def p1_container(cx, c, t, intro):
 
 def p1_vm(cx, c, t, intro):
     w, h = local(c, "R")
+    c.translate(0, _p1_lift(cx, t, intro))
     t0 = (cx.e("rslam", 0.0) + 0.15 if intro else -10.0)          # explanation: already built in the intro
     for i, (lab, yy) in enumerate((("Hardware", 388), ("Hypervisor", 340))):
         k = io((t - t0 - 0.12 * i) / 0.35)
@@ -677,12 +709,12 @@ def p4_gateway(cx, c, t, intro):
     k = pop(t, t0)
     door = cx.k(t, "front", 0.4)
     # the front door
-    ink_rect(c, 22, 130, 104, 250, 101, clamp(k), "#E6EEFE", r=8)
-    c.drawRect(skia.Rect.MakeXYWH(34, 144, 80, 228), stroke(K["ink"], 3, clamp(k)))
-    dot(c, 102, 262, 7, K["ink"], clamp(k))
+    ink_rect(c, 30, 110, 100, 230, 101, clamp(k), "#E6EEFE", r=8)          # sits clear of the card's edges
+    c.drawRect(skia.Rect.MakeXYWH(42, 124, 76, 208), stroke(K["ink"], 3, clamp(k)))
+    dot(c, 106, 232, 7, K["ink"], clamp(k))
     if door > 0.01:
-        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(16, 124, 116, 262), 10, 10), stroke(K["yellow"], 9, door))
-    txt(c, "front door", 74, 420, 30, K["ink"], clamp(k), "center")
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(22, 102, 116, 246), 10, 10), stroke(K["yellow"], 9, door))
+    txt(c, "front door", 84, 392, 30, K["ink"], clamp(k), "center")
     # checks: key (auth), gauge (rate limit)
     ka = cx.k(t, "authentication", 0.35)
     kr = cx.k(t, "rate", 0.35)
@@ -701,7 +733,6 @@ def p4_gateway(cx, c, t, intro):
         txt(c, nm, 386, yy + 48, 30, K["ink"], clamp(kb), "center")
         q = skia.Path(); q.moveTo(256, 260); q.quadTo(290, yy + 37, 314, yy + 37)
         c.drawPath(q, stroke(K["blue"], 4, 0.25 + 0.75 * kroute))
-        txt(c, path, 300, yy + (110 if yy < 200 else -14), 30, K["blue"], kroute, "center")
     # request flow: through the door -> key -> gauge -> a route; one blocked request bounces with 429
     for n in range(4):
         ts = t0 + 0.6 + n * 0.8
@@ -784,14 +815,15 @@ def p5_timeline(cx, c, t):
     k = cx.k(t, "login", 0.6)
     if k <= 0.01:
         return
-    y = 1100.0
-    x0, x1 = 90.0, 420.0
+    y = 1370.0                                          # under the kinetic text, left of Stick
+    x0, x1 = 110.0, 540.0
     ka, kb = clamp(k * 2), clamp(k * 2 - 1)
     dot(c, x0, y, 13, K["red"], ka)
     txt(c, "Login", x0 - 20, y - 30, 34, K["red"], ka)
     arrow(c, x0 + 20, y, x1 - 20, y, kb, K["ink"], 5)
     dot(c, x1, y, 13, K["blue"], kb)
     txt(c, "Permissions", x1 + 10, y + 56, 34, K["blue"], kb, "right")
+    txt(c, "usually", (x0 + x1) / 2, y - 22, 28, K["ink2"], kb, "center")
 
 
 def p6_latency(cx, c, t, intro):
@@ -931,9 +963,9 @@ def frame(s, c, t, explain: bool):
     # camera: push-in when the explanation starts, pull-back at the pair's end
     # intro: a quick push-in on the whoosh at its end; explanation: starts pushed in and settles (one continuous move)
     if explain:
-        z = 1.07 - 0.07 * io(t / 0.55)
+        z = 1.035 - 0.035 * io(t / 0.55)
     else:
-        z = 1.0 + 0.07 * io((t - (s.dur - 0.32)) / 0.32)
+        z = 1.0 + 0.035 * io((t - (s.dur - 0.32)) / 0.32)
     c.save()
     fx, fy = 540.0, 760.0
     c.translate(fx, fy); c.scale(z, z); c.translate(-fx, -fy)
@@ -941,13 +973,17 @@ def frame(s, c, t, explain: bool):
     # panels (mid layer)
     c.save()
     c.translate(sway * 0.25, 0)
+    c.translate(540, 342); c.scale(PANEL_K, PANEL_K); c.translate(-540, -342)    # borders stay inside x 40..1040
     t_in = 0.0
     k_in = 1.0 if (explain or sp.get("panels_in", 0) == 0) else io((t - t_in) / 0.4)
     labs = PAIRS[pair]
     kL = 1.0 if explain else clamp((t - cx.e("lslam", 0.0)) / 0.38)
     kR = 1.0 if explain else clamp((t - cx.e("rslam", 1e9)) / 0.38)
-    panel(c, "L", labs["L"], K["red"], t, k_in, kL, 7 + pair)
-    panel(c, "R", labs["R"], K["blue"], t, k_in, kR, 9 + pair)
+    # intro: each card drops in just before its label slams (no empty card waits on screen)
+    inL = 1.0 if explain else io((t - (cx.e("lslam", 0.0) - 0.32)) / 0.3)
+    inR = 1.0 if explain else io((t - (cx.e("rslam", 1e9) - 0.32)) / 0.3)
+    panel(c, "L", labs["L"], K["red"], t, k_in * inL, kL, 7 + pair)
+    panel(c, "R", labs["R"], K["blue"], t, k_in * inR, kR, 9 + pair)
     fL, fR = DIAGRAMS[pair]
     if explain or t >= cx.e("lslam", 0.0):
         fL(cx, c, t, not explain)
@@ -975,18 +1011,61 @@ def frame(s, c, t, explain: bool):
 def _paper_transitions(s, c, t):
     sp = s.sp
     tin, tout = sp.get("ptin"), sp.get("ptout")
-    if tin and t < PT_DUR:
-        paper_transition(c, tin, t / PT_DUR, True)
+    if tin and t < PT_DUR:                              # the incoming cover starts 30 % gone: no blank page frame
+        paper_transition(c, tin, 0.5 + 0.5 * t / PT_DUR, True)
     if tout and t > s.dur - PT_DUR:
         paper_transition(c, tout, (t - (s.dur - PT_DUR)) / PT_DUR, False)
 
 
+CAM_DUR = 0.3
+
+
+def _camera(s, t):
+    """Whip and zoom between scenes as a camera move on fully opaque frames (no fade to an empty page)."""
+    sp, m = s.sp, skia.Matrix()
+    tin, tout = sp.get("ptin"), sp.get("ptout")
+    if tin == "whip" and t < CAM_DUR:
+        m.setTranslate(600 * (1 - io(t / CAM_DUR)), 0)          # arrives from the right; never an empty frame
+    elif tin == "zoom" and t < CAM_DUR + 0.1:
+        z = lerp(0.8, 1.0, io(t / (CAM_DUR + 0.1)))
+        m.setScale(z, z, 540, 760)
+    if tout == "whip" and t > s.dur - CAM_DUR:
+        k = (t - (s.dur - CAM_DUR)) / CAM_DUR
+        m.setTranslate(-600 * k * k, 0)
+    elif tout == "zoom" and t > s.dur - CAM_DUR:
+        k = (t - (s.dur - CAM_DUR)) / CAM_DUR
+        m.setScale(1 + 1.4 * k * k, 1 + 1.4 * k * k, 540, 760)
+    return m
+
+
+def _speed_lines(s, c, t):
+    sp = s.sp
+    k = 0.0
+    if sp.get("ptin") == "whip" and t < CAM_DUR:
+        k = 1 - t / CAM_DUR
+    if sp.get("ptout") == "whip" and t > s.dur - CAM_DUR:
+        k = (t - (s.dur - CAM_DUR)) / CAM_DUR
+    if k > 0.02:
+        for j in range(9):
+            y = 300 + j * 140 + (j * 37 % 60)
+            x0 = (j * 173) % 500
+            c.drawLine(x0, y, x0 + 380 + 120 * (j % 3), y, stroke(K["ink2"], 4, 0.35 * k))
+
+
+def _with_camera(s, c, t, draw):
+    c.save()
+    c.concat(_camera(s, t))
+    draw()
+    c.restore()
+    _speed_lines(s, c, t)
+
+
 def pe_intro(self, c, t):
-    frame(self, c, t, False)
+    _with_camera(self, c, t, lambda: frame(self, c, t, False))
 
 
 def pe_explain(self, c, t):
-    frame(self, c, t, True)
+    _with_camera(self, c, t, lambda: frame(self, c, t, True))
 
 
 CLOSE = [(1, "CONTAINER", "VM", "full OS vs shared kernel"), (2, "DOCKER", "KUBERNETES", "build/run vs run at scale"),
@@ -995,10 +1074,14 @@ CLOSE = [(1, "CONTAINER", "VM", "full OS vs shared kernel"), (2, "DOCKER", "KUBE
 
 
 def pe_close(self, c, t):
+    _with_camera(self, c, t, lambda: _close(self, c, t))
+
+
+def _close(self, c, t):
     cx = ctx(self)
     sway = math.sin(t * 0.7) * 9.0
     doodles(c, t, -sway * 0.6)
-    t0 = cx.e("grid", 0.05)
+    t0 = cx.e("grid", -0.5)                              # the cards are on the page from the first frame
     cw, ch, gx, gy = 470.0, 196.0, 20.0, 22.0
     x0, y0 = (W - 2 * cw - gx) / 2, 322.0
     for i, (n, l, r, why) in enumerate(CLOSE):
@@ -1024,7 +1107,7 @@ def pe_close(self, c, t):
         txt(c, why, xx + 24, yy + 160, 30, K["ink"], 1.0, rounded=False, weight="SemiBold")
         c.restore()
     cx.stick.draw(c, t)
-    kinetic(c, cx.kin, t, cx=400.0, cy=1110.0, maxw=640.0)       # beside Stick (who stands on the right)
+    kinetic(c, cx.kin, t)
     hud(c, dict(self.sp, pair=7), t, self)
     _paper_transitions(self, c, t)
 

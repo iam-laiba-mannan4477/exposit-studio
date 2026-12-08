@@ -458,6 +458,8 @@ class Scene:
 
     def camera(self, t):
         """A slow drift (1.0 -> 1.03) plus a push-in on each key word ("push": [{"at", "x", "y", "z"}])."""
+        if self.kind.startswith("pe_"):                   # paper-explainer draws its own camera (HUD stays in the safe zone)
+            return 1.0, W / 2, 900.0
         if self.kind == "ide_hook":                       # starts pushed in on the editor and terminal, pulls back
             from . import ide
             return ide.ide_hook_camera(self, t)

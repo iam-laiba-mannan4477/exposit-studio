@@ -42,13 +42,13 @@ def kin(at, text, hot):
     return {"at": at, "text": text, "hot": hot}
 
 
-def intro(sid, pair, termL, termR, x0, spoken_q=False, start="idle", ptin=None, tin=None, match_in=False):
+def intro(sid, pair, termL, termR, x0, hotL, hotR, spoken_q=False, start="idle", ptin=None, tin=None, match_in=False):
     """label slam left -> label slam right -> think ("WHAT'S THE DIFFERENCE?") -> whoosh out."""
     tL, tR = wt(sid, "This", 1), wt(sid, "This", 2)
     t_q = wt(sid, "What's") if spoken_q else dur(sid) - PAD["intro"][1] + 0.02
     sp = dict(kind="pe_intro", pair=pair, pad_start=pad_of(sid)[0], pad_end=pad_of(sid)[1],
               ev={"lslam": T(tL + 0.25), "rslam": T(tR + 0.25)},
-              kin=[kin(T(tL), f"THIS IS {termL}", termL), kin(T(tR), f"THIS IS {termR}", termR),
+              kin=[kin(T(tL), termL, hotL), kin(T(tR), termR, hotR),
                    kin(T(t_q), "WHAT'S THE DIFFERENCE?", "DIFFERENCE?")],
               stick={"x": x0, "start": start, "acts": [
                   {"at": T(tL + 0.1), "pose": "point-left", "aim": "L:label"},
@@ -90,14 +90,16 @@ def explain(sid, pair, x0, ev, kins, acts, aha_at, ptout=None, tout=None):
     return sp
 
 
-X0 = 520
+X0 = 790                                    # Stick stands right of centre; the kinetic text is on his left
 SC = {}
-SC["s1"] = intro("s1", 1, "CONTAINER", "VM", X0, spoken_q=True)
+SC["s1"] = intro("s1", 1, "A CONTAINER", "A VIRTUAL MACHINE", X0, "CONTAINER", "VIRTUAL MACHINE", spoken_q=True)
 SC["s1"]["cues"] = [{"at": 0.0, "action": "score:sec:pulse"}] + SC["s1"]["cues"]
+SC["s1"]["ev"]["lslam"] = T(-1.2)            # the hook: the CONTAINER card and its stack are complete on frame 1
+SC["s1"]["cues"] = [q for q in SC["s1"]["cues"] if not (q["action"] == "pen" and q["at"]["t"] < 1.0)]
 SC["s2"] = explain("s2", 1, X0 + 70,
                    ev={"full": w("full"), "virtual": w("virtual", 0, 2), "shares": w("shares"), "seconds": w("starts")},
-                   kins=[kin(w("full"), "FULL OS", "FULL OS"), kin(w("virtual", 0, 2), "VIRTUAL HARDWARE", "HARDWARE"),
-                         kin(w("shares"), "SHARED KERNEL", "KERNEL"), kin(w("lighter"), "LIGHTER", "LIGHTER"),
+                   kins=[kin(w("full"), "FULL OPERATING SYSTEM", "FULL"), kin(w("virtual", 0, 2), "VIRTUAL HARDWARE", "HARDWARE"),
+                         kin(w("shares"), "SHARES THE HOST'S KERNEL", "KERNEL"), kin(w("lighter"), "LIGHTER", "LIGHTER"),
                          kin(w("starts"), "STARTS IN SECONDS", "SECONDS")],
                    acts=[{"at": w("virtual", -0.1), "pose": "explain-pointer", "aim": "R:guestos"},
                          {"at": w("virtual", -0.1, 2), "pose": "explain-pointer", "aim": "R:hypervisor"},
@@ -106,13 +108,13 @@ SC["s2"] = explain("s2", 1, X0 + 70,
                          {"at": w("kernel,", 0.1), "pose": "explain-pointer", "aim": "L:kernel"},
                          {"at": w("starts", -0.1), "pose": "explain-pointer", "aim": "L:watch"}],
                    aha_at=w("shares"), ptout="tear")
-SC["s3"] = intro("s3", 2, "DOCKER", "KUBERNETES", X0 - 60, start="explain-pointer", ptin="tear")
+SC["s3"] = intro("s3", 2, "DOCKER", "KUBERNETES", X0 - 60, "DOCKER", "KUBERNETES", start="explain-pointer", ptin="tear")
 SC["s4"] = explain("s4", 2, X0 + 10,
                    ev={"builds": w("builds"), "runs": w("runs"), "scheduling": w("scheduling,"), "scaling": w("scaling"),
                        "restarting": w("restarting")},
-                   kins=[kin(w("builds"), "BUILDS & RUNS", "BUILDS RUNS"), kin(w("many"), "MANY MACHINES", "MANY"),
-                         kin(w("scheduling,"), "SCHEDULE", "SCHEDULE"), kin(w("scaling"), "SCALE", "SCALE"),
-                         kin(w("restarting"), "RESTART", "RESTART")],
+                   kins=[kin(w("builds"), "BUILDS AND RUNS", "BUILDS RUNS"), kin(w("many"), "MANY MACHINES", "MANY"),
+                         kin(w("scheduling,"), "SCHEDULING", "SCHEDULING"), kin(w("scaling"), "SCALING", "SCALING"),
+                         kin(w("restarting"), "RESTARTING", "RESTARTING")],
                    acts=[{"at": w("Docker", -0.25), "hop": X0 - 60, "dur": 0.34},
                          {"at": w("builds", -0.1), "pose": "explain-pointer", "aim": "L:image"},
                          {"at": w("runs", 0.1), "pose": "explain-pointer", "aim": "L:machine"},
@@ -122,11 +124,11 @@ SC["s4"] = explain("s4", 2, X0 + 10,
                          {"at": w("scaling", -0.1), "pose": "explain-pointer", "aim": "R:counter"},
                          {"at": w("restarting", -0.1), "pose": "explain-pointer", "aim": "R:fail"}],
                    aha_at=w("many"), ptout="flip")
-SC["s5"] = intro("s5", 3, "VERTICAL SCALING", "HORIZONTAL SCALING", X0, start="explain-pointer", ptin="flip")
+SC["s5"] = intro("s5", 3, "VERTICAL SCALING", "HORIZONTAL SCALING", X0, "VERTICAL", "HORIZONTAL", start="explain-pointer", ptin="flip")
 SC["s6"] = explain("s6", 3, X0 + 70,
                    ev={"CPU": w("CPU"), "adds": w("adds"), "ceiling": w("ceiling."), "load": w("load")},
-                   kins=[kin(w("more"), "MORE CPU & MEMORY", "CPU MEMORY"), kin(w("adds"), "MORE SERVERS", "SERVERS"),
-                         kin(w("hits"), "HITS A CEILING", "CEILING"), kin(w("needs"), "+ LOAD BALANCER", "LOAD BALANCER")],
+                   kins=[kin(w("more"), "MORE CPU AND MEMORY", "CPU MEMORY"), kin(w("adds"), "ADDS MORE SERVERS", "SERVERS"),
+                         kin(w("hits"), "HITS A CEILING", "CEILING"), kin(w("needs"), "USUALLY A LOAD BALANCER", "LOAD BALANCER")],
                    acts=[{"at": w("Vertical", -0.3), "hop": X0 - 40, "dur": 0.34},
                          {"at": w("CPU", -0.15), "pose": "explain-pointer", "aim": "L:bars"},
                          {"at": w("Horizontal", -0.3), "hop": X0 + 60, "dur": 0.36},
@@ -134,10 +136,10 @@ SC["s6"] = explain("s6", 3, X0 + 70,
                          {"at": w("hits", -0.1), "pose": "aha"},
                          {"at": w("load", -0.15), "pose": "explain-pointer", "aim": "R:lb"}],
                    aha_at=w("hits"))
-SC["s7"] = intro("s7", 4, "LOAD BALANCER", "API GATEWAY", X0 + 60, start="explain-pointer", match_in=True)
-SC["s8"] = explain("s8", 4, X0 + 130,
+SC["s7"] = intro("s7", 4, "A LOAD BALANCER", "AN API GATEWAY", X0 - 40, "LOAD BALANCER", "API GATEWAY", start="explain-pointer", match_in=True)
+SC["s8"] = explain("s8", 4, X0 + 30,
                    ev={"front": w("front"), "authentication": w("authentication,"), "rate": w("rate"), "routing": w("routing")},
-                   kins=[kin(w("spreads"), "SPREADS TRAFFIC", "SPREADS"), kin(w("front"), "FRONT DOOR", "FRONT DOOR"),
+                   kins=[kin(w("spreads"), "SPREADS TRAFFIC", "SPREADS"), kin(w("front"), "THE FRONT DOOR", "FRONT DOOR"),
                          kin(w("authentication,"), "AUTHENTICATION", "AUTHENTICATION"), kin(w("rate"), "RATE LIMITS", "RATE LIMITS"),
                          kin(w("routing"), "ROUTING", "ROUTING")],
                    acts=[{"at": w("A", -0.3), "hop": X0 - 40, "dur": 0.34},
@@ -148,21 +150,21 @@ SC["s8"] = explain("s8", 4, X0 + 130,
                          {"at": w("rate", -0.1), "pose": "explain-pointer", "aim": "R:gauge"},
                          {"at": w("routing", -0.1), "pose": "explain-pointer", "aim": "R:routes"}],
                    aha_at=w("front"), ptout="splat")
-SC["s9"] = intro("s9", 5, "AUTHENTICATION", "AUTHORIZATION", X0, start="explain-pointer", ptin="splat")
+SC["s9"] = intro("s9", 5, "AUTHENTICATION", "AUTHORIZATION", X0, "AUTHENTICATION", "AUTHORIZATION", start="explain-pointer", ptin="splat")
 SC["s10"] = explain("s10", 5, X0 + 70,
                     ev={"who": w("who"), "allowed": w("allowed"), "login": w("login")},
-                    kins=[kin(w("who", -0.2), "WHO ARE YOU?", "WHO"), kin(w("what", -0.2), "WHAT CAN YOU DO?", "WHAT"),
-                          kin(w("login"), "LOGIN, THEN PERMISSIONS", "LOGIN,")],
+                    kins=[kin(w("who", -0.2), "WHO YOU ARE", "WHO"), kin(w("what", -0.2), "WHAT YOU'RE ALLOWED", "ALLOWED"),
+                          kin(w("login"), "LOGIN FIRST, PERMISSIONS SECOND", "LOGIN")],
                     acts=[{"at": w("Authentication", -0.25), "hop": X0 - 50, "dur": 0.34},
                           {"at": w("asks", -0.1), "pose": "explain-pointer", "aim": "L:scanner"},
                           {"at": w("Authorization", -0.3), "hop": X0 + 60, "dur": 0.36},
                           {"at": w("asks", -0.1, 2), "pose": "explain-pointer", "aim": "R:locked"},
                           {"at": w("login", -0.05), "pose": "aha"}],
                     aha_at=w("login"), tout="whip")
-SC["s11"] = intro("s11", 6, "LATENCY", "THROUGHPUT", X0, start="aha", tin="whip")
+SC["s11"] = intro("s11", 6, "LATENCY", "THROUGHPUT", X0, "LATENCY", "THROUGHPUT", start="aha", tin="whip")
 SC["s12"] = explain("s12", 6, X0 + 70,
                     ev={"other": w("other")},
-                    kins=[kin(w("how"), "TIME PER REQUEST", "TIME"), kin(w("how", 0, 2), "REQUESTS PER SECOND", "REQUESTS"),
+                    kins=[kin(w("how"), "HOW LONG IT TAKES", "LONG"), kin(w("how", 0, 2), "REQUESTS PER SECOND", "REQUESTS"),
                           kin(w("trip"), "TRIP TIME", "TRIP"), kin(w("cars"), "CARS PER HOUR", "CARS")],
                     acts=[{"at": w("Latency", -0.25), "hop": X0 - 50, "dur": 0.34},
                           {"at": w("how", -0.1), "pose": "explain-pointer", "aim": "L:watch"},
@@ -172,11 +174,11 @@ SC["s12"] = explain("s12", 6, X0 + 70,
                           {"at": w("other", -0.1), "pose": "explain-pointer", "aim": "R:lanes"}],
                     aha_at=w("trip"), tout="zoom")
 SC["s13"] = dict(kind="pe_close", pair=7, pad_start=pad_of("s13")[0], pad_end=pad_of("s13")[1], tin="zoom", focus_in=[540, 640],
-                 ev={"grid": T(0.05), "save": w("Save")},
+                 ev={"grid": T(-0.25), "save": w("Save")},
                  kin=[kin(w("Save"), "SAVE THIS", "SAVE"), kin(w("which"), "WHICH PAIR NEXT?", "NEXT?")],
-                 stick={"x": 870, "start": "idle", "acts": [{"at": w("Six", -0.1), "pose": "explain", "aim": [700, 700]},
+                 stick={"x": X0, "start": "idle", "acts": [{"at": w("Six", -0.1), "pose": "explain", "aim": [600, 700]},
                                                              {"at": w("Save", -0.1), "pose": "thumbs-up"}]},
-                 cues=[*[{"at": round(0.1 + 0.09 * i, 2), "action": "pop"} for i in range(6)], {"at": w("Save"), "action": "ding"},
+                 cues=[*[{"at": T(max(0.02, -0.05 + 0.09 * i)), "action": "pop"} for i in range(6)], {"at": w("Save"), "action": "ding"},
                        {"at": w("which"), "action": "pop"}, {"at": T(dur("s13") - 1.2), "action": "score:sec:end"}])
 
 # Blender hero shots (S2, S4): the 2D pe_explain above is their fallback; labels are drawn by paperexp.shot_overlay
@@ -205,6 +207,12 @@ BL = {
             objective="Blender: one box (a machine) with containers popping in on 'builds and runs'; the camera pulls back and orbits to reveal a 5-node cluster; pods are scheduled onto nodes; a replica counter 3 -> 5 on 'scaling'; a node turns red and fails, its pod arcs to another node (rescheduled)."),
 }
 
+for _sp in SC.values():                    # whip / zoom are drawn by paperexp as opaque camera moves
+    for a, b in (("tin", "ptin"), ("tout", "ptout")):
+        if _sp.get(a) in ("whip", "zoom"):
+            _sp[b] = _sp.pop(a)
+        _sp.pop("focus_in", None) if b == "ptin" and _sp.get(b) == "zoom" else None
+
 scenes = []
 for s in script["scenes"]:
     sp = {"id": s["id"], "title": s["title"], "treatment": "motion", "effect": "dev_scene", "transition": "cut",
@@ -219,7 +227,7 @@ for s in script["scenes"]:
             if k in fb:
                 sp[k] = fb[k]
         sp["fallback"] = {k: v for k, v in fb.items() if k not in ("id", "title")}
-    sp["no_fade"] = s["id"] != "s13"             # the hook opens on frame 1; paper transitions are drawn by the scenes
+    sp["no_fade"] = True                       # the hook opens on frame 1; every transition is drawn by the scenes
     if "fallback" in sp:
         sp["fallback"]["no_fade"] = sp["no_fade"]
     if s["id"] == "s1":

@@ -323,8 +323,10 @@ class Stick:
                 c.drawLine(sx, sy, *cuff, _stroke(COAT, 30 - 2 * 4.5))
                 # the hand points at the aim when this side is aiming
                 hand_dir = f_
+                reach = None
                 if st["aim_local"] is not None and st["aim_side"] == side:
                     al = st["aim_local"]
+                    reach = math.hypot(al[0] - w[0], al[1] - w[1]) - 18.0
                     hand_dir = math.degrees(math.atan2(al[1] - w[1], al[0] - w[0]))
                     hand_dir = f_ + _angdiff(f_, hand_dir) * clamp(st["hand_mix"] * 2 - 1)
                 mix = st["hand_mix"]
@@ -338,11 +340,11 @@ class Stick:
                     c.drawCircle(w[0], w[1], 11, dot)
                     c.drawLine(*w, *tip, _stroke(INK, 8))
                 elif h0 == h1:
-                    tip = _hand(c, h1, w, hand_dir, side, 1.0, ink, dot)
+                    tip = _hand(c, h1, w, hand_dir, side, 1.0, ink, dot, reach)
                 elif mix < 0.5:
                     tip = _hand(c, h0, w, f_, side, 1 - mix * 2, ink, dot)
                 else:
-                    tip = _hand(c, h1, w, hand_dir, side, (mix - 0.5) * 2, ink, dot)
+                    tip = _hand(c, h1, w, hand_dir, side, (mix - 0.5) * 2, ink, dot, reach)
                 anchors[f"hand{side}"] = scr(tip)
                 if st["aim_side"] == side:
                     anchors["tip"] = scr(tip)
@@ -529,7 +531,7 @@ def _cap(c, hc, tassel_deg, flare):
     c.drawPath(tuft, _stroke(INK, 2.5))
 
 
-def _hand(c, kind, w, ang, side, k, ink, dot):
+def _hand(c, kind, w, ang, side, k, ink, dot, reach=None):
     """Draw a hand shape at the wrist w, pointing along `ang`, scaled by k (0..1) for the swap between shapes.
     Returns its tip (finger, pointer end, or the wrist)."""
     if k <= 0.01:
@@ -545,9 +547,12 @@ def _hand(c, kind, w, ang, side, k, ink, dot):
         return tip
     if kind == "pointer":
         c.drawCircle(w[0], w[1], 11 * k, dot)
-        tip = _pt(*w, ang, 120 * k)
+        ln = 120.0 if reach is None else clamp(reach, 120.0, 560.0)   # telescopic: extends to just short of the target
+        tip = _pt(*w, ang, ln * k)
         c.drawLine(*_pt(*w, ang, -10 * k), *tip, _stroke(INK, 9))
         c.drawLine(*_pt(*w, ang, -10 * k), *tip, _stroke(POINTER, 4.5))
+        for j in range(1, int(ln * k // 110) + 1):                     # the telescope's joints
+            c.drawCircle(*_pt(*w, ang, 110 * j), 4.2, skia.Paint(AntiAlias=True, Color=_c(INK)))
         c.drawCircle(*tip, 6.5 * k, skia.Paint(AntiAlias=True, Color=_c(INK)))
         return tip
     if kind == "palm":

@@ -15,7 +15,7 @@
    "pad_end": 0.3,
    "ev": {
     "lslam": {
-     "t": 0.48
+     "t": -1.2
     },
     "rslam": {
      "t": 1.786
@@ -26,15 +26,15 @@
      "at": {
       "t": 0.23
      },
-     "text": "THIS IS CONTAINER",
+     "text": "A CONTAINER",
      "hot": "CONTAINER"
     },
     {
      "at": {
       "t": 1.536
      },
-     "text": "THIS IS VM",
-     "hot": "VM"
+     "text": "A VIRTUAL MACHINE",
+     "hot": "VIRTUAL MACHINE"
     },
     {
      "at": {
@@ -45,7 +45,7 @@
     }
    ],
    "stick": {
-    "x": 520,
+    "x": 790,
     "start": "idle",
     "acts": [
      {
@@ -59,7 +59,7 @@
       "at": {
        "t": 1.236
       },
-      "hop": 590,
+      "hop": 860,
       "dur": 0.36
      },
      {
@@ -84,12 +84,6 @@
     {
      "at": 0.0,
      "action": "score:sec:pulse"
-    },
-    {
-     "at": {
-      "t": 0.48
-     },
-     "action": "pen"
     },
     {
      "at": {
@@ -165,8 +159,8 @@
       "offset": 0.0,
       "occurrence": 1
      },
-     "text": "FULL OS",
-     "hot": "FULL OS"
+     "text": "FULL OPERATING SYSTEM",
+     "hot": "FULL"
     },
     {
      "at": {
@@ -183,7 +177,7 @@
       "offset": 0.0,
       "occurrence": 1
      },
-     "text": "SHARED KERNEL",
+     "text": "SHARES THE HOST'S KERNEL",
      "hot": "KERNEL"
     },
     {
@@ -206,7 +200,7 @@
     }
    ],
    "stick": {
-    "x": 590,
+    "x": 860,
     "start": "think",
     "acts": [
      {
@@ -233,7 +227,7 @@
        "offset": -0.5,
        "occurrence": 1
       },
-      "hop": 460,
+      "hop": 730,
       "dur": 0.36
      },
      {
@@ -408,8 +402,8 @@
         "offset": 0.0,
         "occurrence": 1
        },
-       "text": "FULL OS",
-       "hot": "FULL OS"
+       "text": "FULL OPERATING SYSTEM",
+       "hot": "FULL"
       },
       {
        "at": {
@@ -426,7 +420,7 @@
         "offset": 0.0,
         "occurrence": 1
        },
-       "text": "SHARED KERNEL",
+       "text": "SHARES THE HOST'S KERNEL",
        "hot": "KERNEL"
       },
       {
@@ -449,7 +443,7 @@
       }
      ],
      "stick": {
-      "x": 590,
+      "x": 860,
       "start": "think",
       "acts": [
        {
@@ -476,7 +470,7 @@
          "offset": -0.5,
          "occurrence": 1
         },
-        "hop": 460,
+        "hop": 730,
         "dur": 0.36
        },
        {
@@ -587,8 +581,8 @@
        "offset": 0.0,
        "occurrence": 1
       },
-      "text": "FULL OS",
-      "hot": "FULL OS"
+      "text": "FULL OPERATING SYSTEM",
+      "hot": "FULL"
      },
      {
       "at": {
@@ -605,7 +599,7 @@
        "offset": 0.0,
        "occurrence": 1
       },
-      "text": "SHARED KERNEL",
+      "text": "SHARES THE HOST'S KERNEL",
       "hot": "KERNEL"
      },
      {
@@ -628,7 +622,7 @@
      }
     ],
     "stick": {
-     "x": 590,
+     "x": 860,
      "start": "think",
      "acts": [
       {
@@ -655,7 +649,7 @@
         "offset": -0.5,
         "occurrence": 1
        },
-       "hop": 460,
+       "hop": 730,
        "dur": 0.36
       },
       {
@@ -784,14 +778,14 @@
      "at": {
       "t": 0.23
      },
-     "text": "THIS IS DOCKER",
+     "text": "DOCKER",
      "hot": "DOCKER"
     },
     {
      "at": {
       "t": 1.401
      },
-     "text": "THIS IS KUBERNETES",
+     "text": "KUBERNETES",
      "hot": "KUBERNETES"
     },
     {
@@ -803,7 +797,7 @@
     }
    ],
    "stick": {
-    "x": 460,
+    "x": 730,
     "start": "explain-pointer",
     "acts": [
      {
@@ -817,7 +811,7 @@
       "at": {
        "t": 1.101
       },
-      "hop": 530,
+      "hop": 800,
       "dur": 0.36
      },
      {
@@ -925,7 +919,7 @@
       "offset": 0.0,
       "occurrence": 1
      },
-     "text": "BUILDS & RUNS",
+     "text": "BUILDS AND RUNS",
      "hot": "BUILDS RUNS"
     },
     {
@@ -943,8 +937,8 @@
       "offset": 0.0,
       "occurrence": 1
      },
-     "text": "SCHEDULE",
-     "hot": "SCHEDULE"
+     "text": "SCHEDULING",
+     "hot": "SCHEDULING"
     },
     {
      "at": {
@@ -952,8 +946,8 @@
       "offset": 0.0,
       "occurrence": 1
      },
-     "text": "SCALE",
-     "hot": "SCALE"
+     "text": "SCALING",
+     "hot": "SCALING"
     },
     {
      "at": {
@@ -961,19 +955,19 @@
       "offset": 0.0,
       "occurrence": 1
      },
-     "text": "RESTART",
-     "hot": "RESTART"
+     "text": "RESTARTING",
+     "hot": "RESTARTING"
     }
    ],
    "stick": {
-    "x": 530,
+    "x": 800,
     "start": "think",
     "acts": [
      {
       "at": {
        "t": 0.2
       },
-      "hop": 460,
+      "hop": 730,
       "dur": 0.34
      },
      {
@@ -1000,7 +994,7 @@
        "offset": -0.3,
        "occurrence": 1
       },
-      "hop": 590,
+      "hop": 860,
       "dur": 0.36
      },
      {
@@ -1184,7 +1178,7 @@
         "offset": 0.0,
         "occurrence": 1
        },
-       "text": "BUILDS & RUNS",
+       "text": "BUILDS AND RUNS",
        "hot": "BUILDS RUNS"
       },
       {
@@ -1202,8 +1196,8 @@
         "offset": 0.0,
         "occurrence": 1
        },
-       "text": "SCHEDULE",
-       "hot": "SCHEDULE"
+       "text": "SCHEDULING",
+       "hot": "SCHEDULING"
       },
       {
        "at": {
@@ -1211,8 +1205,8 @@
         "offset": 0.0,
         "occurrence": 1
        },
-       "text": "SCALE",
-       "hot": "SCALE"
+       "text": "SCALING",
+       "hot": "SCALING"
       },
       {
        "at": {
@@ -1220,19 +1214,19 @@
         "offset": 0.0,
         "occurrence": 1
        },
-       "text": "RESTART",
-       "hot": "RESTART"
+       "text": "RESTARTING",
+       "hot": "RESTARTING"
       }
      ],
      "stick": {
-      "x": 530,
+      "x": 800,
       "start": "think",
       "acts": [
        {
         "at": {
          "t": 0.2
         },
-        "hop": 460,
+        "hop": 730,
         "dur": 0.34
        },
        {
@@ -1259,7 +1253,7 @@
          "offset": -0.3,
          "occurrence": 1
         },
-        "hop": 590,
+        "hop": 860,
         "dur": 0.36
        },
        {
@@ -1396,7 +1390,7 @@
        "offset": 0.0,
        "occurrence": 1
       },
-      "text": "BUILDS & RUNS",
+      "text": "BUILDS AND RUNS",
       "hot": "BUILDS RUNS"
      },
      {
@@ -1414,8 +1408,8 @@
        "offset": 0.0,
        "occurrence": 1
       },
-      "text": "SCHEDULE",
-      "hot": "SCHEDULE"
+      "text": "SCHEDULING",
+      "hot": "SCHEDULING"
      },
      {
       "at": {
@@ -1423,8 +1417,8 @@
        "offset": 0.0,
        "occurrence": 1
       },
-      "text": "SCALE",
-      "hot": "SCALE"
+      "text": "SCALING",
+      "hot": "SCALING"
      },
      {
       "at": {
@@ -1432,19 +1426,19 @@
        "offset": 0.0,
        "occurrence": 1
       },
-      "text": "RESTART",
-      "hot": "RESTART"
+      "text": "RESTARTING",
+      "hot": "RESTARTING"
      }
     ],
     "stick": {
-     "x": 530,
+     "x": 800,
      "start": "think",
      "acts": [
       {
        "at": {
         "t": 0.2
        },
-       "hop": 460,
+       "hop": 730,
        "dur": 0.34
       },
       {
@@ -1471,7 +1465,7 @@
         "offset": -0.3,
         "occurrence": 1
        },
-       "hop": 590,
+       "hop": 860,
        "dur": 0.36
       },
       {
@@ -1609,15 +1603,15 @@
      "at": {
       "t": 0.23
      },
-     "text": "THIS IS VERTICAL SCALING",
-     "hot": "VERTICAL SCALING"
+     "text": "VERTICAL SCALING",
+     "hot": "VERTICAL"
     },
     {
      "at": {
       "t": 1.886
      },
-     "text": "THIS IS HORIZONTAL SCALING",
-     "hot": "HORIZONTAL SCALING"
+     "text": "HORIZONTAL SCALING",
+     "hot": "HORIZONTAL"
     },
     {
      "at": {
@@ -1628,7 +1622,7 @@
     }
    ],
    "stick": {
-    "x": 520,
+    "x": 790,
     "start": "explain-pointer",
     "acts": [
      {
@@ -1642,7 +1636,7 @@
       "at": {
        "t": 1.586
       },
-      "hop": 590,
+      "hop": 860,
       "dur": 0.36
      },
      {
@@ -1746,7 +1740,7 @@
       "offset": 0.0,
       "occurrence": 1
      },
-     "text": "MORE CPU & MEMORY",
+     "text": "MORE CPU AND MEMORY",
      "hot": "CPU MEMORY"
     },
     {
@@ -1755,7 +1749,7 @@
       "offset": 0.0,
       "occurrence": 1
      },
-     "text": "MORE SERVERS",
+     "text": "ADDS MORE SERVERS",
      "hot": "SERVERS"
     },
     {
@@ -1773,19 +1767,19 @@
       "offset": 0.0,
       "occurrence": 1
      },
-     "text": "+ LOAD BALANCER",
+     "text": "USUALLY A LOAD BALANCER",
      "hot": "LOAD BALANCER"
     }
    ],
    "stick": {
-    "x": 590,
+    "x": 860,
     "start": "think",
     "acts": [
      {
       "at": {
        "t": 0.2
       },
-      "hop": 480,
+      "hop": 750,
       "dur": 0.34
      },
      {
@@ -1803,7 +1797,7 @@
        "offset": -0.3,
        "occurrence": 1
       },
-      "hop": 580,
+      "hop": 850,
       "dur": 0.36
      },
      {
@@ -1915,14 +1909,14 @@
      "at": {
       "t": 0.23
      },
-     "text": "THIS IS LOAD BALANCER",
+     "text": "A LOAD BALANCER",
      "hot": "LOAD BALANCER"
     },
     {
      "at": {
       "t": 1.836
      },
-     "text": "THIS IS API GATEWAY",
+     "text": "AN API GATEWAY",
      "hot": "API GATEWAY"
     },
     {
@@ -1934,7 +1928,7 @@
     }
    ],
    "stick": {
-    "x": 580,
+    "x": 750,
     "start": "explain-pointer",
     "acts": [
      {
@@ -1948,7 +1942,7 @@
       "at": {
        "t": 1.536
       },
-      "hop": 650,
+      "hop": 820,
       "dur": 0.36
      },
      {
@@ -2061,7 +2055,7 @@
       "offset": 0.0,
       "occurrence": 1
      },
-     "text": "FRONT DOOR",
+     "text": "THE FRONT DOOR",
      "hot": "FRONT DOOR"
     },
     {
@@ -2093,14 +2087,14 @@
     }
    ],
    "stick": {
-    "x": 650,
+    "x": 820,
     "start": "think",
     "acts": [
      {
       "at": {
        "t": 0.2
       },
-      "hop": 480,
+      "hop": 750,
       "dur": 0.34
      },
      {
@@ -2118,7 +2112,7 @@
        "offset": -0.2,
        "occurrence": 1
       },
-      "hop": 580,
+      "hop": 850,
       "dur": 0.36
      },
      {
@@ -2254,14 +2248,14 @@
      "at": {
       "t": 0.23
      },
-     "text": "THIS IS AUTHENTICATION",
+     "text": "AUTHENTICATION",
      "hot": "AUTHENTICATION"
     },
     {
      "at": {
       "t": 1.914
      },
-     "text": "THIS IS AUTHORIZATION",
+     "text": "AUTHORIZATION",
      "hot": "AUTHORIZATION"
     },
     {
@@ -2273,7 +2267,7 @@
     }
    ],
    "stick": {
-    "x": 520,
+    "x": 790,
     "start": "explain-pointer",
     "acts": [
      {
@@ -2287,7 +2281,7 @@
       "at": {
        "t": 1.614
       },
-      "hop": 590,
+      "hop": 860,
       "dur": 0.36
      },
      {
@@ -2386,7 +2380,7 @@
       "offset": -0.2,
       "occurrence": 1
      },
-     "text": "WHO ARE YOU?",
+     "text": "WHO YOU ARE",
      "hot": "WHO"
     },
     {
@@ -2395,8 +2389,8 @@
       "offset": -0.2,
       "occurrence": 1
      },
-     "text": "WHAT CAN YOU DO?",
-     "hot": "WHAT"
+     "text": "WHAT YOU'RE ALLOWED",
+     "hot": "ALLOWED"
     },
     {
      "at": {
@@ -2404,19 +2398,19 @@
       "offset": 0.0,
       "occurrence": 1
      },
-     "text": "LOGIN, THEN PERMISSIONS",
-     "hot": "LOGIN,"
+     "text": "LOGIN FIRST, PERMISSIONS SECOND",
+     "hot": "LOGIN"
     }
    ],
    "stick": {
-    "x": 590,
+    "x": 860,
     "start": "think",
     "acts": [
      {
       "at": {
        "t": 0.2
       },
-      "hop": 470,
+      "hop": 740,
       "dur": 0.34
      },
      {
@@ -2434,7 +2428,7 @@
        "offset": -0.3,
        "occurrence": 1
       },
-      "hop": 580,
+      "hop": 850,
       "dur": 0.36
      },
      {
@@ -2507,7 +2501,7 @@
      "action": "transition"
     }
    ],
-   "tout": "whip",
+   "ptout": "whip",
    "no_fade": true
   },
   {
@@ -2536,14 +2530,14 @@
      "at": {
       "t": 0.23
      },
-     "text": "THIS IS LATENCY",
+     "text": "LATENCY",
      "hot": "LATENCY"
     },
     {
      "at": {
       "t": 1.553
      },
-     "text": "THIS IS THROUGHPUT",
+     "text": "THROUGHPUT",
      "hot": "THROUGHPUT"
     },
     {
@@ -2555,7 +2549,7 @@
     }
    ],
    "stick": {
-    "x": 520,
+    "x": 790,
     "start": "aha",
     "acts": [
      {
@@ -2569,7 +2563,7 @@
       "at": {
        "t": 1.253
       },
-      "hop": 590,
+      "hop": 860,
       "dur": 0.36
      },
      {
@@ -2628,7 +2622,7 @@
      "action": "transition"
     }
    ],
-   "tin": "whip",
+   "ptin": "whip",
    "no_fade": true
   },
   {
@@ -2658,8 +2652,8 @@
       "offset": 0.0,
       "occurrence": 1
      },
-     "text": "TIME PER REQUEST",
-     "hot": "TIME"
+     "text": "HOW LONG IT TAKES",
+     "hot": "LONG"
     },
     {
      "at": {
@@ -2690,14 +2684,14 @@
     }
    ],
    "stick": {
-    "x": 590,
+    "x": 860,
     "start": "think",
     "acts": [
      {
       "at": {
        "t": 0.2
       },
-      "hop": 470,
+      "hop": 740,
       "dur": 0.34
      },
      {
@@ -2715,7 +2709,7 @@
        "offset": -0.3,
        "occurrence": 1
       },
-      "hop": 580,
+      "hop": 850,
       "dur": 0.36
      },
      {
@@ -2805,7 +2799,7 @@
      "action": "transition"
     }
    ],
-   "tout": "zoom",
+   "ptout": "zoom",
    "no_fade": true
   },
   {
@@ -2821,14 +2815,9 @@
    "pair": 7,
    "pad_start": 0.2,
    "pad_end": 0.9,
-   "tin": "zoom",
-   "focus_in": [
-    540,
-    640
-   ],
    "ev": {
     "grid": {
-     "t": 0.05
+     "t": -0.25
     },
     "save": {
      "word": "Save",
@@ -2857,7 +2846,7 @@
     }
    ],
    "stick": {
-    "x": 870,
+    "x": 790,
     "start": "idle",
     "acts": [
      {
@@ -2868,7 +2857,7 @@
       },
       "pose": "explain",
       "aim": [
-       700,
+       600,
        700
       ]
      },
@@ -2884,27 +2873,39 @@
    },
    "cues": [
     {
-     "at": 0.1,
+     "at": {
+      "t": 0.02
+     },
      "action": "pop"
     },
     {
-     "at": 0.19,
+     "at": {
+      "t": 0.04
+     },
      "action": "pop"
     },
     {
-     "at": 0.28,
+     "at": {
+      "t": 0.13
+     },
      "action": "pop"
     },
     {
-     "at": 0.37,
+     "at": {
+      "t": 0.22
+     },
      "action": "pop"
     },
     {
-     "at": 0.46,
+     "at": {
+      "t": 0.31
+     },
      "action": "pop"
     },
     {
-     "at": 0.55,
+     "at": {
+      "t": 0.4
+     },
      "action": "pop"
     },
     {
@@ -2930,7 +2931,8 @@
      "action": "score:sec:end"
     }
    ],
-   "no_fade": false
+   "ptin": "zoom",
+   "no_fade": true
   }
  ]
 }

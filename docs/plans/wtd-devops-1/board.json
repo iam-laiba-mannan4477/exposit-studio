@@ -370,7 +370,7 @@
       },
       {
        "anchor": "kernel",
-       "text": "one shared kernel",
+       "text": "One shared kernel",
        "at": {
         "word": "shares",
         "offset": 0.2,
@@ -1116,7 +1116,7 @@
      "labels": [
       {
        "anchor": "machine",
-       "text": "one machine",
+       "text": "One machine",
        "at": {
         "word": "builds",
         "offset": 0.0,
@@ -1131,7 +1131,7 @@
       },
       {
        "anchor": "cluster",
-       "text": "5 nodes",
+       "text": "Five nodes",
        "at": {
         "word": "many",
         "offset": 0.0,
@@ -1146,7 +1146,7 @@
       },
       {
        "anchor": "counter",
-       "text": "replicas: 3 to 5",
+       "text": "Replicas: 3 to 5",
        "at": {
         "word": "scaling",
         "offset": 0.0,
@@ -1161,7 +1161,7 @@
       },
       {
        "anchor": "fail",
-       "text": "node down: pod moved",
+       "text": "Node down: pod moved",
        "at": {
         "word": "restarting",
         "offset": 0.3,

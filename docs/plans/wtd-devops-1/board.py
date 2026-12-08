@@ -108,7 +108,7 @@ SC["s2"] = explain("s2", 1, X0 + 70,
                          {"at": w("kernel,", 0.1), "pose": "explain-pointer", "aim": "L:kernel"},
                          {"at": w("starts", -0.1), "pose": "explain-pointer", "aim": "L:watch"}],
                    aha_at=w("shares"), ptout="tear")
-SC["s3"] = intro("s3", 2, "DOCKER", "KUBERNETES", X0 - 60, "DOCKER", "KUBERNETES", start="explain-pointer", ptin="tear")
+SC["s3"] = intro("s3", 2, "DOCKER", "KUBERNETES", X0 - 60, "DOCKER", "KUBERNETES", start="explain-pointer", ptin="tear", spoken_q=True)
 SC["s4"] = explain("s4", 2, X0 + 10,
                    ev={"builds": w("builds"), "runs": w("runs"), "scheduling": w("scheduling,"), "scaling": w("scaling"),
                        "restarting": w("restarting")},
@@ -124,7 +124,7 @@ SC["s4"] = explain("s4", 2, X0 + 10,
                          {"at": w("scaling", -0.1), "pose": "explain-pointer", "aim": "R:counter"},
                          {"at": w("restarting", -0.1), "pose": "explain-pointer", "aim": "R:fail"}],
                    aha_at=w("many"), ptout="flip")
-SC["s5"] = intro("s5", 3, "VERTICAL SCALING", "HORIZONTAL SCALING", X0, "VERTICAL", "HORIZONTAL", start="explain-pointer", ptin="flip")
+SC["s5"] = intro("s5", 3, "VERTICAL SCALING", "HORIZONTAL SCALING", X0, "VERTICAL", "HORIZONTAL", start="explain-pointer", ptin="flip", spoken_q=True)
 SC["s6"] = explain("s6", 3, X0 + 70,
                    ev={"CPU": w("CPU"), "adds": w("adds"), "ceiling": w("ceiling."), "load": w("load")},
                    kins=[kin(w("more"), "MORE CPU AND MEMORY", "CPU MEMORY"), kin(w("adds"), "ADDS MORE SERVERS", "SERVERS"),
@@ -136,7 +136,7 @@ SC["s6"] = explain("s6", 3, X0 + 70,
                          {"at": w("hits", -0.1), "pose": "aha"},
                          {"at": w("load", -0.15), "pose": "explain-pointer", "aim": "R:lb"}],
                    aha_at=w("hits"))
-SC["s7"] = intro("s7", 4, "A LOAD BALANCER", "AN API GATEWAY", X0 - 40, "LOAD BALANCER", "API GATEWAY", start="explain-pointer", match_in=True)
+SC["s7"] = intro("s7", 4, "A LOAD BALANCER", "AN API GATEWAY", X0 - 40, "LOAD BALANCER", "API GATEWAY", start="explain-pointer", match_in=True, spoken_q=True)
 SC["s8"] = explain("s8", 4, X0 + 30,
                    ev={"front": w("front"), "authentication": w("authentication,"), "rate": w("rate"), "routing": w("routing")},
                    kins=[kin(w("spreads"), "SPREADS TRAFFIC", "SPREADS"), kin(w("front"), "THE FRONT DOOR", "FRONT DOOR"),
@@ -150,7 +150,7 @@ SC["s8"] = explain("s8", 4, X0 + 30,
                          {"at": w("rate", -0.1), "pose": "explain-pointer", "aim": "R:gauge"},
                          {"at": w("routing", -0.1), "pose": "explain-pointer", "aim": "R:routes"}],
                    aha_at=w("front"), ptout="splat")
-SC["s9"] = intro("s9", 5, "AUTHENTICATION", "AUTHORIZATION", X0, "AUTHENTICATION", "AUTHORIZATION", start="explain-pointer", ptin="splat")
+SC["s9"] = intro("s9", 5, "AUTHENTICATION", "AUTHORIZATION", X0, "AUTHENTICATION", "AUTHORIZATION", start="explain-pointer", ptin="splat", spoken_q=True)
 SC["s10"] = explain("s10", 5, X0 + 70,
                     ev={"who": w("who"), "allowed": w("allowed"), "login": w("login")},
                     kins=[kin(w("who", -0.2), "WHO YOU ARE", "WHO"), kin(w("what", -0.2), "WHAT YOU'RE ALLOWED", "ALLOWED"),
@@ -161,7 +161,7 @@ SC["s10"] = explain("s10", 5, X0 + 70,
                           {"at": w("asks", -0.1, 2), "pose": "explain-pointer", "aim": "R:locked"},
                           {"at": w("login", -0.05), "pose": "aha"}],
                     aha_at=w("login"), tout="whip")
-SC["s11"] = intro("s11", 6, "LATENCY", "THROUGHPUT", X0, "LATENCY", "THROUGHPUT", start="aha", tin="whip")
+SC["s11"] = intro("s11", 6, "LATENCY", "THROUGHPUT", X0, "LATENCY", "THROUGHPUT", start="aha", tin="whip", spoken_q=True)
 SC["s12"] = explain("s12", 6, X0 + 70,
                     ev={"other": w("other")},
                     kins=[kin(w("how"), "HOW LONG IT TAKES", "LONG"), kin(w("how", 0, 2), "REQUESTS PER SECOND", "REQUESTS"),

@@ -790,7 +790,7 @@
     },
     {
      "at": {
-      "t": 2.746
+      "t": 2.876
      },
      "text": "WHAT'S THE DIFFERENCE?",
      "hot": "DIFFERENCE?"
@@ -823,7 +823,7 @@
      },
      {
       "at": {
-       "t": 2.696
+       "t": 2.826
       },
       "pose": "think"
      }
@@ -859,13 +859,13 @@
     },
     {
      "at": {
-      "t": 2.746
+      "t": 2.876
      },
      "action": "hmm"
     },
     {
      "at": {
-      "t": 3.026
+      "t": 4.324
      },
      "action": "transition"
     }
@@ -1615,7 +1615,7 @@
     },
     {
      "at": {
-      "t": 3.577
+      "t": 3.707
      },
      "text": "WHAT'S THE DIFFERENCE?",
      "hot": "DIFFERENCE?"
@@ -1648,7 +1648,7 @@
      },
      {
       "at": {
-       "t": 3.527
+       "t": 3.657
       },
       "pose": "think"
      }
@@ -1684,13 +1684,13 @@
     },
     {
      "at": {
-      "t": 3.577
+      "t": 3.707
      },
      "action": "hmm"
     },
     {
      "at": {
-      "t": 3.857
+      "t": 5.155
      },
      "action": "transition"
     }
@@ -1921,7 +1921,7 @@
     },
     {
      "at": {
-      "t": 3.602
+      "t": 3.732
      },
      "text": "WHAT'S THE DIFFERENCE?",
      "hot": "DIFFERENCE?"
@@ -1954,7 +1954,7 @@
      },
      {
       "at": {
-       "t": 3.552
+       "t": 3.682
       },
       "pose": "think"
      }
@@ -1990,13 +1990,13 @@
     },
     {
      "at": {
-      "t": 3.602
+      "t": 3.732
      },
      "action": "hmm"
     },
     {
      "at": {
-      "t": 3.882
+      "t": 5.18
      },
      "action": "transition"
     }
@@ -2260,7 +2260,7 @@
     },
     {
      "at": {
-      "t": 3.47
+      "t": 3.6
      },
      "text": "WHAT'S THE DIFFERENCE?",
      "hot": "DIFFERENCE?"
@@ -2293,7 +2293,7 @@
      },
      {
       "at": {
-       "t": 3.42
+       "t": 3.55
       },
       "pose": "think"
      }
@@ -2329,13 +2329,13 @@
     },
     {
      "at": {
-      "t": 3.47
+      "t": 3.6
      },
      "action": "hmm"
     },
     {
      "at": {
-      "t": 3.75
+      "t": 5.048
      },
      "action": "transition"
     }
@@ -2542,7 +2542,7 @@
     },
     {
      "at": {
-      "t": 2.641
+      "t": 2.771
      },
      "text": "WHAT'S THE DIFFERENCE?",
      "hot": "DIFFERENCE?"
@@ -2575,7 +2575,7 @@
      },
      {
       "at": {
-       "t": 2.591
+       "t": 2.721
       },
       "pose": "think"
      }
@@ -2611,13 +2611,13 @@
     },
     {
      "at": {
-      "t": 2.641
+      "t": 2.771
      },
      "action": "hmm"
     },
     {
      "at": {
-      "t": 2.921
+      "t": 4.22
      },
      "action": "transition"
     }

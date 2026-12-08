@@ -24,6 +24,7 @@ Pass 1 (2026-12-08): stills every 0.5 s (`qa.py`, 174 frames), automatic safe-zo
 ## Pass 2 (after the fixes)
 
 - Visual: `qa.py` re-run, 174 stills, every sheet reviewed. Automatic findings left are transition frames only (t = 0.0 of a scene while the tear, flip, splat, whip or zoom is still moving; the s13 cards flying in at 0.5 s) and Stick's arms swinging during one hop (s4 at 4.0 s, under 0.3 s). No static run over 1 s. Pointer tips land 12-32 px from their targets (18 px is the deliberate gap).
+- Pass 3 (2026-12-09): "What's the difference?" now spoken in every intro (s3, s5, s7, s9, s11), on the word with the on-screen line and Stick's think pose; narration 83.34 s, content 91.34 s; qa.py re-run (186 stills), no new findings; narrated words match lines.py 13/13.
 - Text: every kinetic line, card label, diagram label and close tagline proofread (list above). The kinetic text uses the narration's words, at most 4 words. "usually" appears wherever the script says it.
 - Audio: each scene's narrated words match `lines.py` exactly (13/13). No clipped endings (last 50 ms of every clip is near silence). Pronunciations checked by playback (`out/pronunciations.wav`: API, APIs, CPU, VM; Kubernetes uses the default reading). Preview mix: -14.1 LUFS, music 29.4 dB under the voice (the brief asks for at least 28).
 

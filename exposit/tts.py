@@ -22,6 +22,8 @@ PRONUNCIATION = {  # written form -> spoken form, applied before synthesis only
     "RSA": "R S eh", "RSA-2048": "R S eh twenty forty-eight", "ML-KEM": "M L kem", "NIST": "nist", "NSA": "N S eh", "TLS": "T L S",
     "Shor's": "shores", "qubits": "cue-bits", "U.S.": "U S", "2019": "twenty nineteen", "2025": "twenty twenty-five",
     "2026": "twenty twenty-six", "2030": "twenty thirty", "2035": "twenty thirty-five",   # spelled so the tokenizer reads eɪ aɪ / aɪ eɪ siː
+    "API": "eh P I", "APIs": "eh P eyes",   # Kubernetes needs no entry: the default reading is koo-ber-NET-eez
+    "CPU": "C P U", "VM": "V M",
 }
 
 

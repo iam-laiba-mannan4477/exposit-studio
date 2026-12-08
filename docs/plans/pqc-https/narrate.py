@@ -14,7 +14,7 @@ if __name__ == "__main__":
     A = H / "audio"; A.mkdir(exist_ok=True)
     total = 0.0
     for sid, _, sents in LINES:
-        d = tts.narrate_scene([x for x, _ in sents], A / f"{sid}.wav", "am_michael", 1.1).get("duration", 0)
+        d = tts.narrate_scene([x for x, _ in sents], A / f"{sid}.wav", "am_michael", 1.1, gap=0.12).get("duration", 0)
         total += d; print(sid, round(d, 2), "s", flush=True)
     tts.unload()
     print("narration total", round(total, 2), "s")

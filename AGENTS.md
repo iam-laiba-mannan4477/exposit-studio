@@ -72,3 +72,28 @@ rendered once; only the end slide is rendered twice, and each video is joined fr
 
 Both videos must pass all final checks (narrated end slide, under 80 MB, ...); the YouTube Short's checks are listed
 with the prefix "YouTube Short:" in the final gate.
+
+## 5. QA pass before every gate (standing rule from the channel owner)
+
+Applies to this and every future video. Before every gate, do a full proofread and visual QA pass yourself and fix
+everything you find:
+
+- **Visual:** sample stills every 0.5 s across the whole video and check for:
+  - empty or half-empty panels or boxes;
+  - text touching or overlapping graphics (keep at least 60 px);
+  - cut-off or clipped text;
+  - elements outside the safe zones (Instagram and YouTube);
+  - the presenter's hands, cap or pointer overlapping text;
+  - the pointer missing its target;
+  - misaligned or uneven boxes;
+  - inconsistent sizes between pairs;
+  - the wrong HUD chip highlighted;
+  - frames where nothing moves for over 1 s.
+- **Text:** proofread every on-screen word, label, caption, cover, thumbnail, youtube.txt and caption file:
+  spelling, grammar, consistent capitalisation ("Kubernetes", "API gateway"), missing "a/an", punctuation, and the
+  same wording as the narration.
+- **Audio:** every spoken line matches the script, pronunciations are correct (play them back), no clipped words,
+  and the music stays under the voice.
+- List every problem found and how it was fixed in `docs/plans/<video>/qa-report.md`.
+- Commit and push after EVERY fix (small commits, clear messages, "pending review"), not just at the end.
+- Then show the owner the stills sheet, the preview and the QA report.

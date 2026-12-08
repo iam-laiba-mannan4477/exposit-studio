@@ -1193,7 +1193,7 @@ def _draw_frame(canvas: skia.Canvas, tr: Treatment, t: float, w: int, h: int, ca
     _intertitle(canvas, tr, t, 1920, 1080)
     fade = min(clamp(t / 0.3) if getattr(tr, "fade_in", True) else 1.0,
                clamp((sc.dur - t) / 0.3) if getattr(tr, "fade_out", True) else 1.0)
-    if fade < 1:
+    if fade < 1 and not sc.spec.get("no_fade"):        # no_fade: the scene draws its own transitions
         design.sprite(canvas, ("fade", T["bg0"]), 0, 0, 1920, 1080, lambda cc: cc.drawColor(col(T["bg0"])), 1 - fade)   # cached, blitted
     canvas.restore()
 
@@ -1277,7 +1277,7 @@ def draw_frame_portrait(canvas: skia.Canvas, tr: Treatment, t: float, w: int, h:
         hud.draw(canvas, sc.spec, t, sc.dur, hud_palette(sc))
     fade = min(clamp(t / 0.3) if getattr(tr, "fade_in", True) else 1.0,
                clamp((sc.dur - t) / 0.3) if getattr(tr, "fade_out", True) else 1.0)
-    if fade < 1:
+    if fade < 1 and not sc.spec.get("no_fade"):        # no_fade: the scene draws its own transitions
         design.sprite(canvas, ("fade", T["bg0"]), 0, 0, 1080, 1920, lambda cc: cc.drawColor(col(T["bg0"])), 1 - fade)
     canvas.restore()
 

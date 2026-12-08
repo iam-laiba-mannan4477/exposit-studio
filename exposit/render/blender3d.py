@@ -21,13 +21,15 @@ from pathlib import Path
 
 from .. import config
 
-SHOT_TYPES = ("layers3d", "path3d", "stack3d", "network3d", "device3d", "globe3d")
+SHOT_TYPES = ("layers3d", "path3d", "stack3d", "network3d", "device3d", "globe3d", "vmstack3d", "cluster3d")
 CAMERA_DEFAULTS = {"layers3d": {"distance": 9.5, "elevation": 28, "target": (0, 0, 1.1)},
                    "path3d": {"distance": 13.0, "elevation": 38, "target": (0, 5, 0)},
                    "stack3d": {"distance": 8.0, "elevation": 26, "target": (0, 0, 0.8)},
                    "network3d": {"distance": 9.0, "elevation": 30},
                    "device3d": {"distance": 8.5, "elevation": 18, "target": (0, 0, 1.4)},
-                   "globe3d": {"distance": 9.0, "elevation": 8, "target": (0, 0, 1.2)}}
+                   "globe3d": {"distance": 9.0, "elevation": 8, "target": (0, 0, 1.2)},
+                   "vmstack3d": {"distance": 12.5, "elevation": 22, "target": (0, 0, -2.6)},
+                   "cluster3d": {"distance": 7.0, "elevation": 26, "target": (0, 0, -1.4)}}
 SCRIPT_VERSION = "1"
 SAMPLES = 8
 THREADS = 2
@@ -583,7 +585,16 @@ elif kind == "padlock":                              # lock-noir hybrid lock: tw
         g.keyframe_insert("rotation_euler", frame=XR)
         g.rotation_euler = (0, math.radians(-200 * max(1, F - XR) / 30), 0)
         g.keyframe_insert("rotation_euler", frame=F)
-        for fc in (g.animation_data.action.fcurves if g.animation_data and g.animation_data.action else []):
+        act = g.animation_data.action if g.animation_data else None
+        curves = list(getattr(act, "fcurves", []) or []) if act else []
+        try:                                               # Blender 4.4+/5.x: layered actions keep curves in channel bags
+            for lay in act.layers:
+                for st in lay.strips:
+                    for cb in st.channelbags:
+                        curves += list(cb.fcurves)
+        except Exception:
+            pass
+        for fc in curves:
             if fc.data_path == "rotation_euler":
                 for kp in fc.keyframe_points:
                     kp.interpolation = "LINEAR"
@@ -782,6 +793,128 @@ else:
         return (g.rotation_euler.z - r0) / TURN         # the evaluated rotation: 0 at the start, 1 after `turn`
 ''',
 }
+
+
+BUILDERS["vmstack3d"] = r"""
+# paper-explainer P1: container stack (left, x<0) vs VM stack (right, x>0); slabs are paper-white with ink-dark edges.
+PA = A["params"]
+fd, fg = int(PA.get("dissolve_f", F * 0.55)), int(PA.get("glow_f", F * 0.6))
+paperm = mat("paper", P["base"], rough=0.6, noise=0.04)
+inkm = mat("ink", P["text"], rough=0.5)
+red, blue = mat("red", P["accent"], rough=0.45), mat("blue", P["rim"], rough=0.45)
+
+
+def slab(name, size, loc, m, f_in):
+    o = box(name, size, (loc[0], loc[1], loc[2] + 3.0), m, bevel=0.05)
+    edge = box(name + "_edge", (size[0] + 0.04, size[1] + 0.04, 0.05), (loc[0], loc[1], loc[2] + 3.0 - size[2] / 2), inkm, bevel=0.0)
+    edge.parent = o
+    edge.location = (0, 0, -size[2] / 2)
+    key(o, "location", [(1, (loc[0], loc[1], loc[2] + 3.0)), (max(1, f_in), (loc[0], loc[1], loc[2] + 3.0)),
+                        (f_in + 10, (loc[0], loc[1], loc[2] - 0.04)), (f_in + 14, loc)])
+    if f_in <= 1:
+        o.location = loc
+        for fc in (o.animation_data.action.fcurves if o.animation_data and hasattr(o.animation_data.action, "fcurves") else []):
+            pass
+    return o
+
+
+# both stacks are already built at frame 1 (the intro showed them); the camera orbits while the story plays
+for i, (lab, z) in enumerate((("hw", 0.16), ("os", 0.56), ("rt", 0.96))):
+    m = paperm
+    if lab == "os":
+        m = mat("kernel", P["base"], rough=0.5)
+        b = m.node_tree.nodes.get("Principled BSDF")
+        ek = "Emission Color" if "Emission Color" in b.inputs else "Emission"
+        b.inputs[ek].default_value = (*lin(P["glow"]), 1)
+        b.inputs["Emission Strength"].default_value = 0.0
+        b.inputs["Emission Strength"].keyframe_insert("default_value", frame=max(1, fg - 6))
+        b.inputs["Emission Strength"].default_value = 2.2
+        b.inputs["Emission Strength"].keyframe_insert("default_value", frame=fg + 8)
+    o = box("ct_" + lab, (3.2, 2.2, 0.34), (-2.05, 0, z), m, bevel=0.05)
+    box("ct_" + lab + "_e", (3.24, 2.24, 0.05), (-2.05, 0, z - 0.17), inkm, bevel=0.0)
+    if lab == "os":
+        anchor("kernel", (0, -1.1, 0), parent=o)
+for j in range(3):
+    o = box("ct_app%d" % j, (0.82, 0.82, 0.82), (-2.05 + (j - 1) * 1.04, 0, 1.6), red, bevel=0.08)
+    key(o, "location", [(1, (-2.05 + (j - 1) * 1.04, 0, 1.6)), (F, (-2.05 + (j - 1) * 1.04, 0, 1.6 + 0.08 * math.sin(j)))])
+    if j == 1:
+        anchor("ct_apps", (0, -0.4, 0.5), parent=o)
+for i, (lab, z) in enumerate((("hw", 0.16), ("hv", 0.56))):
+    o = box("vm_" + lab, (3.2, 2.2, 0.34), (2.05, 0, z), paperm, bevel=0.05)
+    box("vm_" + lab + "_e", (3.24, 2.24, 0.05), (2.05, 0, z - 0.17), inkm, bevel=0.0)
+    if lab == "hv":
+        anchor("hyper", (0, -1.1, 0), parent=o)
+for j in range(3):
+    x = 2.05 + (j - 1) * 1.04
+    gm = mat("guest%d" % j, "#DCE7FD", rough=0.5, alpha=0.999)
+    b = gm.node_tree.nodes.get("Principled BSDF")
+    b.inputs["Alpha"].default_value = 1.0
+    b.inputs["Alpha"].keyframe_insert("default_value", frame=fd)
+    b.inputs["Alpha"].default_value = 0.12
+    b.inputs["Alpha"].keyframe_insert("default_value", frame=fd + 16)
+    g = box("vm_os%d" % j, (0.92, 2.0, 0.5), (x, 0, 1.0), gm, bevel=0.04)
+    key(g, "scale", [(fd, (1, 1, 1)), (fd + 16, (0.9, 0.9, 0.55))])
+    if j == 1:
+        anchor("vm_os", (0, -1.0, 0), parent=g)
+    box("vm_app%d" % j, (0.74, 0.74, 0.74), (x, 0, 1.66), blue, bevel=0.08)
+floor = box("floor", (9.5, 4.2, 0.06), (0, 0, -0.06), mat("floor", P["bg"], rough=0.9), bevel=0.0)
+"""
+
+BUILDERS["cluster3d"] = r"""
+# paper-explainer P2: one machine with containers popping in; a pull-back reveals a 5-node cluster; pods are scheduled,
+# scaled 3 -> 5, and one node fails: its pod arcs to another node.
+PA = A["params"]
+pops = PA.get("pop_f", [int(F * 0.05), int(F * 0.1), int(F * 0.15)])
+fpull, fs, fsc, ff = int(PA.get("pull_f", F * 0.25)), int(PA.get("sched_f", F * 0.55)), int(PA.get("scale_f", F * 0.65)), int(PA.get("fail_f", F * 0.75))
+root = bpy.data.objects.new("root", None)
+scn.collection.objects.link(root)
+key(root, "scale", [(1, (2.1, 2.1, 2.1)), (fpull, (2.1, 2.1, 2.1)), (fpull + 30, (1, 1, 1))])     # the pull-back
+paperm = mat("paper", P["base"], rough=0.6, noise=0.04)
+inkm = mat("ink", P["text"], rough=0.5)
+red, blue = mat("red", P["accent"], rough=0.45), mat("blue", P["rim"], rough=0.45)
+NODES = [(0, 0), (-2.4, 1.7), (2.4, 1.7), (-2.4, -1.7), (2.4, -1.7)]
+nodes = []
+for i, (x, y) in enumerate(NODES):
+    m = paperm
+    if i == 3:                                          # the node that fails turns red
+        m = mat("failnode", P["base"], rough=0.6)
+        b = m.node_tree.nodes.get("Principled BSDF")
+        b.inputs["Base Color"].keyframe_insert("default_value", frame=ff)
+        b.inputs["Base Color"].default_value = (*lin(P["accent"]), 1)
+        b.inputs["Base Color"].keyframe_insert("default_value", frame=ff + 6)
+    n = box("node%d" % i, (1.9, 1.4, 0.36), (x, y, 0.18), m, bevel=0.06)
+    e = box("node%d_e" % i, (1.94, 1.44, 0.05), (x, y, 0.0), inkm, bevel=0.0)
+    n.parent = root
+    e.parent = root
+    if i > 0:                                           # the other nodes appear with the pull-back
+        f0 = fpull + 8 + 5 * i
+        key(n, "scale", [(1, (0.001, 0.001, 0.001)), (f0, (0.001, 0.001, 0.001)), (f0 + 10, (1.08, 1.08, 1.08)), (f0 + 14, (1, 1, 1))])
+        key(e, "scale", [(1, (0.001, 0.001, 0.001)), (f0, (0.001, 0.001, 0.001)), (f0 + 10, (1, 1, 1))])
+    nodes.append(n)
+anchor("machine", (0, -0.7, 0.3), parent=nodes[0])
+anchor("cluster", (0, -1.2, 1.4), parent=root)
+anchor("counter", (0, 2.4, 1.6), parent=root)
+anchor("fail", (0, -0.7, 0.3), parent=nodes[3])
+# containers on the one machine (Docker builds and runs)
+for j, f0 in enumerate(pops[:3]):
+    o = box("ctr%d" % j, (0.42, 0.42, 0.42), ((j - 1) * 0.55, 0, 0.6), red, bevel=0.05)
+    o.parent = root
+    key(o, "scale", [(1, (0.001, 0.001, 0.001)), (max(1, f0), (0.001, 0.001, 0.001)), (f0 + 6, (1.25, 1.25, 1.25)), (f0 + 10, (1, 1, 1))])
+    key(o, "location", [(fpull, ((j - 1) * 0.55, 0, 0.6)), (fpull + 20, ((j - 1) * 0.55, -0.3, 0.6))])
+# pods scheduled onto nodes 1..4 (3 at first, 2 more when scaling)
+PODS = [(1, fs), (2, fs + 5), (3, fs + 10), (4, fsc + 4), (0, fsc + 10)]
+for k, (ni, f0) in enumerate(PODS):
+    x, y = NODES[ni]
+    xo = 0.45 if ni == 0 else 0.0
+    p = box("pod%d" % k, (0.5, 0.5, 0.5), (x + xo, y, 4.0), blue, bevel=0.06)
+    p.parent = root
+    keys = [(1, (x + xo, y, 4.0)), (f0, (x + xo, y, 4.0)), (f0 + 10, (x + xo, y, 0.58)), (f0 + 13, (x + xo, y, 0.66)), (f0 + 15, (x + xo, y, 0.62))]
+    if ni == 3:                                         # rescheduled: an arc to node 1 when node 3 fails
+        tx, ty = NODES[1]
+        mid = ((x + tx) / 2, (y + ty) / 2, 2.6)
+        keys += [(ff + 8, (x, y, 0.62)), (ff + 20, mid), (ff + 32, (tx + 0.55, ty, 0.62))]
+    key(p, "location", keys)
+"""
 
 
 def palette_for(spec: dict, tpl=None) -> dict:

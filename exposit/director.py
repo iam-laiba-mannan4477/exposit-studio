@@ -247,11 +247,14 @@ def scene_hashes(pid: str) -> list[dict]:
     for spec in board["scenes"]:
         sc = next((s for s in script["scenes"] if s["id"] == spec["id"]), None)
         sentences = [s["text"] for s in sc["sentences"]] if sc else []
-        ah = audio_hash(pid, spec["id"], ("audio", sentences, rs["voice"], rs["speed"]), sentences)
+        gap = spec.get("sentence_gap")                      # optional pause between sentences; hashed only when set
+        akey = ("audio", sentences, rs["voice"], rs["speed"]) + ((("gap", round(float(gap), 3)),) if gap is not None else ())
+        ah = audio_hash(pid, spec["id"], akey, sentences)
         clip_spec = {k: v for k, v in spec.items() if k != "cover_t"}       # the cover's moment does not change the clip
         ch = store.sha("clip", clip_spec, ah, rs["w"], rs["h"], rs["fps"], rs["theme"], rs["captions"], rs["engine"],
                       *([rs["caption_style"]] if rs["caption_style"] != "phrase" else []))   # Phrase hashes unchanged
-        out.append({"id": spec["id"], "title": spec.get("title", ""), "audio_hash": ah, "clip_hash": ch, "sentences": sentences, "spec": spec})
+        out.append({"id": spec["id"], "title": spec.get("title", ""), "audio_hash": ah, "clip_hash": ch, "sentences": sentences, "spec": spec,
+                    **({"gap": float(gap)} if gap is not None else {})})
     end = end_slide(rs, out[-1]["spec"] if out else None, pid)
     if end:
         out.append(end)

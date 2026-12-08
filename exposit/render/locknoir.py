@@ -40,7 +40,7 @@ def persp(yaw=0.0, pitch=0.0, cx=CX, cy=960.0):
 # Angles stay at or under 16 degrees and ease to (near) flat by the scene's last second, so labels stay readable.
 MOVES = {"ln_hook": (0, 0, 14, 0, 900), "ln_padlock": (-14, 4, 0, 0, 1000), "ln_handshake": (12, -4, 0, 0, 800),
          "ln_estimates": (0, 0, -12, 2, 1050), "ln_vault": (-10, 6, 6, 0, 920), "ln_hybrid": (14, -2, 0, 0, 1030),
-         "ln_gauges": (-16, 3, 0, 0, 900), "ln_timeline": (6, -10, 8, 0, 900), "ln_statements": (-8, 8, 0, 0, 850),
+         "ln_gauges": (-16, 3, 0, 0, 900), "ln_timeline": (6, -10, 8, 0, 900), "ln_statements": (-8, 8, 0, 0, 850), "ln_takeaway": (0, 0, -10, 0, 900),
          "ln_summary": (18, 0, 6, 0, 900)}
 
 
@@ -282,6 +282,7 @@ def ln_padlock(self, c, t):
 def ln_handshake(self, c, t):
     depth(self, c, t, 3)
     k0 = io(t / 0.35)
+    headline(c, "Today's handshake", 470, k0)           # on screen from the first frame (final check: no empty frames)
     for x, lab in ((90, "browser"), (690, "server")):
         card(c, x, 560, 300, 200, k0)
         txt(c, lab, x + 150, 676, K["text"], k0, 40, "SemiBold", align="center")
@@ -327,15 +328,15 @@ def ln_handshake(self, c, t):
 
 
 # ------------------------------------------------------------------ S4 not today; estimates are falling (log scale)
-EST = [("20M", 20e6, "2019", "Gidney & Ekerå"), ("<1M", 1e6, "2025", "Gidney"), ("<100k", 1e5, "2026", "Webster et al.")]
+EST = [("20M", 20e6, "2019", "Gidney & Ekerå"), ("<1M", 1e6, "2025", "Gidney"), ("<100k", 1e5, "2026", "Webster et al., 2026")]
 
 
 def ln_estimates(self, c, t):
     depth(self, c, t, 4)
     k0 = io(t / 0.3)
     card(c, 90, 360, 900, 190, k0, K["red"])
-    txt(c, "No quantum computer has", CX, 440, K["text"], k0, 46, "Bold", align="center")
-    txt(c, "factored RSA-2048", CX, 505, K["red"], k0, 46, "Bold", mono=True, align="center")
+    txt(c, "No quantum computer is known", CX, 440, K["text"], k0, 46, "Bold", align="center")
+    txt(c, "to have factored RSA-2048", CX, 505, K["red"], k0, 46, "Bold", mono=True, align="center")
     t_e = self.w("estimates", 2.6)
     ka = io((t - t_e + 0.2) / 0.4)
     if ka <= 0:
@@ -347,7 +348,7 @@ def ln_estimates(self, c, t):
         yy = ly(10 ** e)
         c.drawLine(140, yy, 990, yy, D.paint(col(K["border"], ka), 1.5))
         txt(c, f"10^{e}" if e < 6 else ("1M" if e == 6 else ("10M" if e == 7 else "100M")), 130, yy + 10, K["text2"], ka, 26, mono=True, align="right")
-    txt(c, "physical qubits to factor RSA-2048 (log scale)", 90, 650, K["text2"], ka, 30)
+    txt(c, "physical qubits, estimated (RSA-2048, log scale)", 90, 650, K["text2"], ka, 30)
     words = ("twenty", "million", "hundred")
     for i, (lab, v, yr, who) in enumerate(EST):
         ti = self.w(words[i], t_e + 0.4 + 1.2 * i) - (0.3 if i == 1 else 0)
@@ -470,15 +471,15 @@ def hybrid_labels(self, c, t, slot_at, pry_at, overlay=False):
     txt(c, "post-quantum", 990 - w - 16, 1356, K["teal"], km, 30, align="right")
     ks = clamp((t - slot_at - 0.3) / 0.4)
     txt(c, "hybrid: X25519MLKEM768 · RFC 10024", CX, 1262, K["text2"], ks, 30, mono=True, align="center")
-    t_b = self.w("both.", 6.5)
-    highlighter(c, "protected by both", 90, 560, 44, (t - t_b + 0.3) / 0.6, K["teal"], "SemiBold", hot="both", a=clamp((t - t_b + 0.6) / 0.3))
+    t_b = self.w("safe.", 6.5)
+    highlighter(c, "safe if either holds", 90, 560, 44, (t - t_b + 0.3) / 0.6, K["teal"], "SemiBold", hot="either holds", a=clamp((t - t_b + 0.6) / 0.3))
 
 
 def ln_hybrid(self, c, t):
     depth(self, c, t, 6)
     t_m = self.w("ML-KEM,", 2.0)
     slot_at = self.w("old", 2.8) + 0.3
-    pry_at = self.w("protected", 6.0)
+    pry_at = self.w("either", 6.0)
     k0 = io(t / 0.6)
     rot = lerp(-25, 0, io(t / 1.4))
     closed = io((t - slot_at - 0.2) / 0.35)
@@ -534,10 +535,10 @@ def ln_gauges(self, c, t):
         if 0 < q < 1:
             c.drawCircle(CX, 790, lerp(250, 400, q), D.paint(col(K["teal"], 0.6 * (1 - q)), 4))
     txt(c, f"{min(v, 73):.0f}%", CX, 1030, K["text"], k0, 96, "Bold", mono=True, align="center")
-    txt(c, "of human connections to", CX, 1110, K["text"], k0, 36, "SemiBold", align="center")
-    txt(c, "Cloudflare are post-quantum", CX, 1156, K["text"], k0, 36, "SemiBold", align="center")
+    txt(c, "of human connections to Cloudflare", CX, 1110, K["text"], k0, 36, "SemiBold", align="center")
+    txt(c, "use a post-quantum key exchange", CX, 1156, K["text"], k0, 36, "SemiBold", align="center")
     txt(c, "Cloudflare, 3 Dec 2026", CX, 1198, K["text2"], k0, 28, align="center")
-    t_o = self.w("post-quantum.", 4.6) - 0.2
+    t_o = self.w("exchange.", 4.6) - 0.2
     ko = io((t - t_o) / 0.5)
     if ko > 0:
         ko2 = clamp((t - t_o) / 0.8)
@@ -586,76 +587,89 @@ def ln_timeline(self, c, t):
         chip(c, px - 50 + 4 * math.sin(t * 2 + j), y + dy, nm, mix_hex(K["amber"], K["grey"], grey), k0)
 
 
-# ------------------------------------------------------------------ S9 this week: two statements, then the takeaway
+# ------------------------------------------------------------------ S9 this week: the NSA's push (reported)
 def ln_statements(self, c, t):
     depth(self, c, t, 9)
+    k0 = io(t / 0.35)                                  # the spoken "In early December" is on screen before the card
+    kicker(c, 5, "This week", k0)
+    headline(c, "Early December", 470, k0)
     t_n = self.w("NSA", 0.6)
-    t_u = self.w("agencies", 2.4)
-    t_s = self.w("stays.", 5.6) - 0.5
-    out = io((t - t_s) / 0.5)
-    for i, (who, what, t0, colr) in enumerate((("NSA · 2 Dec 2026", "\"immediately accelerate\" the transition", t_n, K["amber"]),
-                                                ("ONCD / NSA / CISA · 2 Dec 2026", "\"not an immediate and widespread threat\"", t_u, K["teal"]))):
-        k = io((t - t0 + 0.2) / 0.5) * (1 - out)
-        if k <= 0:
-            continue
-        y = 520 + i * 330
-        x = 90
+    k = io((t - min(t_n - 0.2, 0.3)) / 0.5)            # the card flips in early: no near-empty frames before "NSA"
+    if k > 0:
+        y, x = 640, 90
         flip = lerp(90, 0, spring(clamp(k / 0.8))) if k < 0.8 else 0.0    # flips in like a 3D card, edge-on first
-        if flip > 80:
-            continue
-        c.save()
-        c.concat(persp((-1 if i == 0 else 1) * flip, 0, CX, y + 130))
-        card(c, x, y, 900, 260, min(1, k * 1.5), colr, t)
-        txt(c, who, x + 40, y + 70, colr, k, 32, "SemiBold", mono=True)
-        txt(c, what, x + 40, y + 150, K["text"], k, 38, "SemiBold")
-        txt(c, "national security systems" if i == 0 else "joint statement on AI-driven advances", x + 40, y + 210, K["text2"], k, 28)
-        c.restore()
-    if out > 0:                                        # the takeaway: the padlock stays; its key swaps from amber to teal
-        t_l = self.w("locks", t_s + 1.2)
-        sw = io((t - t_l) / 0.6)
-        colr = K["teal"] if sw > 0.5 else K["amber"]
-        padlock(c, CX, 900, 1.5, out, K["text"], 0.0, colr, t=t)
-        keyhole(c, CX, 910, 1.5, colr, out)
-        gb = (t - t_l - 0.3) / 0.8                     # the swap: a teal glow burst with short rays
-        if 0 < gb < 1:
-            D.halo(c, CX, 900, lerp(120, 420, gb), K["teal"], 0.6 * (1 - gb))
-            for r in range(12):
-                a = r * math.pi / 6 + 0.2
-                r0, r1 = lerp(150, 260, gb), lerp(190, 360, gb)
-                c.drawLine(CX + math.cos(a) * r0, 900 + math.sin(a) * r0, CX + math.cos(a) * r1, 900 + math.sin(a) * r1,
-                           D.paint(col(K["teal"], 0.8 * (1 - gb)), 5))
-        txt(c, "HTTPS stays.", CX, 1300, K["text"], out, 64, "Bold", align="center")
-        txt(c, "Its locks are being changed.", CX, 1380, K["teal"], clamp((t - t_l + 0.2) / 0.4), 48, "SemiBold", align="center")
+        if flip <= 80:
+            c.save()
+            c.concat(persp(-flip, 0, CX, y + 150))
+            card(c, x, y, 900, 300, min(1, k * 1.5), K["amber"], t)
+            txt(c, "NSA · 2 Dec 2026", x + 40, y + 70, K["amber"], k, 32, "SemiBold", mono=True)
+            txt(c, "national security systems:", x + 40, y + 145, K["text"], k, 38, "SemiBold")
+            txt(c, "speed up the switch", x + 40, y + 200, K["text"], k, 38, "SemiBold")
+            txt(c, "to post-quantum cryptography (reported)", x + 40, y + 260, K["text2"], k, 28)
+            c.restore()
 
 
-# ------------------------------------------------------------------ S10 one page to save
-ROWS = [("Threat", "a future quantum computer (none today)", K["red"]),
-        ("Fix", "hybrid X25519 + ML-KEM key exchange", K["teal"]),
-        ("Adoption", "73% of human connections (Cloudflare)", K["teal"]),
-        ("Deadlines", "deprecated after 2030, disallowed 2035", K["amber"]),
-        ("Next", "post-quantum certificates", K["amber"])]
+# ------------------------------------------------------------------ S10 the takeaway, on its own beat
+def ln_takeaway(self, c, t):
+    depth(self, c, t, 10)
+    out = io(t / 0.5)                                  # the padlock stays; its key swaps from amber to teal
+    t_l = self.w("locks", 1.6)
+    sw = io((t - t_l) / 0.6)
+    colr = K["teal"] if sw > 0.5 else K["amber"]
+    padlock(c, CX, 900, 1.5, out, K["text"], 0.0, colr, t=t)
+    keyhole(c, CX, 910, 1.5, colr, out)
+    gb = (t - t_l - 0.3) / 0.8                         # the swap: a teal glow burst with short rays
+    if 0 < gb < 1:
+        D.halo(c, CX, 900, lerp(120, 420, gb), K["teal"], 0.6 * (1 - gb))
+        for r in range(12):
+            a = r * math.pi / 6 + 0.2
+            r0, r1 = lerp(150, 260, gb), lerp(190, 360, gb)
+            c.drawLine(CX + math.cos(a) * r0, 900 + math.sin(a) * r0, CX + math.cos(a) * r1, 900 + math.sin(a) * r1,
+                       D.paint(col(K["teal"], 0.8 * (1 - gb)), 5))
+    t_s = self.w("stays.", 0.5)
+    txt(c, "HTTPS stays.", CX, 1300, K["text"], clamp((t - t_s + 0.3) / 0.4), 64, "Bold", align="center")
+    txt(c, "Its locks are being changed.", CX, 1380, K["teal"], clamp((t - t_l + 0.2) / 0.4), 48, "SemiBold", align="center")
+
+
+# ------------------------------------------------------------------ S11 one page to save
+STEPS3 = [("1", "NOW", "Key exchange", "hybrid X25519 + ML-KEM (RFC 10024)", K["teal"]),
+          ("2", "LATER", "Certificates", "post-quantum signatures (ML-DSA, FIPS 204)", K["amber"]),
+          ("3", "2030 / 2035", "RSA and ECC", "deprecated after 2030, disallowed after 2035", K["red"])]
 
 
 def ln_summary(self, c, t):
     k0 = io(t / 0.4)
-    txt(c, "The post-quantum switch", 90, 400, K["text"], k0, 56, "Bold")
-    txt(c, "What changes", 90, 500, K["teal"], k0, 36, "SemiBold")
-    for i, (a, b, colr) in enumerate(ROWS):
-        k = io((t - 0.15 - i * 0.12) / 0.4)
-        y = 540 + i * 118
-        box(c, 90, y, 900, 100, 16, K["panel"], K["border"], 2, k)
-        c.drawRect(skia.Rect.MakeXYWH(90, y, 8, 100), D.paint(col(colr, k)))
-        txt(c, a, 124, y + 44, colr, k, 30, "SemiBold", mono=True)
-        txt(c, b, 124, y + 84, K["text"], k, 32)
-    txt(c, "What doesn't", 90, 1160, K["amber"], k0, 36, "SemiBold")
-    for i, s in enumerate(("HTTPS and TLS stay", "the padlock stays", "RSA is not broken today")):
-        k = io((t - 0.9 - i * 0.12) / 0.4)
-        txt(c, "·  " + s, 110, 1225 + i * 56, K["text"], k, 34)
-    txt(c, "Sources: NIST, IETF, Cloudflare, ONCD/NSA/CISA, arXiv", 90, 1450, K["text2"], k0, 26)
+    txt(c, "HTTPS and RSA:", 90, 380, K["text"], k0, 58, "Bold")
+    txt(c, "the post-quantum switch", 90, 446, K["teal"], k0, 46, "SemiBold")
+    txt(c, "3 steps", 90, 535, K["text2"], k0, 30, "SemiBold", mono=True)
+    for i, (n, when, what, how, colr) in enumerate(STEPS3):
+        k = io((t - 0.15 - i * 0.14) / 0.4)
+        y = 560 + i * 140
+        box(c, 90, y, 900, 122, 16, K["panel"], K["border"], 2, k)
+        c.drawRect(skia.Rect.MakeXYWH(90, y, 8, 122), D.paint(col(colr, k)))
+        c.drawCircle(158, y + 61, 30, D.paint(col(colr, 0.18 * k)))
+        c.drawCircle(158, y + 61, 30, D.paint(col(colr, k), 3))
+        txt(c, n, 158, y + 74, colr, k, 36, "Bold", mono=True, align="center")
+        txt(c, f"{when} · {what}", 214, y + 50, colr, k, 30, "SemiBold", mono=True)
+        txt(c, how, 214, y + 96, K["text"], k, 32)
+    ka = io((t - 0.6) / 0.4)
+    txt(c, "Adoption", 90, 1030, K["text2"], ka, 30, "SemiBold", mono=True)
+    for i, (v, lab, sub1, sub2, colr) in enumerate(((73, "73%", "of human connections", "Cloudflare, 3 Dec 2026", K["teal"]),
+                                                    (15, "~15%", "of origin servers", "Cloudflare, 29 Sept 2026", K["amber"]))):
+        k = io((t - 0.7 - i * 0.15) / 0.4)
+        gy = 1135 + i * 150                                # one row per number: gauge left, label right
+        gauge(c, 185, gy, 62, v / 100 * min(1.0, k * 1.2), colr, k, 14)
+        txt(c, lab, 185, gy + 14, K["text"], k, 34, "Bold", mono=True, align="center")
+        txt(c, sub1, 290, gy - 4, K["text"], k, 32, "SemiBold")
+        txt(c, sub2, 290, gy + 38, K["text2"], k, 26)
+    kd = io((t - 1.0) / 0.4)
+    txt(c, "Doesn't change", 90, 1470, K["text2"], kd, 30, "SemiBold", mono=True)
+    txt(c, "HTTPS stays · RSA is not known to be broken", 90, 1522, K["text"], kd, 34, "SemiBold")
+    txt(c, "Sources: NIST IR 8547, FIPS 203/204, IETF RFC 10024, Cloudflare", 90, 1600, K["text2"], k0, 26)
 
 
 _RAW = dict(ln_hook=ln_hook, ln_padlock=ln_padlock, ln_handshake=ln_handshake, ln_estimates=ln_estimates, ln_vault=ln_vault,
-              ln_hybrid=ln_hybrid, ln_gauges=ln_gauges, ln_timeline=ln_timeline, ln_statements=ln_statements, ln_summary=ln_summary)
+              ln_hybrid=ln_hybrid, ln_gauges=ln_gauges, ln_timeline=ln_timeline, ln_statements=ln_statements, ln_takeaway=ln_takeaway, ln_summary=ln_summary)
 SCENES = {k: rig(f, k) for k, f in _RAW.items()}
 
 
@@ -683,7 +697,7 @@ def shot_overlay(self, c, t, f):
     elif kind == "vault":
         harvest_labels(me, c, t, me.w("today", 1.6) + 0.3, me.w("decrypted", 2.4), me.w("fix", 3.6) - 0.2, True)
     elif kind == "hybrid":
-        hybrid_labels(me, c, t, me.w("old", 2.8) + 0.3, me.w("protected", 6.0), True)
+        hybrid_labels(me, c, t, me.w("old", 2.8) + 0.3, me.w("either", 6.0), True)
     from .devscenes import light_leak
     for cue in self.sc.spec.get("leaks", []):
         light_leak(c, t, me.w(cue.get("word", ""), -9) if isinstance(cue, dict) else float(cue), K["teal"])

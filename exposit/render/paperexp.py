@@ -31,7 +31,7 @@ W, H = 1080.0, 1920.0
 K = dict(paper="#F7F1E3", card="#FFFDF7", ink="#1B1A17", ink2="#5B564C", faint="#B9B1A0", red="#E5484D",
          blue="#2F6FEB", yellow="#FFD43B", green="#2F9E5B", shadow="#1B1A17")
 RECT = {"L": (55.0, 342.0, 470.0, 540.0), "R": (555.0, 342.0, 470.0, 540.0)}
-KIN_X, KIN_Y, KIN_W = 330.0, 1190.0, 540.0     # kinetic text: left of Stick, below the panels
+KIN_X, KIN_Y, KIN_W = 350.0, 1340.0, 540.0     # kinetic text: left of Stick, below his pointing hand
 PANEL_K = 0.955                          # the panel layer's scale about (540, 320)
 STICK_Y = 1500.0
 STICK_SCALE = 1.22
@@ -815,7 +815,7 @@ def p5_timeline(cx, c, t):
     k = cx.k(t, "login", 0.6)
     if k <= 0.01:
         return
-    y = 1370.0                                          # under the kinetic text, left of Stick
+    y = 1030.0                                          # between the cards and the kinetic text
     x0, x1 = 110.0, 540.0
     ka, kb = clamp(k * 2), clamp(k * 2 - 1)
     dot(c, x0, y, 13, K["red"], ka)

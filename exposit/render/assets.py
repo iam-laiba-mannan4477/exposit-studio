@@ -107,7 +107,7 @@ def draw_icon(c: skia.Canvas, name: str | None, cx: float, cy: float, size: floa
 FONT_FILES = {"Inter-Regular": "Inter-Regular.otf", "Inter-Medium": "Inter-Medium.otf", "Inter-SemiBold": "Inter-SemiBold.otf",
               "Inter-Bold": "Inter-Bold.otf", "Mono": "JetBrainsMono-Regular.ttf", "Caveat": "Caveat-Variable.ttf",
               "IMFell": "IMFellEnglish-Regular.ttf", "Pixel": "PressStart2P-Regular.ttf",
-              "Heavy": "ArchivoBlack-Regular.ttf"}
+              "Heavy": "ArchivoBlack-Regular.ttf", "Rounded": "Nunito-Variable.ttf"}
 
 
 @functools.lru_cache(maxsize=16)
@@ -115,6 +115,12 @@ def typeface(key: str) -> skia.Typeface:
     tf = skia.Typeface.MakeFromFile(str(ASSETS / "fonts" / FONT_FILES[key]))
     if tf is None:
         raise RuntimeError(f"Font file missing or unreadable: {FONT_FILES[key]}")
+    if key == "Rounded":                                   # Nunito variable font, pinned to Black (wght 900)
+        C = skia.FontArguments.VariationPosition.Coordinate
+        fa = skia.FontArguments()
+        fa.setVariationDesignPosition(skia.FontArguments.VariationPosition(
+            skia.FontArguments.VariationPosition.Coordinates([C(0x77676874, 900.0)])))
+        tf = tf.makeClone(fa)
     return tf
 
 

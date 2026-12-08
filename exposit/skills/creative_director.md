@@ -87,6 +87,7 @@ Styles available (`styles_available`), with what each is best for:
 - midnight-launch: launches, traffic and releases; neon-line diagrams on night navy-purple
 - proof-noir: claims, proofs and verification; charcoal grid, cyan for machine-checked, amber for claims, red for limits
 - cloud-keynote: keynote and announcement recaps; navy dotted grid, amber highlights, cyan data, status chips (green GA, amber-outline preview, grey coming)
+- lock-noir: security and cryptography; charcoal dotted grid, teal for post-quantum / safe, amber for classical / at risk, red for broken
 - stop-motion-clay: light, friendly intros and simple flows
 - hd-pixel-sprite-3d: ONLY for videos with a 3D model scene (model_3d); never instead of pixel-art
 Planned and NOT available (`styles_planned`): stick-figure-story, paper-cutout-puppet, hand-puppet-theatre. For incident

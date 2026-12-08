@@ -47,6 +47,9 @@ class Blender3DScene(ProTreatment):
         if (self.sc.spec.get("params") or {}).get("lock"):
             from . import locknoir
             locknoir.shot_overlay(self, c, t, f)
+        if (self.sc.spec.get("params") or {}).get("paper"):
+            from . import paperexp
+            paperexp.shot_overlay(self, c, t, f)
         if (self.sc.spec.get("params") or {}).get("keynote"):
             from . import keynote
             keynote.shot_overlay(self, c, t, f)

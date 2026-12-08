@@ -158,6 +158,71 @@ def stamp_fx() -> np.ndarray:
             + _lp(np.random.default_rng(8).standard_normal(len(t)), 2500) * np.exp(-t * 45) * 0.3).astype(np.float32)
 
 
+def pen_fx() -> np.ndarray:
+    """A pen scribble on paper: band-passed noise in quick zig-zag strokes (generated)."""
+    t = np.arange(int(0.42 * SR)) / SR
+    n = np.random.default_rng(31).standard_normal(len(t))
+    b, a = butter(2, [1800 / (SR / 2), 6500 / (SR / 2)], btype="band")
+    strokes = np.clip(np.sin(2 * np.pi * 11 * t), 0, 1) ** 0.6 * np.clip(t / 0.02, 0, 1) * np.clip((0.42 - t) / 0.08, 0, 1)
+    return (lfilter(b, a, n) * strokes * 0.5).astype(np.float32)
+
+
+def pop_fx() -> np.ndarray:
+    """A soft pop for kinetic text: a quick downward pitch blip (generated)."""
+    t = np.arange(int(0.12 * SR)) / SR
+    f = 900 * np.exp(-t * 18) + 260
+    return (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 32) * 0.5).astype(np.float32)
+
+
+def hmm_fx() -> np.ndarray:
+    """A soft "hmm" whoosh: an airy noise swell with a low hummed tone under it (generated)."""
+    t = np.arange(int(0.8 * SR)) / SR
+    env = np.sin(np.pi * np.clip(t / 0.8, 0, 1)) ** 1.5
+    air = _lp(np.random.default_rng(17).standard_normal(len(t)), 1400) * 0.35
+    hum = (np.sin(2 * np.pi * 146.8 * t) + 0.4 * np.sin(2 * np.pi * 220.0 * t)) * 0.18 * (1 + 0.1 * np.sin(2 * np.pi * 5 * t))
+    return ((air + hum) * env).astype(np.float32)
+
+
+def ding_fx() -> np.ndarray:
+    """A bright "aha" ding: a bell on G6 with an octave partial (generated)."""
+    t = np.arange(int(0.9 * SR)) / SR
+    return (np.sin(2 * np.pi * 1568 * t) * np.exp(-t * 5) * 0.32 + np.sin(2 * np.pi * 3136 * t) * np.exp(-t * 9) * 0.12
+            + np.sin(2 * np.pi * 4704 * t) * np.exp(-t * 14) * 0.05).astype(np.float32)
+
+
+def tear_fx() -> np.ndarray:
+    """A paper tear: a run of crackly high-passed noise grains that speeds up (generated)."""
+    rng = np.random.default_rng(23)
+    n = int(0.55 * SR)
+    out = np.zeros(n, dtype=np.float32)
+    pos = 0.0
+    while pos < 0.5:
+        i, ln = int(pos * SR), int(rng.uniform(0.004, 0.012) * SR)
+        g = rng.standard_normal(ln) * np.hanning(ln) * rng.uniform(0.3, 0.8)
+        out[i:i + ln] += g[: n - i].astype(np.float32)
+        pos += rng.uniform(0.006, 0.02) * (1 - pos)
+    b, a = butter(2, 1500 / (SR / 2), btype="high")
+    y = lfilter(b, a, out)
+    return (y / (np.max(np.abs(y)) or 1.0) * 0.6).astype(np.float32)
+
+
+def flip_fx() -> np.ndarray:
+    """A page flip: a soft paper flutter with a light slap at the end (generated)."""
+    t = np.arange(int(0.45 * SR)) / SR
+    n = np.random.default_rng(29).standard_normal(len(t))
+    flutter = _lp(n, 3500) * (0.5 + 0.5 * np.sin(2 * np.pi * 26 * t)) * np.sin(np.pi * np.clip(t / 0.36, 0, 1)) * 0.35
+    slap = _lp(np.random.default_rng(30).standard_normal(len(t)), 2200) * np.exp(-np.clip(t - 0.34, 0, None) * 60) * (t > 0.34) * 0.4
+    return (flutter + slap).astype(np.float32)
+
+
+def splat_fx() -> np.ndarray:
+    """An ink splat: a wet low thud with a short spray (generated)."""
+    t = np.arange(int(0.4 * SR)) / SR
+    body = np.sin(2 * np.pi * 90 * t * (1 - 0.4 * t)) * np.exp(-t * 16) * 0.5
+    spray = _lp(np.random.default_rng(37).standard_normal(len(t)), 4000) * np.exp(-t * 22) * 0.25
+    return (body + spray).astype(np.float32)
+
+
 FX_BELOW_VOICE_DB = 18.0                                  # every effect stays at least this far under the voice peak
 
 
@@ -165,6 +230,7 @@ SFX = {"keys": keys, "thud": thud, "whoosh_soft": lambda: whoosh(0.5) * 0.5,"pac
        "count": lambda: blip(1174, 0.16), "enter": lambda: blip(523, 0.3), "transition": whoosh, "type": tick,
        "soft": lambda: blip(660, 0.2) * 0.45, "ticks": ticks, "rise": rise, "chime": chime, "buzz": buzz}         # end-slide lines: quieter than cue sounds
 SFX.update(vault=vault, keyclick=keyclick, clunk=clunk, glitch=glitch_fx, stamp=stamp_fx)
+SFX.update(pen=pen_fx, pop=pop_fx, hmm=hmm_fx, ding=ding_fx, tear=tear_fx, flip=flip_fx, splat=splat_fx)   # paper-explainer
 
 
 def mix(narration: list[tuple[float, str]], events: list[tuple[float, str]], duration: float, out_wav: str,

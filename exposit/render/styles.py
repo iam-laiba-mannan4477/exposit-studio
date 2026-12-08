@@ -474,6 +474,13 @@ class Style:
             tpl.style = self
 
 
+def bg_paper_explainer(c, W, H):
+    """Warm off-white paper with procedural grain and soft crumple shading (paper-explainer; see paperx.py)."""
+    from . import paperx
+    img = paperx.paper_image(int(W), int(H))
+    c.drawImage(img, 0, 0)
+
+
 def _T(bg0, bg1, panel, line, text, text2, accent, **kw):
     T = dict(bg0=bg0, bg1=bg1, grid=line, panel=panel, line=line, text=text, text2=text2, accent=accent,
              blue=kw.get("blue", accent), teal=kw.get("teal", accent), green=kw.get("green", "#2E9E4F"),
@@ -652,6 +659,14 @@ _add(Style("lock-noir", 1, "ready", "security and cryptography: charcoal dotted 
                 conn=dict(color="#2DD4BF", width=4.0, active="#F5B942", glow=True, dash=(14, 10)),
                 sem=dict(success="#2DD4BF", fail="#E5604D", info="#2DD4BF", neutral="#6E7681")),
            post=(("vignette", 0.15), ("grain", 0.03))))
+_add(Style("paper-explainer", 1, "ready", "comparisons and 'what's the difference?' explainers: warm paper, ink lines, red left / blue right labels, yellow marker highlights, the Stick presenter",
+           _tpl("paper-explainer", _T("#F7F1E3", "#FBF6EC", "#FFFDF7", "#1B1A17", "#1B1A17", "#5B564C", "#2F6FEB",
+                                      red="#E5484D", blue="#2F6FEB", amber="#FFD43B", green="#2F9E5B", teal="#2F6FEB"),
+                dark=False, bg_fn=bg_paper_explainer, family_bold="Rounded", bold_scale=1.0,
+                card=_card("#FFFDF7", "#1B1A17", 4.0, 18, shadow=0.12, shadow_color="#1B1A17"),
+                icon=dict(style="outline", color="#1B1A17", badge=None, ring="#1B1A17", stroke=2.5),
+                conn=dict(color="#1B1A17", width=5.0, active="#E5484D", glow=False, dash=(14, 10)),
+                sem=dict(success="#2F9E5B", fail="#E5484D", info="#2F6FEB", neutral="#5B564C"))))
 # ---- Tier 2
 _add(Style("stop-motion-clay", 2, "ready", "light, friendly intros; simple flows",
            _tpl("stop-motion-clay", _T("#F1D6B8", "#F6E2CB", "#FFC9B0", "#7A3E2E", "#3A1E16", "#55301F", "#C2410C", blue="#2F6F9E", teal="#2B8A7E", green="#2F6420"),

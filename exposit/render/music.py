@@ -26,6 +26,7 @@ MOODS = {
     "suspense": dict(bpm=72, root=36.71, minor=True, motif=[293.66, 349.23, 440.0, 554.37], bright=0.0, air=1.0),   # D1; D-F-A-C#
     "uplifting": dict(bpm=96, root=36.71, minor=False, motif=[293.66, 369.99, 440.0, 587.33], bright=0.6, air=0.6),   # D-F#-A-D
     "calm": dict(bpm=64, root=43.65, minor=False, motif=[349.23, 440.0, 523.25, 659.25], bright=0.3, air=0.8),       # F-A-C-E
+    "lofi-uplifting": dict(bpm=84, root=43.65, minor=False, motif=[349.23, 440.0, 523.25, 587.33], bright=0.25, air=0.45),   # F major, light and soft (paper-explainer)
 }
 # layer gains per section: drone, tick, kick, motif, pad, air
 SECTIONS = {"drone": (1.0, 0.8, 0.0, 0.0, 0.0, 0.5), "pulse": (1.0, 0.8, 1.0, 1.0, 0.0, 0.6), "thin": (1.0, 0.7, 0.0, 0.0, 0.0, 0.4),

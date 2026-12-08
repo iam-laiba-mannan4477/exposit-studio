@@ -1,0 +1,278 @@
+{
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "P1 intro: container vs VM",
+   "sentences": [
+    {
+     "text": "This is a container.",
+     "claims": [
+      "c1"
+     ]
+    },
+    {
+     "text": "This is a virtual machine.",
+     "claims": [
+      "c1"
+     ]
+    },
+    {
+     "text": "What's the difference?",
+     "claims": []
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s2",
+   "title": "P1 explained",
+   "sentences": [
+    {
+     "text": "A virtual machine runs a full operating system on virtual hardware.",
+     "claims": [
+      "c1"
+     ]
+    },
+    {
+     "text": "A container shares the host's kernel, so it's lighter and starts in seconds.",
+     "claims": [
+      "c1",
+      "c2"
+     ]
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s3",
+   "title": "P2 intro: Docker vs Kubernetes",
+   "sentences": [
+    {
+     "text": "This is Docker.",
+     "claims": [
+      "c3"
+     ]
+    },
+    {
+     "text": "This is Kubernetes.",
+     "claims": [
+      "c4"
+     ]
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s4",
+   "title": "P2 explained",
+   "sentences": [
+    {
+     "text": "Docker builds and runs containers.",
+     "claims": [
+      "c3"
+     ]
+    },
+    {
+     "text": "Kubernetes runs them across many machines: scheduling, scaling and restarting them when they fail.",
+     "claims": [
+      "c4",
+      "c5"
+     ]
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s5",
+   "title": "P3 intro: vertical vs horizontal",
+   "sentences": [
+    {
+     "text": "This is vertical scaling.",
+     "claims": [
+      "c6"
+     ]
+    },
+    {
+     "text": "This is horizontal scaling.",
+     "claims": [
+      "c6"
+     ]
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s6",
+   "title": "P3 explained",
+   "sentences": [
+    {
+     "text": "Vertical gives one server more CPU and memory.",
+     "claims": [
+      "c6"
+     ]
+    },
+    {
+     "text": "Horizontal adds more servers.",
+     "claims": [
+      "c6"
+     ]
+    },
+    {
+     "text": "Vertical hits a ceiling.",
+     "claims": [
+      "c7"
+     ]
+    },
+    {
+     "text": "Horizontal usually needs a load balancer.",
+     "claims": [
+      "c7"
+     ]
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s7",
+   "title": "P4 intro: load balancer vs API gateway",
+   "sentences": [
+    {
+     "text": "This is a load balancer.",
+     "claims": [
+      "c8"
+     ]
+    },
+    {
+     "text": "This is an API gateway.",
+     "claims": [
+      "c9"
+     ]
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s8",
+   "title": "P4 explained",
+   "sentences": [
+    {
+     "text": "A load balancer spreads traffic across servers.",
+     "claims": [
+      "c8"
+     ]
+    },
+    {
+     "text": "A gateway is the front door for your APIs: authentication, rate limits, and routing to the right service.",
+     "claims": [
+      "c9",
+      "c10"
+     ]
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s9",
+   "title": "P5 intro: authentication vs authorization",
+   "sentences": [
+    {
+     "text": "This is authentication.",
+     "claims": [
+      "c11"
+     ]
+    },
+    {
+     "text": "This is authorization.",
+     "claims": [
+      "c12"
+     ]
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s10",
+   "title": "P5 explained",
+   "sentences": [
+    {
+     "text": "Authentication asks who you are.",
+     "claims": [
+      "c11"
+     ]
+    },
+    {
+     "text": "Authorization asks what you're allowed to do.",
+     "claims": [
+      "c12"
+     ]
+    },
+    {
+     "text": "Usually, login first, permissions second.",
+     "claims": [
+      "c12"
+     ]
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s11",
+   "title": "P6 intro: latency vs throughput",
+   "sentences": [
+    {
+     "text": "This is latency.",
+     "claims": [
+      "c13"
+     ]
+    },
+    {
+     "text": "This is throughput.",
+     "claims": [
+      "c13"
+     ]
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s12",
+   "title": "P6 explained",
+   "sentences": [
+    {
+     "text": "Latency is how long one request takes.",
+     "claims": [
+      "c13"
+     ]
+    },
+    {
+     "text": "Throughput is how many requests you handle per second.",
+     "claims": [
+      "c13"
+     ]
+    },
+    {
+     "text": "One is trip time, the other is cars per hour.",
+     "claims": [
+      "c13"
+     ]
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s13",
+   "title": "Close",
+   "sentences": [
+    {
+     "text": "Six differences interviewers love to ask.",
+     "claims": []
+    },
+    {
+     "text": "Save this, and tell me which pair to explain next.",
+     "claims": []
+    }
+   ],
+   "terms": []
+  }
+ ]
+}

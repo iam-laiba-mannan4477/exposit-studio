@@ -1,0 +1,2936 @@
+{
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "P1 intro: container vs VM",
+   "treatment": "motion",
+   "effect": "dev_scene",
+   "transition": "fade",
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "One pair per intro + explanation; same beat every pair.",
+   "kind": "pe_intro",
+   "pair": 1,
+   "pad_start": 0.2,
+   "pad_end": 0.3,
+   "ev": {
+    "lslam": {
+     "t": 0.48
+    },
+    "rslam": {
+     "t": 1.786
+    }
+   },
+   "kin": [
+    {
+     "at": {
+      "t": 0.23
+     },
+     "text": "THIS IS CONTAINER",
+     "hot": "CONTAINER"
+    },
+    {
+     "at": {
+      "t": 1.536
+     },
+     "text": "THIS IS VM",
+     "hot": "VM"
+    },
+    {
+     "at": {
+      "t": 3.173
+     },
+     "text": "WHAT'S THE DIFFERENCE?",
+     "hot": "DIFFERENCE?"
+    }
+   ],
+   "stick": {
+    "x": 520,
+    "start": "idle",
+    "acts": [
+     {
+      "at": {
+       "t": 0.33
+      },
+      "pose": "point-left",
+      "aim": "L:label"
+     },
+     {
+      "at": {
+       "t": 1.236
+      },
+      "hop": 590,
+      "dur": 0.36
+     },
+     {
+      "at": {
+       "t": 1.586
+      },
+      "pose": "point-right",
+      "aim": "R:label"
+     },
+     {
+      "at": {
+       "t": 3.123
+      },
+      "pose": "think"
+     }
+    ]
+   },
+   "pe_hud": {
+    "done_at": null
+   },
+   "cues": [
+    {
+     "at": 0.0,
+     "action": "score:sec:pulse"
+    },
+    {
+     "at": {
+      "t": 0.48
+     },
+     "action": "pen"
+    },
+    {
+     "at": {
+      "t": 1.786
+     },
+     "action": "pen"
+    },
+    {
+     "at": {
+      "t": 0.23
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "t": 1.536
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "t": 3.173
+     },
+     "action": "hmm"
+    },
+    {
+     "at": {
+      "t": 4.321
+     },
+     "action": "transition"
+    }
+   ],
+   "no_fade": true
+  },
+  {
+   "id": "s2",
+   "title": "P1 explained",
+   "treatment": "blender3d",
+   "transition": "cut",
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "One pair per intro + explanation; same beat every pair.",
+   "kind": "pe_explain",
+   "pair": 1,
+   "pad_start": 0.1,
+   "pad_end": 0.3,
+   "ev": {
+    "full": {
+     "word": "full",
+     "offset": 0.0,
+     "occurrence": 1
+    },
+    "virtual": {
+     "word": "virtual",
+     "offset": 0,
+     "occurrence": 2
+    },
+    "shares": {
+     "word": "shares",
+     "offset": 0.0,
+     "occurrence": 1
+    },
+    "seconds": {
+     "word": "starts",
+     "offset": 0.0,
+     "occurrence": 1
+    }
+   },
+   "kin": [
+    {
+     "at": {
+      "word": "full",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "text": "FULL OS",
+     "hot": "FULL OS"
+    },
+    {
+     "at": {
+      "word": "virtual",
+      "offset": 0,
+      "occurrence": 2
+     },
+     "text": "VIRTUAL HARDWARE",
+     "hot": "HARDWARE"
+    },
+    {
+     "at": {
+      "word": "shares",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "text": "SHARED KERNEL",
+     "hot": "KERNEL"
+    },
+    {
+     "at": {
+      "word": "lighter",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "text": "LIGHTER",
+     "hot": "LIGHTER"
+    },
+    {
+     "at": {
+      "word": "starts",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "text": "STARTS IN SECONDS",
+     "hot": "SECONDS"
+    }
+   ],
+   "stick": {
+    "x": 590,
+    "start": "think",
+    "acts": [
+     {
+      "at": {
+       "word": "virtual",
+       "offset": -0.1,
+       "occurrence": 1
+      },
+      "pose": "explain-pointer",
+      "aim": "R:guestos"
+     },
+     {
+      "at": {
+       "word": "virtual",
+       "offset": -0.1,
+       "occurrence": 2
+      },
+      "pose": "explain-pointer",
+      "aim": "R:hypervisor"
+     },
+     {
+      "at": {
+       "word": "container",
+       "offset": -0.5,
+       "occurrence": 1
+      },
+      "hop": 460,
+      "dur": 0.36
+     },
+     {
+      "at": {
+       "word": "shares",
+       "offset": -0.05,
+       "occurrence": 1
+      },
+      "pose": "aha"
+     },
+     {
+      "at": {
+       "word": "kernel,",
+       "offset": 0.1,
+       "occurrence": 1
+      },
+      "pose": "explain-pointer",
+      "aim": "L:kernel"
+     },
+     {
+      "at": {
+       "word": "starts",
+       "offset": -0.1,
+       "occurrence": 1
+      },
+      "pose": "explain-pointer",
+      "aim": "L:watch"
+     }
+    ]
+   },
+   "pe_hud": {
+    "done_at": {
+     "t": 8.617
+    }
+   },
+   "cues": [
+    {
+     "at": {
+      "word": "full",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "virtual",
+      "offset": 0,
+      "occurrence": 2
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "shares",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "lighter",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "starts",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "shares",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "ding"
+    },
+    {
+     "at": {
+      "t": 8.617
+     },
+     "action": "highlight"
+    },
+    {
+     "at": {
+      "t": 8.947
+     },
+     "action": "tear"
+    }
+   ],
+   "ptout": "tear",
+   "shot": "vmstack3d",
+   "palette": {
+    "bg": "#F7F1E3",
+    "base": "#FFFDF7",
+    "accent": "#E5484D",
+    "glow": "#FFD43B",
+    "rim": "#2F6FEB",
+    "text": "#1B1A17"
+   },
+   "params": {
+    "paper": {
+     "labels": [
+      {
+       "anchor": "vm_os",
+       "text": "Guest OS ×3",
+       "at": {
+        "word": "full",
+        "offset": 0.0,
+        "occurrence": 1
+       },
+       "until": {
+        "word": "shares",
+        "offset": 0.6,
+        "occurrence": 1
+       },
+       "color": "#2F6FEB"
+      },
+      {
+       "anchor": "hyper",
+       "text": "Hypervisor",
+       "at": {
+        "word": "virtual",
+        "offset": 0,
+        "occurrence": 2
+       },
+       "until": {
+        "word": "container",
+        "offset": 0.0,
+        "occurrence": 1
+       },
+       "color": "#2F6FEB"
+      },
+      {
+       "anchor": "kernel",
+       "text": "one shared kernel",
+       "at": {
+        "word": "shares",
+        "offset": 0.2,
+        "occurrence": 1
+       },
+       "color": "#E5484D"
+      },
+      {
+       "anchor": "ct_apps",
+       "text": "App ×3",
+       "at": {
+        "word": "container",
+        "offset": 0.0,
+        "occurrence": 1
+       },
+       "until": {
+        "word": "starts",
+        "offset": 0.0,
+        "occurrence": 1
+       },
+       "color": "#E5484D"
+      }
+     ],
+     "pair": 1,
+     "kin": [
+      {
+       "at": {
+        "word": "full",
+        "offset": 0.0,
+        "occurrence": 1
+       },
+       "text": "FULL OS",
+       "hot": "FULL OS"
+      },
+      {
+       "at": {
+        "word": "virtual",
+        "offset": 0,
+        "occurrence": 2
+       },
+       "text": "VIRTUAL HARDWARE",
+       "hot": "HARDWARE"
+      },
+      {
+       "at": {
+        "word": "shares",
+        "offset": 0.0,
+        "occurrence": 1
+       },
+       "text": "SHARED KERNEL",
+       "hot": "KERNEL"
+      },
+      {
+       "at": {
+        "word": "lighter",
+        "offset": 0.0,
+        "occurrence": 1
+       },
+       "text": "LIGHTER",
+       "hot": "LIGHTER"
+      },
+      {
+       "at": {
+        "word": "starts",
+        "offset": 0.0,
+        "occurrence": 1
+       },
+       "text": "STARTS IN SECONDS",
+       "hot": "SECONDS"
+      }
+     ],
+     "stick": {
+      "x": 590,
+      "start": "think",
+      "acts": [
+       {
+        "at": {
+         "word": "virtual",
+         "offset": -0.1,
+         "occurrence": 1
+        },
+        "pose": "explain-pointer",
+        "aim": "R:guestos"
+       },
+       {
+        "at": {
+         "word": "virtual",
+         "offset": -0.1,
+         "occurrence": 2
+        },
+        "pose": "explain-pointer",
+        "aim": "R:hypervisor"
+       },
+       {
+        "at": {
+         "word": "container",
+         "offset": -0.5,
+         "occurrence": 1
+        },
+        "hop": 460,
+        "dur": 0.36
+       },
+       {
+        "at": {
+         "word": "shares",
+         "offset": -0.05,
+         "occurrence": 1
+        },
+        "pose": "aha"
+       },
+       {
+        "at": {
+         "word": "kernel,",
+         "offset": 0.1,
+         "occurrence": 1
+        },
+        "pose": "explain-pointer",
+        "aim": "L:kernel"
+       },
+       {
+        "at": {
+         "word": "starts",
+         "offset": -0.1,
+         "occurrence": 1
+        },
+        "pose": "explain-pointer",
+        "aim": "L:watch"
+       }
+      ]
+     },
+     "ev": {
+      "full": {
+       "word": "full",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "virtual": {
+       "word": "virtual",
+       "offset": 0,
+       "occurrence": 2
+      },
+      "shares": {
+       "word": "shares",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "seconds": {
+       "word": "starts",
+       "offset": 0.0,
+       "occurrence": 1
+      }
+     }
+    },
+    "dissolve_f": 167,
+    "glow_f": 194
+   },
+   "camera": {
+    "orbit": 40,
+    "orbit_from": -20,
+    "dolly": 0.6,
+    "distance": 12.5,
+    "elevation": 22,
+    "target": [
+     0,
+     0,
+     1.55
+    ],
+    "lens": 40
+   },
+   "objective": "Blender: two layered stacks side by side, camera orbits ~40 deg: left (container) Hardware -> Host OS + kernel -> runtime -> 3 apps; right (VM) Hardware -> Hypervisor -> 3 x (Guest OS + App). On 'shares' the guest-OS slabs dissolve and the one kernel slab glows; on 'starts in seconds' a stopwatch race (skia) - the container finishes first.",
+   "fallback": {
+    "treatment": "motion",
+    "effect": "dev_scene",
+    "transition": "cut",
+    "tier": "hypothesis",
+    "recipes": [],
+    "reason": "One pair per intro + explanation; same beat every pair.",
+    "kind": "pe_explain",
+    "pair": 1,
+    "pad_start": 0.1,
+    "pad_end": 0.3,
+    "ev": {
+     "full": {
+      "word": "full",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "virtual": {
+      "word": "virtual",
+      "offset": 0,
+      "occurrence": 2
+     },
+     "shares": {
+      "word": "shares",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "seconds": {
+      "word": "starts",
+      "offset": 0.0,
+      "occurrence": 1
+     }
+    },
+    "kin": [
+     {
+      "at": {
+       "word": "full",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "text": "FULL OS",
+      "hot": "FULL OS"
+     },
+     {
+      "at": {
+       "word": "virtual",
+       "offset": 0,
+       "occurrence": 2
+      },
+      "text": "VIRTUAL HARDWARE",
+      "hot": "HARDWARE"
+     },
+     {
+      "at": {
+       "word": "shares",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "text": "SHARED KERNEL",
+      "hot": "KERNEL"
+     },
+     {
+      "at": {
+       "word": "lighter",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "text": "LIGHTER",
+      "hot": "LIGHTER"
+     },
+     {
+      "at": {
+       "word": "starts",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "text": "STARTS IN SECONDS",
+      "hot": "SECONDS"
+     }
+    ],
+    "stick": {
+     "x": 590,
+     "start": "think",
+     "acts": [
+      {
+       "at": {
+        "word": "virtual",
+        "offset": -0.1,
+        "occurrence": 1
+       },
+       "pose": "explain-pointer",
+       "aim": "R:guestos"
+      },
+      {
+       "at": {
+        "word": "virtual",
+        "offset": -0.1,
+        "occurrence": 2
+       },
+       "pose": "explain-pointer",
+       "aim": "R:hypervisor"
+      },
+      {
+       "at": {
+        "word": "container",
+        "offset": -0.5,
+        "occurrence": 1
+       },
+       "hop": 460,
+       "dur": 0.36
+      },
+      {
+       "at": {
+        "word": "shares",
+        "offset": -0.05,
+        "occurrence": 1
+       },
+       "pose": "aha"
+      },
+      {
+       "at": {
+        "word": "kernel,",
+        "offset": 0.1,
+        "occurrence": 1
+       },
+       "pose": "explain-pointer",
+       "aim": "L:kernel"
+      },
+      {
+       "at": {
+        "word": "starts",
+        "offset": -0.1,
+        "occurrence": 1
+       },
+       "pose": "explain-pointer",
+       "aim": "L:watch"
+      }
+     ]
+    },
+    "pe_hud": {
+     "done_at": {
+      "t": 8.617
+     }
+    },
+    "cues": [
+     {
+      "at": {
+       "word": "full",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "action": "pop"
+     },
+     {
+      "at": {
+       "word": "virtual",
+       "offset": 0,
+       "occurrence": 2
+      },
+      "action": "pop"
+     },
+     {
+      "at": {
+       "word": "shares",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "action": "pop"
+     },
+     {
+      "at": {
+       "word": "lighter",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "action": "pop"
+     },
+     {
+      "at": {
+       "word": "starts",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "action": "pop"
+     },
+     {
+      "at": {
+       "word": "shares",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "action": "ding"
+     },
+     {
+      "at": {
+       "t": 8.617
+      },
+      "action": "highlight"
+     },
+     {
+      "at": {
+       "t": 8.947
+      },
+      "action": "tear"
+     }
+    ],
+    "ptout": "tear",
+    "no_fade": true
+   },
+   "no_fade": true
+  },
+  {
+   "id": "s3",
+   "title": "P2 intro: Docker vs Kubernetes",
+   "treatment": "motion",
+   "effect": "dev_scene",
+   "transition": "cut",
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "One pair per intro + explanation; same beat every pair.",
+   "kind": "pe_intro",
+   "pair": 2,
+   "pad_start": 0.2,
+   "pad_end": 0.6,
+   "ev": {
+    "lslam": {
+     "t": 0.48
+    },
+    "rslam": {
+     "t": 1.651
+    }
+   },
+   "kin": [
+    {
+     "at": {
+      "t": 0.23
+     },
+     "text": "THIS IS DOCKER",
+     "hot": "DOCKER"
+    },
+    {
+     "at": {
+      "t": 1.401
+     },
+     "text": "THIS IS KUBERNETES",
+     "hot": "KUBERNETES"
+    },
+    {
+     "at": {
+      "t": 2.746
+     },
+     "text": "WHAT'S THE DIFFERENCE?",
+     "hot": "DIFFERENCE?"
+    }
+   ],
+   "stick": {
+    "x": 460,
+    "start": "explain-pointer",
+    "acts": [
+     {
+      "at": {
+       "t": 0.33
+      },
+      "pose": "point-left",
+      "aim": "L:label"
+     },
+     {
+      "at": {
+       "t": 1.101
+      },
+      "hop": 530,
+      "dur": 0.36
+     },
+     {
+      "at": {
+       "t": 1.451
+      },
+      "pose": "point-right",
+      "aim": "R:label"
+     },
+     {
+      "at": {
+       "t": 2.696
+      },
+      "pose": "think"
+     }
+    ]
+   },
+   "pe_hud": {
+    "done_at": null
+   },
+   "cues": [
+    {
+     "at": {
+      "t": 0.48
+     },
+     "action": "pen"
+    },
+    {
+     "at": {
+      "t": 1.651
+     },
+     "action": "pen"
+    },
+    {
+     "at": {
+      "t": 0.23
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "t": 1.401
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "t": 2.746
+     },
+     "action": "hmm"
+    },
+    {
+     "at": {
+      "t": 3.026
+     },
+     "action": "transition"
+    }
+   ],
+   "ptin": "tear",
+   "no_fade": true
+  },
+  {
+   "id": "s4",
+   "title": "P2 explained",
+   "treatment": "blender3d",
+   "transition": "cut",
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "One pair per intro + explanation; same beat every pair.",
+   "kind": "pe_explain",
+   "pair": 2,
+   "pad_start": 0.1,
+   "pad_end": 0.3,
+   "ev": {
+    "builds": {
+     "word": "builds",
+     "offset": 0.0,
+     "occurrence": 1
+    },
+    "runs": {
+     "word": "runs",
+     "offset": 0.0,
+     "occurrence": 1
+    },
+    "scheduling": {
+     "word": "scheduling,",
+     "offset": 0.0,
+     "occurrence": 1
+    },
+    "scaling": {
+     "word": "scaling",
+     "offset": 0.0,
+     "occurrence": 1
+    },
+    "restarting": {
+     "word": "restarting",
+     "offset": 0.0,
+     "occurrence": 1
+    }
+   },
+   "kin": [
+    {
+     "at": {
+      "word": "builds",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "text": "BUILDS & RUNS",
+     "hot": "BUILDS RUNS"
+    },
+    {
+     "at": {
+      "word": "many",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "text": "MANY MACHINES",
+     "hot": "MANY"
+    },
+    {
+     "at": {
+      "word": "scheduling,",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "text": "SCHEDULE",
+     "hot": "SCHEDULE"
+    },
+    {
+     "at": {
+      "word": "scaling",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "text": "SCALE",
+     "hot": "SCALE"
+    },
+    {
+     "at": {
+      "word": "restarting",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "text": "RESTART",
+     "hot": "RESTART"
+    }
+   ],
+   "stick": {
+    "x": 530,
+    "start": "think",
+    "acts": [
+     {
+      "at": {
+       "t": 0.2
+      },
+      "hop": 460,
+      "dur": 0.34
+     },
+     {
+      "at": {
+       "word": "builds",
+       "offset": -0.1,
+       "occurrence": 1
+      },
+      "pose": "explain-pointer",
+      "aim": "L:image"
+     },
+     {
+      "at": {
+       "word": "runs",
+       "offset": 0.1,
+       "occurrence": 1
+      },
+      "pose": "explain-pointer",
+      "aim": "L:machine"
+     },
+     {
+      "at": {
+       "word": "Kubernetes",
+       "offset": -0.3,
+       "occurrence": 1
+      },
+      "hop": 590,
+      "dur": 0.36
+     },
+     {
+      "at": {
+       "word": "many",
+       "offset": -0.05,
+       "occurrence": 1
+      },
+      "pose": "aha"
+     },
+     {
+      "at": {
+       "word": "scheduling,",
+       "offset": -0.1,
+       "occurrence": 1
+      },
+      "pose": "explain-pointer",
+      "aim": "R:nodes"
+     },
+     {
+      "at": {
+       "word": "scaling",
+       "offset": -0.1,
+       "occurrence": 1
+      },
+      "pose": "explain-pointer",
+      "aim": "R:counter"
+     },
+     {
+      "at": {
+       "word": "restarting",
+       "offset": -0.1,
+       "occurrence": 1
+      },
+      "pose": "explain-pointer",
+      "aim": "R:fail"
+     }
+    ]
+   },
+   "pe_hud": {
+    "done_at": {
+     "t": 8.044
+    }
+   },
+   "cues": [
+    {
+     "at": {
+      "word": "builds",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "many",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "scheduling,",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "scaling",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "restarting",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "many",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "ding"
+    },
+    {
+     "at": {
+      "t": 8.044
+     },
+     "action": "highlight"
+    },
+    {
+     "at": {
+      "t": 8.374
+     },
+     "action": "flip"
+    }
+   ],
+   "ptout": "flip",
+   "shot": "cluster3d",
+   "palette": {
+    "bg": "#F7F1E3",
+    "base": "#FFFDF7",
+    "accent": "#E5484D",
+    "glow": "#FFD43B",
+    "rim": "#2F6FEB",
+    "text": "#1B1A17"
+   },
+   "params": {
+    "paper": {
+     "labels": [
+      {
+       "anchor": "machine",
+       "text": "one machine",
+       "at": {
+        "word": "builds",
+        "offset": 0.0,
+        "occurrence": 1
+       },
+       "until": {
+        "word": "Kubernetes",
+        "offset": 0.0,
+        "occurrence": 1
+       },
+       "color": "#E5484D"
+      },
+      {
+       "anchor": "cluster",
+       "text": "5 nodes",
+       "at": {
+        "word": "many",
+        "offset": 0.0,
+        "occurrence": 1
+       },
+       "until": {
+        "word": "scaling",
+        "offset": 0.8,
+        "occurrence": 1
+       },
+       "color": "#2F6FEB"
+      },
+      {
+       "anchor": "counter",
+       "text": "replicas: 3 to 5",
+       "at": {
+        "word": "scaling",
+        "offset": 0.0,
+        "occurrence": 1
+       },
+       "until": {
+        "word": "restarting",
+        "offset": 0.0,
+        "occurrence": 1
+       },
+       "color": "#2F6FEB"
+      },
+      {
+       "anchor": "fail",
+       "text": "node down: pod moved",
+       "at": {
+        "word": "restarting",
+        "offset": 0.3,
+        "occurrence": 1
+       },
+       "color": "#E5484D"
+      }
+     ],
+     "pair": 2,
+     "kin": [
+      {
+       "at": {
+        "word": "builds",
+        "offset": 0.0,
+        "occurrence": 1
+       },
+       "text": "BUILDS & RUNS",
+       "hot": "BUILDS RUNS"
+      },
+      {
+       "at": {
+        "word": "many",
+        "offset": 0.0,
+        "occurrence": 1
+       },
+       "text": "MANY MACHINES",
+       "hot": "MANY"
+      },
+      {
+       "at": {
+        "word": "scheduling,",
+        "offset": 0.0,
+        "occurrence": 1
+       },
+       "text": "SCHEDULE",
+       "hot": "SCHEDULE"
+      },
+      {
+       "at": {
+        "word": "scaling",
+        "offset": 0.0,
+        "occurrence": 1
+       },
+       "text": "SCALE",
+       "hot": "SCALE"
+      },
+      {
+       "at": {
+        "word": "restarting",
+        "offset": 0.0,
+        "occurrence": 1
+       },
+       "text": "RESTART",
+       "hot": "RESTART"
+      }
+     ],
+     "stick": {
+      "x": 530,
+      "start": "think",
+      "acts": [
+       {
+        "at": {
+         "t": 0.2
+        },
+        "hop": 460,
+        "dur": 0.34
+       },
+       {
+        "at": {
+         "word": "builds",
+         "offset": -0.1,
+         "occurrence": 1
+        },
+        "pose": "explain-pointer",
+        "aim": "L:image"
+       },
+       {
+        "at": {
+         "word": "runs",
+         "offset": 0.1,
+         "occurrence": 1
+        },
+        "pose": "explain-pointer",
+        "aim": "L:machine"
+       },
+       {
+        "at": {
+         "word": "Kubernetes",
+         "offset": -0.3,
+         "occurrence": 1
+        },
+        "hop": 590,
+        "dur": 0.36
+       },
+       {
+        "at": {
+         "word": "many",
+         "offset": -0.05,
+         "occurrence": 1
+        },
+        "pose": "aha"
+       },
+       {
+        "at": {
+         "word": "scheduling,",
+         "offset": -0.1,
+         "occurrence": 1
+        },
+        "pose": "explain-pointer",
+        "aim": "R:nodes"
+       },
+       {
+        "at": {
+         "word": "scaling",
+         "offset": -0.1,
+         "occurrence": 1
+        },
+        "pose": "explain-pointer",
+        "aim": "R:counter"
+       },
+       {
+        "at": {
+         "word": "restarting",
+         "offset": -0.1,
+         "occurrence": 1
+        },
+        "pose": "explain-pointer",
+        "aim": "R:fail"
+       }
+      ]
+     },
+     "ev": {
+      "builds": {
+       "word": "builds",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "runs": {
+       "word": "runs",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "scheduling": {
+       "word": "scheduling,",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "scaling": {
+       "word": "scaling",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "restarting": {
+       "word": "restarting",
+       "offset": 0.0,
+       "occurrence": 1
+      }
+     }
+    },
+    "pop_f": [
+     22,
+     37,
+     43
+    ],
+    "pull_f": 64,
+    "sched_f": 149,
+    "scale_f": 173,
+    "fail_f": 194
+   },
+   "camera": {
+    "orbit": 70,
+    "orbit_from": -15,
+    "dolly": -7.0,
+    "distance": 7.0,
+    "elevation": 26,
+    "target": [
+     0,
+     0,
+     0.7
+    ],
+    "lens": 40
+   },
+   "objective": "Blender: one box (a machine) with containers popping in on 'builds and runs'; the camera pulls back and orbits to reveal a 5-node cluster; pods are scheduled onto nodes; a replica counter 3 -> 5 on 'scaling'; a node turns red and fails, its pod arcs to another node (rescheduled).",
+   "fallback": {
+    "treatment": "motion",
+    "effect": "dev_scene",
+    "transition": "cut",
+    "tier": "hypothesis",
+    "recipes": [],
+    "reason": "One pair per intro + explanation; same beat every pair.",
+    "kind": "pe_explain",
+    "pair": 2,
+    "pad_start": 0.1,
+    "pad_end": 0.3,
+    "ev": {
+     "builds": {
+      "word": "builds",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "runs": {
+      "word": "runs",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "scheduling": {
+      "word": "scheduling,",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "scaling": {
+      "word": "scaling",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "restarting": {
+      "word": "restarting",
+      "offset": 0.0,
+      "occurrence": 1
+     }
+    },
+    "kin": [
+     {
+      "at": {
+       "word": "builds",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "text": "BUILDS & RUNS",
+      "hot": "BUILDS RUNS"
+     },
+     {
+      "at": {
+       "word": "many",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "text": "MANY MACHINES",
+      "hot": "MANY"
+     },
+     {
+      "at": {
+       "word": "scheduling,",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "text": "SCHEDULE",
+      "hot": "SCHEDULE"
+     },
+     {
+      "at": {
+       "word": "scaling",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "text": "SCALE",
+      "hot": "SCALE"
+     },
+     {
+      "at": {
+       "word": "restarting",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "text": "RESTART",
+      "hot": "RESTART"
+     }
+    ],
+    "stick": {
+     "x": 530,
+     "start": "think",
+     "acts": [
+      {
+       "at": {
+        "t": 0.2
+       },
+       "hop": 460,
+       "dur": 0.34
+      },
+      {
+       "at": {
+        "word": "builds",
+        "offset": -0.1,
+        "occurrence": 1
+       },
+       "pose": "explain-pointer",
+       "aim": "L:image"
+      },
+      {
+       "at": {
+        "word": "runs",
+        "offset": 0.1,
+        "occurrence": 1
+       },
+       "pose": "explain-pointer",
+       "aim": "L:machine"
+      },
+      {
+       "at": {
+        "word": "Kubernetes",
+        "offset": -0.3,
+        "occurrence": 1
+       },
+       "hop": 590,
+       "dur": 0.36
+      },
+      {
+       "at": {
+        "word": "many",
+        "offset": -0.05,
+        "occurrence": 1
+       },
+       "pose": "aha"
+      },
+      {
+       "at": {
+        "word": "scheduling,",
+        "offset": -0.1,
+        "occurrence": 1
+       },
+       "pose": "explain-pointer",
+       "aim": "R:nodes"
+      },
+      {
+       "at": {
+        "word": "scaling",
+        "offset": -0.1,
+        "occurrence": 1
+       },
+       "pose": "explain-pointer",
+       "aim": "R:counter"
+      },
+      {
+       "at": {
+        "word": "restarting",
+        "offset": -0.1,
+        "occurrence": 1
+       },
+       "pose": "explain-pointer",
+       "aim": "R:fail"
+      }
+     ]
+    },
+    "pe_hud": {
+     "done_at": {
+      "t": 8.044
+     }
+    },
+    "cues": [
+     {
+      "at": {
+       "word": "builds",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "action": "pop"
+     },
+     {
+      "at": {
+       "word": "many",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "action": "pop"
+     },
+     {
+      "at": {
+       "word": "scheduling,",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "action": "pop"
+     },
+     {
+      "at": {
+       "word": "scaling",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "action": "pop"
+     },
+     {
+      "at": {
+       "word": "restarting",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "action": "pop"
+     },
+     {
+      "at": {
+       "word": "many",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "action": "ding"
+     },
+     {
+      "at": {
+       "t": 8.044
+      },
+      "action": "highlight"
+     },
+     {
+      "at": {
+       "t": 8.374
+      },
+      "action": "flip"
+     }
+    ],
+    "ptout": "flip",
+    "no_fade": true
+   },
+   "no_fade": true
+  },
+  {
+   "id": "s5",
+   "title": "P3 intro: vertical vs horizontal",
+   "treatment": "motion",
+   "effect": "dev_scene",
+   "transition": "cut",
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "One pair per intro + explanation; same beat every pair.",
+   "kind": "pe_intro",
+   "pair": 3,
+   "pad_start": 0.2,
+   "pad_end": 0.6,
+   "ev": {
+    "lslam": {
+     "t": 0.48
+    },
+    "rslam": {
+     "t": 2.136
+    }
+   },
+   "kin": [
+    {
+     "at": {
+      "t": 0.23
+     },
+     "text": "THIS IS VERTICAL SCALING",
+     "hot": "VERTICAL SCALING"
+    },
+    {
+     "at": {
+      "t": 1.886
+     },
+     "text": "THIS IS HORIZONTAL SCALING",
+     "hot": "HORIZONTAL SCALING"
+    },
+    {
+     "at": {
+      "t": 3.577
+     },
+     "text": "WHAT'S THE DIFFERENCE?",
+     "hot": "DIFFERENCE?"
+    }
+   ],
+   "stick": {
+    "x": 520,
+    "start": "explain-pointer",
+    "acts": [
+     {
+      "at": {
+       "t": 0.33
+      },
+      "pose": "point-left",
+      "aim": "L:label"
+     },
+     {
+      "at": {
+       "t": 1.586
+      },
+      "hop": 590,
+      "dur": 0.36
+     },
+     {
+      "at": {
+       "t": 1.936
+      },
+      "pose": "point-right",
+      "aim": "R:label"
+     },
+     {
+      "at": {
+       "t": 3.527
+      },
+      "pose": "think"
+     }
+    ]
+   },
+   "pe_hud": {
+    "done_at": null
+   },
+   "cues": [
+    {
+     "at": {
+      "t": 0.48
+     },
+     "action": "pen"
+    },
+    {
+     "at": {
+      "t": 2.136
+     },
+     "action": "pen"
+    },
+    {
+     "at": {
+      "t": 0.23
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "t": 1.886
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "t": 3.577
+     },
+     "action": "hmm"
+    },
+    {
+     "at": {
+      "t": 3.857
+     },
+     "action": "transition"
+    }
+   ],
+   "ptin": "flip",
+   "no_fade": true
+  },
+  {
+   "id": "s6",
+   "title": "P3 explained",
+   "treatment": "motion",
+   "effect": "dev_scene",
+   "transition": "cut",
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "One pair per intro + explanation; same beat every pair.",
+   "kind": "pe_explain",
+   "pair": 3,
+   "pad_start": 0.1,
+   "pad_end": 0.3,
+   "ev": {
+    "CPU": {
+     "word": "CPU",
+     "offset": 0.0,
+     "occurrence": 1
+    },
+    "adds": {
+     "word": "adds",
+     "offset": 0.0,
+     "occurrence": 1
+    },
+    "ceiling": {
+     "word": "ceiling.",
+     "offset": 0.0,
+     "occurrence": 1
+    },
+    "load": {
+     "word": "load",
+     "offset": 0.0,
+     "occurrence": 1
+    }
+   },
+   "kin": [
+    {
+     "at": {
+      "word": "more",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "text": "MORE CPU & MEMORY",
+     "hot": "CPU MEMORY"
+    },
+    {
+     "at": {
+      "word": "adds",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "text": "MORE SERVERS",
+     "hot": "SERVERS"
+    },
+    {
+     "at": {
+      "word": "hits",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "text": "HITS A CEILING",
+     "hot": "CEILING"
+    },
+    {
+     "at": {
+      "word": "needs",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "text": "+ LOAD BALANCER",
+     "hot": "LOAD BALANCER"
+    }
+   ],
+   "stick": {
+    "x": 590,
+    "start": "think",
+    "acts": [
+     {
+      "at": {
+       "t": 0.2
+      },
+      "hop": 480,
+      "dur": 0.34
+     },
+     {
+      "at": {
+       "word": "CPU",
+       "offset": -0.15,
+       "occurrence": 1
+      },
+      "pose": "explain-pointer",
+      "aim": "L:bars"
+     },
+     {
+      "at": {
+       "word": "Horizontal",
+       "offset": -0.3,
+       "occurrence": 1
+      },
+      "hop": 580,
+      "dur": 0.36
+     },
+     {
+      "at": {
+       "word": "adds",
+       "offset": -0.1,
+       "occurrence": 1
+      },
+      "pose": "explain-pointer",
+      "aim": "R:servers"
+     },
+     {
+      "at": {
+       "word": "hits",
+       "offset": -0.1,
+       "occurrence": 1
+      },
+      "pose": "aha"
+     },
+     {
+      "at": {
+       "word": "load",
+       "offset": -0.15,
+       "occurrence": 1
+      },
+      "pose": "explain-pointer",
+      "aim": "R:lb"
+     }
+    ]
+   },
+   "pe_hud": {
+    "done_at": {
+     "t": 9.32
+    }
+   },
+   "cues": [
+    {
+     "at": {
+      "word": "more",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "adds",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "hits",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "needs",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "hits",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "ding"
+    },
+    {
+     "at": {
+      "t": 9.32
+     },
+     "action": "highlight"
+    }
+   ],
+   "no_fade": true
+  },
+  {
+   "id": "s7",
+   "title": "P4 intro: load balancer vs API gateway",
+   "treatment": "motion",
+   "effect": "dev_scene",
+   "transition": "cut",
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "One pair per intro + explanation; same beat every pair.",
+   "kind": "pe_intro",
+   "pair": 4,
+   "pad_start": 0.2,
+   "pad_end": 0.6,
+   "ev": {
+    "lslam": {
+     "t": 0.48
+    },
+    "rslam": {
+     "t": 2.086
+    }
+   },
+   "kin": [
+    {
+     "at": {
+      "t": 0.23
+     },
+     "text": "THIS IS LOAD BALANCER",
+     "hot": "LOAD BALANCER"
+    },
+    {
+     "at": {
+      "t": 1.836
+     },
+     "text": "THIS IS API GATEWAY",
+     "hot": "API GATEWAY"
+    },
+    {
+     "at": {
+      "t": 3.602
+     },
+     "text": "WHAT'S THE DIFFERENCE?",
+     "hot": "DIFFERENCE?"
+    }
+   ],
+   "stick": {
+    "x": 580,
+    "start": "explain-pointer",
+    "acts": [
+     {
+      "at": {
+       "t": 0.33
+      },
+      "pose": "point-left",
+      "aim": "L:label"
+     },
+     {
+      "at": {
+       "t": 1.536
+      },
+      "hop": 650,
+      "dur": 0.36
+     },
+     {
+      "at": {
+       "t": 1.886
+      },
+      "pose": "point-right",
+      "aim": "R:label"
+     },
+     {
+      "at": {
+       "t": 3.552
+      },
+      "pose": "think"
+     }
+    ]
+   },
+   "pe_hud": {
+    "done_at": null
+   },
+   "cues": [
+    {
+     "at": {
+      "t": 0.48
+     },
+     "action": "pen"
+    },
+    {
+     "at": {
+      "t": 2.086
+     },
+     "action": "pen"
+    },
+    {
+     "at": {
+      "t": 0.23
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "t": 1.836
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "t": 3.602
+     },
+     "action": "hmm"
+    },
+    {
+     "at": {
+      "t": 3.882
+     },
+     "action": "transition"
+    }
+   ],
+   "match_in": true,
+   "no_fade": true
+  },
+  {
+   "id": "s8",
+   "title": "P4 explained",
+   "treatment": "motion",
+   "effect": "dev_scene",
+   "transition": "cut",
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "One pair per intro + explanation; same beat every pair.",
+   "kind": "pe_explain",
+   "pair": 4,
+   "pad_start": 0.1,
+   "pad_end": 0.3,
+   "ev": {
+    "front": {
+     "word": "front",
+     "offset": 0.0,
+     "occurrence": 1
+    },
+    "authentication": {
+     "word": "authentication,",
+     "offset": 0.0,
+     "occurrence": 1
+    },
+    "rate": {
+     "word": "rate",
+     "offset": 0.0,
+     "occurrence": 1
+    },
+    "routing": {
+     "word": "routing",
+     "offset": 0.0,
+     "occurrence": 1
+    }
+   },
+   "kin": [
+    {
+     "at": {
+      "word": "spreads",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "text": "SPREADS TRAFFIC",
+     "hot": "SPREADS"
+    },
+    {
+     "at": {
+      "word": "front",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "text": "FRONT DOOR",
+     "hot": "FRONT DOOR"
+    },
+    {
+     "at": {
+      "word": "authentication,",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "text": "AUTHENTICATION",
+     "hot": "AUTHENTICATION"
+    },
+    {
+     "at": {
+      "word": "rate",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "text": "RATE LIMITS",
+     "hot": "RATE LIMITS"
+    },
+    {
+     "at": {
+      "word": "routing",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "text": "ROUTING",
+     "hot": "ROUTING"
+    }
+   ],
+   "stick": {
+    "x": 650,
+    "start": "think",
+    "acts": [
+     {
+      "at": {
+       "t": 0.2
+      },
+      "hop": 480,
+      "dur": 0.34
+     },
+     {
+      "at": {
+       "word": "spreads",
+       "offset": -0.1,
+       "occurrence": 1
+      },
+      "pose": "explain-pointer",
+      "aim": "L:servers"
+     },
+     {
+      "at": {
+       "word": "gateway",
+       "offset": -0.2,
+       "occurrence": 1
+      },
+      "hop": 580,
+      "dur": 0.36
+     },
+     {
+      "at": {
+       "word": "front",
+       "offset": -0.05,
+       "occurrence": 1
+      },
+      "pose": "aha"
+     },
+     {
+      "at": {
+       "word": "authentication,",
+       "offset": -0.1,
+       "occurrence": 1
+      },
+      "pose": "explain-pointer",
+      "aim": "R:key"
+     },
+     {
+      "at": {
+       "word": "rate",
+       "offset": -0.1,
+       "occurrence": 1
+      },
+      "pose": "explain-pointer",
+      "aim": "R:gauge"
+     },
+     {
+      "at": {
+       "word": "routing",
+       "offset": -0.1,
+       "occurrence": 1
+      },
+      "pose": "explain-pointer",
+      "aim": "R:routes"
+     }
+    ]
+   },
+   "pe_hud": {
+    "done_at": {
+     "t": 9.294
+    }
+   },
+   "cues": [
+    {
+     "at": {
+      "word": "spreads",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "front",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "authentication,",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "rate",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "routing",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "front",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "ding"
+    },
+    {
+     "at": {
+      "t": 9.294
+     },
+     "action": "highlight"
+    },
+    {
+     "at": {
+      "t": 9.624
+     },
+     "action": "splat"
+    }
+   ],
+   "ptout": "splat",
+   "no_fade": true
+  },
+  {
+   "id": "s9",
+   "title": "P5 intro: authentication vs authorization",
+   "treatment": "motion",
+   "effect": "dev_scene",
+   "transition": "cut",
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "One pair per intro + explanation; same beat every pair.",
+   "kind": "pe_intro",
+   "pair": 5,
+   "pad_start": 0.2,
+   "pad_end": 0.6,
+   "ev": {
+    "lslam": {
+     "t": 0.48
+    },
+    "rslam": {
+     "t": 2.164
+    }
+   },
+   "kin": [
+    {
+     "at": {
+      "t": 0.23
+     },
+     "text": "THIS IS AUTHENTICATION",
+     "hot": "AUTHENTICATION"
+    },
+    {
+     "at": {
+      "t": 1.914
+     },
+     "text": "THIS IS AUTHORIZATION",
+     "hot": "AUTHORIZATION"
+    },
+    {
+     "at": {
+      "t": 3.47
+     },
+     "text": "WHAT'S THE DIFFERENCE?",
+     "hot": "DIFFERENCE?"
+    }
+   ],
+   "stick": {
+    "x": 520,
+    "start": "explain-pointer",
+    "acts": [
+     {
+      "at": {
+       "t": 0.33
+      },
+      "pose": "point-left",
+      "aim": "L:label"
+     },
+     {
+      "at": {
+       "t": 1.614
+      },
+      "hop": 590,
+      "dur": 0.36
+     },
+     {
+      "at": {
+       "t": 1.964
+      },
+      "pose": "point-right",
+      "aim": "R:label"
+     },
+     {
+      "at": {
+       "t": 3.42
+      },
+      "pose": "think"
+     }
+    ]
+   },
+   "pe_hud": {
+    "done_at": null
+   },
+   "cues": [
+    {
+     "at": {
+      "t": 0.48
+     },
+     "action": "pen"
+    },
+    {
+     "at": {
+      "t": 2.164
+     },
+     "action": "pen"
+    },
+    {
+     "at": {
+      "t": 0.23
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "t": 1.914
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "t": 3.47
+     },
+     "action": "hmm"
+    },
+    {
+     "at": {
+      "t": 3.75
+     },
+     "action": "transition"
+    }
+   ],
+   "ptin": "splat",
+   "no_fade": true
+  },
+  {
+   "id": "s10",
+   "title": "P5 explained",
+   "treatment": "motion",
+   "effect": "dev_scene",
+   "transition": "cut",
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "One pair per intro + explanation; same beat every pair.",
+   "kind": "pe_explain",
+   "pair": 5,
+   "pad_start": 0.1,
+   "pad_end": 0.3,
+   "ev": {
+    "who": {
+     "word": "who",
+     "offset": 0.0,
+     "occurrence": 1
+    },
+    "allowed": {
+     "word": "allowed",
+     "offset": 0.0,
+     "occurrence": 1
+    },
+    "login": {
+     "word": "login",
+     "offset": 0.0,
+     "occurrence": 1
+    }
+   },
+   "kin": [
+    {
+     "at": {
+      "word": "who",
+      "offset": -0.2,
+      "occurrence": 1
+     },
+     "text": "WHO ARE YOU?",
+     "hot": "WHO"
+    },
+    {
+     "at": {
+      "word": "what",
+      "offset": -0.2,
+      "occurrence": 1
+     },
+     "text": "WHAT CAN YOU DO?",
+     "hot": "WHAT"
+    },
+    {
+     "at": {
+      "word": "login",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "text": "LOGIN, THEN PERMISSIONS",
+     "hot": "LOGIN,"
+    }
+   ],
+   "stick": {
+    "x": 590,
+    "start": "think",
+    "acts": [
+     {
+      "at": {
+       "t": 0.2
+      },
+      "hop": 470,
+      "dur": 0.34
+     },
+     {
+      "at": {
+       "word": "asks",
+       "offset": -0.1,
+       "occurrence": 1
+      },
+      "pose": "explain-pointer",
+      "aim": "L:scanner"
+     },
+     {
+      "at": {
+       "word": "Authorization",
+       "offset": -0.3,
+       "occurrence": 1
+      },
+      "hop": 580,
+      "dur": 0.36
+     },
+     {
+      "at": {
+       "word": "asks",
+       "offset": -0.1,
+       "occurrence": 2
+      },
+      "pose": "explain-pointer",
+      "aim": "R:locked"
+     },
+     {
+      "at": {
+       "word": "login",
+       "offset": -0.05,
+       "occurrence": 1
+      },
+      "pose": "aha"
+     }
+    ]
+   },
+   "pe_hud": {
+    "done_at": {
+     "t": 6.772
+    }
+   },
+   "cues": [
+    {
+     "at": {
+      "word": "who",
+      "offset": -0.2,
+      "occurrence": 1
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "what",
+      "offset": -0.2,
+      "occurrence": 1
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "login",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "login",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "ding"
+    },
+    {
+     "at": {
+      "t": 6.772
+     },
+     "action": "highlight"
+    },
+    {
+     "at": {
+      "t": 7.162
+     },
+     "action": "transition"
+    }
+   ],
+   "tout": "whip",
+   "no_fade": true
+  },
+  {
+   "id": "s11",
+   "title": "P6 intro: latency vs throughput",
+   "treatment": "motion",
+   "effect": "dev_scene",
+   "transition": "cut",
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "One pair per intro + explanation; same beat every pair.",
+   "kind": "pe_intro",
+   "pair": 6,
+   "pad_start": 0.2,
+   "pad_end": 0.6,
+   "ev": {
+    "lslam": {
+     "t": 0.48
+    },
+    "rslam": {
+     "t": 1.803
+    }
+   },
+   "kin": [
+    {
+     "at": {
+      "t": 0.23
+     },
+     "text": "THIS IS LATENCY",
+     "hot": "LATENCY"
+    },
+    {
+     "at": {
+      "t": 1.553
+     },
+     "text": "THIS IS THROUGHPUT",
+     "hot": "THROUGHPUT"
+    },
+    {
+     "at": {
+      "t": 2.641
+     },
+     "text": "WHAT'S THE DIFFERENCE?",
+     "hot": "DIFFERENCE?"
+    }
+   ],
+   "stick": {
+    "x": 520,
+    "start": "aha",
+    "acts": [
+     {
+      "at": {
+       "t": 0.33
+      },
+      "pose": "point-left",
+      "aim": "L:label"
+     },
+     {
+      "at": {
+       "t": 1.253
+      },
+      "hop": 590,
+      "dur": 0.36
+     },
+     {
+      "at": {
+       "t": 1.603
+      },
+      "pose": "point-right",
+      "aim": "R:label"
+     },
+     {
+      "at": {
+       "t": 2.591
+      },
+      "pose": "think"
+     }
+    ]
+   },
+   "pe_hud": {
+    "done_at": null
+   },
+   "cues": [
+    {
+     "at": {
+      "t": 0.48
+     },
+     "action": "pen"
+    },
+    {
+     "at": {
+      "t": 1.803
+     },
+     "action": "pen"
+    },
+    {
+     "at": {
+      "t": 0.23
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "t": 1.553
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "t": 2.641
+     },
+     "action": "hmm"
+    },
+    {
+     "at": {
+      "t": 2.921
+     },
+     "action": "transition"
+    }
+   ],
+   "tin": "whip",
+   "no_fade": true
+  },
+  {
+   "id": "s12",
+   "title": "P6 explained",
+   "treatment": "motion",
+   "effect": "dev_scene",
+   "transition": "cut",
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "One pair per intro + explanation; same beat every pair.",
+   "kind": "pe_explain",
+   "pair": 6,
+   "pad_start": 0.1,
+   "pad_end": 0.3,
+   "ev": {
+    "other": {
+     "word": "other",
+     "offset": 0.0,
+     "occurrence": 1
+    }
+   },
+   "kin": [
+    {
+     "at": {
+      "word": "how",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "text": "TIME PER REQUEST",
+     "hot": "TIME"
+    },
+    {
+     "at": {
+      "word": "how",
+      "offset": 0,
+      "occurrence": 2
+     },
+     "text": "REQUESTS PER SECOND",
+     "hot": "REQUESTS"
+    },
+    {
+     "at": {
+      "word": "trip",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "text": "TRIP TIME",
+     "hot": "TRIP"
+    },
+    {
+     "at": {
+      "word": "cars",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "text": "CARS PER HOUR",
+     "hot": "CARS"
+    }
+   ],
+   "stick": {
+    "x": 590,
+    "start": "think",
+    "acts": [
+     {
+      "at": {
+       "t": 0.2
+      },
+      "hop": 470,
+      "dur": 0.34
+     },
+     {
+      "at": {
+       "word": "how",
+       "offset": -0.1,
+       "occurrence": 1
+      },
+      "pose": "explain-pointer",
+      "aim": "L:watch"
+     },
+     {
+      "at": {
+       "word": "Throughput",
+       "offset": -0.3,
+       "occurrence": 1
+      },
+      "hop": 580,
+      "dur": 0.36
+     },
+     {
+      "at": {
+       "word": "many",
+       "offset": -0.1,
+       "occurrence": 1
+      },
+      "pose": "explain-pointer",
+      "aim": "R:meter"
+     },
+     {
+      "at": {
+       "word": "trip",
+       "offset": -0.05,
+       "occurrence": 1
+      },
+      "pose": "aha"
+     },
+     {
+      "at": {
+       "word": "other",
+       "offset": -0.1,
+       "occurrence": 1
+      },
+      "pose": "explain-pointer",
+      "aim": "R:lanes"
+     }
+    ]
+   },
+   "pe_hud": {
+    "done_at": {
+     "t": 8.262
+    }
+   },
+   "cues": [
+    {
+     "at": {
+      "word": "how",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "how",
+      "offset": 0,
+      "occurrence": 2
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "trip",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "cars",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "trip",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "ding"
+    },
+    {
+     "at": {
+      "t": 8.262
+     },
+     "action": "highlight"
+    },
+    {
+     "at": {
+      "t": 8.652
+     },
+     "action": "transition"
+    }
+   ],
+   "tout": "zoom",
+   "no_fade": true
+  },
+  {
+   "id": "s13",
+   "title": "Close",
+   "treatment": "motion",
+   "effect": "dev_scene",
+   "transition": "cut",
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "One pair per intro + explanation; same beat every pair.",
+   "kind": "pe_close",
+   "pair": 7,
+   "pad_start": 0.2,
+   "pad_end": 0.9,
+   "tin": "zoom",
+   "focus_in": [
+    540,
+    640
+   ],
+   "ev": {
+    "grid": {
+     "t": 0.05
+    },
+    "save": {
+     "word": "Save",
+     "offset": 0.0,
+     "occurrence": 1
+    }
+   },
+   "kin": [
+    {
+     "at": {
+      "word": "Save",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "text": "SAVE THIS",
+     "hot": "SAVE"
+    },
+    {
+     "at": {
+      "word": "which",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "text": "WHICH PAIR NEXT?",
+     "hot": "NEXT?"
+    }
+   ],
+   "stick": {
+    "x": 870,
+    "start": "idle",
+    "acts": [
+     {
+      "at": {
+       "word": "Six",
+       "offset": -0.1,
+       "occurrence": 1
+      },
+      "pose": "explain",
+      "aim": [
+       700,
+       700
+      ]
+     },
+     {
+      "at": {
+       "word": "Save",
+       "offset": -0.1,
+       "occurrence": 1
+      },
+      "pose": "thumbs-up"
+     }
+    ]
+   },
+   "cues": [
+    {
+     "at": 0.1,
+     "action": "pop"
+    },
+    {
+     "at": 0.19,
+     "action": "pop"
+    },
+    {
+     "at": 0.28,
+     "action": "pop"
+    },
+    {
+     "at": 0.37,
+     "action": "pop"
+    },
+    {
+     "at": 0.46,
+     "action": "pop"
+    },
+    {
+     "at": 0.55,
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "Save",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "ding"
+    },
+    {
+     "at": {
+      "word": "which",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "t": 5.285
+     },
+     "action": "score:sec:end"
+    }
+   ],
+   "no_fade": false
+  }
+ ]
+}

@@ -24,6 +24,17 @@ class Blender3DScene(ProTreatment):
         self.fps = 30
         self._img = (None, None)
 
+    def place_rect(self):
+        """Where the 3D layer is drawn: full frame, or params.place {"dy", "s"} (scaled about the centre, then moved)."""
+        pl = (self.sc.spec.get("params") or {}).get("place") or {}
+        k, dy = float(pl.get("s", 1.0)), float(pl.get("dy", 0.0))
+        return skia.Rect.MakeXYWH(self.W * (1 - k) / 2, self.H * (1 - k) / 2 + dy, self.W * k, self.H * k)
+
+    def place_xy(self, px, py):
+        """A normalised 3D anchor (0..1) to frame coordinates, through place_rect."""
+        r = self.place_rect()
+        return r.left() + px * r.width(), r.top() + py * r.height()
+
     def frame_at(self, t):
         return int(clamp(t * self.fps, 0, self.n - 1)) + 1
 
@@ -34,7 +45,7 @@ class Blender3DScene(ProTreatment):
 
     def draw(self, c, t):
         f = self.frame_at(t)
-        c.drawImageRect(self._image(f), skia.Rect.MakeWH(self.W, self.H), skia.SamplingOptions(skia.FilterMode.kLinear))
+        c.drawImageRect(self._image(f), self.place_rect(), skia.SamplingOptions(skia.FilterMode.kLinear))
         tpl, T = self.tpl, self.tpl.T
         from .engine import hud_palette
         pal = hud_palette(self.sc)

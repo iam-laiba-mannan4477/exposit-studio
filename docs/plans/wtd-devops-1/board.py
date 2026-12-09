@@ -186,16 +186,19 @@ B = {"bg": "#F7F1E3", "base": "#FFFDF7", "accent": "#E5484D", "glow": "#FFD43B",
 fr = lambda sid, word, occ=1, off=0.0: int(round(wt(sid, word, occ, off) * 30))
 BL = {
  "s2": dict(shot="vmstack3d", palette=B,
-            params={"paper": {"labels": [
-                {"anchor": "vm_os", "text": "Guest OS ×3", "at": w("full"), "until": w("shares", 0.6), "color": "#2F6FEB"},
-                {"anchor": "hyper", "text": "Hypervisor", "at": w("virtual", 0, 2), "until": w("container"), "color": "#2F6FEB"},
-                {"anchor": "kernel", "text": "One shared kernel", "at": w("shares", 0.2), "color": "#E5484D"},
-                {"anchor": "ct_apps", "text": "App ×3", "at": w("container"), "until": w("starts"), "color": "#E5484D"}]},
+            params={"place": {"dy": -400.0}, "paper": {"labels": [         # every layer named, as on the 2D card
+                {"anchor": "ct_hw", "text": "Hardware", "size": 22, "color": "#E5484D"},
+                {"anchor": "ct_os", "text": "Host OS + kernel", "size": 22, "color": "#E5484D"},
+                {"anchor": "ct_rt", "text": "Container runtime", "size": 22, "color": "#E5484D"},
+                {"anchor": "ct_apps", "text": "App ×3", "size": 22, "color": "#E5484D"},
+                {"anchor": "vm_hw", "text": "Hardware", "size": 22, "color": "#2F6FEB"},
+                {"anchor": "vm_hv", "text": "Hypervisor", "size": 22, "color": "#2F6FEB"},
+                {"anchor": "vm_os", "text": "Guest OS ×3", "size": 22, "until": w("shares", 0.6), "color": "#2F6FEB"}]},
                     "dissolve_f": fr("s2", "shares"), "glow_f": fr("s2", "kernel,")},
             camera={"orbit": 40, "orbit_from": -20, "dolly": 0.6, "distance": 12.5, "elevation": 22, "target": [0, 0, 1.55], "lens": 40},
             objective="Blender: two layered stacks side by side, camera orbits ~40 deg: left (container) Hardware -> Host OS + kernel -> runtime -> 3 apps; right (VM) Hardware -> Hypervisor -> 3 x (Guest OS + App). On 'shares' the guest-OS slabs dissolve and the one kernel slab glows; on 'starts in seconds' a stopwatch race (skia) - the container finishes first."),
  "s4": dict(shot="cluster3d", palette=B,
-            params={"paper": {"labels": [
+            params={"place": {"dy": -330.0}, "paper": {"labels": [
                 {"anchor": "machine", "text": "One machine", "at": w("builds"), "until": w("Kubernetes"), "color": "#E5484D"},
                 {"anchor": "cluster", "text": "Five nodes", "at": w("many"), "until": w("scaling", 0.8), "color": "#2F6FEB"},
                 {"anchor": "counter", "text": "Replicas: 3 to 5", "at": w("scaling"), "until": w("restarting"), "color": "#2F6FEB"},

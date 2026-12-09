@@ -1148,7 +1148,8 @@ def shot_overlay(self, c, t, f):
         k *= 1 - io((t - t1) / 0.3)
         if k <= 0.01:
             continue
-        x, y = pts[f - 1][0] * self.W + lab.get("dx", 0), pts[f - 1][1] * self.H + lab.get("dy", 0)
+        x, y = self.place_xy(pts[f - 1][0], pts[f - 1][1])
+        x, y = x + lab.get("dx", 0), y + lab.get("dy", 0)
         size = lab.get("size", 34)
         w = tw(lab["text"], size) + 36
         x = clamp(x - w / 2, 62, 1018 - w)
@@ -1160,7 +1161,7 @@ def shot_overlay(self, c, t, f):
     for side, colr in (("L", K["red"]), ("R", K["blue"])):     # the pair's two labels stay pinned at the top
         x, y, w, h = RECT[side]
         lab = PAIRS[cx.pair][side]
-        sz = fit(lab, w - 40, 50)
+        sz = fit(lab, w - 110, 50, 24)                       # fits inside its pill with 25 px each side
         rr = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x + 30, y - 2, w - 60, 70), 35, 35)
         c.drawRRect(rr, fill(K["card"], 0.92))
         c.drawRRect(rr, stroke(colr, 4))
@@ -1169,13 +1170,13 @@ def shot_overlay(self, c, t, f):
         for side, fast in (("L", True), ("R", False)):
             c.save()
             x, y, w, h = RECT[side]
-            c.translate(x, 860)
+            c.translate(x, 1050)                                 # under the 3D stacks, above the kinetic text
             t0 = cx.e("seconds")
             if t0 < 1e8:
                 a = io((t - t0 + 0.4) / 0.3)
                 frac = clamp((t - t0) / (0.9 if fast else 3.2))
                 stopwatch(c, w / 2 - 80, -66, 44, frac, None, a, frac >= 1 and fast, K["red"] if fast else K["blue"])
-                txt(c, "~1 s" if fast else "boots a full OS", w / 2 - 20, -54, 30, K["ink"], a * (clamp((t - t0 - 0.9) / 0.2) if fast else clamp((t - t0 - 0.6) / 0.3)))
+                txt(c, "~1 s" if fast else "Boots a full OS", w / 2 - 20, -54, 30, K["ink"], a * (clamp((t - t0 - 0.9) / 0.2) if fast else clamp((t - t0 - 0.6) / 0.3)))
             c.restore()
     cx.stick.draw(c, t)
     kinetic(c, cx.kin, t)

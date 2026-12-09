@@ -336,62 +336,57 @@
     "text": "#1B1A17"
    },
    "params": {
+    "place": {
+     "dy": -400.0
+    },
     "paper": {
      "labels": [
       {
+       "anchor": "ct_hw",
+       "text": "Hardware",
+       "size": 22,
+       "color": "#E5484D"
+      },
+      {
+       "anchor": "ct_os",
+       "text": "Host OS + kernel",
+       "size": 22,
+       "color": "#E5484D"
+      },
+      {
+       "anchor": "ct_rt",
+       "text": "Container runtime",
+       "size": 22,
+       "color": "#E5484D"
+      },
+      {
+       "anchor": "ct_apps",
+       "text": "App ×3",
+       "size": 22,
+       "color": "#E5484D"
+      },
+      {
+       "anchor": "vm_hw",
+       "text": "Hardware",
+       "size": 22,
+       "color": "#2F6FEB"
+      },
+      {
+       "anchor": "vm_hv",
+       "text": "Hypervisor",
+       "size": 22,
+       "color": "#2F6FEB"
+      },
+      {
        "anchor": "vm_os",
        "text": "Guest OS ×3",
-       "at": {
-        "word": "full",
-        "offset": 0.0,
-        "occurrence": 1
-       },
+       "size": 22,
        "until": {
         "word": "shares",
         "offset": 0.6,
         "occurrence": 1
        },
        "color": "#2F6FEB"
-      },
-      {
-       "anchor": "hyper",
-       "text": "Hypervisor",
-       "at": {
-        "word": "virtual",
-        "offset": 0,
-        "occurrence": 2
-       },
-       "until": {
-        "word": "container",
-        "offset": 0.0,
-        "occurrence": 1
-       },
-       "color": "#2F6FEB"
-      },
-      {
-       "anchor": "kernel",
-       "text": "One shared kernel",
-       "at": {
-        "word": "shares",
-        "offset": 0.2,
-        "occurrence": 1
-       },
-       "color": "#E5484D"
-      },
-      {
-       "anchor": "ct_apps",
-       "text": "App ×3",
-       "at": {
-        "word": "container",
-        "offset": 0.0,
-        "occurrence": 1
-       },
-       "until": {
-        "word": "starts",
-        "offset": 0.0,
-        "occurrence": 1
-       },
-       "color": "#E5484D"
       }
      ],
      "pair": 1,
@@ -1112,6 +1107,9 @@
     "text": "#1B1A17"
    },
    "params": {
+    "place": {
+     "dy": -330.0
+    },
     "paper": {
      "labels": [
       {

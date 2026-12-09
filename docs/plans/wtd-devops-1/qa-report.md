@@ -33,3 +33,19 @@ Pass 1 (2026-12-08): stills every 0.5 s (`qa.py`, 174 frames), automatic safe-zo
 - Intros after a tear or flip show Stick on a fresh page for about 4 frames before the first card drops in (part of the transition).
 - "read" / "admin" stay lower case: they are permission names.
 - Cover, thumbnail, captions and youtube.txt are not written yet (export stage); they get the same proofread then.
+
+## Pass 4: the Blender shots (first render, 2026-12-09)
+
+Rendered fine with the OpenGL backend (s2 281 frames / 240 s, s4 264 frames / 185 s, peak 1.06 GB). QA with overlays found:
+
+| # | Problem | Fix |
+|---|---|---|
+| 16 | 3D content sat at y 870-1290, behind Stick and the kinetic text | `params.place` moves the 3D layer into the card area (s2 dy -400, s4 dy -330); labels follow through `place_xy` |
+| 17 | Stack layers unlabelled (the 3D shot explained less than the 2D card) | Anchors on every slab; skia labels Hardware, Host OS + kernel, Container runtime, App x3 / Hardware, Hypervisor, Guest OS x3 |
+| 18 | White floor slab read as a plinth | Floor removed |
+| 19 | Guest-OS dissolve barely visible | Fades to 0 and flattens |
+| 20 | s4: pods floated in the sky for 4 s before scheduling; starting machine oversized | Pods hidden until they drop; machine starts at 1.5x, not 2.1x |
+| 21 | "VIRTUAL MACHINE" pill label clipped | `fit` with a real width budget and a 24 px floor |
+| 22 | Stopwatches overlapped the stacks | Moved under the stacks (y 1050); "Boots a full OS" capitalised |
+
+Needs one re-render of s2 and s4 (new hashes 86169181..., 374e547d...).

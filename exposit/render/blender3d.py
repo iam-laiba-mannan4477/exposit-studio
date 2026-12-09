@@ -1003,7 +1003,11 @@ def render_shot(spec: dict, base_dir: Path, w: int, h: int, fps: int = 30, log=p
     d.mkdir(parents=True, exist_ok=True)
     (d / "scene.py").write_text(script_for(spec), encoding="utf-8")
     (d / "args.json").write_text(json.dumps(render_args(spec, w, h, d, fps)), encoding="utf-8")
-    cmd = [path, "-b", "--factory-startup", "--threads", str(THREADS), "-P", str(d / "scene.py"), "--", str(d / "args.json")]
+    # OpenGL backend: Blender 5.3's Vulkan backend crashed on this machine's Intel GPU (igvk64.dll access violation,
+    # vk_texture_pool assertion) on 2026-12-09; EXPOSIT_BLENDER_GPU=vulkan switches back
+    gpu = os.environ.get("EXPOSIT_BLENDER_GPU", "opengl")
+    cmd = [path, "-b", "--factory-startup", "--gpu-backend", gpu, "--threads", str(THREADS), "-P", str(d / "scene.py"), "--",
+           str(d / "args.json")]
     t0 = time.time()
     limit = timeout_for(spec, h, fps)
     peak = 0

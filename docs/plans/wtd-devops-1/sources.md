@@ -7,11 +7,13 @@ Checked 2026-12-08 against official documentation. Quotes are verbatim and short
 | Scene | As written | Now | Why |
 |---|---|---|---|
 | s6 | "Horizontal needs a load balancer." | "Horizontal **usually** needs a load balancer." | Azure's Well-Architected guide says scaling out VMs "requires a separate load balancer", but load balancing is not the only way to spread work (queues and client-side routing are others). |
-| s10 | "Login first, permissions second." | "**Usually,** login first, permissions second." | OWASP: "an unauthenticated user may be authorized to access certain public resources", so authorization does not always follow a login. |
+| s10 | "Login first, permissions second." | "One checks identity. The other checks permissions." (2026-12-11) | The independent review: no source states an order (OWASP: "an unauthenticated user may be authorized to access certain public resources"). The new lines restate c11 and c12 only. |
+| s2 | "...a full operating system on virtual hardware." | "...a full operating system, with its own kernel." (2026-12-11) | The review: "virtual hardware" is not in the sources; "its own kernel" is Microsoft's wording (c1). |
+| s12 | "One is trip time, the other is cars per hour." | "One is trip time. The other is how many cars get through." (2026-12-11) | Owner's wording; the analogy for c13. |
+| s13 | "Six differences interviewers love to ask." | "From containers to latency: six differences worth knowing for your next interview." (2026-12-11) | The review: the old line was an unsourced claim. Now framing; it names the first and last pairs (c1, c13) and echoes the opening. |
 
 Kept as written, noted for the reviewer:
 - "starts in seconds": Docker says "a container starts in about a second", so "in seconds" holds.
-- "virtual hardware": a paraphrase. Docker says a VM is software "pretending to be a whole computer", and Microsoft says VMs "run a complete operating system, including its own kernel".
 
 ## Claims
 
@@ -54,12 +56,12 @@ Kept as written, noted for the reviewer:
 - OWASP Authentication Cheat Sheet: "the process of verifying that an individual, entity, or website is who or what it claims to be". https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
 
 **c12. Authorization decides what you may do, and is distinct from authentication.**
-- OWASP Authorization Cheat Sheet: "Authorization is distinct from authentication which is the process of verifying an entity's identity"; NIST's definition, as quoted there: "the process of verifying that a requested action or service is approved for a specific entity"; and "an unauthenticated user may be authorized to access certain public resources" (hence "usually"). https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+- OWASP Authorization Cheat Sheet: "Authorization is distinct from authentication which is the process of verifying an entity's identity"; NIST's definition, as quoted there: "the process of verifying that a requested action or service is approved for a specific entity"; and "an unauthenticated user may be authorized to access certain public resources" (so the script states no order). https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
 
 **c13. Latency is how long one request takes; throughput is requests handled per second.**
 - Google SRE book, Service Level Objectives: "request latency—how long it takes to return a response to a request"; "system throughput, typically measured in requests per second". https://sre.google/sre-book/service-level-objectives/
 - AWS, Throughput vs. latency: "they are not the same". AWS defines throughput as data volume, so the script follows the SRE definition. https://aws.amazon.com/compare/the-difference-between-throughput-and-latency/
-- "Trip time / cars per hour" is our own analogy and no source states it. It matches the distinction above: in P6, adding a lane raises throughput without shortening any single trip.
+- "Trip time / how many cars get through" is our own analogy and no source states it. It matches the distinction above: in P6, adding a lane raises throughput without shortening any single trip.
 
 ## Visuals
 

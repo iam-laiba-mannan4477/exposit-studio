@@ -66,3 +66,277 @@ Render check: s2 `fae23fb95ea7714d` has the stack labels (anchors ct_hw, ct_os, 
 | 28 | "Five nodes" overlapped "Replicas: 3 to 5" | it now ends on "scaling" |
 
 Accepted transitional frames: s2 +3.5 and +8.0 (pointer swinging between targets, under 0.3 s), s4 +4.0 (arms during the hop), plus the earlier transition frames at t=0.
+
+## Pass 6 (2026-12-11): sync fix, whole video
+
+Every cue re-anchored to the current word timings (audio/*.timing.json from the latest narration), checked by
+`sync_check.py` (run by `qa.py`). Rule: actions -0.10..+0.05 s from the word's start; poses and pointing -0.15..+0.05 s.
+
+| # | Problem | Fix |
+|---|---|---|
+| 29 | Intro label slams and pen sounds landed 0.25 s after "This", not on the term; kinetic text appeared on "This" | Slam, text, pop and pen all on the term's first word ("container", "virtual", "Docker"...); pointing 0.1 s before it |
+| 30 | Diagram builds started 0.15 s after the slam (12 diagrams); s4 2D pops 0.35 s and 0.2 s after their words; P1 stacks lifted 0.9 s early | All start on the word; the lift starts 0.1 s before "starts" |
+| 31 | Cards dropped 0.32 s before their slam | 0.1 s drop that lands on the word |
+| 32 | Pointing on "kernel" and "runs" was 0.1 s late; hops led by 0.25 to 0.5 s; s10 text 0.2 s early | Pointing and hops 0.1 s before the word; text on the word |
+| 33 | s4 Blender: container pops 0.2 s and 0.1 s late, "Node down" label 0.3 s late, camera pull 0.2 s early | On the word (pull 0.1 s before). **Changes the s4 render: new hash 1745ee3e7c3b8227** |
+| 34 | J-cut: incoming paper transitions covered the picture for 0.42 s (voice up to 0.3 s before the picture); music sections moved 0.3 s early | Incoming tear/flip/splat and zoom 0.30 s (picture clear at most 0.10 s after the voice); music J-cut 0.15 s |
+
+Note: Kokoro (this model build) reports no word durations, so the word times are the narrator's estimates (each
+sentence's measured length split by word length and punctuation). Sentence starts and ends are measured.
+
+Sync check: 225 timed cues, 0 failures, 27 exempt (scene structure).
+
+| scene | cue | word | word at (s) | action at (s) | offset | result |
+|---|---|---|---|---|---|---|
+| s1 | diagram: lslam | - | - | -1.20 | - | exempt: hook: the card is built on frame 1 |
+| s1 | diagram: rslam | virtual | 2.06 | 2.06 | +0.00 | ok |
+| s1 | text: A CONTAINER | container. | 0.74 | 0.74 | +0.00 | ok |
+| s1 | text: A VIRTUAL MACHINE | virtual | 2.06 | 2.06 | +0.00 | ok |
+| s1 | text: WHAT'S THE DIFFERENCE? | What's | 3.17 | 3.17 | +0.00 | ok |
+| s1 | Stick: point-left -> L:label | container. | 0.74 | 0.64 | -0.10 | ok |
+| s1 | Stick: hop | This #2 | 1.54 | 1.44 | -0.10 | ok |
+| s1 | Stick: point-right -> R:label | virtual | 2.06 | 1.96 | -0.10 | ok |
+| s1 | Stick: think | What's | 3.17 | 3.12 | -0.05 | ok |
+| s1 | sound: score:sec:pulse | - | - | 0.00 | - | exempt: music starts |
+| s1 | sound: pen | virtual | 2.06 | 2.06 | +0.00 | ok |
+| s1 | sound: pop | container. | 0.74 | 0.74 | +0.00 | ok |
+| s1 | sound: pop | virtual | 2.06 | 2.06 | +0.00 | ok |
+| s1 | sound: hmm | What's | 3.17 | 3.17 | +0.00 | ok |
+| s1 | sound: transition | - | - | 4.32 | - | exempt: transition out |
+| s2 | diagram: full | full | 1.81 | 1.81 | +0.00 | ok |
+| s2 | diagram: virtual | virtual #2 | 3.48 | 3.48 | +0.00 | ok |
+| s2 | diagram: shares | shares | 5.55 | 5.55 | +0.00 | ok |
+| s2 | diagram: seconds | starts | 7.96 | 7.96 | +0.00 | ok |
+| s2 | text: FULL OPERATING SYSTEM | full | 1.81 | 1.81 | +0.00 | ok |
+| s2 | text: VIRTUAL HARDWARE | virtual #2 | 3.48 | 3.48 | +0.00 | ok |
+| s2 | text: SHARES THE HOST'S KERNEL | shares | 5.55 | 5.55 | +0.00 | ok |
+| s2 | text: LIGHTER | lighter | 7.33 | 7.33 | +0.00 | ok |
+| s2 | text: STARTS IN SECONDS | starts | 7.96 | 7.96 | +0.00 | ok |
+| s2 | Stick: explain-pointer -> R:guestos | virtual | 0.27 | 0.17 | -0.10 | ok |
+| s2 | Stick: explain-pointer -> R:hypervisor | virtual #2 | 3.48 | 3.38 | -0.10 | ok |
+| s2 | Stick: hop | container | 5.03 | 4.93 | -0.10 | ok |
+| s2 | Stick: aha | shares | 5.55 | 5.50 | -0.05 | ok |
+| s2 | Stick: explain-pointer -> L:kernel | kernel, | 6.45 | 6.35 | -0.10 | ok |
+| s2 | Stick: explain-pointer -> L:watch | starts | 7.96 | 7.86 | -0.10 | ok |
+| s2 | sound: pop | full | 1.81 | 1.81 | +0.00 | ok |
+| s2 | sound: pop | virtual #2 | 3.48 | 3.48 | +0.00 | ok |
+| s2 | sound: pop | shares | 5.55 | 5.55 | +0.00 | ok |
+| s2 | sound: pop | lighter | 7.33 | 7.33 | +0.00 | ok |
+| s2 | sound: pop | starts | 7.96 | 7.96 | +0.00 | ok |
+| s2 | sound: ding | shares | 5.55 | 5.55 | +0.00 | ok |
+| s2 | sound: highlight | - | - | 8.62 | - | exempt: end-of-scene highlight |
+| s2 | sound: tear | - | - | 8.95 | - | exempt: transition out |
+| s2 | 3D: guest OS dissolves | shares | 5.55 | 5.57 | +0.01 | ok |
+| s2 | 3D: kernel glows | kernel, | 6.45 | 6.47 | +0.01 | ok |
+| s3 | diagram: lslam | Docker. | 0.70 | 0.70 | +0.00 | ok |
+| s3 | diagram: rslam | Kubernetes. | 1.90 | 1.90 | +0.00 | ok |
+| s3 | text: DOCKER | Docker. | 0.70 | 0.70 | +0.00 | ok |
+| s3 | text: KUBERNETES | Kubernetes. | 1.90 | 1.90 | +0.00 | ok |
+| s3 | text: WHAT'S THE DIFFERENCE? | What's | 2.88 | 2.88 | +0.00 | ok |
+| s3 | Stick: point-left -> L:label | Docker. | 0.70 | 0.60 | -0.10 | ok |
+| s3 | Stick: hop | This #2 | 1.40 | 1.30 | -0.10 | ok |
+| s3 | Stick: point-right -> R:label | Kubernetes. | 1.90 | 1.80 | -0.10 | ok |
+| s3 | Stick: think | What's | 2.88 | 2.83 | -0.05 | ok |
+| s3 | sound: pen | Docker. | 0.70 | 0.70 | +0.00 | ok |
+| s3 | sound: pen | Kubernetes. | 1.90 | 1.90 | +0.00 | ok |
+| s3 | sound: pop | Docker. | 0.70 | 0.70 | +0.00 | ok |
+| s3 | sound: pop | Kubernetes. | 1.90 | 1.90 | +0.00 | ok |
+| s3 | sound: hmm | What's | 2.88 | 2.88 | +0.00 | ok |
+| s3 | sound: transition | - | - | 4.32 | - | exempt: transition out |
+| s3 | J-cut: tear in covers the picture until 0.30 | This | 0.23 | 0.30 | +0.07 | ok |
+| s4 | diagram: builds | builds | 0.52 | 0.52 | +0.00 | ok |
+| s4 | diagram: runs | runs | 1.14 | 1.14 | +0.00 | ok |
+| s4 | diagram: scheduling | scheduling, | 4.97 | 4.97 | +0.00 | ok |
+| s4 | diagram: scaling | scaling | 5.77 | 5.77 | +0.00 | ok |
+| s4 | diagram: restarting | restarting | 6.48 | 6.48 | +0.00 | ok |
+| s4 | text: BUILDS AND RUNS | builds | 0.52 | 0.52 | +0.00 | ok |
+| s4 | text: MANY MACHINES | many | 3.99 | 3.99 | +0.00 | ok |
+| s4 | text: SCHEDULING | scheduling, | 4.97 | 4.97 | +0.00 | ok |
+| s4 | text: SCALING | scaling | 5.77 | 5.77 | +0.00 | ok |
+| s4 | text: RESTARTING | restarting | 6.48 | 6.48 | +0.00 | ok |
+| s4 | Stick: hop | Docker | 0.13 | 0.15 | +0.02 | ok |
+| s4 | Stick: explain-pointer -> L:image | builds | 0.52 | 0.42 | -0.10 | ok |
+| s4 | Stick: explain-pointer -> L:machine | runs | 1.14 | 1.04 | -0.10 | ok |
+| s4 | Stick: hop | Kubernetes | 2.33 | 2.23 | -0.10 | ok |
+| s4 | Stick: aha | many | 3.99 | 3.94 | -0.05 | ok |
+| s4 | Stick: explain-pointer -> R:nodes | scheduling, | 4.97 | 4.87 | -0.10 | ok |
+| s4 | Stick: explain-pointer -> R:counter | scaling | 5.77 | 5.67 | -0.10 | ok |
+| s4 | Stick: explain-pointer -> R:fail | restarting | 6.48 | 6.38 | -0.10 | ok |
+| s4 | sound: pop | builds | 0.52 | 0.52 | +0.00 | ok |
+| s4 | sound: pop | many | 3.99 | 3.99 | +0.00 | ok |
+| s4 | sound: pop | scheduling, | 4.97 | 4.97 | +0.00 | ok |
+| s4 | sound: pop | scaling | 5.77 | 5.77 | +0.00 | ok |
+| s4 | sound: pop | restarting | 6.48 | 6.48 | +0.00 | ok |
+| s4 | sound: ding | many | 3.99 | 3.99 | +0.00 | ok |
+| s4 | sound: highlight | - | - | 8.04 | - | exempt: end-of-scene highlight |
+| s4 | sound: flip | - | - | 8.37 | - | exempt: transition out |
+| s4 | 3D label: One machine | builds | 0.52 | 0.52 | +0.00 | ok |
+| s4 | 3D label: Five nodes | many | 3.99 | 3.99 | +0.00 | ok |
+| s4 | 3D label: Replicas: 3 to 5 | scaling | 5.77 | 5.77 | +0.00 | ok |
+| s4 | 3D label: Node down: pod moved | restarting | 6.48 | 6.48 | +0.00 | ok |
+| s4 | 3D: container pops | builds | 0.52 | 0.53 | +0.01 | ok |
+| s4 | 3D: container pops | runs | 1.14 | 1.13 | -0.00 | ok |
+| s4 | 3D: container pops | containers. | 1.42 | 1.43 | +0.02 | ok |
+| s4 | 3D: camera pulls back | Kubernetes | 2.33 | 2.23 | -0.09 | ok |
+| s4 | 3D: pods scheduled | scheduling, | 4.97 | 4.97 | -0.01 | ok |
+| s4 | 3D: replicas 3 to 5 | scaling | 5.77 | 5.77 | +0.00 | ok |
+| s4 | 3D: node fails | restarting | 6.48 | 6.47 | -0.02 | ok |
+| s5 | diagram: lslam | vertical | 0.67 | 0.67 | +0.00 | ok |
+| s5 | diagram: rslam | horizontal | 2.34 | 2.34 | +0.00 | ok |
+| s5 | text: VERTICAL SCALING | vertical | 0.67 | 0.67 | +0.00 | ok |
+| s5 | text: HORIZONTAL SCALING | horizontal | 2.34 | 2.34 | +0.00 | ok |
+| s5 | text: WHAT'S THE DIFFERENCE? | What's | 3.71 | 3.71 | +0.00 | ok |
+| s5 | Stick: point-left -> L:label | vertical | 0.67 | 0.57 | -0.10 | ok |
+| s5 | Stick: hop | This #2 | 1.89 | 1.79 | -0.10 | ok |
+| s5 | Stick: point-right -> R:label | horizontal | 2.34 | 2.24 | -0.10 | ok |
+| s5 | Stick: think | What's | 3.71 | 3.66 | -0.05 | ok |
+| s5 | sound: pen | vertical | 0.67 | 0.67 | +0.00 | ok |
+| s5 | sound: pen | horizontal | 2.34 | 2.34 | +0.00 | ok |
+| s5 | sound: pop | vertical | 0.67 | 0.67 | +0.00 | ok |
+| s5 | sound: pop | horizontal | 2.34 | 2.34 | +0.00 | ok |
+| s5 | sound: hmm | What's | 3.71 | 3.71 | +0.00 | ok |
+| s5 | sound: transition | - | - | 5.16 | - | exempt: transition out |
+| s5 | J-cut: flip in covers the picture until 0.30 | This | 0.23 | 0.30 | +0.07 | ok |
+| s6 | diagram: CPU | CPU | 2.17 | 2.17 | +0.00 | ok |
+| s6 | diagram: adds | adds | 4.12 | 4.12 | +0.00 | ok |
+| s6 | diagram: ceiling | ceiling. | 6.34 | 6.34 | +0.00 | ok |
+| s6 | diagram: load | load | 8.74 | 8.74 | +0.00 | ok |
+| s6 | text: MORE CPU AND MEMORY | more | 1.84 | 1.84 | +0.00 | ok |
+| s6 | text: ADDS MORE SERVERS | adds | 4.12 | 4.12 | +0.00 | ok |
+| s6 | text: HITS A CEILING | hits | 5.96 | 5.96 | +0.00 | ok |
+| s6 | text: USUALLY A LOAD BALANCER | needs | 8.23 | 8.23 | +0.00 | ok |
+| s6 | Stick: hop | Vertical | 0.13 | 0.15 | +0.02 | ok |
+| s6 | Stick: explain-pointer -> L:bars | CPU | 2.17 | 2.02 | -0.15 | ok |
+| s6 | Stick: hop | Horizontal | 3.48 | 3.38 | -0.10 | ok |
+| s6 | Stick: explain-pointer -> R:servers | adds | 4.12 | 4.02 | -0.10 | ok |
+| s6 | Stick: aha | hits | 5.96 | 5.86 | -0.10 | ok |
+| s6 | Stick: explain-pointer -> R:lb | load | 8.74 | 8.59 | -0.15 | ok |
+| s6 | sound: pop | more | 1.84 | 1.84 | +0.00 | ok |
+| s6 | sound: pop | adds | 4.12 | 4.12 | +0.00 | ok |
+| s6 | sound: pop | hits | 5.96 | 5.96 | +0.00 | ok |
+| s6 | sound: pop | needs | 8.23 | 8.23 | +0.00 | ok |
+| s6 | sound: ding | hits | 5.96 | 5.96 | +0.00 | ok |
+| s6 | sound: highlight | - | - | 9.32 | - | exempt: end-of-scene highlight |
+| s7 | diagram: lslam | load | 0.78 | 0.78 | +0.00 | ok |
+| s7 | diagram: rslam | API | 2.57 | 2.57 | +0.00 | ok |
+| s7 | text: A LOAD BALANCER | load | 0.78 | 0.78 | +0.00 | ok |
+| s7 | text: AN API GATEWAY | API | 2.57 | 2.57 | +0.00 | ok |
+| s7 | text: WHAT'S THE DIFFERENCE? | What's | 3.73 | 3.73 | +0.00 | ok |
+| s7 | Stick: point-left -> L:label | load | 0.78 | 0.68 | -0.10 | ok |
+| s7 | Stick: hop | This #2 | 1.84 | 1.74 | -0.10 | ok |
+| s7 | Stick: point-right -> R:label | API | 2.57 | 2.47 | -0.10 | ok |
+| s7 | Stick: think | What's | 3.73 | 3.68 | -0.05 | ok |
+| s7 | sound: pen | load | 0.78 | 0.78 | +0.00 | ok |
+| s7 | sound: pen | API | 2.57 | 2.57 | +0.00 | ok |
+| s7 | sound: pop | load | 0.78 | 0.78 | +0.00 | ok |
+| s7 | sound: pop | API | 2.57 | 2.57 | +0.00 | ok |
+| s7 | sound: hmm | What's | 3.73 | 3.73 | +0.00 | ok |
+| s7 | sound: transition | - | - | 5.18 | - | exempt: transition out |
+| s8 | diagram: front | front | 3.91 | 3.91 | +0.00 | ok |
+| s8 | diagram: authentication | authentication, | 5.73 | 5.73 | +0.00 | ok |
+| s8 | diagram: rate | rate | 6.75 | 6.75 | +0.00 | ok |
+| s8 | diagram: routing | routing | 7.85 | 7.85 | +0.00 | ok |
+| s8 | text: SPREADS TRAFFIC | spreads | 0.97 | 0.97 | +0.00 | ok |
+| s8 | text: THE FRONT DOOR | front | 3.91 | 3.91 | +0.00 | ok |
+| s8 | text: AUTHENTICATION | authentication, | 5.73 | 5.73 | +0.00 | ok |
+| s8 | text: RATE LIMITS | rate | 6.75 | 6.75 | +0.00 | ok |
+| s8 | text: ROUTING | routing | 7.85 | 7.85 | +0.00 | ok |
+| s8 | Stick: hop | A | 0.13 | 0.15 | +0.02 | ok |
+| s8 | Stick: explain-pointer -> L:servers | spreads | 0.97 | 0.87 | -0.10 | ok |
+| s8 | Stick: hop | gateway | 3.00 | 2.90 | -0.10 | ok |
+| s8 | Stick: aha | front | 3.91 | 3.86 | -0.05 | ok |
+| s8 | Stick: explain-pointer -> R:key | authentication, | 5.73 | 5.63 | -0.10 | ok |
+| s8 | Stick: explain-pointer -> R:gauge | rate | 6.75 | 6.65 | -0.10 | ok |
+| s8 | Stick: explain-pointer -> R:routes | routing | 7.85 | 7.75 | -0.10 | ok |
+| s8 | sound: pop | spreads | 0.97 | 0.97 | +0.00 | ok |
+| s8 | sound: pop | front | 3.91 | 3.91 | +0.00 | ok |
+| s8 | sound: pop | authentication, | 5.73 | 5.73 | +0.00 | ok |
+| s8 | sound: pop | rate | 6.75 | 6.75 | +0.00 | ok |
+| s8 | sound: pop | routing | 7.85 | 7.85 | +0.00 | ok |
+| s8 | sound: ding | front | 3.91 | 3.91 | +0.00 | ok |
+| s8 | sound: highlight | - | - | 9.29 | - | exempt: end-of-scene highlight |
+| s8 | sound: splat | - | - | 9.62 | - | exempt: transition out |
+| s9 | diagram: lslam | authentication. | 0.72 | 0.72 | +0.00 | ok |
+| s9 | diagram: rslam | authorization. | 2.43 | 2.43 | +0.00 | ok |
+| s9 | text: AUTHENTICATION | authentication. | 0.72 | 0.72 | +0.00 | ok |
+| s9 | text: AUTHORIZATION | authorization. | 2.43 | 2.43 | +0.00 | ok |
+| s9 | text: WHAT'S THE DIFFERENCE? | What's | 3.60 | 3.60 | +0.00 | ok |
+| s9 | Stick: point-left -> L:label | authentication. | 0.72 | 0.62 | -0.10 | ok |
+| s9 | Stick: hop | This #2 | 1.91 | 1.81 | -0.10 | ok |
+| s9 | Stick: point-right -> R:label | authorization. | 2.43 | 2.33 | -0.10 | ok |
+| s9 | Stick: think | What's | 3.60 | 3.55 | -0.05 | ok |
+| s9 | sound: pen | authentication. | 0.72 | 0.72 | +0.00 | ok |
+| s9 | sound: pen | authorization. | 2.43 | 2.43 | +0.00 | ok |
+| s9 | sound: pop | authentication. | 0.72 | 0.72 | +0.00 | ok |
+| s9 | sound: pop | authorization. | 2.43 | 2.43 | +0.00 | ok |
+| s9 | sound: hmm | What's | 3.60 | 3.60 | +0.00 | ok |
+| s9 | sound: transition | - | - | 5.05 | - | exempt: transition out |
+| s9 | J-cut: splat in covers the picture until 0.30 | This | 0.23 | 0.30 | +0.07 | ok |
+| s10 | diagram: who | who | 1.20 | 1.20 | +0.00 | ok |
+| s10 | diagram: allowed | allowed | 3.76 | 3.76 | +0.00 | ok |
+| s10 | diagram: login | login | 5.36 | 5.36 | +0.00 | ok |
+| s10 | text: WHO YOU ARE | who | 1.20 | 1.20 | +0.00 | ok |
+| s10 | text: WHAT YOU'RE ALLOWED | what | 3.17 | 3.17 | +0.00 | ok |
+| s10 | text: LOGIN FIRST, PERMISSIONS SECOND | login | 5.36 | 5.36 | +0.00 | ok |
+| s10 | Stick: hop | Authentication | 0.13 | 0.15 | +0.02 | ok |
+| s10 | Stick: explain-pointer -> L:scanner | asks | 0.93 | 0.83 | -0.10 | ok |
+| s10 | Stick: hop | Authorization | 2.16 | 2.06 | -0.10 | ok |
+| s10 | Stick: explain-pointer -> R:locked | asks #2 | 2.90 | 2.80 | -0.10 | ok |
+| s10 | Stick: aha | login | 5.36 | 5.31 | -0.05 | ok |
+| s10 | sound: pop | who | 1.20 | 1.20 | +0.00 | ok |
+| s10 | sound: pop | what | 3.17 | 3.17 | +0.00 | ok |
+| s10 | sound: pop | login | 5.36 | 5.36 | +0.00 | ok |
+| s10 | sound: ding | login | 5.36 | 5.36 | +0.00 | ok |
+| s10 | sound: highlight | - | - | 6.77 | - | exempt: end-of-scene highlight |
+| s10 | sound: transition | - | - | 7.16 | - | exempt: transition out |
+| s11 | diagram: lslam | latency. | 0.74 | 0.74 | +0.00 | ok |
+| s11 | diagram: rslam | throughput. | 1.95 | 1.95 | +0.00 | ok |
+| s11 | text: LATENCY | latency. | 0.74 | 0.74 | +0.00 | ok |
+| s11 | text: THROUGHPUT | throughput. | 1.95 | 1.95 | +0.00 | ok |
+| s11 | text: WHAT'S THE DIFFERENCE? | What's | 2.77 | 2.77 | +0.00 | ok |
+| s11 | Stick: point-left -> L:label | latency. | 0.74 | 0.64 | -0.10 | ok |
+| s11 | Stick: hop | This #2 | 1.55 | 1.45 | -0.10 | ok |
+| s11 | Stick: point-right -> R:label | throughput. | 1.95 | 1.85 | -0.10 | ok |
+| s11 | Stick: think | What's | 2.77 | 2.72 | -0.05 | ok |
+| s11 | sound: pen | latency. | 0.74 | 0.74 | +0.00 | ok |
+| s11 | sound: pen | throughput. | 1.95 | 1.95 | +0.00 | ok |
+| s11 | sound: pop | latency. | 0.74 | 0.74 | +0.00 | ok |
+| s11 | sound: pop | throughput. | 1.95 | 1.95 | +0.00 | ok |
+| s11 | sound: hmm | What's | 2.77 | 2.77 | +0.00 | ok |
+| s11 | sound: transition | - | - | 4.22 | - | exempt: transition out |
+| s11 | J-cut: whip in covers the picture until 0.30 | This | 0.23 | 0.30 | +0.07 | ok |
+| s12 | diagram: other | other | 7.28 | 7.28 | +0.00 | ok |
+| s12 | text: HOW LONG IT TAKES | how | 0.84 | 0.84 | +0.00 | ok |
+| s12 | text: REQUESTS PER SECOND | how #2 | 3.60 | 3.60 | +0.00 | ok |
+| s12 | text: TRIP TIME | trip | 6.37 | 6.37 | +0.00 | ok |
+| s12 | text: CARS PER HOUR | cars | 7.78 | 7.78 | +0.00 | ok |
+| s12 | Stick: hop | Latency | 0.13 | 0.15 | +0.02 | ok |
+| s12 | Stick: explain-pointer -> L:watch | how | 0.84 | 0.74 | -0.10 | ok |
+| s12 | Stick: hop | Throughput | 2.88 | 2.78 | -0.10 | ok |
+| s12 | Stick: explain-pointer -> R:meter | many | 3.81 | 3.71 | -0.10 | ok |
+| s12 | Stick: aha | trip | 6.37 | 6.32 | -0.05 | ok |
+| s12 | Stick: explain-pointer -> R:lanes | other | 7.28 | 7.18 | -0.10 | ok |
+| s12 | sound: pop | how | 0.84 | 0.84 | +0.00 | ok |
+| s12 | sound: pop | how #2 | 3.60 | 3.60 | +0.00 | ok |
+| s12 | sound: pop | trip | 6.37 | 6.37 | +0.00 | ok |
+| s12 | sound: pop | cars | 7.78 | 7.78 | +0.00 | ok |
+| s12 | sound: ding | trip | 6.37 | 6.37 | +0.00 | ok |
+| s12 | sound: highlight | - | - | 8.26 | - | exempt: end-of-scene highlight |
+| s12 | sound: transition | - | - | 8.65 | - | exempt: transition out |
+| s13 | diagram: grid | - | - | -0.25 | - | exempt: close: the grid opens with the scene |
+| s13 | diagram: save | Save | 2.69 | 2.69 | +0.00 | ok |
+| s13 | text: SAVE THIS | Save | 2.69 | 2.69 | +0.00 | ok |
+| s13 | text: WHICH PAIR NEXT? | which | 4.00 | 4.00 | +0.00 | ok |
+| s13 | Stick: explain | Six | 0.23 | 0.13 | -0.10 | ok |
+| s13 | Stick: thumbs-up | Save | 2.69 | 2.59 | -0.10 | ok |
+| s13 | sound: pop | - | - | 0.02 | - | exempt: close: grid pops as the scene opens |
+| s13 | sound: pop | - | - | 0.04 | - | exempt: close: grid pops as the scene opens |
+| s13 | sound: pop | - | - | 0.13 | - | exempt: close: grid pops as the scene opens |
+| s13 | sound: pop | - | - | 0.22 | - | exempt: close: grid pops as the scene opens |
+| s13 | sound: pop | - | - | 0.31 | - | exempt: close: grid pops as the scene opens |
+| s13 | sound: pop | - | - | 0.40 | - | exempt: close: grid pops as the scene opens |
+| s13 | sound: ding | Save | 2.69 | 2.69 | +0.00 | ok |
+| s13 | sound: pop | which | 4.00 | 4.00 | +0.00 | ok |
+| s13 | sound: score:sec:end | - | - | 5.29 | - | exempt: music ending |
+| s13 | J-cut: zoom in covers the picture until 0.30 | Six | 0.23 | 0.30 | +0.07 | ok |
+| all | music section changes lead the cut by 0.15 s | - | - | - | -0.15 | ok |

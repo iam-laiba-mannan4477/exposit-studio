@@ -1,0 +1,327 @@
+{
+ "arrangement": "Six independent pairs, each shown the same way: X on the left card (red), Y on the right card (blue), one picture each, then the one-line difference. Container vs VM on one host; Docker on one machine vs Kubernetes on a 5-node cluster; one server scaled up vs servers added behind a load balancer; a load balancer vs an API gateway in front of two services; an ID check vs a permission check; trip time vs cars per hour on a road.",
+ "claims": [
+  {
+   "id": "c1",
+   "text": "A VM runs a full OS (with its own kernel); containers share the host's kernel.",
+   "sources": [
+    {
+     "title": "Docker, What is a container? (read 2026-12-08)",
+     "url": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/",
+     "kind": "primary"
+    },
+    {
+     "title": "Microsoft, Containers vs. virtual machines (read 2026-12-08)",
+     "url": "https://learn.microsoft.com/en-us/virtualization/windowscontainers/about/containers-vs-vm",
+     "kind": "primary"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c2",
+   "text": "Containers are lighter and start fast.",
+   "sources": [
+    {
+     "title": "Docker, What is a container? (read 2026-12-08)",
+     "url": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/",
+     "kind": "primary"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c3",
+   "text": "Docker builds and runs containers.",
+   "sources": [
+    {
+     "title": "Docker, What is a container? (read 2026-12-08)",
+     "url": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/",
+     "kind": "primary"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c4",
+   "text": "Kubernetes runs containers across many machines, schedules them, scales them and restarts them when they fail.",
+   "sources": [
+    {
+     "title": "Kubernetes, Overview (read 2026-12-08)",
+     "url": "https://kubernetes.io/docs/concepts/overview/",
+     "kind": "primary"
+    },
+    {
+     "title": "kube-scheduler (read 2026-12-08)",
+     "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/",
+     "kind": "primary"
+    },
+    {
+     "title": "Autoscaling workloads (read 2026-12-08)",
+     "url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/",
+     "kind": "primary"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c5",
+   "text": "When a node becomes unavailable, Kubernetes moves the work to another node.",
+   "sources": [
+    {
+     "title": "Kubernetes, Kubernetes self-healing (read 2026-12-08)",
+     "url": "https://kubernetes.io/docs/concepts/architecture/self-healing/",
+     "kind": "primary"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c6",
+   "text": "Vertical scaling adds capacity to one resource; horizontal scaling adds instances.",
+   "sources": [
+    {
+     "title": "Microsoft Azure Well-Architected, Scale and partition (read 2026-12-08)",
+     "url": "https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/scale-partition",
+     "kind": "primary"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c7",
+   "text": "Vertical scaling hits a ceiling; scaling out usually needs a load balancer.",
+   "sources": [
+    {
+     "title": "Microsoft Azure Well-Architected, Scale and partition (read 2026-12-08)",
+     "url": "https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/scale-partition",
+     "kind": "primary"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c8",
+   "text": "A load balancer spreads traffic across servers.",
+   "sources": [
+    {
+     "title": "AWS, What is load balancing? (read 2026-12-08)",
+     "url": "https://aws.amazon.com/what-is/load-balancing/",
+     "kind": "primary"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c9",
+   "text": "An API gateway is the front door for APIs.",
+   "sources": [
+    {
+     "title": "AWS, What is Amazon API Gateway? (read 2026-12-08)",
+     "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html",
+     "kind": "primary"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c10",
+   "text": "A gateway handles authentication, rate limits and routing to the right service; a rate-limited request gets HTTP 429.",
+   "sources": [
+    {
+     "title": "Azure Architecture Center, API gateways (read 2026-12-08)",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway",
+     "kind": "primary"
+    },
+    {
+     "title": "IETF RFC 6585, section 4 (read 2026-12-08)",
+     "url": "https://www.rfc-editor.org/rfc/rfc6585#section-4",
+     "kind": "primary"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c11",
+   "text": "Authentication verifies who you are.",
+   "sources": [
+    {
+     "title": "OWASP Authentication Cheat Sheet (read 2026-12-08)",
+     "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+     "kind": "primary"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c12",
+   "text": "Authorization decides what you may do, and is distinct from authentication.",
+   "sources": [
+    {
+     "title": "OWASP Authorization Cheat Sheet (read 2026-12-08)",
+     "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+     "kind": "primary"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c13",
+   "text": "Latency is how long one request takes; throughput is requests handled per second.",
+   "sources": [
+    {
+     "title": "Google SRE book, Service Level Objectives (read 2026-12-08)",
+     "url": "https://sre.google/sre-book/service-level-objectives/",
+     "kind": "primary"
+    },
+    {
+     "title": "AWS, Throughput vs. latency (read 2026-12-08)",
+     "url": "https://aws.amazon.com/compare/the-difference-between-throughput-and-latency/",
+     "kind": "primary"
+    }
+   ],
+   "confidence": "high"
+  }
+ ],
+ "model": {
+  "components": [
+   {
+    "id": "container",
+    "kind": "node",
+    "label": "Container (shares the host kernel)"
+   },
+   {
+    "id": "vm",
+    "kind": "node",
+    "label": "Virtual machine (full guest OS)"
+   },
+   {
+    "id": "docker",
+    "kind": "service",
+    "label": "Docker (builds and runs containers)"
+   },
+   {
+    "id": "kubernetes",
+    "kind": "zone",
+    "label": "Kubernetes (runs them across many machines)"
+   },
+   {
+    "id": "vertical",
+    "kind": "node",
+    "label": "Vertical scaling (a bigger server)"
+   },
+   {
+    "id": "horizontal",
+    "kind": "zone",
+    "label": "Horizontal scaling (more servers)"
+   },
+   {
+    "id": "lb",
+    "kind": "lb",
+    "label": "Load balancer"
+   },
+   {
+    "id": "gateway",
+    "kind": "service",
+    "label": "API gateway"
+   },
+   {
+    "id": "authn",
+    "kind": "service",
+    "label": "Authentication (who you are)"
+   },
+   {
+    "id": "authz",
+    "kind": "service",
+    "label": "Authorization (what you're allowed to do)"
+   },
+   {
+    "id": "latency",
+    "kind": "node",
+    "label": "Latency (time per request)"
+   },
+   {
+    "id": "throughput",
+    "kind": "node",
+    "label": "Throughput (requests per second)"
+   }
+  ],
+  "links": [
+   [
+    "container",
+    "VM"
+   ],
+   [
+    "docker",
+    "kubernetes"
+   ],
+   [
+    "vertical",
+    "horizontal"
+   ],
+   [
+    "lb",
+    "gateway"
+   ],
+   [
+    "authn",
+    "authz"
+   ],
+   [
+    "latency",
+    "throughput"
+   ]
+  ],
+  "steps": [
+   {
+    "n": 1,
+    "text": "Pair 1: A VM runs a full OS (with its own kernel); containers share the host's kernel. (c1)",
+    "components": [
+     "container",
+     "VM"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Pair 2: Docker builds and runs containers. (c3)",
+    "components": [
+     "docker",
+     "kubernetes"
+    ]
+   },
+   {
+    "n": 3,
+    "text": "Pair 3: Vertical scaling adds capacity to one resource; horizontal scaling adds instances. (c6)",
+    "components": [
+     "vertical",
+     "horizontal"
+    ]
+   },
+   {
+    "n": 4,
+    "text": "Pair 4: A load balancer spreads traffic across servers. (c8)",
+    "components": [
+     "lb",
+     "gateway"
+    ]
+   },
+   {
+    "n": 5,
+    "text": "Pair 5: Authentication verifies who you are. (c11)",
+    "components": [
+     "authn",
+     "authz"
+    ]
+   },
+   {
+    "n": 6,
+    "text": "Pair 6: Latency is how long one request takes; throughput is requests handled per second. (c13)",
+    "components": [
+     "latency",
+     "throughput"
+    ]
+   }
+  ]
+ },
+ "open_questions": []
+}

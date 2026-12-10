@@ -186,7 +186,7 @@ B = {"bg": "#F7F1E3", "base": "#FFFDF7", "accent": "#E5484D", "glow": "#FFD43B",
 fr = lambda sid, word, occ=1, off=0.0: int(round(wt(sid, word, occ, off) * 30))
 BL = {
  "s2": dict(shot="vmstack3d", palette=B,
-            params={"place": {"dy": -400.0}, "paper": {"labels": [         # every layer named, as on the 2D card
+            params={"place": {"dy": -380.0, "s": 1.3}, "paper": {"labels": [         # every layer named, as on the 2D card
                 {"anchor": "ct_hw", "text": "Hardware", "size": 22, "color": "#E5484D"},
                 {"anchor": "ct_os", "text": "Host OS + kernel", "size": 22, "color": "#E5484D"},
                 {"anchor": "ct_rt", "text": "Container runtime", "size": 22, "color": "#E5484D"},
@@ -200,7 +200,7 @@ BL = {
  "s4": dict(shot="cluster3d", palette=B,
             params={"place": {"dy": -330.0}, "paper": {"labels": [
                 {"anchor": "machine", "text": "One machine", "at": w("builds"), "until": w("Kubernetes"), "color": "#E5484D"},
-                {"anchor": "cluster", "text": "Five nodes", "at": w("many"), "until": w("scaling", 0.8), "color": "#2F6FEB"},
+                {"anchor": "cluster", "text": "Five nodes", "at": w("many"), "until": w("scaling"), "color": "#2F6FEB"},
                 {"anchor": "counter", "text": "Replicas: 3 to 5", "at": w("scaling"), "until": w("restarting"), "color": "#2F6FEB"},
                 {"anchor": "fail", "text": "Node down: pod moved", "at": w("restarting", 0.3), "color": "#E5484D"}]},
                     "pop_f": [fr("s4", "builds", 1, 0.2), fr("s4", "runs", 1, 0.1), fr("s4", "containers.")],

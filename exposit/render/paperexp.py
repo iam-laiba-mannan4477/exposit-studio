@@ -31,6 +31,7 @@ W, H = 1080.0, 1920.0
 K = dict(paper="#F7F1E3", card="#FFFDF7", ink="#1B1A17", ink2="#5B564C", faint="#B9B1A0", red="#E5484D",
          blue="#2F6FEB", yellow="#FFD43B", green="#2F9E5B", shadow="#1B1A17")
 RECT = {"L": (55.0, 342.0, 470.0, 540.0), "R": (555.0, 342.0, 470.0, 540.0)}
+WATCH_Y = 900.0                          # the P1 stopwatches in the Blender shot (top of the dial)
 KIN_X, KIN_Y, KIN_W = 350.0, 1340.0, 540.0     # kinetic text: left of Stick, below his pointing hand
 PANEL_K = 0.955                          # the panel layer's scale about (540, 320)
 STICK_Y = 1500.0
@@ -235,7 +236,7 @@ class Ctx:
         x0 = float(st.get("x", 540.0))
         aim = st.get("start_aim")
         self.stick = ST.Stick(x=x0, y=STICK_Y, scale=STICK_SCALE, seed=self.pair)
-        self.stick.keys = [(-10.0, self.stick._resolve(st.get("start", "idle"), self.aim(aim), x0))]
+        self.stick.keys = [(-10.0, self.stick._resolve(st.get("start", "idle"), self.aim(aim, 0.0), x0))]
         for act in st.get("acts", []):
             t = s.at(act["at"], 0.0)
             if "hop" in act:
@@ -244,11 +245,18 @@ class Ctx:
                 self.stick.walk(t, t + float(act.get("dur", 0.9)), float(act["walk"]))
         for act in st.get("acts", []):
             if "pose" in act:
-                self.stick.pose(s.at(act["at"], 0.0), act["pose"], self.aim(act.get("aim")))
+                t_ = s.at(act["at"], 0.0)
+                self.stick.pose(t_, act["pose"], self.aim(act.get("aim"), t_ + 0.4))
 
-    def aim(self, a):
+    def aim(self, a, t=0.0):
         if a is None:
             return None
+        if isinstance(a, str) and hasattr(self.s, "anchor3d"):       # a Blender shot: aim at the 3D element
+            p = self.s.anchor3d(a, t)
+            if p is not None:
+                return p
+            if a.endswith(":watch"):                                  # the skia stopwatches under the stacks
+                return (RECT[a[0]][0] + RECT[a[0]][2] / 2 - 80, WATCH_Y + 40)
         if isinstance(a, str):
             x, y = anchor_xy(self.pair, a)
             if a.endswith(":label"):
@@ -1125,6 +1133,23 @@ class _Shim:
         self.dur = ms.sc.dur
         self._pe = None
 
+    # 2D aim names -> the 3D anchors that show the same element
+    AIM3D = {"L:kernel": "ct_os", "L:apps": "ct_apps", "R:guestos": "vm_os", "R:hypervisor": "vm_hv",
+             "L:image": "machine", "L:machine": "machine", "R:nodes": "cluster", "R:counter": "counter", "R:fail": "fail"}
+
+    def anchor3d(self, name, t):
+        """Frame position of a 3D anchor at time t, beside or under its label (the pointer never covers a label)."""
+        a = self.ms.anchors.get(self.AIM3D.get(name, ""))
+        if not a:
+            return None
+        f = int(clamp(t * self.ms.fps, 0, len(a) - 1))
+        x, y = self.ms.place_xy(a[f][0], a[f][1])
+        if name in ("L:kernel", "L:apps", "R:guestos", "R:hypervisor"):
+            return x + 125, y + 4                       # the slab face right of its label: the tip never covers text
+        if name in ("L:image", "L:machine"):
+            return x + 150, y + 10                      # the machine's face right of "One machine"
+        return x, y + 34
+
     def at(self, cue, default=0.0):
         if isinstance(cue, (int, float)):
             return float(cue)
@@ -1170,7 +1195,7 @@ def shot_overlay(self, c, t, f):
         for side, fast in (("L", True), ("R", False)):
             c.save()
             x, y, w, h = RECT[side]
-            c.translate(x, 1050)                                 # under the 3D stacks, above the kinetic text
+            c.translate(x, WATCH_Y + 66)                         # under the 3D stacks, clear of Stick's cap
             t0 = cx.e("seconds")
             if t0 < 1e8:
                 a = io((t - t0 + 0.4) / 0.3)

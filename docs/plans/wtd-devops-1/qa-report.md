@@ -49,3 +49,20 @@ Rendered fine with the OpenGL backend (s2 281 frames / 240 s, s4 264 frames / 18
 | 22 | Stopwatches overlapped the stacks | Moved under the stacks (y 1050); "Boots a full OS" capitalised |
 
 Needs one re-render of s2 and s4 (new hashes 86169181..., 374e547d...).
+
+## Pass 5 (2026-12-11): rendered Blender shots s2 and s4 with overlays
+
+qa.py now uses the rendered shots (like gate.py). 186 stills; s2 and s4 checked frame by frame.
+
+Render check: s2 `fae23fb95ea7714d` has the stack labels (anchors ct_hw, ct_os, ct_rt, ct_apps, vm_hw, vm_hv, vm_os, kernel, hyper), no floor slab, and the guest OS fades out. It is the new spec; it differed from the expected 86169181bc1045a7 only because the hash included overlay-only params. s4 `374e547daea0bf82` has the hidden pods and failed node.
+
+| # | Problem | Fix |
+|---|---|---|
+| 23 | Overlay-only params (place, paper labels) were in the shot hash, so moving the layer meant a Blender re-render | blender3d.shot_hash drops `place` and `paper`; the existing renders were copied to the new hash folders (originals kept) |
+| 24 | s2 stacks small and high; labels cramped | place dy -380, scale 1.3 |
+| 25 | Stick's pointer aimed at the 2D card positions in Blender shots (missed the 3D layers) | aim() uses the 3D anchors in shots (guest OS, hypervisor, kernel, machine, nodes) |
+| 26 | Pointer tip covered the layer labels and "One machine" | tip stops on the slab face right of the label |
+| 27 | P1 stopwatches under Stick's cap | moved to y 900, under the stacks |
+| 28 | "Five nodes" overlapped "Replicas: 3 to 5" | it now ends on "scaling" |
+
+Accepted transitional frames: s2 +3.5 and +8.0 (pointer swinging between targets, under 0.3 s), s4 +4.0 (arms during the hop), plus the earlier transition frames at t=0.

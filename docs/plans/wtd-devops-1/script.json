@@ -28,7 +28,7 @@
    "title": "P1 explained",
    "sentences": [
     {
-     "text": "A virtual machine runs a full operating system on virtual hardware.",
+     "text": "A virtual machine runs a full operating system, with its own kernel.",
      "claims": [
       "c1"
      ]
@@ -223,7 +223,13 @@
      ]
     },
     {
-     "text": "Usually, login first, permissions second.",
+     "text": "One checks identity.",
+     "claims": [
+      "c11"
+     ]
+    },
+    {
+     "text": "The other checks permissions.",
      "claims": [
       "c12"
      ]
@@ -271,7 +277,13 @@
      ]
     },
     {
-     "text": "One is trip time, the other is cars per hour.",
+     "text": "One is trip time.",
+     "claims": [
+      "c13"
+     ]
+    },
+    {
+     "text": "The other is how many cars get through.",
      "claims": [
       "c13"
      ]
@@ -284,8 +296,10 @@
    "title": "Close",
    "sentences": [
     {
-     "text": "Six differences interviewers love to ask.",
-     "claims": []
+     "text": "From containers to latency: six differences worth knowing for your next interview.",
+     "claims": [
+      "c1"
+     ]
     },
     {
      "text": "Save this, and tell me which pair to explain next.",

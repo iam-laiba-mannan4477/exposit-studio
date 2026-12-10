@@ -31,11 +31,13 @@ W, H = 1080.0, 1920.0
 K = dict(paper="#F7F1E3", card="#FFFDF7", ink="#1B1A17", ink2="#5B564C", faint="#B9B1A0", red="#E5484D",
          blue="#2F6FEB", yellow="#FFD43B", green="#2F9E5B", shadow="#1B1A17")
 RECT = {"L": (55.0, 342.0, 470.0, 540.0), "R": (555.0, 342.0, 470.0, 540.0)}
+WATCH_Y = 930.0                          # the P1 stopwatches in the Blender shot (top of the dial)
 KIN_X, KIN_Y, KIN_W = 350.0, 1340.0, 540.0     # kinetic text: left of Stick, below his pointing hand
 PANEL_K = 0.955                          # the panel layer's scale about (540, 320)
 STICK_Y = 1500.0
 STICK_SCALE = 1.22
-PT_DUR = 0.42          # paper transitions, each side of the cut
+PT_DUR = 0.42          # paper transitions, outgoing side of the cut
+PT_IN = 0.30           # incoming side: the picture is clear <= 0.15 s after the voice starts (pad 0.2 + 0.15 lead rule)
 
 PAIRS = {
     1: dict(L="CONTAINER", R="VIRTUAL MACHINE"),
@@ -235,7 +237,7 @@ class Ctx:
         x0 = float(st.get("x", 540.0))
         aim = st.get("start_aim")
         self.stick = ST.Stick(x=x0, y=STICK_Y, scale=STICK_SCALE, seed=self.pair)
-        self.stick.keys = [(-10.0, self.stick._resolve(st.get("start", "idle"), self.aim(aim), x0))]
+        self.stick.keys = [(-10.0, self.stick._resolve(st.get("start", "idle"), self.aim(aim, 0.0), x0))]
         for act in st.get("acts", []):
             t = s.at(act["at"], 0.0)
             if "hop" in act:
@@ -244,11 +246,18 @@ class Ctx:
                 self.stick.walk(t, t + float(act.get("dur", 0.9)), float(act["walk"]))
         for act in st.get("acts", []):
             if "pose" in act:
-                self.stick.pose(s.at(act["at"], 0.0), act["pose"], self.aim(act.get("aim")))
+                t_ = s.at(act["at"], 0.0)
+                self.stick.pose(t_, act["pose"], self.aim(act.get("aim"), t_ + 0.4))
 
-    def aim(self, a):
+    def aim(self, a, t=0.0):
         if a is None:
             return None
+        if isinstance(a, str) and hasattr(self.s, "anchor3d"):       # a Blender shot: aim at the 3D element
+            p = self.s.anchor3d(a, t)
+            if p is not None:
+                return p
+            if a.endswith(":watch"):                                  # the skia stopwatches under the stacks
+                return (RECT[a[0]][0] + RECT[a[0]][2] / 2 - 80, WATCH_Y + 40)
         if isinstance(a, str):
             x, y = anchor_xy(self.pair, a)
             if a.endswith(":label"):
@@ -439,13 +448,13 @@ def _p1_lift(cx, t, intro):
     """The stacks sit centred in the card; they slide down when the stopwatch race needs the top (no half-empty card)."""
     if intro:
         return -78.0
-    return -78.0 * (1 - io((t - (cx.e("seconds") - 0.9)) / 0.5))
+    return -78.0 * (1 - io((t - (cx.e("seconds") - 0.1)) / 0.4))
 
 
 def p1_container(cx, c, t, intro):
     w, h = local(c, "L")
     c.translate(0, _p1_lift(cx, t, intro))
-    t0 = (cx.e("lslam", 0.0) + 0.15 if intro else -10.0)          # explanation: already built in the intro
+    t0 = (cx.e("lslam", 0.0) + 0.0 if intro else -10.0)          # explanation: already built in the intro
     for i, (lab, yy) in enumerate((("Hardware", 388), ("Host OS + kernel", 340), ("Container runtime", 292))):
         k = io((t - t0 - 0.12 * i) / 0.35)
         glow = cx.k(t, "shares", 0.35) if lab.startswith("Host") else 0.0
@@ -472,7 +481,7 @@ def p1_container(cx, c, t, intro):
 def p1_vm(cx, c, t, intro):
     w, h = local(c, "R")
     c.translate(0, _p1_lift(cx, t, intro))
-    t0 = (cx.e("rslam", 0.0) + 0.15 if intro else -10.0)          # explanation: already built in the intro
+    t0 = (cx.e("rslam", 0.0) + 0.0 if intro else -10.0)          # explanation: already built in the intro
     for i, (lab, yy) in enumerate((("Hardware", 388), ("Hypervisor", 340))):
         k = io((t - t0 - 0.12 * i) / 0.35)
         hl = cx.k(t, "virtual", 0.35) * (1 - cx.k(t, "shares", 0.35)) if lab == "Hypervisor" else 0.0
@@ -504,7 +513,7 @@ def _race(cx, c, t, w, fast):
     t0 = cx.e("seconds")
     if t0 > 1e8:
         return
-    a = io((t - t0 + 0.4) / 0.3)
+    a = io((t - t0 + 0.1) / 0.2)                     # on "starts": after the kernel note has gone
     frac = clamp((t - t0) / (0.9 if fast else 3.2))
     stopwatch(c, w / 2 - 70, 86, 56, frac, None, a, frac >= 1 and fast, K["red"] if fast else K["blue"])
     if fast:
@@ -516,7 +525,7 @@ def _race(cx, c, t, w, fast):
 
 def p2_docker(cx, c, t, intro):
     w, h = local(c, "L")
-    t0 = (cx.e("lslam", 0.0) + 0.15 if intro else -10.0)          # explanation: already built in the intro
+    t0 = (cx.e("lslam", 0.0) + 0.0 if intro else -10.0)          # explanation: already built in the intro
     kb = cx.k(t, "builds", 0.5) if not intro else 0.0             # intro: the Dockerfile waits; the build is explained
     k1 = pop(t, t0)
     c.save(); c.translate(80, 92); c.scale(k1, k1); c.translate(-80, -92)
@@ -524,7 +533,7 @@ def p2_docker(cx, c, t, intro):
     txt(c, "Dockerfile", 80, 148, 30, K["ink"], clamp(k1), "center")
     c.restore()
     arrow(c, 128, 80, 200, 80, kb, K["ink"], 5)
-    k2 = pop(t, cx.e("builds") + 0.35) if not intro else 0.0
+    k2 = pop(t, cx.e("builds")) if not intro else 0.0
     c.save(); c.translate(250, 80); c.scale(k2, k2); c.translate(-250, -80)
     icon(c, "package", 250, 78 + math.sin(t * 2 + 1) * 3, 62, K["red"], clamp(k2))
     txt(c, "Image", 250, 148, 30, K["ink"], clamp(k2), "center")
@@ -534,7 +543,7 @@ def p2_docker(cx, c, t, intro):
     ink_rect(c, 20, 190, w - 40, 238, 61, clamp(k1), K["card"], r=14)
     txt(c, "One machine", 44, 232, 30, K["ink2"], clamp(k1))
     for j in range(3):
-        k = pop(t, cx.e("runs") + 0.2 + 0.15 * j) if not intro else 0.0
+        k = pop(t, cx.e("runs") + 0.12 * j) if not intro else 0.0
         bx = 44 + j * 136
         c.save(); c.translate(bx + 56, 330); c.scale(k, k); c.translate(-(bx + 56), -330)
         ink_rect(c, bx, 262, 114, 136, 70 + j, clamp(k), "#FDECEC", r=10)
@@ -549,7 +558,7 @@ NODES = [(28, 140), (172, 140), (316, 140), (100, 290), (244, 290)]
 
 def p2_k8s(cx, c, t, intro):
     w, h = local(c, "R")
-    t0 = (cx.e("rslam", 0.0) + 0.15 if intro else -10.0)          # explanation: already built in the intro
+    t0 = (cx.e("rslam", 0.0) + 0.0 if intro else -10.0)          # explanation: already built in the intro
     t_fail = cx.e("restarting")
     fail = io((t - t_fail) / 0.35)
     for i, (nx, ny) in enumerate(NODES):
@@ -608,7 +617,7 @@ def p2_k8s(cx, c, t, intro):
 
 def p3_vertical(cx, c, t, intro):
     w, h = local(c, "L")
-    t0 = (cx.e("lslam", 0.0) + 0.15 if intro else -10.0)          # explanation: already built in the intro
+    t0 = (cx.e("lslam", 0.0) + 0.0 if intro else -10.0)          # explanation: already built in the intro
     grow = 0.35 * io((t - t0 - 0.2) / 0.6) if intro else lerp(0.35, 1.0, io((t - cx.e("CPU")) / 0.9))
     bump_t = cx.e("ceiling")
     bump = math.exp(-(t - bump_t) * 7) * math.sin((t - bump_t) * 30) * 8 if t > bump_t else 0.0
@@ -638,7 +647,7 @@ def p3_vertical(cx, c, t, intro):
 
 def p3_horizontal(cx, c, t, intro):
     w, h = local(c, "R")
-    t0 = (cx.e("rslam", 0.0) + 0.15 if intro else -10.0)          # explanation: already built in the intro
+    t0 = (cx.e("rslam", 0.0) + 0.0 if intro else -10.0)          # explanation: already built in the intro
     t_add = cx.e("adds")                                  # intro: 1 -> 2 servers; explanation: 2 -> 4 on "adds"
     t_lb = cx.e("load")
     klb = pop(t, t_lb, 0.4)
@@ -674,7 +683,7 @@ def draw_lb(c, x, y, k, t, color=K["blue"]):
 
 def p4_lb(cx, c, t, intro):
     w, h = local(c, "L")
-    t0 = (cx.e("lslam", 0.0) + 0.15 if intro else -10.0)          # explanation: already built in the intro
+    t0 = (cx.e("lslam", 0.0) + 0.0 if intro else -10.0)          # explanation: already built in the intro
     lx, ly = w / 2, 114
     for i in range(3):
         k = pop(t, t0 + 0.2 + 0.1 * i)
@@ -705,7 +714,7 @@ def p4_lb(cx, c, t, intro):
 
 def p4_gateway(cx, c, t, intro):
     w, h = local(c, "R")
-    t0 = (cx.e("rslam", 0.0) + 0.15 if intro else -10.0)          # explanation: already built in the intro
+    t0 = (cx.e("rslam", 0.0) + 0.0 if intro else -10.0)          # explanation: already built in the intro
     k = pop(t, t0)
     door = cx.k(t, "front", 0.4)
     # the front door
@@ -761,7 +770,7 @@ def p4_gateway(cx, c, t, intro):
 
 def p5_authn(cx, c, t, intro):
     w, h = local(c, "L")
-    t0 = (cx.e("lslam", 0.0) + 0.15 if intro else -10.0)          # explanation: already built in the intro
+    t0 = (cx.e("lslam", 0.0) + 0.0 if intro else -10.0)          # explanation: already built in the intro
     k = pop(t, t0)
     t_scan = cx.e("who") if not intro else 1e9                   # intro: the scanner waits
     # the door with a scanner
@@ -787,7 +796,7 @@ def p5_authn(cx, c, t, intro):
 
 def p5_authz(cx, c, t, intro):
     w, h = local(c, "R")
-    t0 = (cx.e("rslam", 0.0) + 0.15 if intro else -10.0)          # explanation: already built in the intro
+    t0 = (cx.e("rslam", 0.0) + 0.0 if intro else -10.0)          # explanation: already built in the intro
     k = pop(t, t0)
     t_open = cx.e("allowed") if not intro else 1e9
     for i, (badge, ok) in enumerate((("read", True), ("admin", False))):
@@ -811,24 +820,29 @@ def p5_authz(cx, c, t, intro):
 
 
 def p5_timeline(cx, c, t):
-    """A tiny timeline left of Stick: Login -> Permissions (draws in on "login")."""
-    k = cx.k(t, "login", 0.6)
-    if k <= 0.01:
-        return
+    """Two checks left of Stick, no order implied: Identity (on "identity") and Permissions (on "permissions")."""
     y = 1030.0                                          # between the cards and the kinetic text
-    x0, x1 = 110.0, 540.0
-    ka, kb = clamp(k * 2), clamp(k * 2 - 1)
-    dot(c, x0, y, 13, K["red"], ka)
-    txt(c, "Login", x0 - 20, y - 30, 34, K["red"], ka)
-    arrow(c, x0 + 20, y, x1 - 20, y, kb, K["ink"], 5)
-    dot(c, x1, y, 13, K["blue"], kb)
-    txt(c, "Permissions", x1 + 10, y + 56, 34, K["blue"], kb, "right")
-    txt(c, "Usually", (x0 + x1) / 2, y - 22, 28, K["ink2"], kb, "center")
+    for name, x, lab, col in (("identity", 110.0, "Identity check", K["red"]), ("permissions", 420.0, "Permission check", K["blue"])):
+        k = cx.k(t, name, 0.3)
+        if k > 0.01:
+            dot(c, x, y, 13, col, k)
+            txt(c, lab, x + 26, y + 12, 32, col, k)
+
+
+def draw_note(cx, c, t):
+    """A small on-screen definition (spec "note": text; ev "note": when), left of Stick, above the kinetic text."""
+    text = cx.s.sp.get("note")
+    if not text:
+        return
+    a = clamp((t - cx.e("note")) / 0.25) * clamp((cx.e("note_end", 1e9) - t) / 0.25)
+    if a <= 0.01:
+        return
+    txt(c, text, 50, 935, fit(text, 540, 32, 22), K["ink"], a, rounded=False)     # under the cards, left of Stick
 
 
 def p6_latency(cx, c, t, intro):
     w, h = local(c, "L")
-    t0 = (cx.e("lslam", 0.0) + 0.15 if intro else -10.0)          # explanation: already built in the intro
+    t0 = (cx.e("lslam", 0.0) + 0.0 if intro else -10.0)          # explanation: already built in the intro
     k = pop(t, t0)
     road(c, 10, 250, w - 20, 1, clamp(k), t)
     trip = 2.0
@@ -841,7 +855,7 @@ def p6_latency(cx, c, t, intro):
 
 def p6_throughput(cx, c, t, intro):
     w, h = local(c, "R")
-    t0 = (cx.e("rslam", 0.0) + 0.15 if intro else -10.0)          # explanation: already built in the intro
+    t0 = (cx.e("rslam", 0.0) + 0.0 if intro else -10.0)          # explanation: already built in the intro
     k = pop(t, t0)
     t_lane = cx.e("other")
     lanes = 2 if t >= t_lane else 1
@@ -980,8 +994,8 @@ def frame(s, c, t, explain: bool):
     kL = 1.0 if explain else clamp((t - cx.e("lslam", 0.0)) / 0.38)
     kR = 1.0 if explain else clamp((t - cx.e("rslam", 1e9)) / 0.38)
     # intro: each card drops in just before its label slams (no empty card waits on screen)
-    inL = 1.0 if explain else io((t - (cx.e("lslam", 0.0) - 0.32)) / 0.3)
-    inR = 1.0 if explain else io((t - (cx.e("rslam", 1e9) - 0.32)) / 0.3)
+    inL = 1.0 if explain else io((t - (cx.e("lslam", 0.0) - 0.1)) / 0.1)
+    inR = 1.0 if explain else io((t - (cx.e("rslam", 1e9) - 0.1)) / 0.1)
     panel(c, "L", labs["L"], K["red"], t, k_in * inL, kL, 7 + pair)
     panel(c, "R", labs["R"], K["blue"], t, k_in * inR, kR, 9 + pair)
     fL, fR = DIAGRAMS[pair]
@@ -998,6 +1012,7 @@ def frame(s, c, t, explain: bool):
         draw_lb(c, lerp(x0, x1, k), lerp(y0, y1, k) - math.sin(k * math.pi) * 60, 1.0, t, K["red"] if k > 0.5 else K["blue"])
     c.restore()
     # front layer: Stick, then the kinetic text over him (a pointer passes behind the words)
+    draw_note(cx, c, t)
     cx.stick.draw(c, t)
     c.save()
     c.translate(sway * 0.6, 0)
@@ -1011,8 +1026,8 @@ def frame(s, c, t, explain: bool):
 def _paper_transitions(s, c, t):
     sp = s.sp
     tin, tout = sp.get("ptin"), sp.get("ptout")
-    if tin and t < PT_DUR:                              # the incoming cover starts 30 % gone: no blank page frame
-        paper_transition(c, tin, 0.5 + 0.5 * t / PT_DUR, True)
+    if tin and t < PT_IN:                               # the incoming cover starts half gone: no blank page frame
+        paper_transition(c, tin, 0.5 + 0.5 * t / PT_IN, True)
     if tout and t > s.dur - PT_DUR:
         paper_transition(c, tout, (t - (s.dur - PT_DUR)) / PT_DUR, False)
 
@@ -1026,8 +1041,8 @@ def _camera(s, t):
     tin, tout = sp.get("ptin"), sp.get("ptout")
     if tin == "whip" and t < CAM_DUR:
         m.setTranslate(600 * (1 - io(t / CAM_DUR)), 0)          # arrives from the right; never an empty frame
-    elif tin == "zoom" and t < CAM_DUR + 0.1:
-        z = lerp(0.8, 1.0, io(t / (CAM_DUR + 0.1)))
+    elif tin == "zoom" and t < CAM_DUR:
+        z = lerp(0.8, 1.0, io(t / CAM_DUR))
         m.setScale(z, z, 540, 760)
     if tout == "whip" and t > s.dur - CAM_DUR:
         k = (t - (s.dur - CAM_DUR)) / CAM_DUR
@@ -1070,7 +1085,7 @@ def pe_explain(self, c, t):
 
 CLOSE = [(1, "CONTAINER", "VIRTUAL MACHINE", "Shared kernel vs full OS"), (2, "DOCKER", "KUBERNETES", "Build and run vs run at scale"),
          (3, "VERTICAL", "HORIZONTAL", "Bigger server vs more servers"), (4, "LOAD BALANCER", "API GATEWAY", "Spreads traffic vs front door"),
-         (5, "AUTHENTICATION", "AUTHORIZATION", "Who you are vs what's allowed"), (6, "LATENCY", "THROUGHPUT", "Trip time vs cars per hour")]
+         (5, "AUTHENTICATION", "AUTHORIZATION", "Who you are vs what's allowed"), (6, "LATENCY", "THROUGHPUT", "Trip time vs how many cars")]
 
 
 def pe_close(self, c, t):
@@ -1125,6 +1140,23 @@ class _Shim:
         self.dur = ms.sc.dur
         self._pe = None
 
+    # 2D aim names -> the 3D anchors that show the same element
+    AIM3D = {"L:kernel": "ct_os", "L:apps": "ct_apps", "R:guestos": "vm_os", "R:hypervisor": "vm_hv",
+             "L:image": "machine", "L:machine": "machine", "R:nodes": "cluster", "R:counter": "counter", "R:fail": "fail"}
+
+    def anchor3d(self, name, t):
+        """Frame position of a 3D anchor at time t, beside or under its label (the pointer never covers a label)."""
+        a = self.ms.anchors.get(self.AIM3D.get(name, ""))
+        if not a:
+            return None
+        f = int(clamp(t * self.ms.fps, 0, len(a) - 1))
+        x, y = self.ms.place_xy(a[f][0], a[f][1])
+        if name in ("L:kernel", "L:apps", "R:guestos", "R:hypervisor"):
+            return x + 125, y + 4                       # the slab face right of its label: the tip never covers text
+        if name in ("L:image", "L:machine"):
+            return x + 150, y + 10                      # the machine's face right of "One machine"
+        return x, y + 34
+
     def at(self, cue, default=0.0):
         if isinstance(cue, (int, float)):
             return float(cue)
@@ -1170,14 +1202,19 @@ def shot_overlay(self, c, t, f):
         for side, fast in (("L", True), ("R", False)):
             c.save()
             x, y, w, h = RECT[side]
-            c.translate(x, 1050)                                 # under the 3D stacks, above the kinetic text
+            c.translate(x, WATCH_Y + 66)                         # under the 3D stacks, clear of Stick's cap
             t0 = cx.e("seconds")
             if t0 < 1e8:
-                a = io((t - t0 + 0.4) / 0.3)
+                a = io((t - t0 + 0.1) / 0.2)                     # on "starts": after the kernel note has gone
                 frac = clamp((t - t0) / (0.9 if fast else 3.2))
                 stopwatch(c, w / 2 - 80, -66, 44, frac, None, a, frac >= 1 and fast, K["red"] if fast else K["blue"])
-                txt(c, "~1 s" if fast else "Boots a full OS", w / 2 - 20, -54, 30, K["ink"], a * (clamp((t - t0 - 0.9) / 0.2) if fast else clamp((t - t0 - 0.6) / 0.3)))
+                ka = a * (clamp((t - t0 - 0.9) / 0.2) if fast else clamp((t - t0 - 0.6) / 0.3))
+                if fast:
+                    txt(c, "~1 s", w / 2 - 20, -54, 30, K["ink"], ka)
+                else:                                       # left of its dial: clear of the slab and Stick's cap
+                    txt(c, "Boots a full OS", w / 2 - 140, -54, 30, K["ink"], ka, "right")
             c.restore()
+    draw_note(cx, c, t)
     cx.stick.draw(c, t)
     kinetic(c, cx.kin, t)
     hud(c, self.sc.spec, t, sh)

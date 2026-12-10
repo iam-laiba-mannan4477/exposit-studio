@@ -2,7 +2,7 @@
   "title": "What's the difference? DevOps & system design, part 1",
   "topic": "Six pairs developers mix up, in the 'This is X. This is Y. What's the difference?' format: container vs virtual machine, Docker vs Kubernetes, vertical vs horizontal scaling, load balancer vs API gateway, authentication vs authorization, latency vs throughput. Original presenter (Stick, a stick-figure teacher); our own diagrams and Lucide icons; no logos.",
   "audience": "Developers and people preparing for interviews. Senior-engineer accuracy, friendly delivery, no emojis.",
-  "duration": 92,
+  "duration": 95,
   "format": "9:16",
   "quality": "1080p",
   "fps": 30,

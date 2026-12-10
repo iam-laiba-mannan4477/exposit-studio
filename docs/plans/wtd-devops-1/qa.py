@@ -1,4 +1,4 @@
-"""QA pass (AGENTS.md section 5): a still every 0.5 s across the whole video (2D versions of the Blender shots), in
+"""QA pass (AGENTS.md section 5): a still every 0.5 s across the whole video (the rendered Blender shots when present), in
 labelled contact sheets, plus automatic checks: ink outside the safe zone (y 230..1530 at 1080x1920, x 40..1040), and
 runs of more than 1 s where nothing moves. Usage: qa.py [sheet-columns]  ->  out/qa/sheet_NN.png + out/qa/checks.txt"""
 import json, sys
@@ -11,8 +11,21 @@ from exposit.render import engine, blender3d
 O = H / "out" / "qa"; O.mkdir(parents=True, exist_ok=True)
 TH = "paper-explainer"
 board = [dict(s, theme=TH) for s in json.loads((H / "board.json").read_text(encoding="utf-8"))["scenes"]]
-board = [dict(blender3d.fallback_spec(s), theme=TH) if s.get("treatment") == "blender3d" else s for s in board]
 tm = lambda sid: json.loads((H / "audio" / f"{sid}.timing.json").read_text(encoding="utf-8"))
+_pid = (H / "pid.txt").read_text().strip()
+
+
+def _shot(s):                                     # the rendered Blender shot with its overlays, like gate.py; else 2D
+    sec = round(engine.Scene(s, tm(s["id"]), TH).dur, 2)
+    d = H.parents[2] / "data" / "productions" / _pid / "shots" / s["id"] / "3d" / blender3d.shot_hash(
+        dict(s, seconds=sec), *blender3d.render_size(1080, 1920), 30)
+    if (d / "done.json").exists():
+        print(s["id"], "Blender shot:", d.name, flush=True)
+        return dict(s, _shot_dir=str(d), seconds=sec)
+    return dict(blender3d.fallback_spec(s), theme=TH, audio_lead=s.get("audio_lead", 0.0))
+
+
+board = [_shot(s) if s.get("treatment") == "blender3d" else s for s in board]
 COLS, ROWS, TW, TH_ = 8, 2, 270, 480
 font = skia.Font(None, 20)
 
@@ -59,3 +72,8 @@ for si in range(0, len(frames), per):
 (O / "checks.txt").write_text("\n".join(notes) or "no automatic findings", encoding="utf-8")
 print(len(frames), "stills;", len(notes), "automatic findings")
 print("\n".join(notes[:60]))
+
+import sync_check                                   # every cue against the current word timings (AGENTS.md section 5)
+if sync_check.run():
+    print("SYNC CHECK FAILED: see out/qa/sync.md")
+    sys.exit(1)

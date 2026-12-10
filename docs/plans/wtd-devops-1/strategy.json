@@ -48,8 +48,8 @@
    "title": "P1 explained",
    "treatment": "blender3d",
    "effect": "vmstack3d",
-   "seconds": 9.37,
-   "purpose": "Blender: two layered stacks side by side, camera orbits ~40 deg: left (container) Hardware -> Host OS + kernel -> runtime -> 3 apps; right (VM) Hardware -> Hypervisor -> 3 x (Guest OS + App). On 'shares' the guest-OS slabs dissolve and the one kernel slab glows; on 'starts in seconds' a stopwatch race (skia) - the container finishes first. Kinetic text: FULL OPERATING SYSTEM / VIRTUAL HARDWARE / SHARES THE HOST'S KERNEL / LIGHTER / STARTS IN SECONDS."
+   "seconds": 8.95,
+   "purpose": "Blender: two layered stacks side by side, camera orbits ~40 deg: left (container) Hardware -> Host OS + kernel -> runtime -> 3 apps; right (VM) Hardware -> Hypervisor -> 3 x (Guest OS + App). On 'shares' the guest-OS slabs dissolve and the one kernel slab glows; on 'starts in seconds' a stopwatch race (skia) - the container finishes first. Kinetic text: FULL OPERATING SYSTEM / ITS OWN KERNEL / SHARES THE HOST'S KERNEL / LIGHTER / STARTS IN SECONDS."
   },
   {
    "title": "P2 intro: Docker vs Kubernetes",
@@ -104,8 +104,8 @@
    "title": "P5 explained",
    "treatment": "motion",
    "effect": "dev_scene:pe_explain",
-   "seconds": 7.52,
-   "purpose": "Stick points at each element as it is named; the diagram animates on the words: WHO YOU ARE / WHAT YOU'RE ALLOWED / LOGIN FIRST, PERMISSIONS SECOND."
+   "seconds": 8.04,
+   "purpose": "Stick points at each element as it is named; the diagram animates on the words: WHO YOU ARE / WHAT YOU'RE ALLOWED / CHECKS IDENTITY / CHECKS PERMISSIONS."
   },
   {
    "title": "P6 intro: latency vs throughput",
@@ -118,14 +118,14 @@
    "title": "P6 explained",
    "treatment": "motion",
    "effect": "dev_scene:pe_explain",
-   "seconds": 9.01,
-   "purpose": "Stick points at each element as it is named; the diagram animates on the words: HOW LONG IT TAKES / REQUESTS PER SECOND / TRIP TIME / CARS PER HOUR."
+   "seconds": 9.65,
+   "purpose": "Stick points at each element as it is named; the diagram animates on the words: HOW LONG IT TAKES / REQUESTS PER SECOND / TRIP TIME / CARS GET THROUGH."
   },
   {
    "title": "Close",
    "treatment": "motion",
    "effect": "dev_scene:pe_close",
-   "seconds": 6.49,
+   "seconds": 8.95,
    "purpose": "Cheat-sheet grid of the six pairs with one-line taglines; Stick gives a thumbs-up: SAVE THIS / WHICH PAIR NEXT?."
   }
  ],

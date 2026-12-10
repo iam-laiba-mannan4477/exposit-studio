@@ -15,30 +15,39 @@
    "pad_end": 0.3,
    "ev": {
     "lslam": {
-     "t": -1.2
+     "t": -1.2,
+     "struct": "hook: the card is built on frame 1"
     },
     "rslam": {
-     "t": 1.786
+     "word": "virtual",
+     "offset": 0,
+     "occurrence": 1
     }
    },
    "kin": [
     {
      "at": {
-      "t": 0.23
+      "word": "container.",
+      "offset": 0,
+      "occurrence": 1
      },
      "text": "A CONTAINER",
      "hot": "CONTAINER"
     },
     {
      "at": {
-      "t": 1.536
+      "word": "virtual",
+      "offset": 0,
+      "occurrence": 1
      },
      "text": "A VIRTUAL MACHINE",
      "hot": "VIRTUAL MACHINE"
     },
     {
      "at": {
-      "t": 3.173
+      "word": "What's",
+      "offset": 0.0,
+      "occurrence": 1
      },
      "text": "WHAT'S THE DIFFERENCE?",
      "hot": "DIFFERENCE?"
@@ -50,28 +59,36 @@
     "acts": [
      {
       "at": {
-       "t": 0.33
+       "word": "container.",
+       "offset": -0.1,
+       "occurrence": 1
       },
       "pose": "point-left",
       "aim": "L:label"
      },
      {
       "at": {
-       "t": 1.236
+       "word": "This",
+       "offset": -0.1,
+       "occurrence": 2
       },
       "hop": 860,
       "dur": 0.36
      },
      {
       "at": {
-       "t": 1.586
+       "word": "virtual",
+       "offset": -0.1,
+       "occurrence": 1
       },
       "pose": "point-right",
       "aim": "R:label"
      },
      {
       "at": {
-       "t": 3.123
+       "word": "What's",
+       "offset": -0.05,
+       "occurrence": 1
       },
       "pose": "think"
      }
@@ -82,36 +99,48 @@
    },
    "cues": [
     {
-     "at": 0.0,
+     "at": {
+      "t": 0.0,
+      "struct": "music starts"
+     },
      "action": "score:sec:pulse"
     },
     {
      "at": {
-      "t": 1.786
+      "word": "virtual",
+      "offset": 0,
+      "occurrence": 1
      },
      "action": "pen"
     },
     {
      "at": {
-      "t": 0.23
+      "word": "container.",
+      "offset": 0,
+      "occurrence": 1
      },
      "action": "pop"
     },
     {
      "at": {
-      "t": 1.536
+      "word": "virtual",
+      "offset": 0,
+      "occurrence": 1
      },
      "action": "pop"
     },
     {
      "at": {
-      "t": 3.173
+      "word": "What's",
+      "offset": 0.0,
+      "occurrence": 1
      },
      "action": "hmm"
     },
     {
      "at": {
-      "t": 4.321
+      "t": 4.321,
+      "struct": "transition out"
      },
      "action": "transition"
     }
@@ -137,9 +166,9 @@
      "occurrence": 1
     },
     "virtual": {
-     "word": "virtual",
-     "offset": 0,
-     "occurrence": 2
+     "word": "own",
+     "offset": 0.0,
+     "occurrence": 1
     },
     "shares": {
      "word": "shares",
@@ -149,6 +178,16 @@
     "seconds": {
      "word": "starts",
      "offset": 0.0,
+     "occurrence": 1
+    },
+    "note": {
+     "word": "kernel.",
+     "offset": 0.0,
+     "occurrence": 1
+    },
+    "note_end": {
+     "word": "starts",
+     "offset": -0.1,
      "occurrence": 1
     }
    },
@@ -164,12 +203,12 @@
     },
     {
      "at": {
-      "word": "virtual",
-      "offset": 0,
-      "occurrence": 2
+      "word": "own",
+      "offset": 0.0,
+      "occurrence": 1
      },
-     "text": "VIRTUAL HARDWARE",
-     "hot": "HARDWARE"
+     "text": "ITS OWN KERNEL",
+     "hot": "KERNEL"
     },
     {
      "at": {
@@ -205,7 +244,7 @@
     "acts": [
      {
       "at": {
-       "word": "virtual",
+       "word": "full",
        "offset": -0.1,
        "occurrence": 1
       },
@@ -214,17 +253,17 @@
      },
      {
       "at": {
-       "word": "virtual",
+       "word": "own",
        "offset": -0.1,
-       "occurrence": 2
+       "occurrence": 1
       },
       "pose": "explain-pointer",
-      "aim": "R:hypervisor"
+      "aim": "R:guestos"
      },
      {
       "at": {
        "word": "container",
-       "offset": -0.5,
+       "offset": -0.1,
        "occurrence": 1
       },
       "hop": 730,
@@ -241,7 +280,7 @@
      {
       "at": {
        "word": "kernel,",
-       "offset": 0.1,
+       "offset": -0.1,
        "occurrence": 1
       },
       "pose": "explain-pointer",
@@ -260,7 +299,8 @@
    },
    "pe_hud": {
     "done_at": {
-     "t": 8.617
+     "t": 8.198,
+     "struct": "end-of-scene HUD tick"
     }
    },
    "cues": [
@@ -274,9 +314,9 @@
     },
     {
      "at": {
-      "word": "virtual",
-      "offset": 0,
-      "occurrence": 2
+      "word": "own",
+      "offset": 0.0,
+      "occurrence": 1
      },
      "action": "pop"
     },
@@ -314,18 +354,21 @@
     },
     {
      "at": {
-      "t": 8.617
+      "t": 8.198,
+      "struct": "end-of-scene highlight"
      },
      "action": "highlight"
     },
     {
      "at": {
-      "t": 8.947
+      "t": 8.528,
+      "struct": "transition out"
      },
      "action": "tear"
     }
    ],
    "ptout": "tear",
+   "note": "kernel = the core of the operating system",
    "shot": "vmstack3d",
    "palette": {
     "bg": "#F7F1E3",
@@ -337,7 +380,8 @@
    },
    "params": {
     "place": {
-     "dy": -400.0
+     "dy": -380.0,
+     "s": 1.3
     },
     "paper": {
      "labels": [
@@ -402,12 +446,12 @@
       },
       {
        "at": {
-        "word": "virtual",
-        "offset": 0,
-        "occurrence": 2
+        "word": "own",
+        "offset": 0.0,
+        "occurrence": 1
        },
-       "text": "VIRTUAL HARDWARE",
-       "hot": "HARDWARE"
+       "text": "ITS OWN KERNEL",
+       "hot": "KERNEL"
       },
       {
        "at": {
@@ -443,7 +487,7 @@
       "acts": [
        {
         "at": {
-         "word": "virtual",
+         "word": "full",
          "offset": -0.1,
          "occurrence": 1
         },
@@ -452,17 +496,17 @@
        },
        {
         "at": {
-         "word": "virtual",
+         "word": "own",
          "offset": -0.1,
-         "occurrence": 2
+         "occurrence": 1
         },
         "pose": "explain-pointer",
-        "aim": "R:hypervisor"
+        "aim": "R:guestos"
        },
        {
         "at": {
          "word": "container",
-         "offset": -0.5,
+         "offset": -0.1,
          "occurrence": 1
         },
         "hop": 730,
@@ -479,7 +523,7 @@
        {
         "at": {
          "word": "kernel,",
-         "offset": 0.1,
+         "offset": -0.1,
          "occurrence": 1
         },
         "pose": "explain-pointer",
@@ -503,9 +547,9 @@
        "occurrence": 1
       },
       "virtual": {
-       "word": "virtual",
-       "offset": 0,
-       "occurrence": 2
+       "word": "own",
+       "offset": 0.0,
+       "occurrence": 1
       },
       "shares": {
        "word": "shares",
@@ -516,11 +560,21 @@
        "word": "starts",
        "offset": 0.0,
        "occurrence": 1
+      },
+      "note": {
+       "word": "kernel.",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "note_end": {
+       "word": "starts",
+       "offset": -0.1,
+       "occurrence": 1
       }
      }
     },
-    "dissolve_f": 167,
-    "glow_f": 194
+    "dissolve_f": 154,
+    "glow_f": 114
    },
    "camera": {
     "orbit": 40,
@@ -554,9 +608,9 @@
       "occurrence": 1
      },
      "virtual": {
-      "word": "virtual",
-      "offset": 0,
-      "occurrence": 2
+      "word": "own",
+      "offset": 0.0,
+      "occurrence": 1
      },
      "shares": {
       "word": "shares",
@@ -566,6 +620,16 @@
      "seconds": {
       "word": "starts",
       "offset": 0.0,
+      "occurrence": 1
+     },
+     "note": {
+      "word": "kernel.",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "note_end": {
+      "word": "starts",
+      "offset": -0.1,
       "occurrence": 1
      }
     },
@@ -581,12 +645,12 @@
      },
      {
       "at": {
-       "word": "virtual",
-       "offset": 0,
-       "occurrence": 2
+       "word": "own",
+       "offset": 0.0,
+       "occurrence": 1
       },
-      "text": "VIRTUAL HARDWARE",
-      "hot": "HARDWARE"
+      "text": "ITS OWN KERNEL",
+      "hot": "KERNEL"
      },
      {
       "at": {
@@ -622,7 +686,7 @@
      "acts": [
       {
        "at": {
-        "word": "virtual",
+        "word": "full",
         "offset": -0.1,
         "occurrence": 1
        },
@@ -631,17 +695,17 @@
       },
       {
        "at": {
-        "word": "virtual",
+        "word": "own",
         "offset": -0.1,
-        "occurrence": 2
+        "occurrence": 1
        },
        "pose": "explain-pointer",
-       "aim": "R:hypervisor"
+       "aim": "R:guestos"
       },
       {
        "at": {
         "word": "container",
-        "offset": -0.5,
+        "offset": -0.1,
         "occurrence": 1
        },
        "hop": 730,
@@ -658,7 +722,7 @@
       {
        "at": {
         "word": "kernel,",
-        "offset": 0.1,
+        "offset": -0.1,
         "occurrence": 1
        },
        "pose": "explain-pointer",
@@ -677,7 +741,8 @@
     },
     "pe_hud": {
      "done_at": {
-      "t": 8.617
+      "t": 8.198,
+      "struct": "end-of-scene HUD tick"
      }
     },
     "cues": [
@@ -691,9 +756,9 @@
      },
      {
       "at": {
-       "word": "virtual",
-       "offset": 0,
-       "occurrence": 2
+       "word": "own",
+       "offset": 0.0,
+       "occurrence": 1
       },
       "action": "pop"
      },
@@ -731,20 +796,37 @@
      },
      {
       "at": {
-       "t": 8.617
+       "t": 8.198,
+       "struct": "end-of-scene highlight"
       },
       "action": "highlight"
      },
      {
       "at": {
-       "t": 8.947
+       "t": 8.528,
+       "struct": "transition out"
       },
       "action": "tear"
      }
     ],
     "ptout": "tear",
+    "note": "kernel = the core of the operating system",
     "no_fade": true
    },
+   "sync3d": [
+    {
+     "what": "3D: guest OS dissolves",
+     "frame": 154,
+     "word": "shares",
+     "occ": 1
+    },
+    {
+     "what": "3D: kernel glows",
+     "frame": 114,
+     "word": "kernel,",
+     "occ": 1
+    }
+   ],
    "no_fade": true
   },
   {
@@ -762,30 +844,40 @@
    "pad_end": 0.6,
    "ev": {
     "lslam": {
-     "t": 0.48
+     "word": "Docker.",
+     "offset": 0,
+     "occurrence": 1
     },
     "rslam": {
-     "t": 1.651
+     "word": "Kubernetes.",
+     "offset": 0,
+     "occurrence": 1
     }
    },
    "kin": [
     {
      "at": {
-      "t": 0.23
+      "word": "Docker.",
+      "offset": 0,
+      "occurrence": 1
      },
      "text": "DOCKER",
      "hot": "DOCKER"
     },
     {
      "at": {
-      "t": 1.401
+      "word": "Kubernetes.",
+      "offset": 0,
+      "occurrence": 1
      },
      "text": "KUBERNETES",
      "hot": "KUBERNETES"
     },
     {
      "at": {
-      "t": 2.876
+      "word": "What's",
+      "offset": 0.0,
+      "occurrence": 1
      },
      "text": "WHAT'S THE DIFFERENCE?",
      "hot": "DIFFERENCE?"
@@ -797,28 +889,36 @@
     "acts": [
      {
       "at": {
-       "t": 0.33
+       "word": "Docker.",
+       "offset": -0.1,
+       "occurrence": 1
       },
       "pose": "point-left",
       "aim": "L:label"
      },
      {
       "at": {
-       "t": 1.101
+       "word": "This",
+       "offset": -0.1,
+       "occurrence": 2
       },
       "hop": 800,
       "dur": 0.36
      },
      {
       "at": {
-       "t": 1.451
+       "word": "Kubernetes.",
+       "offset": -0.1,
+       "occurrence": 1
       },
       "pose": "point-right",
       "aim": "R:label"
      },
      {
       "at": {
-       "t": 2.826
+       "word": "What's",
+       "offset": -0.05,
+       "occurrence": 1
       },
       "pose": "think"
      }
@@ -830,37 +930,48 @@
    "cues": [
     {
      "at": {
-      "t": 0.48
+      "word": "Docker.",
+      "offset": 0,
+      "occurrence": 1
      },
      "action": "pen"
     },
     {
      "at": {
-      "t": 1.651
+      "word": "Kubernetes.",
+      "offset": 0,
+      "occurrence": 1
      },
      "action": "pen"
     },
     {
      "at": {
-      "t": 0.23
+      "word": "Docker.",
+      "offset": 0,
+      "occurrence": 1
      },
      "action": "pop"
     },
     {
      "at": {
-      "t": 1.401
+      "word": "Kubernetes.",
+      "offset": 0,
+      "occurrence": 1
      },
      "action": "pop"
     },
     {
      "at": {
-      "t": 2.876
+      "word": "What's",
+      "offset": 0.0,
+      "occurrence": 1
      },
      "action": "hmm"
     },
     {
      "at": {
-      "t": 4.324
+      "t": 4.324,
+      "struct": "transition out"
      },
      "action": "transition"
     }
@@ -960,7 +1071,10 @@
     "acts": [
      {
       "at": {
-       "t": 0.2
+       "t": 0.15,
+       "struct": "first-frame clamp: Stick starts on the ground",
+       "w": "Docker",
+       "occ": 1
       },
       "hop": 730,
       "dur": 0.34
@@ -977,7 +1091,7 @@
      {
       "at": {
        "word": "runs",
-       "offset": 0.1,
+       "offset": -0.1,
        "occurrence": 1
       },
       "pose": "explain-pointer",
@@ -986,7 +1100,7 @@
      {
       "at": {
        "word": "Kubernetes",
-       "offset": -0.3,
+       "offset": -0.1,
        "occurrence": 1
       },
       "hop": 860,
@@ -1031,7 +1145,8 @@
    },
    "pe_hud": {
     "done_at": {
-     "t": 8.044
+     "t": 8.044,
+     "struct": "end-of-scene HUD tick"
     }
    },
    "cues": [
@@ -1085,13 +1200,15 @@
     },
     {
      "at": {
-      "t": 8.044
+      "t": 8.044,
+      "struct": "end-of-scene highlight"
      },
      "action": "highlight"
     },
     {
      "at": {
-      "t": 8.374
+      "t": 8.374,
+      "struct": "transition out"
      },
      "action": "flip"
     }
@@ -1137,7 +1254,7 @@
        },
        "until": {
         "word": "scaling",
-        "offset": 0.8,
+        "offset": 0.0,
         "occurrence": 1
        },
        "color": "#2F6FEB"
@@ -1162,7 +1279,7 @@
        "text": "Node down: pod moved",
        "at": {
         "word": "restarting",
-        "offset": 0.3,
+        "offset": 0.0,
         "occurrence": 1
        },
        "color": "#E5484D"
@@ -1222,7 +1339,10 @@
       "acts": [
        {
         "at": {
-         "t": 0.2
+         "t": 0.15,
+         "struct": "first-frame clamp: Stick starts on the ground",
+         "w": "Docker",
+         "occ": 1
         },
         "hop": 730,
         "dur": 0.34
@@ -1239,7 +1359,7 @@
        {
         "at": {
          "word": "runs",
-         "offset": 0.1,
+         "offset": -0.1,
          "occurrence": 1
         },
         "pose": "explain-pointer",
@@ -1248,7 +1368,7 @@
        {
         "at": {
          "word": "Kubernetes",
-         "offset": -0.3,
+         "offset": -0.1,
          "occurrence": 1
         },
         "hop": 860,
@@ -1320,11 +1440,11 @@
      }
     },
     "pop_f": [
-     22,
-     37,
+     16,
+     34,
      43
     ],
-    "pull_f": 64,
+    "pull_f": 67,
     "sched_f": 149,
     "scale_f": 173,
     "fail_f": 194
@@ -1434,7 +1554,10 @@
      "acts": [
       {
        "at": {
-        "t": 0.2
+        "t": 0.15,
+        "struct": "first-frame clamp: Stick starts on the ground",
+        "w": "Docker",
+        "occ": 1
        },
        "hop": 730,
        "dur": 0.34
@@ -1451,7 +1574,7 @@
       {
        "at": {
         "word": "runs",
-        "offset": 0.1,
+        "offset": -0.1,
         "occurrence": 1
        },
        "pose": "explain-pointer",
@@ -1460,7 +1583,7 @@
       {
        "at": {
         "word": "Kubernetes",
-        "offset": -0.3,
+        "offset": -0.1,
         "occurrence": 1
        },
        "hop": 860,
@@ -1505,7 +1628,8 @@
     },
     "pe_hud": {
      "done_at": {
-      "t": 8.044
+      "t": 8.044,
+      "struct": "end-of-scene HUD tick"
      }
     },
     "cues": [
@@ -1559,13 +1683,15 @@
      },
      {
       "at": {
-       "t": 8.044
+       "t": 8.044,
+       "struct": "end-of-scene highlight"
       },
       "action": "highlight"
      },
      {
       "at": {
-       "t": 8.374
+       "t": 8.374,
+       "struct": "transition out"
       },
       "action": "flip"
      }
@@ -1573,6 +1699,51 @@
     "ptout": "flip",
     "no_fade": true
    },
+   "sync3d": [
+    {
+     "what": "3D: container pops",
+     "frame": 16,
+     "word": "builds",
+     "occ": 1
+    },
+    {
+     "what": "3D: container pops",
+     "frame": 34,
+     "word": "runs",
+     "occ": 1
+    },
+    {
+     "what": "3D: container pops",
+     "frame": 43,
+     "word": "containers.",
+     "occ": 1
+    },
+    {
+     "what": "3D: camera pulls back",
+     "frame": 67,
+     "word": "Kubernetes",
+     "occ": 1,
+     "pose": true
+    },
+    {
+     "what": "3D: pods scheduled",
+     "frame": 149,
+     "word": "scheduling,",
+     "occ": 1
+    },
+    {
+     "what": "3D: replicas 3 to 5",
+     "frame": 173,
+     "word": "scaling",
+     "occ": 1
+    },
+    {
+     "what": "3D: node fails",
+     "frame": 194,
+     "word": "restarting",
+     "occ": 1
+    }
+   ],
    "no_fade": true
   },
   {
@@ -1590,30 +1761,40 @@
    "pad_end": 0.6,
    "ev": {
     "lslam": {
-     "t": 0.48
+     "word": "vertical",
+     "offset": 0,
+     "occurrence": 1
     },
     "rslam": {
-     "t": 2.136
+     "word": "horizontal",
+     "offset": 0,
+     "occurrence": 1
     }
    },
    "kin": [
     {
      "at": {
-      "t": 0.23
+      "word": "vertical",
+      "offset": 0,
+      "occurrence": 1
      },
      "text": "VERTICAL SCALING",
      "hot": "VERTICAL"
     },
     {
      "at": {
-      "t": 1.886
+      "word": "horizontal",
+      "offset": 0,
+      "occurrence": 1
      },
      "text": "HORIZONTAL SCALING",
      "hot": "HORIZONTAL"
     },
     {
      "at": {
-      "t": 3.707
+      "word": "What's",
+      "offset": 0.0,
+      "occurrence": 1
      },
      "text": "WHAT'S THE DIFFERENCE?",
      "hot": "DIFFERENCE?"
@@ -1625,28 +1806,36 @@
     "acts": [
      {
       "at": {
-       "t": 0.33
+       "word": "vertical",
+       "offset": -0.1,
+       "occurrence": 1
       },
       "pose": "point-left",
       "aim": "L:label"
      },
      {
       "at": {
-       "t": 1.586
+       "word": "This",
+       "offset": -0.1,
+       "occurrence": 2
       },
       "hop": 860,
       "dur": 0.36
      },
      {
       "at": {
-       "t": 1.936
+       "word": "horizontal",
+       "offset": -0.1,
+       "occurrence": 1
       },
       "pose": "point-right",
       "aim": "R:label"
      },
      {
       "at": {
-       "t": 3.657
+       "word": "What's",
+       "offset": -0.05,
+       "occurrence": 1
       },
       "pose": "think"
      }
@@ -1658,37 +1847,48 @@
    "cues": [
     {
      "at": {
-      "t": 0.48
+      "word": "vertical",
+      "offset": 0,
+      "occurrence": 1
      },
      "action": "pen"
     },
     {
      "at": {
-      "t": 2.136
+      "word": "horizontal",
+      "offset": 0,
+      "occurrence": 1
      },
      "action": "pen"
     },
     {
      "at": {
-      "t": 0.23
+      "word": "vertical",
+      "offset": 0,
+      "occurrence": 1
      },
      "action": "pop"
     },
     {
      "at": {
-      "t": 1.886
+      "word": "horizontal",
+      "offset": 0,
+      "occurrence": 1
      },
      "action": "pop"
     },
     {
      "at": {
-      "t": 3.707
+      "word": "What's",
+      "offset": 0.0,
+      "occurrence": 1
      },
      "action": "hmm"
     },
     {
      "at": {
-      "t": 5.155
+      "t": 5.155,
+      "struct": "transition out"
      },
      "action": "transition"
     }
@@ -1775,7 +1975,10 @@
     "acts": [
      {
       "at": {
-       "t": 0.2
+       "t": 0.15,
+       "struct": "first-frame clamp: Stick starts on the ground",
+       "w": "Vertical",
+       "occ": 1
       },
       "hop": 750,
       "dur": 0.34
@@ -1792,7 +1995,7 @@
      {
       "at": {
        "word": "Horizontal",
-       "offset": -0.3,
+       "offset": -0.1,
        "occurrence": 1
       },
       "hop": 850,
@@ -1828,7 +2031,8 @@
    },
    "pe_hud": {
     "done_at": {
-     "t": 9.32
+     "t": 9.32,
+     "struct": "end-of-scene HUD tick"
     }
    },
    "cues": [
@@ -1874,7 +2078,8 @@
     },
     {
      "at": {
-      "t": 9.32
+      "t": 9.32,
+      "struct": "end-of-scene highlight"
      },
      "action": "highlight"
     }
@@ -1896,30 +2101,40 @@
    "pad_end": 0.6,
    "ev": {
     "lslam": {
-     "t": 0.48
+     "word": "load",
+     "offset": 0,
+     "occurrence": 1
     },
     "rslam": {
-     "t": 2.086
+     "word": "API",
+     "offset": 0,
+     "occurrence": 1
     }
    },
    "kin": [
     {
      "at": {
-      "t": 0.23
+      "word": "load",
+      "offset": 0,
+      "occurrence": 1
      },
      "text": "A LOAD BALANCER",
      "hot": "LOAD BALANCER"
     },
     {
      "at": {
-      "t": 1.836
+      "word": "API",
+      "offset": 0,
+      "occurrence": 1
      },
      "text": "AN API GATEWAY",
      "hot": "API GATEWAY"
     },
     {
      "at": {
-      "t": 3.732
+      "word": "What's",
+      "offset": 0.0,
+      "occurrence": 1
      },
      "text": "WHAT'S THE DIFFERENCE?",
      "hot": "DIFFERENCE?"
@@ -1931,28 +2146,36 @@
     "acts": [
      {
       "at": {
-       "t": 0.33
+       "word": "load",
+       "offset": -0.1,
+       "occurrence": 1
       },
       "pose": "point-left",
       "aim": "L:label"
      },
      {
       "at": {
-       "t": 1.536
+       "word": "This",
+       "offset": -0.1,
+       "occurrence": 2
       },
       "hop": 820,
       "dur": 0.36
      },
      {
       "at": {
-       "t": 1.886
+       "word": "API",
+       "offset": -0.1,
+       "occurrence": 1
       },
       "pose": "point-right",
       "aim": "R:label"
      },
      {
       "at": {
-       "t": 3.682
+       "word": "What's",
+       "offset": -0.05,
+       "occurrence": 1
       },
       "pose": "think"
      }
@@ -1964,37 +2187,48 @@
    "cues": [
     {
      "at": {
-      "t": 0.48
+      "word": "load",
+      "offset": 0,
+      "occurrence": 1
      },
      "action": "pen"
     },
     {
      "at": {
-      "t": 2.086
+      "word": "API",
+      "offset": 0,
+      "occurrence": 1
      },
      "action": "pen"
     },
     {
      "at": {
-      "t": 0.23
+      "word": "load",
+      "offset": 0,
+      "occurrence": 1
      },
      "action": "pop"
     },
     {
      "at": {
-      "t": 1.836
+      "word": "API",
+      "offset": 0,
+      "occurrence": 1
      },
      "action": "pop"
     },
     {
      "at": {
-      "t": 3.732
+      "word": "What's",
+      "offset": 0.0,
+      "occurrence": 1
      },
      "action": "hmm"
     },
     {
      "at": {
-      "t": 5.18
+      "t": 5.18,
+      "struct": "transition out"
      },
      "action": "transition"
     }
@@ -2090,7 +2324,10 @@
     "acts": [
      {
       "at": {
-       "t": 0.2
+       "t": 0.15,
+       "struct": "first-frame clamp: Stick starts on the ground",
+       "w": "A",
+       "occ": 1
       },
       "hop": 750,
       "dur": 0.34
@@ -2107,7 +2344,7 @@
      {
       "at": {
        "word": "gateway",
-       "offset": -0.2,
+       "offset": -0.1,
        "occurrence": 1
       },
       "hop": 850,
@@ -2152,7 +2389,8 @@
    },
    "pe_hud": {
     "done_at": {
-     "t": 9.294
+     "t": 9.294,
+     "struct": "end-of-scene HUD tick"
     }
    },
    "cues": [
@@ -2206,13 +2444,15 @@
     },
     {
      "at": {
-      "t": 9.294
+      "t": 9.294,
+      "struct": "end-of-scene highlight"
      },
      "action": "highlight"
     },
     {
      "at": {
-      "t": 9.624
+      "t": 9.624,
+      "struct": "transition out"
      },
      "action": "splat"
     }
@@ -2235,30 +2475,40 @@
    "pad_end": 0.6,
    "ev": {
     "lslam": {
-     "t": 0.48
+     "word": "authentication.",
+     "offset": 0,
+     "occurrence": 1
     },
     "rslam": {
-     "t": 2.164
+     "word": "authorization.",
+     "offset": 0,
+     "occurrence": 1
     }
    },
    "kin": [
     {
      "at": {
-      "t": 0.23
+      "word": "authentication.",
+      "offset": 0,
+      "occurrence": 1
      },
      "text": "AUTHENTICATION",
      "hot": "AUTHENTICATION"
     },
     {
      "at": {
-      "t": 1.914
+      "word": "authorization.",
+      "offset": 0,
+      "occurrence": 1
      },
      "text": "AUTHORIZATION",
      "hot": "AUTHORIZATION"
     },
     {
      "at": {
-      "t": 3.6
+      "word": "What's",
+      "offset": 0.0,
+      "occurrence": 1
      },
      "text": "WHAT'S THE DIFFERENCE?",
      "hot": "DIFFERENCE?"
@@ -2270,28 +2520,36 @@
     "acts": [
      {
       "at": {
-       "t": 0.33
+       "word": "authentication.",
+       "offset": -0.1,
+       "occurrence": 1
       },
       "pose": "point-left",
       "aim": "L:label"
      },
      {
       "at": {
-       "t": 1.614
+       "word": "This",
+       "offset": -0.1,
+       "occurrence": 2
       },
       "hop": 860,
       "dur": 0.36
      },
      {
       "at": {
-       "t": 1.964
+       "word": "authorization.",
+       "offset": -0.1,
+       "occurrence": 1
       },
       "pose": "point-right",
       "aim": "R:label"
      },
      {
       "at": {
-       "t": 3.55
+       "word": "What's",
+       "offset": -0.05,
+       "occurrence": 1
       },
       "pose": "think"
      }
@@ -2303,37 +2561,48 @@
    "cues": [
     {
      "at": {
-      "t": 0.48
+      "word": "authentication.",
+      "offset": 0,
+      "occurrence": 1
      },
      "action": "pen"
     },
     {
      "at": {
-      "t": 2.164
+      "word": "authorization.",
+      "offset": 0,
+      "occurrence": 1
      },
      "action": "pen"
     },
     {
      "at": {
-      "t": 0.23
+      "word": "authentication.",
+      "offset": 0,
+      "occurrence": 1
      },
      "action": "pop"
     },
     {
      "at": {
-      "t": 1.914
+      "word": "authorization.",
+      "offset": 0,
+      "occurrence": 1
      },
      "action": "pop"
     },
     {
      "at": {
-      "t": 3.6
+      "word": "What's",
+      "offset": 0.0,
+      "occurrence": 1
      },
      "action": "hmm"
     },
     {
      "at": {
-      "t": 5.048
+      "t": 5.048,
+      "struct": "transition out"
      },
      "action": "transition"
     }
@@ -2365,8 +2634,13 @@
      "offset": 0.0,
      "occurrence": 1
     },
-    "login": {
-     "word": "login",
+    "identity": {
+     "word": "identity.",
+     "offset": 0.0,
+     "occurrence": 1
+    },
+    "permissions": {
+     "word": "permissions.",
      "offset": 0.0,
      "occurrence": 1
     }
@@ -2375,7 +2649,7 @@
     {
      "at": {
       "word": "who",
-      "offset": -0.2,
+      "offset": 0.0,
       "occurrence": 1
      },
      "text": "WHO YOU ARE",
@@ -2384,7 +2658,7 @@
     {
      "at": {
       "word": "what",
-      "offset": -0.2,
+      "offset": 0.0,
       "occurrence": 1
      },
      "text": "WHAT YOU'RE ALLOWED",
@@ -2392,12 +2666,21 @@
     },
     {
      "at": {
-      "word": "login",
+      "word": "checks",
       "offset": 0.0,
       "occurrence": 1
      },
-     "text": "LOGIN FIRST, PERMISSIONS SECOND",
-     "hot": "LOGIN"
+     "text": "CHECKS IDENTITY",
+     "hot": "IDENTITY"
+    },
+    {
+     "at": {
+      "word": "checks",
+      "offset": 0,
+      "occurrence": 2
+     },
+     "text": "CHECKS PERMISSIONS",
+     "hot": "PERMISSIONS"
     }
    ],
    "stick": {
@@ -2406,7 +2689,10 @@
     "acts": [
      {
       "at": {
-       "t": 0.2
+       "t": 0.15,
+       "struct": "first-frame clamp: Stick starts on the ground",
+       "w": "Authentication",
+       "occ": 1
       },
       "hop": 740,
       "dur": 0.34
@@ -2423,7 +2709,7 @@
      {
       "at": {
        "word": "Authorization",
-       "offset": -0.3,
+       "offset": -0.1,
        "occurrence": 1
       },
       "hop": 850,
@@ -2440,7 +2726,7 @@
      },
      {
       "at": {
-       "word": "login",
+       "word": "One",
        "offset": -0.05,
        "occurrence": 1
       },
@@ -2450,14 +2736,15 @@
    },
    "pe_hud": {
     "done_at": {
-     "t": 6.772
+     "t": 7.293,
+     "struct": "end-of-scene HUD tick"
     }
    },
    "cues": [
     {
      "at": {
       "word": "who",
-      "offset": -0.2,
+      "offset": 0.0,
       "occurrence": 1
      },
      "action": "pop"
@@ -2465,14 +2752,6 @@
     {
      "at": {
       "word": "what",
-      "offset": -0.2,
-      "occurrence": 1
-     },
-     "action": "pop"
-    },
-    {
-     "at": {
-      "word": "login",
       "offset": 0.0,
       "occurrence": 1
      },
@@ -2480,7 +2759,23 @@
     },
     {
      "at": {
-      "word": "login",
+      "word": "checks",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "checks",
+      "offset": 0,
+      "occurrence": 2
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "One",
       "offset": 0.0,
       "occurrence": 1
      },
@@ -2488,13 +2783,15 @@
     },
     {
      "at": {
-      "t": 6.772
+      "t": 7.293,
+      "struct": "end-of-scene highlight"
      },
      "action": "highlight"
     },
     {
      "at": {
-      "t": 7.162
+      "t": 7.683,
+      "struct": "transition out"
      },
      "action": "transition"
     }
@@ -2517,30 +2814,40 @@
    "pad_end": 0.6,
    "ev": {
     "lslam": {
-     "t": 0.48
+     "word": "latency.",
+     "offset": 0,
+     "occurrence": 1
     },
     "rslam": {
-     "t": 1.803
+     "word": "throughput.",
+     "offset": 0,
+     "occurrence": 1
     }
    },
    "kin": [
     {
      "at": {
-      "t": 0.23
+      "word": "latency.",
+      "offset": 0,
+      "occurrence": 1
      },
      "text": "LATENCY",
      "hot": "LATENCY"
     },
     {
      "at": {
-      "t": 1.553
+      "word": "throughput.",
+      "offset": 0,
+      "occurrence": 1
      },
      "text": "THROUGHPUT",
      "hot": "THROUGHPUT"
     },
     {
      "at": {
-      "t": 2.771
+      "word": "What's",
+      "offset": 0.0,
+      "occurrence": 1
      },
      "text": "WHAT'S THE DIFFERENCE?",
      "hot": "DIFFERENCE?"
@@ -2552,28 +2859,36 @@
     "acts": [
      {
       "at": {
-       "t": 0.33
+       "word": "latency.",
+       "offset": -0.1,
+       "occurrence": 1
       },
       "pose": "point-left",
       "aim": "L:label"
      },
      {
       "at": {
-       "t": 1.253
+       "word": "This",
+       "offset": -0.1,
+       "occurrence": 2
       },
       "hop": 860,
       "dur": 0.36
      },
      {
       "at": {
-       "t": 1.603
+       "word": "throughput.",
+       "offset": -0.1,
+       "occurrence": 1
       },
       "pose": "point-right",
       "aim": "R:label"
      },
      {
       "at": {
-       "t": 2.721
+       "word": "What's",
+       "offset": -0.05,
+       "occurrence": 1
       },
       "pose": "think"
      }
@@ -2585,37 +2900,48 @@
    "cues": [
     {
      "at": {
-      "t": 0.48
+      "word": "latency.",
+      "offset": 0,
+      "occurrence": 1
      },
      "action": "pen"
     },
     {
      "at": {
-      "t": 1.803
+      "word": "throughput.",
+      "offset": 0,
+      "occurrence": 1
      },
      "action": "pen"
     },
     {
      "at": {
-      "t": 0.23
+      "word": "latency.",
+      "offset": 0,
+      "occurrence": 1
      },
      "action": "pop"
     },
     {
      "at": {
-      "t": 1.553
+      "word": "throughput.",
+      "offset": 0,
+      "occurrence": 1
      },
      "action": "pop"
     },
     {
      "at": {
-      "t": 2.771
+      "word": "What's",
+      "offset": 0.0,
+      "occurrence": 1
      },
      "action": "hmm"
     },
     {
      "at": {
-      "t": 4.22
+      "t": 4.22,
+      "struct": "transition out"
      },
      "action": "transition"
     }
@@ -2677,7 +3003,7 @@
       "offset": 0.0,
       "occurrence": 1
      },
-     "text": "CARS PER HOUR",
+     "text": "CARS GET THROUGH",
      "hot": "CARS"
     }
    ],
@@ -2687,7 +3013,10 @@
     "acts": [
      {
       "at": {
-       "t": 0.2
+       "t": 0.15,
+       "struct": "first-frame clamp: Stick starts on the ground",
+       "w": "Latency",
+       "occ": 1
       },
       "hop": 740,
       "dur": 0.34
@@ -2704,7 +3033,7 @@
      {
       "at": {
        "word": "Throughput",
-       "offset": -0.3,
+       "offset": -0.1,
        "occurrence": 1
       },
       "hop": 850,
@@ -2740,7 +3069,8 @@
    },
    "pe_hud": {
     "done_at": {
-     "t": 8.262
+     "t": 8.904,
+     "struct": "end-of-scene HUD tick"
     }
    },
    "cues": [
@@ -2786,13 +3116,15 @@
     },
     {
      "at": {
-      "t": 8.262
+      "t": 8.904,
+      "struct": "end-of-scene highlight"
      },
      "action": "highlight"
     },
     {
      "at": {
-      "t": 8.652
+      "t": 9.294,
+      "struct": "transition out"
      },
      "action": "transition"
     }
@@ -2815,7 +3147,8 @@
    "pad_end": 0.9,
    "ev": {
     "grid": {
-     "t": -0.25
+     "t": -0.25,
+     "struct": "close: the grid opens with the scene"
     },
     "save": {
      "word": "Save",
@@ -2872,37 +3205,43 @@
    "cues": [
     {
      "at": {
-      "t": 0.02
+      "t": 0.02,
+      "struct": "close: grid pops as the scene opens"
      },
      "action": "pop"
     },
     {
      "at": {
-      "t": 0.04
+      "t": 0.04,
+      "struct": "close: grid pops as the scene opens"
      },
      "action": "pop"
     },
     {
      "at": {
-      "t": 0.13
+      "t": 0.13,
+      "struct": "close: grid pops as the scene opens"
      },
      "action": "pop"
     },
     {
      "at": {
-      "t": 0.22
+      "t": 0.22,
+      "struct": "close: grid pops as the scene opens"
      },
      "action": "pop"
     },
     {
      "at": {
-      "t": 0.31
+      "t": 0.31,
+      "struct": "close: grid pops as the scene opens"
      },
      "action": "pop"
     },
     {
      "at": {
-      "t": 0.4
+      "t": 0.4,
+      "struct": "close: grid pops as the scene opens"
      },
      "action": "pop"
     },
@@ -2924,7 +3263,8 @@
     },
     {
      "at": {
-      "t": 5.285
+      "t": 7.746,
+      "struct": "music ending"
      },
      "action": "score:sec:end"
     }

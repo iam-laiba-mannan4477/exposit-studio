@@ -66,7 +66,8 @@ def engagement(script: dict, strategy: dict | None, target_seconds: float) -> di
     if rep:
         flags.append({"scene": "", "label": "repetitive", "why": f"Phrase repeated in three or more scenes: '{rep[0]}'", "fix": "Vary or cut the repeat"})
     stop = set("the a an and of to in is it that your you for on with as at by before are be this one same way".split())
-    kw = lambda t: {norm_word(w) for w in words(t)} - stop
+    stem = lambda x: x[:-1] if len(x) > 3 and x.endswith("s") and not x.endswith("ss") else x   # "containers" echoes "container"
+    kw = lambda t: {stem(norm_word(w)) for w in words(t)} - stop
     last = " ".join(s for sid, s in all_sent if scenes and sid == scenes[-1]["id"])
     payoff_ok = len(kw(first) & kw(last)) >= 1 if scenes else False
     dev = abs(total / WPS - target_seconds) / max(1.0, target_seconds)

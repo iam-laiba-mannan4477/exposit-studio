@@ -959,6 +959,9 @@ def render_args(spec: dict, w: int, h: int, out: Path, fps: int = 30) -> dict:
 
 def shot_hash(spec: dict, w: int, h: int, fps: int = 30) -> str:
     keep = {k: spec.get(k) for k in ("shot", "params", "camera", "frames", "seconds", "transparent")}
+    if isinstance(keep["params"], dict) and ("paper" in keep["params"] or "place" in keep["params"]):
+        # overlay-only (skia labels, where the layer is placed): changing them must not re-render the 3D frames
+        keep["params"] = {k: v for k, v in keep["params"].items() if k not in ("paper", "place")}
     keep["palette"] = palette_for(spec)
     code = hashlib.sha256((HEADER + BUILDERS.get(spec.get("shot", "test"), "") + FOOTER).encode()).hexdigest()[:8]
     blob = json.dumps([keep, w, h, fps, SCRIPT_VERSION, SAMPLES, code], sort_keys=True)   # a builder change re-renders only its shots

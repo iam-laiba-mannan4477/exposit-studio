@@ -166,9 +166,9 @@
      "occurrence": 1
     },
     "virtual": {
-     "word": "virtual",
-     "offset": 0,
-     "occurrence": 2
+     "word": "own",
+     "offset": 0.0,
+     "occurrence": 1
     },
     "shares": {
      "word": "shares",
@@ -178,6 +178,16 @@
     "seconds": {
      "word": "starts",
      "offset": 0.0,
+     "occurrence": 1
+    },
+    "note": {
+     "word": "kernel.",
+     "offset": 0.0,
+     "occurrence": 1
+    },
+    "note_end": {
+     "word": "starts",
+     "offset": -0.1,
      "occurrence": 1
     }
    },
@@ -193,12 +203,12 @@
     },
     {
      "at": {
-      "word": "virtual",
-      "offset": 0,
-      "occurrence": 2
+      "word": "own",
+      "offset": 0.0,
+      "occurrence": 1
      },
-     "text": "VIRTUAL HARDWARE",
-     "hot": "HARDWARE"
+     "text": "ITS OWN KERNEL",
+     "hot": "KERNEL"
     },
     {
      "at": {
@@ -234,7 +244,7 @@
     "acts": [
      {
       "at": {
-       "word": "virtual",
+       "word": "full",
        "offset": -0.1,
        "occurrence": 1
       },
@@ -243,12 +253,12 @@
      },
      {
       "at": {
-       "word": "virtual",
+       "word": "own",
        "offset": -0.1,
-       "occurrence": 2
+       "occurrence": 1
       },
       "pose": "explain-pointer",
-      "aim": "R:hypervisor"
+      "aim": "R:guestos"
      },
      {
       "at": {
@@ -289,7 +299,7 @@
    },
    "pe_hud": {
     "done_at": {
-     "t": 8.617,
+     "t": 8.198,
      "struct": "end-of-scene HUD tick"
     }
    },
@@ -304,9 +314,9 @@
     },
     {
      "at": {
-      "word": "virtual",
-      "offset": 0,
-      "occurrence": 2
+      "word": "own",
+      "offset": 0.0,
+      "occurrence": 1
      },
      "action": "pop"
     },
@@ -344,20 +354,21 @@
     },
     {
      "at": {
-      "t": 8.617,
+      "t": 8.198,
       "struct": "end-of-scene highlight"
      },
      "action": "highlight"
     },
     {
      "at": {
-      "t": 8.947,
+      "t": 8.528,
       "struct": "transition out"
      },
      "action": "tear"
     }
    ],
    "ptout": "tear",
+   "note": "kernel = the core of the operating system",
    "shot": "vmstack3d",
    "palette": {
     "bg": "#F7F1E3",
@@ -435,12 +446,12 @@
       },
       {
        "at": {
-        "word": "virtual",
-        "offset": 0,
-        "occurrence": 2
+        "word": "own",
+        "offset": 0.0,
+        "occurrence": 1
        },
-       "text": "VIRTUAL HARDWARE",
-       "hot": "HARDWARE"
+       "text": "ITS OWN KERNEL",
+       "hot": "KERNEL"
       },
       {
        "at": {
@@ -476,7 +487,7 @@
       "acts": [
        {
         "at": {
-         "word": "virtual",
+         "word": "full",
          "offset": -0.1,
          "occurrence": 1
         },
@@ -485,12 +496,12 @@
        },
        {
         "at": {
-         "word": "virtual",
+         "word": "own",
          "offset": -0.1,
-         "occurrence": 2
+         "occurrence": 1
         },
         "pose": "explain-pointer",
-        "aim": "R:hypervisor"
+        "aim": "R:guestos"
        },
        {
         "at": {
@@ -536,9 +547,9 @@
        "occurrence": 1
       },
       "virtual": {
-       "word": "virtual",
-       "offset": 0,
-       "occurrence": 2
+       "word": "own",
+       "offset": 0.0,
+       "occurrence": 1
       },
       "shares": {
        "word": "shares",
@@ -549,11 +560,21 @@
        "word": "starts",
        "offset": 0.0,
        "occurrence": 1
+      },
+      "note": {
+       "word": "kernel.",
+       "offset": 0.0,
+       "occurrence": 1
+      },
+      "note_end": {
+       "word": "starts",
+       "offset": -0.1,
+       "occurrence": 1
       }
      }
     },
-    "dissolve_f": 167,
-    "glow_f": 194
+    "dissolve_f": 154,
+    "glow_f": 114
    },
    "camera": {
     "orbit": 40,
@@ -587,9 +608,9 @@
       "occurrence": 1
      },
      "virtual": {
-      "word": "virtual",
-      "offset": 0,
-      "occurrence": 2
+      "word": "own",
+      "offset": 0.0,
+      "occurrence": 1
      },
      "shares": {
       "word": "shares",
@@ -599,6 +620,16 @@
      "seconds": {
       "word": "starts",
       "offset": 0.0,
+      "occurrence": 1
+     },
+     "note": {
+      "word": "kernel.",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "note_end": {
+      "word": "starts",
+      "offset": -0.1,
       "occurrence": 1
      }
     },
@@ -614,12 +645,12 @@
      },
      {
       "at": {
-       "word": "virtual",
-       "offset": 0,
-       "occurrence": 2
+       "word": "own",
+       "offset": 0.0,
+       "occurrence": 1
       },
-      "text": "VIRTUAL HARDWARE",
-      "hot": "HARDWARE"
+      "text": "ITS OWN KERNEL",
+      "hot": "KERNEL"
      },
      {
       "at": {
@@ -655,7 +686,7 @@
      "acts": [
       {
        "at": {
-        "word": "virtual",
+        "word": "full",
         "offset": -0.1,
         "occurrence": 1
        },
@@ -664,12 +695,12 @@
       },
       {
        "at": {
-        "word": "virtual",
+        "word": "own",
         "offset": -0.1,
-        "occurrence": 2
+        "occurrence": 1
        },
        "pose": "explain-pointer",
-       "aim": "R:hypervisor"
+       "aim": "R:guestos"
       },
       {
        "at": {
@@ -710,7 +741,7 @@
     },
     "pe_hud": {
      "done_at": {
-      "t": 8.617,
+      "t": 8.198,
       "struct": "end-of-scene HUD tick"
      }
     },
@@ -725,9 +756,9 @@
      },
      {
       "at": {
-       "word": "virtual",
-       "offset": 0,
-       "occurrence": 2
+       "word": "own",
+       "offset": 0.0,
+       "occurrence": 1
       },
       "action": "pop"
      },
@@ -765,32 +796,33 @@
      },
      {
       "at": {
-       "t": 8.617,
+       "t": 8.198,
        "struct": "end-of-scene highlight"
       },
       "action": "highlight"
      },
      {
       "at": {
-       "t": 8.947,
+       "t": 8.528,
        "struct": "transition out"
       },
       "action": "tear"
      }
     ],
     "ptout": "tear",
+    "note": "kernel = the core of the operating system",
     "no_fade": true
    },
    "sync3d": [
     {
      "what": "3D: guest OS dissolves",
-     "frame": 167,
+     "frame": 154,
      "word": "shares",
      "occ": 1
     },
     {
      "what": "3D: kernel glows",
-     "frame": 194,
+     "frame": 114,
      "word": "kernel,",
      "occ": 1
     }
@@ -2602,8 +2634,13 @@
      "offset": 0.0,
      "occurrence": 1
     },
-    "login": {
-     "word": "login",
+    "identity": {
+     "word": "identity.",
+     "offset": 0.0,
+     "occurrence": 1
+    },
+    "permissions": {
+     "word": "permissions.",
      "offset": 0.0,
      "occurrence": 1
     }
@@ -2629,12 +2666,21 @@
     },
     {
      "at": {
-      "word": "login",
+      "word": "checks",
       "offset": 0.0,
       "occurrence": 1
      },
-     "text": "LOGIN FIRST, PERMISSIONS SECOND",
-     "hot": "LOGIN"
+     "text": "CHECKS IDENTITY",
+     "hot": "IDENTITY"
+    },
+    {
+     "at": {
+      "word": "checks",
+      "offset": 0,
+      "occurrence": 2
+     },
+     "text": "CHECKS PERMISSIONS",
+     "hot": "PERMISSIONS"
     }
    ],
    "stick": {
@@ -2680,7 +2726,7 @@
      },
      {
       "at": {
-       "word": "login",
+       "word": "One",
        "offset": -0.05,
        "occurrence": 1
       },
@@ -2690,7 +2736,7 @@
    },
    "pe_hud": {
     "done_at": {
-     "t": 6.772,
+     "t": 7.293,
      "struct": "end-of-scene HUD tick"
     }
    },
@@ -2713,7 +2759,7 @@
     },
     {
      "at": {
-      "word": "login",
+      "word": "checks",
       "offset": 0.0,
       "occurrence": 1
      },
@@ -2721,7 +2767,15 @@
     },
     {
      "at": {
-      "word": "login",
+      "word": "checks",
+      "offset": 0,
+      "occurrence": 2
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "One",
       "offset": 0.0,
       "occurrence": 1
      },
@@ -2729,14 +2783,14 @@
     },
     {
      "at": {
-      "t": 6.772,
+      "t": 7.293,
       "struct": "end-of-scene highlight"
      },
      "action": "highlight"
     },
     {
      "at": {
-      "t": 7.162,
+      "t": 7.683,
       "struct": "transition out"
      },
      "action": "transition"
@@ -2949,7 +3003,7 @@
       "offset": 0.0,
       "occurrence": 1
      },
-     "text": "CARS PER HOUR",
+     "text": "CARS GET THROUGH",
      "hot": "CARS"
     }
    ],
@@ -3015,7 +3069,7 @@
    },
    "pe_hud": {
     "done_at": {
-     "t": 8.262,
+     "t": 8.904,
      "struct": "end-of-scene HUD tick"
     }
    },
@@ -3062,14 +3116,14 @@
     },
     {
      "at": {
-      "t": 8.262,
+      "t": 8.904,
       "struct": "end-of-scene highlight"
      },
      "action": "highlight"
     },
     {
      "at": {
-      "t": 8.652,
+      "t": 9.294,
       "struct": "transition out"
      },
      "action": "transition"
@@ -3209,7 +3263,7 @@
     },
     {
      "at": {
-      "t": 5.285,
+      "t": 7.746,
       "struct": "music ending"
      },
      "action": "score:sec:end"

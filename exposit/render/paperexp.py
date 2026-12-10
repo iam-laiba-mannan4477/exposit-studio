@@ -820,19 +820,24 @@ def p5_authz(cx, c, t, intro):
 
 
 def p5_timeline(cx, c, t):
-    """A tiny timeline left of Stick: Login -> Permissions (draws in on "login")."""
-    k = cx.k(t, "login", 0.6)
-    if k <= 0.01:
-        return
+    """Two checks left of Stick, no order implied: Identity (on "identity") and Permissions (on "permissions")."""
     y = 1030.0                                          # between the cards and the kinetic text
-    x0, x1 = 110.0, 540.0
-    ka, kb = clamp(k * 2), clamp(k * 2 - 1)
-    dot(c, x0, y, 13, K["red"], ka)
-    txt(c, "Login", x0 - 20, y - 30, 34, K["red"], ka)
-    arrow(c, x0 + 20, y, x1 - 20, y, kb, K["ink"], 5)
-    dot(c, x1, y, 13, K["blue"], kb)
-    txt(c, "Permissions", x1 + 10, y + 56, 34, K["blue"], kb, "right")
-    txt(c, "Usually", (x0 + x1) / 2, y - 22, 28, K["ink2"], kb, "center")
+    for name, x, lab, col in (("identity", 110.0, "Identity check", K["red"]), ("permissions", 420.0, "Permission check", K["blue"])):
+        k = cx.k(t, name, 0.3)
+        if k > 0.01:
+            dot(c, x, y, 13, col, k)
+            txt(c, lab, x + 26, y + 12, 32, col, k)
+
+
+def draw_note(cx, c, t):
+    """A small on-screen definition (spec "note": text; ev "note": when), left of Stick, above the kinetic text."""
+    text = cx.s.sp.get("note")
+    if not text:
+        return
+    a = clamp((t - cx.e("note")) / 0.25) * clamp((cx.e("note_end", 1e9) - t) / 0.25)
+    if a <= 0.01:
+        return
+    txt(c, text, 50, 935, fit(text, 540, 32, 22), K["ink"], a, rounded=False)     # under the cards, left of Stick
 
 
 def p6_latency(cx, c, t, intro):
@@ -1007,6 +1012,7 @@ def frame(s, c, t, explain: bool):
         draw_lb(c, lerp(x0, x1, k), lerp(y0, y1, k) - math.sin(k * math.pi) * 60, 1.0, t, K["red"] if k > 0.5 else K["blue"])
     c.restore()
     # front layer: Stick, then the kinetic text over him (a pointer passes behind the words)
+    draw_note(cx, c, t)
     cx.stick.draw(c, t)
     c.save()
     c.translate(sway * 0.6, 0)
@@ -1079,7 +1085,7 @@ def pe_explain(self, c, t):
 
 CLOSE = [(1, "CONTAINER", "VIRTUAL MACHINE", "Shared kernel vs full OS"), (2, "DOCKER", "KUBERNETES", "Build and run vs run at scale"),
          (3, "VERTICAL", "HORIZONTAL", "Bigger server vs more servers"), (4, "LOAD BALANCER", "API GATEWAY", "Spreads traffic vs front door"),
-         (5, "AUTHENTICATION", "AUTHORIZATION", "Who you are vs what's allowed"), (6, "LATENCY", "THROUGHPUT", "Trip time vs cars per hour")]
+         (5, "AUTHENTICATION", "AUTHORIZATION", "Who you are vs what's allowed"), (6, "LATENCY", "THROUGHPUT", "Trip time vs how many cars")]
 
 
 def pe_close(self, c, t):
@@ -1204,6 +1210,7 @@ def shot_overlay(self, c, t, f):
                 stopwatch(c, w / 2 - 80, -66, 44, frac, None, a, frac >= 1 and fast, K["red"] if fast else K["blue"])
                 txt(c, "~1 s" if fast else "Boots a full OS", w / 2 - 20, -54, 30, K["ink"], a * (clamp((t - t0 - 0.9) / 0.2) if fast else clamp((t - t0 - 0.6) / 0.3)))
             c.restore()
+    draw_note(cx, c, t)
     cx.stick.draw(c, t)
     kinetic(c, cx.kin, t)
     hud(c, self.sc.spec, t, sh)

@@ -113,17 +113,18 @@ SC["s1"]["cues"] = [{"at": T(0.0, "music starts"), "action": "score:sec:pulse"}]
 SC["s1"]["ev"]["lslam"] = T(-1.2, "hook: the card is built on frame 1")            # the hook: the CONTAINER card and its stack are complete on frame 1
 SC["s1"]["cues"] = [q for q in SC["s1"]["cues"] if not (q["action"] == "pen" and q["at"] == SC["s1"]["kin"][0]["at"])]
 SC["s2"] = explain("s2", 1, X0 + 70,
-                   ev={"full": w("full"), "virtual": w("virtual", 0, 2), "shares": w("shares"), "seconds": w("starts")},
-                   kins=[kin(w("full"), "FULL OPERATING SYSTEM", "FULL"), kin(w("virtual", 0, 2), "VIRTUAL HARDWARE", "HARDWARE"),
+                   ev={"full": w("full"), "virtual": w("own"), "shares": w("shares"), "seconds": w("starts"), "note": w("kernel."), "note_end": w("starts", -0.1)},
+                   kins=[kin(w("full"), "FULL OPERATING SYSTEM", "FULL"), kin(w("own"), "ITS OWN KERNEL", "KERNEL"),
                          kin(w("shares"), "SHARES THE HOST'S KERNEL", "KERNEL"), kin(w("lighter"), "LIGHTER", "LIGHTER"),
                          kin(w("starts"), "STARTS IN SECONDS", "SECONDS")],
-                   acts=[{"at": w("virtual", -0.1), "pose": "explain-pointer", "aim": "R:guestos"},
-                         {"at": w("virtual", -0.1, 2), "pose": "explain-pointer", "aim": "R:hypervisor"},
+                   acts=[{"at": w("full", -0.1), "pose": "explain-pointer", "aim": "R:guestos"},
+                         {"at": w("own", -0.1), "pose": "explain-pointer", "aim": "R:guestos"},
                          {"at": w("container", -0.1), "hop": X0 - 60, "dur": 0.36},
                          {"at": w("shares", -0.05), "pose": "aha"},
                          {"at": w("kernel,", -0.1), "pose": "explain-pointer", "aim": "L:kernel"},
                          {"at": w("starts", -0.1), "pose": "explain-pointer", "aim": "L:watch"}],
                    aha_at=w("shares"), ptout="tear")
+SC["s2"]["note"] = "kernel = the core of the operating system"     # on screen only, the first time "kernel" is spoken
 SC["s3"] = intro("s3", 2, "DOCKER", "KUBERNETES", X0 - 60, "DOCKER", "KUBERNETES", start="explain-pointer", ptin="tear", spoken_q=True)
 SC["s4"] = explain("s4", 2, X0 + 10,
                    ev={"builds": w("builds"), "runs": w("runs"), "scheduling": w("scheduling,"), "scaling": w("scaling"),
@@ -168,20 +169,20 @@ SC["s8"] = explain("s8", 4, X0 + 30,
                    aha_at=w("front"), ptout="splat")
 SC["s9"] = intro("s9", 5, "AUTHENTICATION", "AUTHORIZATION", X0, "AUTHENTICATION", "AUTHORIZATION", start="explain-pointer", ptin="splat", spoken_q=True)
 SC["s10"] = explain("s10", 5, X0 + 70,
-                    ev={"who": w("who"), "allowed": w("allowed"), "login": w("login")},
+                    ev={"who": w("who"), "allowed": w("allowed"), "identity": w("identity."), "permissions": w("permissions.")},
                     kins=[kin(w("who"), "WHO YOU ARE", "WHO"), kin(w("what"), "WHAT YOU'RE ALLOWED", "ALLOWED"),
-                          kin(w("login"), "LOGIN FIRST, PERMISSIONS SECOND", "LOGIN")],
+                          kin(w("checks"), "CHECKS IDENTITY", "IDENTITY"), kin(w("checks", 0, 2), "CHECKS PERMISSIONS", "PERMISSIONS")],
                     acts=[{"at": w("Authentication", -0.1), "hop": X0 - 50, "dur": 0.34},
                           {"at": w("asks", -0.1), "pose": "explain-pointer", "aim": "L:scanner"},
                           {"at": w("Authorization", -0.1), "hop": X0 + 60, "dur": 0.36},
                           {"at": w("asks", -0.1, 2), "pose": "explain-pointer", "aim": "R:locked"},
-                          {"at": w("login", -0.05), "pose": "aha"}],
-                    aha_at=w("login"), tout="whip")
+                          {"at": w("One", -0.05), "pose": "aha"}],
+                    aha_at=w("One"), tout="whip")
 SC["s11"] = intro("s11", 6, "LATENCY", "THROUGHPUT", X0, "LATENCY", "THROUGHPUT", start="aha", tin="whip", spoken_q=True)
 SC["s12"] = explain("s12", 6, X0 + 70,
                     ev={"other": w("other")},
                     kins=[kin(w("how"), "HOW LONG IT TAKES", "LONG"), kin(w("how", 0, 2), "REQUESTS PER SECOND", "REQUESTS"),
-                          kin(w("trip"), "TRIP TIME", "TRIP"), kin(w("cars"), "CARS PER HOUR", "CARS")],
+                          kin(w("trip"), "TRIP TIME", "TRIP"), kin(w("cars"), "CARS GET THROUGH", "CARS")],
                     acts=[{"at": w("Latency", -0.1), "hop": X0 - 50, "dur": 0.34},
                           {"at": w("how", -0.1), "pose": "explain-pointer", "aim": "L:watch"},
                           {"at": w("Throughput", -0.1), "hop": X0 + 60, "dur": 0.36},
@@ -253,7 +254,7 @@ for s in script["scenes"]:
         sp = dict(fb, treatment="blender3d", **BL[s["id"]])
         sp.pop("effect", None)
         sp["params"]["paper"].update({k: fb[k] for k in ("pair", "kin", "stick", "ev")})
-        for k in ("pair", "kin", "stick", "ev", "pe_hud", "ptout", "ptin"):
+        for k in ("pair", "kin", "stick", "ev", "pe_hud", "ptout", "ptin", "note"):
             if k in fb:
                 sp[k] = fb[k]
         sp["fallback"] = {k: v for k, v in fb.items() if k not in ("id", "title")}

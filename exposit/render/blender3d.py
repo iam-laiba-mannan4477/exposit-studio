@@ -832,6 +832,7 @@ for i, (lab, z) in enumerate((("hw", 0.16), ("os", 0.56), ("rt", 0.96))):
         b.inputs["Emission Strength"].keyframe_insert("default_value", frame=fg + 8)
     o = box("ct_" + lab, (3.2, 2.2, 0.34), (-2.05, 0, z), m, bevel=0.05)
     box("ct_" + lab + "_e", (3.24, 2.24, 0.05), (-2.05, 0, z - 0.17), inkm, bevel=0.0)
+    anchor("ct_" + lab, (0, -1.1, 0), parent=o)                # every layer is labelled in skia
     if lab == "os":
         anchor("kernel", (0, -1.1, 0), parent=o)
 for j in range(3):
@@ -842,6 +843,7 @@ for j in range(3):
 for i, (lab, z) in enumerate((("hw", 0.16), ("hv", 0.56))):
     o = box("vm_" + lab, (3.2, 2.2, 0.34), (2.05, 0, z), paperm, bevel=0.05)
     box("vm_" + lab + "_e", (3.24, 2.24, 0.05), (2.05, 0, z - 0.17), inkm, bevel=0.0)
+    anchor("vm_" + lab, (0, -1.1, 0), parent=o)
     if lab == "hv":
         anchor("hyper", (0, -1.1, 0), parent=o)
 for j in range(3):
@@ -850,14 +852,13 @@ for j in range(3):
     b = gm.node_tree.nodes.get("Principled BSDF")
     b.inputs["Alpha"].default_value = 1.0
     b.inputs["Alpha"].keyframe_insert("default_value", frame=fd)
-    b.inputs["Alpha"].default_value = 0.12
+    b.inputs["Alpha"].default_value = 0.0
     b.inputs["Alpha"].keyframe_insert("default_value", frame=fd + 16)
     g = box("vm_os%d" % j, (0.92, 2.0, 0.5), (x, 0, 1.0), gm, bevel=0.04)
-    key(g, "scale", [(fd, (1, 1, 1)), (fd + 16, (0.9, 0.9, 0.55))])
+    key(g, "scale", [(fd, (1, 1, 1)), (fd + 16, (0.85, 0.85, 0.2))])
     if j == 1:
         anchor("vm_os", (0, -1.0, 0), parent=g)
     box("vm_app%d" % j, (0.74, 0.74, 0.74), (x, 0, 1.66), blue, bevel=0.08)
-floor = box("floor", (9.5, 4.2, 0.06), (0, 0, -0.06), mat("floor", P["bg"], rough=0.9), bevel=0.0)
 """
 
 BUILDERS["cluster3d"] = r"""
@@ -868,7 +869,7 @@ pops = PA.get("pop_f", [int(F * 0.05), int(F * 0.1), int(F * 0.15)])
 fpull, fs, fsc, ff = int(PA.get("pull_f", F * 0.25)), int(PA.get("sched_f", F * 0.55)), int(PA.get("scale_f", F * 0.65)), int(PA.get("fail_f", F * 0.75))
 root = bpy.data.objects.new("root", None)
 scn.collection.objects.link(root)
-key(root, "scale", [(1, (2.1, 2.1, 2.1)), (fpull, (2.1, 2.1, 2.1)), (fpull + 30, (1, 1, 1))])     # the pull-back
+key(root, "scale", [(1, (1.5, 1.5, 1.5)), (fpull, (1.5, 1.5, 1.5)), (fpull + 30, (1, 1, 1))])     # the pull-back
 paperm = mat("paper", P["base"], rough=0.6, noise=0.04)
 inkm = mat("ink", P["text"], rough=0.5)
 red, blue = mat("red", P["accent"], rough=0.45), mat("blue", P["rim"], rough=0.45)
@@ -906,9 +907,10 @@ PODS = [(1, fs), (2, fs + 5), (3, fs + 10), (4, fsc + 4), (0, fsc + 10)]
 for k, (ni, f0) in enumerate(PODS):
     x, y = NODES[ni]
     xo = 0.45 if ni == 0 else 0.0
-    p = box("pod%d" % k, (0.5, 0.5, 0.5), (x + xo, y, 4.0), blue, bevel=0.06)
+    p = box("pod%d" % k, (0.5, 0.5, 0.5), (x + xo, y, 2.4), blue, bevel=0.06)
     p.parent = root
-    keys = [(1, (x + xo, y, 4.0)), (f0, (x + xo, y, 4.0)), (f0 + 10, (x + xo, y, 0.58)), (f0 + 13, (x + xo, y, 0.66)), (f0 + 15, (x + xo, y, 0.62))]
+    key(p, "scale", [(1, (0.001, 0.001, 0.001)), (max(1, f0 - 1), (0.001, 0.001, 0.001)), (f0 + 3, (1, 1, 1))])   # hidden until scheduled
+    keys = [(1, (x + xo, y, 2.4)), (f0, (x + xo, y, 2.4)), (f0 + 10, (x + xo, y, 0.58)), (f0 + 13, (x + xo, y, 0.66)), (f0 + 15, (x + xo, y, 0.62))]
     if ni == 3:                                         # rescheduled: an arc to node 1 when node 3 fails
         tx, ty = NODES[1]
         mid = ((x + tx) / 2, (y + ty) / 2, 2.6)
@@ -1003,7 +1005,11 @@ def render_shot(spec: dict, base_dir: Path, w: int, h: int, fps: int = 30, log=p
     d.mkdir(parents=True, exist_ok=True)
     (d / "scene.py").write_text(script_for(spec), encoding="utf-8")
     (d / "args.json").write_text(json.dumps(render_args(spec, w, h, d, fps)), encoding="utf-8")
-    cmd = [path, "-b", "--factory-startup", "--threads", str(THREADS), "-P", str(d / "scene.py"), "--", str(d / "args.json")]
+    # OpenGL backend: Blender 5.3's Vulkan backend crashed on this machine's Intel GPU (igvk64.dll access violation,
+    # vk_texture_pool assertion) on 2026-12-09; EXPOSIT_BLENDER_GPU=vulkan switches back
+    gpu = os.environ.get("EXPOSIT_BLENDER_GPU", "opengl")
+    cmd = [path, "-b", "--factory-startup", "--gpu-backend", gpu, "--threads", str(THREADS), "-P", str(d / "scene.py"), "--",
+           str(d / "args.json")]
     t0 = time.time()
     limit = timeout_for(spec, h, fps)
     peak = 0

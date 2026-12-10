@@ -18,9 +18,16 @@ FF = config.ffmpeg_exe()
 tm = lambda sid: json.loads((H / "audio" / f"{sid}.timing.json").read_text(encoding="utf-8"))
 dur = lambda sid: engine.Scene(board[sid], tm(sid), TH).dur
 from exposit.render import blender3d
-for _sid, _sp in list(board.items()):                        # never starts Blender: the Blender shots show their 2D version
-    if _sp.get("treatment") == "blender3d":                  # until the user renders them (render_shot.py)
-        board[_sid] = dict(blender3d.fallback_spec(_sp), theme=TH, audio_lead=_sp.get("audio_lead", 0.0))
+_pid = (H / "pid.txt").read_text().strip() if (H / "pid.txt").exists() else ""
+for _sid, _sp in list(board.items()):                        # never starts Blender: a shot the user rendered (render_shot.py)
+    if _sp.get("treatment") == "blender3d":                  # is used with its overlays; otherwise the 2D version
+        _sec = round(engine.Scene(_sp, tm(_sid), TH).dur, 2)
+        _d = R / "data" / "productions" / _pid / "shots" / _sid / "3d" / blender3d.shot_hash(dict(_sp, seconds=_sec), *blender3d.render_size(1080, 1920), 30)
+        if _pid and (_d / "done.json").exists():
+            board[_sid] = dict(_sp, _shot_dir=str(_d), seconds=_sec)
+            print(_sid, "Blender shot:", _d.name, flush=True)
+        else:
+            board[_sid] = dict(blender3d.fallback_spec(_sp), theme=TH, audio_lead=_sp.get("audio_lead", 0.0))
 args = sys.argv[1:]
 
 if args and args[0] == "stills":

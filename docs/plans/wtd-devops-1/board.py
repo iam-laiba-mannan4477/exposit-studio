@@ -108,7 +108,7 @@ SC["s2"] = explain("s2", 1, X0 + 70,
                          {"at": w("kernel,", 0.1), "pose": "explain-pointer", "aim": "L:kernel"},
                          {"at": w("starts", -0.1), "pose": "explain-pointer", "aim": "L:watch"}],
                    aha_at=w("shares"), ptout="tear")
-SC["s3"] = intro("s3", 2, "DOCKER", "KUBERNETES", X0 - 60, "DOCKER", "KUBERNETES", start="explain-pointer", ptin="tear")
+SC["s3"] = intro("s3", 2, "DOCKER", "KUBERNETES", X0 - 60, "DOCKER", "KUBERNETES", start="explain-pointer", ptin="tear", spoken_q=True)
 SC["s4"] = explain("s4", 2, X0 + 10,
                    ev={"builds": w("builds"), "runs": w("runs"), "scheduling": w("scheduling,"), "scaling": w("scaling"),
                        "restarting": w("restarting")},
@@ -124,7 +124,7 @@ SC["s4"] = explain("s4", 2, X0 + 10,
                          {"at": w("scaling", -0.1), "pose": "explain-pointer", "aim": "R:counter"},
                          {"at": w("restarting", -0.1), "pose": "explain-pointer", "aim": "R:fail"}],
                    aha_at=w("many"), ptout="flip")
-SC["s5"] = intro("s5", 3, "VERTICAL SCALING", "HORIZONTAL SCALING", X0, "VERTICAL", "HORIZONTAL", start="explain-pointer", ptin="flip")
+SC["s5"] = intro("s5", 3, "VERTICAL SCALING", "HORIZONTAL SCALING", X0, "VERTICAL", "HORIZONTAL", start="explain-pointer", ptin="flip", spoken_q=True)
 SC["s6"] = explain("s6", 3, X0 + 70,
                    ev={"CPU": w("CPU"), "adds": w("adds"), "ceiling": w("ceiling."), "load": w("load")},
                    kins=[kin(w("more"), "MORE CPU AND MEMORY", "CPU MEMORY"), kin(w("adds"), "ADDS MORE SERVERS", "SERVERS"),
@@ -136,7 +136,7 @@ SC["s6"] = explain("s6", 3, X0 + 70,
                          {"at": w("hits", -0.1), "pose": "aha"},
                          {"at": w("load", -0.15), "pose": "explain-pointer", "aim": "R:lb"}],
                    aha_at=w("hits"))
-SC["s7"] = intro("s7", 4, "A LOAD BALANCER", "AN API GATEWAY", X0 - 40, "LOAD BALANCER", "API GATEWAY", start="explain-pointer", match_in=True)
+SC["s7"] = intro("s7", 4, "A LOAD BALANCER", "AN API GATEWAY", X0 - 40, "LOAD BALANCER", "API GATEWAY", start="explain-pointer", match_in=True, spoken_q=True)
 SC["s8"] = explain("s8", 4, X0 + 30,
                    ev={"front": w("front"), "authentication": w("authentication,"), "rate": w("rate"), "routing": w("routing")},
                    kins=[kin(w("spreads"), "SPREADS TRAFFIC", "SPREADS"), kin(w("front"), "THE FRONT DOOR", "FRONT DOOR"),
@@ -150,7 +150,7 @@ SC["s8"] = explain("s8", 4, X0 + 30,
                          {"at": w("rate", -0.1), "pose": "explain-pointer", "aim": "R:gauge"},
                          {"at": w("routing", -0.1), "pose": "explain-pointer", "aim": "R:routes"}],
                    aha_at=w("front"), ptout="splat")
-SC["s9"] = intro("s9", 5, "AUTHENTICATION", "AUTHORIZATION", X0, "AUTHENTICATION", "AUTHORIZATION", start="explain-pointer", ptin="splat")
+SC["s9"] = intro("s9", 5, "AUTHENTICATION", "AUTHORIZATION", X0, "AUTHENTICATION", "AUTHORIZATION", start="explain-pointer", ptin="splat", spoken_q=True)
 SC["s10"] = explain("s10", 5, X0 + 70,
                     ev={"who": w("who"), "allowed": w("allowed"), "login": w("login")},
                     kins=[kin(w("who", -0.2), "WHO YOU ARE", "WHO"), kin(w("what", -0.2), "WHAT YOU'RE ALLOWED", "ALLOWED"),
@@ -161,7 +161,7 @@ SC["s10"] = explain("s10", 5, X0 + 70,
                           {"at": w("asks", -0.1, 2), "pose": "explain-pointer", "aim": "R:locked"},
                           {"at": w("login", -0.05), "pose": "aha"}],
                     aha_at=w("login"), tout="whip")
-SC["s11"] = intro("s11", 6, "LATENCY", "THROUGHPUT", X0, "LATENCY", "THROUGHPUT", start="aha", tin="whip")
+SC["s11"] = intro("s11", 6, "LATENCY", "THROUGHPUT", X0, "LATENCY", "THROUGHPUT", start="aha", tin="whip", spoken_q=True)
 SC["s12"] = explain("s12", 6, X0 + 70,
                     ev={"other": w("other")},
                     kins=[kin(w("how"), "HOW LONG IT TAKES", "LONG"), kin(w("how", 0, 2), "REQUESTS PER SECOND", "REQUESTS"),
@@ -186,20 +186,23 @@ B = {"bg": "#F7F1E3", "base": "#FFFDF7", "accent": "#E5484D", "glow": "#FFD43B",
 fr = lambda sid, word, occ=1, off=0.0: int(round(wt(sid, word, occ, off) * 30))
 BL = {
  "s2": dict(shot="vmstack3d", palette=B,
-            params={"paper": {"labels": [
-                {"anchor": "vm_os", "text": "Guest OS ×3", "at": w("full"), "until": w("shares", 0.6), "color": "#2F6FEB"},
-                {"anchor": "hyper", "text": "Hypervisor", "at": w("virtual", 0, 2), "until": w("container"), "color": "#2F6FEB"},
-                {"anchor": "kernel", "text": "one shared kernel", "at": w("shares", 0.2), "color": "#E5484D"},
-                {"anchor": "ct_apps", "text": "App ×3", "at": w("container"), "until": w("starts"), "color": "#E5484D"}]},
+            params={"place": {"dy": -400.0}, "paper": {"labels": [         # every layer named, as on the 2D card
+                {"anchor": "ct_hw", "text": "Hardware", "size": 22, "color": "#E5484D"},
+                {"anchor": "ct_os", "text": "Host OS + kernel", "size": 22, "color": "#E5484D"},
+                {"anchor": "ct_rt", "text": "Container runtime", "size": 22, "color": "#E5484D"},
+                {"anchor": "ct_apps", "text": "App ×3", "size": 22, "color": "#E5484D"},
+                {"anchor": "vm_hw", "text": "Hardware", "size": 22, "color": "#2F6FEB"},
+                {"anchor": "vm_hv", "text": "Hypervisor", "size": 22, "color": "#2F6FEB"},
+                {"anchor": "vm_os", "text": "Guest OS ×3", "size": 22, "until": w("shares", 0.6), "color": "#2F6FEB"}]},
                     "dissolve_f": fr("s2", "shares"), "glow_f": fr("s2", "kernel,")},
             camera={"orbit": 40, "orbit_from": -20, "dolly": 0.6, "distance": 12.5, "elevation": 22, "target": [0, 0, 1.55], "lens": 40},
             objective="Blender: two layered stacks side by side, camera orbits ~40 deg: left (container) Hardware -> Host OS + kernel -> runtime -> 3 apps; right (VM) Hardware -> Hypervisor -> 3 x (Guest OS + App). On 'shares' the guest-OS slabs dissolve and the one kernel slab glows; on 'starts in seconds' a stopwatch race (skia) - the container finishes first."),
  "s4": dict(shot="cluster3d", palette=B,
-            params={"paper": {"labels": [
-                {"anchor": "machine", "text": "one machine", "at": w("builds"), "until": w("Kubernetes"), "color": "#E5484D"},
-                {"anchor": "cluster", "text": "5 nodes", "at": w("many"), "until": w("scaling", 0.8), "color": "#2F6FEB"},
-                {"anchor": "counter", "text": "replicas: 3 to 5", "at": w("scaling"), "until": w("restarting"), "color": "#2F6FEB"},
-                {"anchor": "fail", "text": "node down: pod moved", "at": w("restarting", 0.3), "color": "#E5484D"}]},
+            params={"place": {"dy": -330.0}, "paper": {"labels": [
+                {"anchor": "machine", "text": "One machine", "at": w("builds"), "until": w("Kubernetes"), "color": "#E5484D"},
+                {"anchor": "cluster", "text": "Five nodes", "at": w("many"), "until": w("scaling", 0.8), "color": "#2F6FEB"},
+                {"anchor": "counter", "text": "Replicas: 3 to 5", "at": w("scaling"), "until": w("restarting"), "color": "#2F6FEB"},
+                {"anchor": "fail", "text": "Node down: pod moved", "at": w("restarting", 0.3), "color": "#E5484D"}]},
                     "pop_f": [fr("s4", "builds", 1, 0.2), fr("s4", "runs", 1, 0.1), fr("s4", "containers.")],
                     "pull_f": fr("s4", "Kubernetes", 1, -0.2), "sched_f": fr("s4", "scheduling,"), "scale_f": fr("s4", "scaling"),
                     "fail_f": fr("s4", "restarting")},

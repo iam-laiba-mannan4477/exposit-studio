@@ -31,7 +31,7 @@ W, H = 1080.0, 1920.0
 K = dict(paper="#F7F1E3", card="#FFFDF7", ink="#1B1A17", ink2="#5B564C", faint="#B9B1A0", red="#E5484D",
          blue="#2F6FEB", yellow="#FFD43B", green="#2F9E5B", shadow="#1B1A17")
 RECT = {"L": (55.0, 342.0, 470.0, 540.0), "R": (555.0, 342.0, 470.0, 540.0)}
-KIN_X, KIN_Y, KIN_W = 330.0, 1190.0, 540.0     # kinetic text: left of Stick, below the panels
+KIN_X, KIN_Y, KIN_W = 350.0, 1340.0, 540.0     # kinetic text: left of Stick, below his pointing hand
 PANEL_K = 0.955                          # the panel layer's scale about (540, 320)
 STICK_Y = 1500.0
 STICK_SCALE = 1.22
@@ -510,7 +510,7 @@ def _race(cx, c, t, w, fast):
     if fast:
         txt(c, "~1 s", w / 2 + 20, 100, 40, K["red"], a * clamp((t - t0 - 0.9) / 0.2))
     else:
-        txt(c, "boots", w / 2 + 10, 80, 30, K["ink2"], a * clamp((t - t0 - 0.5) / 0.3))
+        txt(c, "Boots", w / 2 + 10, 80, 30, K["ink2"], a * clamp((t - t0 - 0.5) / 0.3))
         txt(c, "a full OS", w / 2 + 10, 116, 30, K["ink2"], a * clamp((t - t0 - 0.5) / 0.3))
 
 
@@ -532,14 +532,14 @@ def p2_docker(cx, c, t, intro):
     kr = cx.k(t, "runs", 0.4) if not intro else 0.0
     arrow(c, 300, 80, 380, 150, kr, K["ink"], 5)
     ink_rect(c, 20, 190, w - 40, 238, 61, clamp(k1), K["card"], r=14)
-    txt(c, "one machine", 44, 232, 30, K["ink2"], clamp(k1))
+    txt(c, "One machine", 44, 232, 30, K["ink2"], clamp(k1))
     for j in range(3):
         k = pop(t, cx.e("runs") + 0.2 + 0.15 * j) if not intro else 0.0
         bx = 44 + j * 136
         c.save(); c.translate(bx + 56, 330); c.scale(k, k); c.translate(-(bx + 56), -330)
         ink_rect(c, bx, 262, 114, 136, 70 + j, clamp(k), "#FDECEC", r=10)
         icon(c, "container", bx + 57, 312 + math.sin(t * 2.2 + j) * 3, 50, K["red"], clamp(k))
-        txt(c, "run", bx + 57, 380, 30, K["ink"], clamp(k), "center")
+        txt(c, "Run", bx + 57, 380, 30, K["ink"], clamp(k), "center")
         c.restore()
     c.restore()
 
@@ -558,7 +558,7 @@ def p2_k8s(cx, c, t, intro):
         c.save(); c.translate(nx + 63, ny + 60); c.scale(k, k); c.translate(-(nx + 63), -(ny + 60))
         ink_rect(c, nx, ny, 126, 120, 80 + i, clamp(k), "#FCE3E3" if red > 0.5 else K["card"], r=10,
                  ink=K["red"] if red > 0.5 else K["ink"])
-        txt(c, "node", nx + 63, ny + 110, 30, K["ink2"], clamp(k), "center")
+        txt(c, "Node", nx + 63, ny + 110, 30, K["ink2"], clamp(k), "center")
         c.restore()
         if red > 0.01:
             cross(c, nx + 112, ny + 10, 0.9, K["red"], red)
@@ -597,7 +597,7 @@ def p2_k8s(cx, c, t, intro):
     roll = io((t - t_scale) / 0.4) if t_scale < 1e8 else 0
     c.save(); c.translate(w / 2, 44); c.scale(kc, kc); c.translate(-w / 2, -44)
     ink_rect(c, w / 2 - 140, 14, 280, 62, 95, clamp(kc), K["card"], r=31)
-    txt(c, "replicas:", w / 2 - 110, 56, 30, K["ink"], clamp(kc))
+    txt(c, "Replicas:", w / 2 - 110, 56, 30, K["ink"], clamp(kc))
     yy = 56 - (1 - roll) * 0 if n == 3 else 56
     txt(c, str(n), w / 2 + 90, yy, 40, K["blue"], clamp(kc), "center")
     if 0 < roll < 1:
@@ -620,7 +620,7 @@ def p3_vertical(cx, c, t, intro):
     kc = io((t - (bump_t - 1.2 if bump_t < 1e8 else 1e9)) / 0.4) if not intro else 0.0
     if kc > 0.01:
         c.drawLine(10, 86, w - 10, 86, stroke(K["red"], 6, kc, (18, 12)))
-        txt(c, "ceiling", w - 20, 70, 30, K["red"], kc, "right")
+        txt(c, "Ceiling", w - 20, 70, 30, K["red"], kc, "right")
         if t > bump_t:
             fl = math.exp(-(t - bump_t) * 3)
             c.drawRect(skia.Rect.MakeXYWH(60, 86, 170, 30), fill(K["red"], 0.25 * fl))
@@ -714,7 +714,7 @@ def p4_gateway(cx, c, t, intro):
     dot(c, 106, 232, 7, K["ink"], clamp(k))
     if door > 0.01:
         c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(22, 102, 116, 246), 10, 10), stroke(K["yellow"], 9, door))
-    txt(c, "front door", 84, 392, 30, K["ink"], clamp(k), "center")
+    txt(c, "Front door", 84, 392, 30, K["ink"], clamp(k), "center")
     # checks: key (auth), gauge (rate limit)
     ka = cx.k(t, "authentication", 0.35)
     kr = cx.k(t, "rate", 0.35)
@@ -815,7 +815,7 @@ def p5_timeline(cx, c, t):
     k = cx.k(t, "login", 0.6)
     if k <= 0.01:
         return
-    y = 1370.0                                          # under the kinetic text, left of Stick
+    y = 1030.0                                          # between the cards and the kinetic text
     x0, x1 = 110.0, 540.0
     ka, kb = clamp(k * 2), clamp(k * 2 - 1)
     dot(c, x0, y, 13, K["red"], ka)
@@ -823,7 +823,7 @@ def p5_timeline(cx, c, t):
     arrow(c, x0 + 20, y, x1 - 20, y, kb, K["ink"], 5)
     dot(c, x1, y, 13, K["blue"], kb)
     txt(c, "Permissions", x1 + 10, y + 56, 34, K["blue"], kb, "right")
-    txt(c, "usually", (x0 + x1) / 2, y - 22, 28, K["ink2"], kb, "center")
+    txt(c, "Usually", (x0 + x1) / 2, y - 22, 28, K["ink2"], kb, "center")
 
 
 def p6_latency(cx, c, t, intro):
@@ -835,7 +835,7 @@ def p6_latency(cx, c, t, intro):
     q = ((t - t0) % trip) / trip
     car(c, lerp(20, w - 90, q), 268, K["red"], clamp(k))
     stopwatch(c, w / 2, 96, 58, q, None, clamp(k), False, K["red"])
-    txt(c, "trip: 2.0 s", w / 2, 216, 34, K["ink"], clamp(k), "center")
+    txt(c, "Trip: 2.0 s", w / 2, 216, 34, K["ink"], clamp(k), "center")
     c.restore()
 
 
@@ -856,10 +856,10 @@ def p6_throughput(cx, c, t, intro):
     cph = int(lerp(5400, 10800, kl)) if t >= t_lane else 5400
     ink_rect(c, w - 230, 40, 210, 120, 151, clamp(k), K["card"], r=14)
     txt(c, f"{cph:,}", w - 125, 96, 44, K["blue"], clamp(k), "center")
-    txt(c, "cars/hour", w - 125, 138, 30, K["ink"], clamp(k), "center")
+    txt(c, "Cars/hour", w - 125, 138, 30, K["ink"], clamp(k), "center")
     ink_rect(c, 20, 40, 180, 120, 152, clamp(k), K["card"], r=14)
-    txt(c, f"lanes: {lanes}", 110, 92, 36, K["ink"], clamp(k), "center")
-    txt(c, "trip: 2.0 s", 110, 138, 30, K["ink2"], clamp(k), "center")
+    txt(c, f"Lanes: {lanes}", 110, 92, 36, K["ink"], clamp(k), "center")
+    txt(c, "Trip: 2.0 s", 110, 138, 30, K["ink2"], clamp(k), "center")
     c.restore()
 
 
@@ -1068,9 +1068,9 @@ def pe_explain(self, c, t):
     _with_camera(self, c, t, lambda: frame(self, c, t, True))
 
 
-CLOSE = [(1, "CONTAINER", "VM", "full OS vs shared kernel"), (2, "DOCKER", "KUBERNETES", "build/run vs run at scale"),
-         (3, "VERTICAL", "HORIZONTAL", "bigger vs more servers"), (4, "LOAD BALANCER", "API GATEWAY", "spread vs front door"),
-         (5, "AUTHENTICATION", "AUTHORIZATION", "who vs what you may do"), (6, "LATENCY", "THROUGHPUT", "trip time vs cars/hour")]
+CLOSE = [(1, "CONTAINER", "VIRTUAL MACHINE", "Shared kernel vs full OS"), (2, "DOCKER", "KUBERNETES", "Build and run vs run at scale"),
+         (3, "VERTICAL", "HORIZONTAL", "Bigger server vs more servers"), (4, "LOAD BALANCER", "API GATEWAY", "Spreads traffic vs front door"),
+         (5, "AUTHENTICATION", "AUTHORIZATION", "Who you are vs what's allowed"), (6, "LATENCY", "THROUGHPUT", "Trip time vs cars per hour")]
 
 
 def pe_close(self, c, t):
@@ -1104,7 +1104,7 @@ def _close(self, c, t):
         txt(c, l, xx + 70, yy + 54, sz, K["red"])
         txt(c, "vs", xx + 70, yy + 102, 30, K["ink2"])
         txt(c, r, xx + 120, yy + 102, sz, K["blue"])
-        txt(c, why, xx + 24, yy + 160, 30, K["ink"], 1.0, rounded=False, weight="SemiBold")
+        txt(c, why, xx + 24, yy + 160, 26, K["ink"], 1.0, rounded=False, weight="SemiBold")
         c.restore()
     cx.stick.draw(c, t)
     kinetic(c, cx.kin, t)
@@ -1148,7 +1148,8 @@ def shot_overlay(self, c, t, f):
         k *= 1 - io((t - t1) / 0.3)
         if k <= 0.01:
             continue
-        x, y = pts[f - 1][0] * self.W + lab.get("dx", 0), pts[f - 1][1] * self.H + lab.get("dy", 0)
+        x, y = self.place_xy(pts[f - 1][0], pts[f - 1][1])
+        x, y = x + lab.get("dx", 0), y + lab.get("dy", 0)
         size = lab.get("size", 34)
         w = tw(lab["text"], size) + 36
         x = clamp(x - w / 2, 62, 1018 - w)
@@ -1160,7 +1161,7 @@ def shot_overlay(self, c, t, f):
     for side, colr in (("L", K["red"]), ("R", K["blue"])):     # the pair's two labels stay pinned at the top
         x, y, w, h = RECT[side]
         lab = PAIRS[cx.pair][side]
-        sz = fit(lab, w - 40, 50)
+        sz = fit(lab, w - 110, 50, 24)                       # fits inside its pill with 25 px each side
         rr = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x + 30, y - 2, w - 60, 70), 35, 35)
         c.drawRRect(rr, fill(K["card"], 0.92))
         c.drawRRect(rr, stroke(colr, 4))
@@ -1169,13 +1170,13 @@ def shot_overlay(self, c, t, f):
         for side, fast in (("L", True), ("R", False)):
             c.save()
             x, y, w, h = RECT[side]
-            c.translate(x, 860)
+            c.translate(x, 1050)                                 # under the 3D stacks, above the kinetic text
             t0 = cx.e("seconds")
             if t0 < 1e8:
                 a = io((t - t0 + 0.4) / 0.3)
                 frac = clamp((t - t0) / (0.9 if fast else 3.2))
                 stopwatch(c, w / 2 - 80, -66, 44, frac, None, a, frac >= 1 and fast, K["red"] if fast else K["blue"])
-                txt(c, "~1 s" if fast else "boots a full OS", w / 2 - 20, -54, 30, K["ink"], a * (clamp((t - t0 - 0.9) / 0.2) if fast else clamp((t - t0 - 0.6) / 0.3)))
+                txt(c, "~1 s" if fast else "Boots a full OS", w / 2 - 20, -54, 30, K["ink"], a * (clamp((t - t0 - 0.9) / 0.2) if fast else clamp((t - t0 - 0.6) / 0.3)))
             c.restore()
     cx.stick.draw(c, t)
     kinetic(c, cx.kin, t)

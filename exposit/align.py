@@ -23,8 +23,7 @@ def model():
     return _model
 
 
-def recognise(wav: str, prompt: str = "") -> list[dict]:
-    """[{w, s, e}] for every recognised word."""
+def _audio(wav: str):
     import numpy as np, soundfile as sf
     from scipy.signal import resample_poly
     a, sr = sf.read(str(wav), dtype="float32", always_2d=True)       # decoded here: PyAV 17 dropped an argument
@@ -32,33 +31,43 @@ def recognise(wav: str, prompt: str = "") -> list[dict]:
     if sr != 16000:
         g = np.gcd(sr, 16000)
         a = resample_poly(a, 16000 // g, sr // g).astype(np.float32)
+    return a
+
+
+def recognise(a, prompt: str = "", t0: float = 0.0) -> list[dict]:
+    """[{w, s, e}] for every recognised word in 16 kHz audio a (times offset by t0)."""
     segs, _ = model().transcribe(a, language="en", word_timestamps=True, beam_size=5,
                                  initial_prompt=prompt or None, vad_filter=False, condition_on_previous_text=False)
-    return [{"w": x.word.strip(), "s": round(x.start, 3), "e": round(x.end, 3)} for s in segs for x in (s.words or [])]
+    return [{"w": x.word.strip(), "s": round(t0 + x.start, 3), "e": round(t0 + x.end, 3)} for s in segs for x in (s.words or [])]
 
 
 def measure(wav: str, timing: dict) -> dict:
+    """One sentence at a time (sentence starts and ends are exact): whisper cannot skip a repeated sentence, and every
+    measured word must fall inside its sentence and after the previous word, or it is interpolated instead."""
     words = timing.get("words", [])
     if not words:
         return timing
-    rec = recognise(wav, " ".join(x["text"] for x in timing.get("sentences", [])))
-    a, b = [_norm(x["w"]) for x in words], [_norm(x["w"]) for x in rec]
-    hit = {}
-    for blk in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
-        for k in range(blk.size):
-            hit[blk.a + k] = rec[blk.b + k]
-    out = []
-    for i, x in enumerate(words):
-        y = dict(x)
-        if i in hit:
-            y.update(s=hit[i]["s"], e=hit[i]["e"], src="measured")
-        out.append(y)
-    idx = [i for i in range(len(out)) if out[i].get("src") == "measured"]
+    audio, out = _audio(wav), [dict(x) for x in words]
+    for si, sen in enumerate(timing.get("sentences", [])):
+        idx = [i for i, x in enumerate(words) if x.get("si", 0) == si]
+        if not idx:
+            continue
+        lo, hi = max(0.0, sen["s"] - 0.05), sen["e"] + 0.05
+        rec = recognise(audio[int(lo * 16000):int(hi * 16000)], sen["text"], lo)
+        a, b = [_norm(words[i]["w"]) for i in idx], [_norm(x["w"]) for x in rec]
+        prev = sen["s"] - 0.06
+        for blk in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
+            for k in range(blk.size):
+                r, i = rec[blk.b + k], idx[blk.a + k]
+                if sen["s"] - 0.06 <= r["s"] <= sen["e"] and r["s"] > prev:
+                    out[i].update(s=r["s"], e=min(r["e"], sen["e"]), src="measured")
+                    prev = r["s"]
+    good = [i for i in range(len(out)) if out[i].get("src") == "measured"]
     for i, y in enumerate(out):                          # fill misses between measured neighbours, in order
         if y.get("src") == "measured":
             continue
-        lo = max([j for j in idx if j < i], default=None)
-        hi = min([j for j in idx if j > i], default=None)
+        lo = max([j for j in good if j < i], default=None)
+        hi = min([j for j in good if j > i], default=None)
         t0 = out[lo]["e"] if lo is not None else 0.0
         t1 = out[hi]["s"] if hi is not None else timing.get("duration", t0 + 0.3)
         n0 = lo if lo is not None else -1
@@ -66,5 +75,5 @@ def measure(wav: str, timing: dict) -> dict:
         k = (i - n0) / (n1 - n0)
         y.update(s=round(t0 + (t1 - t0) * k, 3), e=round(t0 + (t1 - t0) * min(1.0, k + 1 / (n1 - n0)), 3), src="interpolated")
     t = dict(timing, words=out)
-    t["alignment"] = {"engine": f"faster-whisper {MODEL}", "measured": len(idx), "words": len(out)}
+    t["alignment"] = {"engine": f"faster-whisper {MODEL}, per sentence", "measured": len(good), "words": len(out)}
     return t

@@ -1,4 +1,5 @@
-"""Sync check (AGENTS.md section 5): every visual cue against the CURRENT word timings (audio/<sid>.timing.json).
+"""Sync check (AGENTS.md section 5): every visual cue against the CURRENT, MEASURED word timings (audio/<sid>.timing.json,
+measured with exposit/align.py; a cue on an estimated word time fails).
 Rule: an action starts between 0.10 s before and 0.05 s after its word starts; Stick's poses, pointing and hops may
 lead by up to 0.15 s. Fixed times tied to scene structure (transitions, the hook's prebuilt card, the close's grid,
 music) are listed as exempt. Also checks the J-cut: the incoming transition may cover the picture for at most 0.15 s
@@ -15,7 +16,7 @@ LEAD_ACT, LEAD_POSE, LAG, JCUT = 0.10, 0.15, 0.05, 0.15
 
 def run():
     board = json.loads((H / "board.json").read_text(encoding="utf-8"))["scenes"]
-    rows, fails = [], 0
+    rows, fails, unmeasured = [], 0, []
     for sp in board:
         sid, pad0 = sp["id"], sp.get("pad_start", 0.0)
         words = json.loads((H / "audio" / f"{sid}.timing.json").read_text(encoding="utf-8"))["words"]
@@ -26,6 +27,8 @@ def run():
                 if norm_word(x["w"]) == norm_word(word):
                     n += 1
                     if n == occ:
+                        if x.get("src") != "measured":           # the rule needs the real word start
+                            unmeasured.append(f"{sid}:{word}")
                         return pad0 + x["s"]
             return None
 
@@ -73,6 +76,9 @@ def run():
             fails += not ok
             rows.append((sid, f"J-cut: {tin} in covers the picture until {cover:.2f}", words[0]["w"], f"{first:.2f}",
                          f"{cover:.2f}", f"{d:+.2f}", "ok" if ok else f"FAIL (voice before picture > {JCUT})"))
+    fails += len(set(unmeasured))
+    for u in sorted(set(unmeasured)):
+        rows.append(("-", f"word time not measured: {u}", "-", "-", "-", "-", "FAIL (run align.measure)"))
     ok = music.J_CUT <= JCUT
     fails += not ok
     rows.append(("all", f"music section changes lead the cut by {music.J_CUT:.2f} s", "-", "-", "-", f"-{music.J_CUT:.2f}",

@@ -1,0 +1,210 @@
+{
+ "duration": 9.67,
+ "sentences": [
+  {
+   "text": "Vertical gives one server more CPU and memory.",
+   "s": 0.0,
+   "e": 3.23
+  },
+  {
+   "text": "Horizontal adds more servers.",
+   "s": 3.35,
+   "e": 5.244
+  },
+  {
+   "text": "Vertical hits a ceiling.",
+   "s": 5.364,
+   "e": 6.805
+  },
+  {
+   "text": "Horizontal usually needs a load balancer.",
+   "s": 6.925,
+   "e": 9.67
+  }
+ ],
+ "words": [
+  {
+   "w": "Vertical",
+   "s": 0.0,
+   "e": 0.26,
+   "si": 0,
+   "src": "measured",
+   "s_est": 0.03
+  },
+  {
+   "w": "gives",
+   "s": 0.26,
+   "e": 0.54,
+   "si": 0,
+   "src": "measured",
+   "s_est": 0.617
+  },
+  {
+   "w": "one",
+   "s": 0.54,
+   "e": 0.84,
+   "si": 0,
+   "src": "measured",
+   "s_est": 1.012
+  },
+  {
+   "w": "server",
+   "s": 0.84,
+   "e": 1.18,
+   "si": 0,
+   "src": "measured",
+   "s_est": 1.28
+  },
+  {
+   "w": "more",
+   "s": 1.18,
+   "e": 1.58,
+   "si": 0,
+   "src": "measured",
+   "s_est": 1.74
+  },
+  {
+   "w": "CPU",
+   "s": 1.58,
+   "e": 1.98,
+   "si": 0,
+   "src": "measured",
+   "s_est": 2.071
+  },
+  {
+   "w": "and",
+   "s": 1.98,
+   "e": 2.68,
+   "si": 0,
+   "src": "measured",
+   "s_est": 2.339
+  },
+  {
+   "w": "memory.",
+   "s": 2.68,
+   "e": 2.92,
+   "si": 0,
+   "src": "measured",
+   "s_est": 2.607
+  },
+  {
+   "w": "Horizontal",
+   "s": 3.3,
+   "e": 3.72,
+   "si": 1,
+   "src": "measured",
+   "s_est": 3.38
+  },
+  {
+   "w": "adds",
+   "s": 3.72,
+   "e": 4.16,
+   "si": 1,
+   "src": "measured",
+   "s_est": 4.021
+  },
+  {
+   "w": "more",
+   "s": 4.16,
+   "e": 4.46,
+   "si": 1,
+   "src": "measured",
+   "s_est": 4.319
+  },
+  {
+   "w": "servers.",
+   "s": 4.46,
+   "e": 4.82,
+   "si": 1,
+   "src": "measured",
+   "s_est": 4.617
+  },
+  {
+   "w": "Vertical",
+   "s": 5.314,
+   "e": 5.654,
+   "si": 2,
+   "src": "measured",
+   "s_est": 5.394
+  },
+  {
+   "w": "hits",
+   "s": 5.654,
+   "e": 5.934,
+   "si": 2,
+   "src": "measured",
+   "s_est": 5.861
+  },
+  {
+   "w": "a",
+   "s": 5.934,
+   "e": 6.134,
+   "si": 2,
+   "src": "measured",
+   "s_est": 6.126
+  },
+  {
+   "w": "ceiling.",
+   "s": 6.134,
+   "e": 6.494,
+   "si": 2,
+   "src": "measured",
+   "s_est": 6.237
+  },
+  {
+   "w": "Horizontal",
+   "s": 6.875,
+   "e": 7.375,
+   "si": 3,
+   "src": "measured",
+   "s_est": 6.955
+  },
+  {
+   "w": "usually",
+   "s": 7.375,
+   "e": 7.995,
+   "si": 3,
+   "src": "measured",
+   "s_est": 7.633
+  },
+  {
+   "w": "needs",
+   "s": 7.995,
+   "e": 8.455,
+   "si": 3,
+   "src": "measured",
+   "s_est": 8.129
+  },
+  {
+   "w": "a",
+   "s": 8.455,
+   "e": 8.655,
+   "si": 3,
+   "src": "measured",
+   "s_est": 8.505
+  },
+  {
+   "w": "load",
+   "s": 8.655,
+   "e": 8.815,
+   "si": 3,
+   "src": "measured",
+   "s_est": 8.638
+  },
+  {
+   "w": "balancer.",
+   "s": 8.815,
+   "e": 9.375,
+   "si": 3,
+   "src": "measured",
+   "s_est": 8.952
+  }
+ ],
+ "alignment": {
+  "engine": "faster-whisper base.en, per sentence",
+  "measured": 22,
+  "words": 22
+ },
+ "voice": "am_michael",
+ "speed": 1.1
+}

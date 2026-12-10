@@ -1,0 +1,176 @@
+{
+ "duration": 8.394,
+ "sentences": [
+  {
+   "text": "Docker builds and runs containers.",
+   "s": 0.0,
+   "e": 2.077
+  },
+  {
+   "text": "Kubernetes runs them across many machines: scheduling, scaling and restarting them when they fail.",
+   "s": 2.197,
+   "e": 8.394
+  }
+ ],
+ "words": [
+  {
+   "w": "Docker",
+   "s": 0.0,
+   "e": 0.22,
+   "si": 0,
+   "src": "measured",
+   "s_est": 0.03
+  },
+  {
+   "w": "builds",
+   "s": 0.22,
+   "e": 0.58,
+   "si": 0,
+   "src": "measured",
+   "s_est": 0.419
+  },
+  {
+   "w": "and",
+   "s": 0.58,
+   "e": 0.9,
+   "si": 0,
+   "src": "measured",
+   "s_est": 0.809
+  },
+  {
+   "w": "runs",
+   "s": 0.9,
+   "e": 1.1,
+   "si": 0,
+   "src": "measured",
+   "s_est": 1.036
+  },
+  {
+   "w": "containers.",
+   "s": 1.1,
+   "e": 1.6,
+   "si": 0,
+   "src": "measured",
+   "s_est": 1.317
+  },
+  {
+   "w": "Kubernetes",
+   "s": 2.147,
+   "e": 2.827,
+   "si": 1,
+   "src": "measured",
+   "s_est": 2.227
+  },
+  {
+   "w": "runs",
+   "s": 2.827,
+   "e": 3.107,
+   "si": 1,
+   "src": "measured",
+   "s_est": 2.875
+  },
+  {
+   "w": "them",
+   "s": 3.107,
+   "e": 3.387,
+   "si": 1,
+   "src": "measured",
+   "s_est": 3.176
+  },
+  {
+   "w": "across",
+   "s": 3.387,
+   "e": 3.587,
+   "si": 1,
+   "src": "measured",
+   "s_est": 3.477
+  },
+  {
+   "w": "many",
+   "s": 3.587,
+   "e": 3.847,
+   "si": 1,
+   "src": "measured",
+   "s_est": 3.894
+  },
+  {
+   "w": "machines:",
+   "s": 3.847,
+   "e": 4.247,
+   "si": 1,
+   "src": "measured",
+   "s_est": 4.195
+  },
+  {
+   "w": "scheduling,",
+   "s": 4.987,
+   "e": 5.427,
+   "si": 1,
+   "src": "measured",
+   "s_est": 4.872
+  },
+  {
+   "w": "scaling",
+   "s": 5.907,
+   "e": 6.207,
+   "si": 1,
+   "src": "measured",
+   "s_est": 5.666
+  },
+  {
+   "w": "and",
+   "s": 6.207,
+   "e": 6.667,
+   "si": 1,
+   "src": "measured",
+   "s_est": 6.14
+  },
+  {
+   "w": "restarting",
+   "s": 6.667,
+   "e": 7.367,
+   "si": 1,
+   "src": "measured",
+   "s_est": 6.383
+  },
+  {
+   "w": "them",
+   "s": 7.367,
+   "e": 7.527,
+   "si": 1,
+   "src": "measured",
+   "s_est": 7.032
+  },
+  {
+   "w": "when",
+   "s": 7.527,
+   "e": 7.687,
+   "si": 1,
+   "src": "measured",
+   "s_est": 7.333
+  },
+  {
+   "w": "they",
+   "s": 7.687,
+   "e": 7.827,
+   "si": 1,
+   "src": "measured",
+   "s_est": 7.634
+  },
+  {
+   "w": "fail.",
+   "s": 7.827,
+   "e": 8.167,
+   "si": 1,
+   "src": "measured",
+   "s_est": 7.935
+  }
+ ],
+ "alignment": {
+  "engine": "faster-whisper base.en, per sentence",
+  "measured": 19,
+  "words": 19
+ },
+ "voice": "am_michael",
+ "speed": 1.1
+}

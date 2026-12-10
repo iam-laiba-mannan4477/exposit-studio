@@ -1,0 +1,101 @@
+{
+ "duration": 3.824,
+ "sentences": [
+  {
+   "text": "This is Docker.",
+   "s": 0.0,
+   "e": 1.051
+  },
+  {
+   "text": "This is Kubernetes.",
+   "s": 1.171,
+   "e": 2.526
+  },
+  {
+   "text": "What's the difference?",
+   "s": 2.646,
+   "e": 3.824
+  }
+ ],
+ "words": [
+  {
+   "w": "This",
+   "s": 0.0,
+   "e": 0.16,
+   "si": 0,
+   "src": "measured",
+   "s_est": 0.03
+  },
+  {
+   "w": "is",
+   "s": 0.16,
+   "e": 0.28,
+   "si": 0,
+   "src": "measured",
+   "s_est": 0.318
+  },
+  {
+   "w": "Docker.",
+   "s": 0.28,
+   "e": 0.56,
+   "si": 0,
+   "src": "measured",
+   "s_est": 0.496
+  },
+  {
+   "w": "This",
+   "s": 1.121,
+   "e": 1.321,
+   "si": 1,
+   "src": "measured",
+   "s_est": 1.201
+  },
+  {
+   "w": "is",
+   "s": 1.321,
+   "e": 1.421,
+   "si": 1,
+   "src": "measured",
+   "s_est": 1.51
+  },
+  {
+   "w": "Kubernetes.",
+   "s": 1.421,
+   "e": 2.221,
+   "si": 1,
+   "src": "measured",
+   "s_est": 1.7
+  },
+  {
+   "w": "What's",
+   "s": 2.596,
+   "e": 2.916,
+   "si": 2,
+   "src": "measured",
+   "s_est": 2.676
+  },
+  {
+   "w": "the",
+   "s": 2.916,
+   "e": 3.016,
+   "si": 2,
+   "src": "measured",
+   "s_est": 2.964
+  },
+  {
+   "w": "difference?",
+   "s": 3.016,
+   "e": 3.296,
+   "si": 2,
+   "src": "measured",
+   "s_est": 3.158
+  }
+ ],
+ "alignment": {
+  "engine": "faster-whisper base.en, per sentence",
+  "measured": 9,
+  "words": 9
+ },
+ "voice": "am_michael",
+ "speed": 1.1
+}

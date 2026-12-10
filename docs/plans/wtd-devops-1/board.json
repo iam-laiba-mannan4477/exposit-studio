@@ -87,7 +87,7 @@
      {
       "at": {
        "word": "What's",
-       "offset": -0.05,
+       "offset": -0.1,
        "occurrence": 1
       },
       "pose": "think"
@@ -272,7 +272,7 @@
      {
       "at": {
        "word": "shares",
-       "offset": -0.05,
+       "offset": -0.1,
        "occurrence": 1
       },
       "pose": "aha"
@@ -515,7 +515,7 @@
        {
         "at": {
          "word": "shares",
-         "offset": -0.05,
+         "offset": -0.1,
          "occurrence": 1
         },
         "pose": "aha"
@@ -573,8 +573,8 @@
       }
      }
     },
-    "dissolve_f": 154,
-    "glow_f": 114
+    "dissolve_f": 145,
+    "glow_f": 112
    },
    "camera": {
     "orbit": 40,
@@ -714,7 +714,7 @@
       {
        "at": {
         "word": "shares",
-        "offset": -0.05,
+        "offset": -0.1,
         "occurrence": 1
        },
        "pose": "aha"
@@ -816,13 +816,13 @@
    "sync3d": [
     {
      "what": "3D: guest OS dissolves",
-     "frame": 154,
+     "frame": 145,
      "word": "shares",
      "occ": 1
     },
     {
      "what": "3D: kernel glows",
-     "frame": 114,
+     "frame": 112,
      "word": "kernel,",
      "occ": 1
     }
@@ -917,7 +917,7 @@
      {
       "at": {
        "word": "What's",
-       "offset": -0.05,
+       "offset": -0.1,
        "occurrence": 1
       },
       "pose": "think"
@@ -1109,7 +1109,7 @@
      {
       "at": {
        "word": "many",
-       "offset": -0.05,
+       "offset": -0.1,
        "occurrence": 1
       },
       "pose": "aha"
@@ -1377,7 +1377,7 @@
        {
         "at": {
          "word": "many",
-         "offset": -0.05,
+         "offset": -0.1,
          "occurrence": 1
         },
         "pose": "aha"
@@ -1440,14 +1440,14 @@
      }
     },
     "pop_f": [
-     16,
-     34,
-     43
+     10,
+     30,
+     36
     ],
-    "pull_f": 67,
-    "sched_f": 149,
-    "scale_f": 173,
-    "fail_f": 194
+    "pull_f": 64,
+    "sched_f": 153,
+    "scale_f": 180,
+    "fail_f": 203
    },
    "camera": {
     "orbit": 70,
@@ -1592,7 +1592,7 @@
       {
        "at": {
         "word": "many",
-        "offset": -0.05,
+        "offset": -0.1,
         "occurrence": 1
        },
        "pose": "aha"
@@ -1702,44 +1702,44 @@
    "sync3d": [
     {
      "what": "3D: container pops",
-     "frame": 16,
+     "frame": 10,
      "word": "builds",
      "occ": 1
     },
     {
      "what": "3D: container pops",
-     "frame": 34,
+     "frame": 30,
      "word": "runs",
      "occ": 1
     },
     {
      "what": "3D: container pops",
-     "frame": 43,
+     "frame": 36,
      "word": "containers.",
      "occ": 1
     },
     {
      "what": "3D: camera pulls back",
-     "frame": 67,
+     "frame": 64,
      "word": "Kubernetes",
      "occ": 1,
      "pose": true
     },
     {
      "what": "3D: pods scheduled",
-     "frame": 149,
+     "frame": 153,
      "word": "scheduling,",
      "occ": 1
     },
     {
      "what": "3D: replicas 3 to 5",
-     "frame": 173,
+     "frame": 180,
      "word": "scaling",
      "occ": 1
     },
     {
      "what": "3D: node fails",
-     "frame": 194,
+     "frame": 203,
      "word": "restarting",
      "occ": 1
     }
@@ -1834,7 +1834,7 @@
      {
       "at": {
        "word": "What's",
-       "offset": -0.05,
+       "offset": -0.1,
        "occurrence": 1
       },
       "pose": "think"
@@ -1986,7 +1986,7 @@
      {
       "at": {
        "word": "CPU",
-       "offset": -0.15,
+       "offset": -0.1,
        "occurrence": 1
       },
       "pose": "explain-pointer",
@@ -2021,7 +2021,7 @@
      {
       "at": {
        "word": "load",
-       "offset": -0.15,
+       "offset": -0.1,
        "occurrence": 1
       },
       "pose": "explain-pointer",
@@ -2174,7 +2174,7 @@
      {
       "at": {
        "word": "What's",
-       "offset": -0.05,
+       "offset": -0.1,
        "occurrence": 1
       },
       "pose": "think"
@@ -2353,7 +2353,7 @@
      {
       "at": {
        "word": "front",
-       "offset": -0.05,
+       "offset": -0.1,
        "occurrence": 1
       },
       "pose": "aha"
@@ -2548,7 +2548,7 @@
      {
       "at": {
        "word": "What's",
-       "offset": -0.05,
+       "offset": -0.1,
        "occurrence": 1
       },
       "pose": "think"
@@ -2727,7 +2727,7 @@
      {
       "at": {
        "word": "One",
-       "offset": -0.05,
+       "offset": -0.1,
        "occurrence": 1
       },
       "pose": "aha"
@@ -2887,7 +2887,7 @@
      {
       "at": {
        "word": "What's",
-       "offset": -0.05,
+       "offset": -0.1,
        "occurrence": 1
       },
       "pose": "think"
@@ -3051,7 +3051,7 @@
      {
       "at": {
        "word": "trip",
-       "offset": -0.05,
+       "offset": -0.1,
        "occurrence": 1
       },
       "pose": "aha"

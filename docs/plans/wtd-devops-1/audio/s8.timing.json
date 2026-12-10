@@ -1,0 +1,224 @@
+{
+ "duration": 9.644,
+ "sentences": [
+  {
+   "text": "A load balancer spreads traffic across servers.",
+   "s": 0.0,
+   "e": 2.628
+  },
+  {
+   "text": "A gateway is the front door for your APIs: authentication, rate limits, and routing to the right service.",
+   "s": 2.748,
+   "e": 9.644
+  }
+ ],
+ "words": [
+  {
+   "w": "A",
+   "s": 0.0,
+   "e": 0.06,
+   "si": 0,
+   "src": "measured",
+   "s_est": 0.03
+  },
+  {
+   "w": "load",
+   "s": 0.06,
+   "e": 0.22,
+   "si": 0,
+   "src": "measured",
+   "s_est": 0.141
+  },
+  {
+   "w": "balancer",
+   "s": 0.22,
+   "e": 0.72,
+   "si": 0,
+   "src": "measured",
+   "s_est": 0.404
+  },
+  {
+   "w": "spreads",
+   "s": 0.72,
+   "e": 1.06,
+   "si": 0,
+   "src": "measured",
+   "s_est": 0.869
+  },
+  {
+   "w": "traffic",
+   "s": 1.06,
+   "e": 1.42,
+   "si": 0,
+   "src": "measured",
+   "s_est": 1.284
+  },
+  {
+   "w": "across",
+   "s": 1.42,
+   "e": 1.92,
+   "si": 0,
+   "src": "measured",
+   "s_est": 1.699
+  },
+  {
+   "w": "servers.",
+   "s": 1.92,
+   "e": 2.24,
+   "si": 0,
+   "src": "measured",
+   "s_est": 2.063
+  },
+  {
+   "w": "A",
+   "s": 2.698,
+   "e": 2.818,
+   "si": 1,
+   "src": "measured",
+   "s_est": 2.778
+  },
+  {
+   "w": "gateway",
+   "s": 2.818,
+   "e": 2.998,
+   "si": 1,
+   "src": "measured",
+   "s_est": 2.905
+  },
+  {
+   "w": "is",
+   "s": 2.998,
+   "e": 3.458,
+   "si": 1,
+   "src": "measured",
+   "s_est": 3.379
+  },
+  {
+   "w": "the",
+   "s": 3.458,
+   "e": 3.598,
+   "si": 1,
+   "src": "measured",
+   "s_est": 3.564
+  },
+  {
+   "w": "front",
+   "s": 3.598,
+   "e": 3.798,
+   "si": 1,
+   "src": "measured",
+   "s_est": 3.806
+  },
+  {
+   "w": "door",
+   "s": 3.798,
+   "e": 4.058,
+   "si": 1,
+   "src": "measured",
+   "s_est": 4.165
+  },
+  {
+   "w": "for",
+   "s": 4.058,
+   "e": 4.338,
+   "si": 1,
+   "src": "measured",
+   "s_est": 4.465
+  },
+  {
+   "w": "your",
+   "s": 4.338,
+   "e": 4.478,
+   "si": 1,
+   "src": "measured",
+   "s_est": 4.708
+  },
+  {
+   "w": "APIs:",
+   "s": 4.478,
+   "e": 4.838,
+   "si": 1,
+   "src": "measured",
+   "s_est": 5.008
+  },
+  {
+   "w": "authentication,",
+   "s": 5.858,
+   "e": 6.318,
+   "si": 1,
+   "src": "measured",
+   "s_est": 5.626
+  },
+  {
+   "w": "rate",
+   "s": 7.138,
+   "e": 7.218,
+   "si": 1,
+   "src": "measured",
+   "s_est": 6.649
+  },
+  {
+   "w": "limits,",
+   "s": 7.218,
+   "e": 7.598,
+   "si": 1,
+   "src": "measured",
+   "s_est": 6.95
+  },
+  {
+   "w": "and",
+   "s": 8.018,
+   "e": 8.058,
+   "si": 1,
+   "src": "measured",
+   "s_est": 7.51
+  },
+  {
+   "w": "routing",
+   "s": 8.058,
+   "e": 8.298,
+   "si": 1,
+   "src": "measured",
+   "s_est": 7.753
+  },
+  {
+   "w": "to",
+   "s": 8.298,
+   "e": 8.658,
+   "si": 1,
+   "src": "measured",
+   "s_est": 8.227
+  },
+  {
+   "w": "the",
+   "s": 8.658,
+   "e": 8.738,
+   "si": 1,
+   "src": "measured",
+   "s_est": 8.412
+  },
+  {
+   "w": "right",
+   "s": 8.738,
+   "e": 8.878,
+   "si": 1,
+   "src": "measured",
+   "s_est": 8.654
+  },
+  {
+   "w": "service.",
+   "s": 8.878,
+   "e": 9.238,
+   "si": 1,
+   "src": "measured",
+   "s_est": 9.013
+  }
+ ],
+ "alignment": {
+  "engine": "faster-whisper base.en, per sentence",
+  "measured": 25,
+  "words": 25
+ },
+ "voice": "am_michael",
+ "speed": 1.1
+}

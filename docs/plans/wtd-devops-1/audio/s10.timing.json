@@ -1,0 +1,186 @@
+{
+ "duration": 7.643,
+ "sentences": [
+  {
+   "text": "Authentication asks who you are.",
+   "s": 0.0,
+   "e": 1.913
+  },
+  {
+   "text": "Authorization asks what you're allowed to do.",
+   "s": 2.033,
+   "e": 4.573
+  },
+  {
+   "text": "One checks identity.",
+   "s": 4.693,
+   "e": 6.014
+  },
+  {
+   "text": "The other checks permissions.",
+   "s": 6.134,
+   "e": 7.643
+  }
+ ],
+ "words": [
+  {
+   "w": "Authentication",
+   "s": 0.0,
+   "e": 0.24,
+   "si": 0,
+   "src": "measured",
+   "s_est": 0.03
+  },
+  {
+   "w": "asks",
+   "s": 0.24,
+   "e": 0.96,
+   "si": 0,
+   "src": "measured",
+   "s_est": 0.827
+  },
+  {
+   "w": "who",
+   "s": 0.96,
+   "e": 1.3,
+   "si": 0,
+   "src": "measured",
+   "s_est": 1.1
+  },
+  {
+   "w": "you",
+   "s": 1.3,
+   "e": 1.46,
+   "si": 0,
+   "src": "measured",
+   "s_est": 1.32
+  },
+  {
+   "w": "are.",
+   "s": 1.46,
+   "e": 1.7,
+   "si": 0,
+   "src": "measured",
+   "s_est": 1.54
+  },
+  {
+   "w": "Authorization",
+   "s": 1.983,
+   "e": 2.343,
+   "si": 1,
+   "src": "measured",
+   "s_est": 2.063
+  },
+  {
+   "w": "asks",
+   "s": 2.343,
+   "e": 3.043,
+   "si": 1,
+   "src": "measured",
+   "s_est": 2.8
+  },
+  {
+   "w": "what",
+   "s": 3.043,
+   "e": 3.503,
+   "si": 1,
+   "src": "measured",
+   "s_est": 3.07
+  },
+  {
+   "w": "you're",
+   "s": 3.503,
+   "e": 3.683,
+   "si": 1,
+   "src": "measured",
+   "s_est": 3.34
+  },
+  {
+   "w": "allowed",
+   "s": 3.683,
+   "e": 3.863,
+   "si": 1,
+   "src": "measured",
+   "s_est": 3.662
+  },
+  {
+   "w": "to",
+   "s": 3.863,
+   "e": 4.123,
+   "si": 1,
+   "src": "measured",
+   "s_est": 4.088
+  },
+  {
+   "w": "do.",
+   "s": 4.123,
+   "e": 4.343,
+   "si": 1,
+   "src": "measured",
+   "s_est": 4.255
+  },
+  {
+   "w": "One",
+   "s": 4.643,
+   "e": 4.823,
+   "si": 2,
+   "src": "measured",
+   "s_est": 4.723
+  },
+  {
+   "w": "checks",
+   "s": 4.823,
+   "e": 5.123,
+   "si": 2,
+   "src": "measured",
+   "s_est": 4.954
+  },
+  {
+   "w": "identity.",
+   "s": 5.123,
+   "e": 5.543,
+   "si": 2,
+   "src": "measured",
+   "s_est": 5.351
+  },
+  {
+   "w": "The",
+   "s": 6.084,
+   "e": 6.204,
+   "si": 3,
+   "src": "measured",
+   "s_est": 6.164
+  },
+  {
+   "w": "other",
+   "s": 6.204,
+   "e": 6.404,
+   "si": 3,
+   "src": "measured",
+   "s_est": 6.352
+  },
+  {
+   "w": "checks",
+   "s": 6.404,
+   "e": 6.684,
+   "si": 3,
+   "src": "measured",
+   "s_est": 6.629
+  },
+  {
+   "w": "permissions.",
+   "s": 6.684,
+   "e": 7.104,
+   "si": 3,
+   "src": "measured",
+   "s_est": 6.952
+  }
+ ],
+ "alignment": {
+  "engine": "faster-whisper base.en, per sentence",
+  "measured": 19,
+  "words": 19
+ },
+ "voice": "am_michael",
+ "speed": 1.1
+}

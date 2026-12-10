@@ -1,0 +1,101 @@
+{
+ "duration": 3.72,
+ "sentences": [
+  {
+   "text": "This is latency.",
+   "s": 0.0,
+   "e": 1.203
+  },
+  {
+   "text": "This is throughput.",
+   "s": 1.323,
+   "e": 2.421
+  },
+  {
+   "text": "What's the difference?",
+   "s": 2.541,
+   "e": 3.72
+  }
+ ],
+ "words": [
+  {
+   "w": "This",
+   "s": 0.0,
+   "e": 0.16,
+   "si": 0,
+   "src": "measured",
+   "s_est": 0.03
+  },
+  {
+   "w": "is",
+   "s": 0.16,
+   "e": 0.32,
+   "si": 0,
+   "src": "measured",
+   "s_est": 0.347
+  },
+  {
+   "w": "latency.",
+   "s": 0.32,
+   "e": 0.64,
+   "si": 0,
+   "src": "measured",
+   "s_est": 0.542
+  },
+  {
+   "w": "This",
+   "s": 1.273,
+   "e": 1.473,
+   "si": 1,
+   "src": "measured",
+   "s_est": 1.353
+  },
+  {
+   "w": "is",
+   "s": 1.473,
+   "e": 1.613,
+   "si": 1,
+   "src": "measured",
+   "s_est": 1.597
+  },
+  {
+   "w": "throughput.",
+   "s": 1.613,
+   "e": 2.053,
+   "si": 1,
+   "src": "measured",
+   "s_est": 1.748
+  },
+  {
+   "w": "What's",
+   "s": 2.491,
+   "e": 2.811,
+   "si": 2,
+   "src": "measured",
+   "s_est": 2.571
+  },
+  {
+   "w": "the",
+   "s": 2.811,
+   "e": 2.911,
+   "si": 2,
+   "src": "measured",
+   "s_est": 2.859
+  },
+  {
+   "w": "difference?",
+   "s": 2.911,
+   "e": 3.191,
+   "si": 2,
+   "src": "measured",
+   "s_est": 3.054
+  }
+ ],
+ "alignment": {
+  "engine": "faster-whisper base.en, per sentence",
+  "measured": 9,
+  "words": 9
+ },
+ "voice": "am_michael",
+ "speed": 1.1
+}

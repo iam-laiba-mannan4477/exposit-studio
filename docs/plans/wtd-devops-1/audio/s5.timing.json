@@ -1,0 +1,117 @@
+{
+ "duration": 4.655,
+ "sentences": [
+  {
+   "text": "This is vertical scaling.",
+   "s": 0.0,
+   "e": 1.536
+  },
+  {
+   "text": "This is horizontal scaling.",
+   "s": 1.656,
+   "e": 3.357
+  },
+  {
+   "text": "What's the difference?",
+   "s": 3.477,
+   "e": 4.655
+  }
+ ],
+ "words": [
+  {
+   "w": "This",
+   "s": 0.0,
+   "e": 0.14,
+   "si": 0,
+   "src": "measured",
+   "s_est": 0.03
+  },
+  {
+   "w": "is",
+   "s": 0.14,
+   "e": 0.26,
+   "si": 0,
+   "src": "measured",
+   "s_est": 0.303
+  },
+  {
+   "w": "vertical",
+   "s": 0.26,
+   "e": 0.62,
+   "si": 0,
+   "src": "measured",
+   "s_est": 0.471
+  },
+  {
+   "w": "scaling.",
+   "s": 0.62,
+   "e": 1.2,
+   "si": 0,
+   "src": "measured",
+   "s_est": 0.953
+  },
+  {
+   "w": "This",
+   "s": 1.606,
+   "e": 1.786,
+   "si": 1,
+   "src": "measured",
+   "s_est": 1.686
+  },
+  {
+   "w": "is",
+   "s": 1.786,
+   "e": 1.886,
+   "si": 1,
+   "src": "measured",
+   "s_est": 1.969
+  },
+  {
+   "w": "horizontal",
+   "s": 1.886,
+   "e": 2.446,
+   "si": 1,
+   "src": "measured",
+   "s_est": 2.144
+  },
+  {
+   "w": "scaling.",
+   "s": 2.446,
+   "e": 3.066,
+   "si": 1,
+   "src": "measured",
+   "s_est": 2.755
+  },
+  {
+   "w": "What's",
+   "s": 3.427,
+   "e": 3.747,
+   "si": 2,
+   "src": "measured",
+   "s_est": 3.507
+  },
+  {
+   "w": "the",
+   "s": 3.747,
+   "e": 3.847,
+   "si": 2,
+   "src": "measured",
+   "s_est": 3.794
+  },
+  {
+   "w": "difference?",
+   "s": 3.847,
+   "e": 4.127,
+   "si": 2,
+   "src": "measured",
+   "s_est": 3.989
+  }
+ ],
+ "alignment": {
+  "engine": "faster-whisper base.en, per sentence",
+  "measured": 11,
+  "words": 11
+ },
+ "voice": "am_michael",
+ "speed": 1.1
+}

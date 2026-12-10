@@ -1,0 +1,258 @@
+{
+ "duration": 9.254,
+ "sentences": [
+  {
+   "text": "Latency is how long one request takes.",
+   "s": 0.0,
+   "e": 2.633
+  },
+  {
+   "text": "Throughput is how many requests you handle per second.",
+   "s": 2.753,
+   "e": 5.725
+  },
+  {
+   "text": "One is trip time.",
+   "s": 5.845,
+   "e": 7.018
+  },
+  {
+   "text": "The other is how many cars get through.",
+   "s": 7.138,
+   "e": 9.254
+  }
+ ],
+ "words": [
+  {
+   "w": "Latency",
+   "s": 0.0,
+   "e": 0.46,
+   "si": 0,
+   "src": "measured",
+   "s_est": 0.03
+  },
+  {
+   "w": "is",
+   "s": 0.46,
+   "e": 0.82,
+   "si": 0,
+   "src": "measured",
+   "s_est": 0.538
+  },
+  {
+   "w": "how",
+   "s": 0.82,
+   "e": 0.98,
+   "si": 0,
+   "src": "measured",
+   "s_est": 0.736
+  },
+  {
+   "w": "long",
+   "s": 0.98,
+   "e": 1.24,
+   "si": 0,
+   "src": "measured",
+   "s_est": 0.996
+  },
+  {
+   "w": "one",
+   "s": 1.24,
+   "e": 1.56,
+   "si": 0,
+   "src": "measured",
+   "s_est": 1.319
+  },
+  {
+   "w": "request",
+   "s": 1.56,
+   "e": 1.82,
+   "si": 0,
+   "src": "measured",
+   "s_est": 1.579
+  },
+  {
+   "w": "takes.",
+   "s": 1.82,
+   "e": 2.28,
+   "si": 0,
+   "src": "measured",
+   "s_est": 2.087
+  },
+  {
+   "w": "Throughput",
+   "s": 2.703,
+   "e": 3.123,
+   "si": 1,
+   "src": "measured",
+   "s_est": 2.783
+  },
+  {
+   "w": "is",
+   "s": 3.123,
+   "e": 3.363,
+   "si": 1,
+   "src": "measured",
+   "s_est": 3.343
+  },
+  {
+   "w": "how",
+   "s": 3.363,
+   "e": 3.583,
+   "si": 1,
+   "src": "measured",
+   "s_est": 3.503
+  },
+  {
+   "w": "many",
+   "s": 3.583,
+   "e": 3.823,
+   "si": 1,
+   "src": "measured",
+   "s_est": 3.714
+  },
+  {
+   "w": "requests",
+   "s": 3.823,
+   "e": 4.223,
+   "si": 1,
+   "src": "measured",
+   "s_est": 3.974
+  },
+  {
+   "w": "you",
+   "s": 4.223,
+   "e": 4.603,
+   "si": 1,
+   "src": "measured",
+   "s_est": 4.434
+  },
+  {
+   "w": "handle",
+   "s": 4.603,
+   "e": 4.803,
+   "si": 1,
+   "src": "measured",
+   "s_est": 4.644
+  },
+  {
+   "w": "per",
+   "s": 4.803,
+   "e": 5.123,
+   "si": 1,
+   "src": "measured",
+   "s_est": 5.005
+  },
+  {
+   "w": "second.",
+   "s": 5.123,
+   "e": 5.463,
+   "si": 1,
+   "src": "measured",
+   "s_est": 5.215
+  },
+  {
+   "w": "One",
+   "s": 5.795,
+   "e": 5.995,
+   "si": 2,
+   "src": "measured",
+   "s_est": 5.875
+  },
+  {
+   "w": "is",
+   "s": 5.995,
+   "e": 6.115,
+   "si": 2,
+   "src": "measured",
+   "s_est": 6.108
+  },
+  {
+   "w": "trip",
+   "s": 6.115,
+   "e": 6.355,
+   "si": 2,
+   "src": "measured",
+   "s_est": 6.286
+  },
+  {
+   "w": "time.",
+   "s": 6.355,
+   "e": 6.675,
+   "si": 2,
+   "src": "measured",
+   "s_est": 6.574
+  },
+  {
+   "w": "The",
+   "s": 7.088,
+   "e": 7.228,
+   "si": 3,
+   "src": "measured",
+   "s_est": 7.168
+  },
+  {
+   "w": "other",
+   "s": 7.228,
+   "e": 7.408,
+   "si": 3,
+   "src": "measured",
+   "s_est": 7.368
+  },
+  {
+   "w": "is",
+   "s": 7.408,
+   "e": 7.688,
+   "si": 3,
+   "src": "measured",
+   "s_est": 7.664
+  },
+  {
+   "w": "how",
+   "s": 7.688,
+   "e": 7.908,
+   "si": 3,
+   "src": "measured",
+   "s_est": 7.817
+  },
+  {
+   "w": "many",
+   "s": 7.908,
+   "e": 8.088,
+   "si": 3,
+   "src": "measured",
+   "s_est": 8.017
+  },
+  {
+   "w": "cars",
+   "s": 8.088,
+   "e": 8.428,
+   "si": 3,
+   "src": "measured",
+   "s_est": 8.266
+  },
+  {
+   "w": "get",
+   "s": 8.428,
+   "e": 8.728,
+   "si": 3,
+   "src": "measured",
+   "s_est": 8.514
+  },
+  {
+   "w": "through.",
+   "s": 8.728,
+   "e": 9.008,
+   "si": 3,
+   "src": "measured",
+   "s_est": 8.714
+  }
+ ],
+ "alignment": {
+  "engine": "faster-whisper base.en, per sentence",
+  "measured": 28,
+  "words": 28
+ },
+ "voice": "am_michael",
+ "speed": 1.1
+}

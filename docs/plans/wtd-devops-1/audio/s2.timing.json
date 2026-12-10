@@ -1,0 +1,224 @@
+{
+ "duration": 8.548,
+ "sentences": [
+  {
+   "text": "A virtual machine runs a full operating system, with its own kernel.",
+   "s": 0.0,
+   "e": 4.249
+  },
+  {
+   "text": "A container shares the host's kernel, so it's lighter and starts in seconds.",
+   "s": 4.369,
+   "e": 8.548
+  }
+ ],
+ "words": [
+  {
+   "w": "A",
+   "s": 0.0,
+   "e": 0.06,
+   "si": 0,
+   "src": "measured",
+   "s_est": 0.03
+  },
+  {
+   "w": "virtual",
+   "s": 0.06,
+   "e": 0.32,
+   "si": 0,
+   "src": "measured",
+   "s_est": 0.154
+  },
+  {
+   "w": "machine",
+   "s": 0.32,
+   "e": 0.78,
+   "si": 0,
+   "src": "measured",
+   "s_est": 0.618
+  },
+  {
+   "w": "runs",
+   "s": 0.78,
+   "e": 1.18,
+   "si": 0,
+   "src": "measured",
+   "s_est": 1.081
+  },
+  {
+   "w": "a",
+   "s": 1.18,
+   "e": 1.32,
+   "si": 0,
+   "src": "measured",
+   "s_est": 1.375
+  },
+  {
+   "w": "full",
+   "s": 1.32,
+   "e": 1.58,
+   "si": 0,
+   "src": "measured",
+   "s_est": 1.499
+  },
+  {
+   "w": "operating",
+   "s": 1.58,
+   "e": 1.84,
+   "si": 0,
+   "src": "measured",
+   "s_est": 1.793
+  },
+  {
+   "w": "system,",
+   "s": 1.84,
+   "e": 2.56,
+   "si": 0,
+   "src": "measured",
+   "s_est": 2.369
+  },
+  {
+   "w": "with",
+   "s": 3.12,
+   "e": 3.22,
+   "si": 0,
+   "src": "measured",
+   "s_est": 2.917
+  },
+  {
+   "w": "its",
+   "s": 3.22,
+   "e": 3.4,
+   "si": 0,
+   "src": "measured",
+   "s_est": 3.211
+  },
+  {
+   "w": "own",
+   "s": 3.4,
+   "e": 3.62,
+   "si": 0,
+   "src": "measured",
+   "s_est": 3.449
+  },
+  {
+   "w": "kernel.",
+   "s": 3.62,
+   "e": 3.88,
+   "si": 0,
+   "src": "measured",
+   "s_est": 3.686
+  },
+  {
+   "w": "A",
+   "s": 4.319,
+   "e": 4.439,
+   "si": 1,
+   "src": "measured",
+   "s_est": 4.399
+  },
+  {
+   "w": "container",
+   "s": 4.439,
+   "e": 4.719,
+   "si": 1,
+   "src": "measured",
+   "s_est": 4.512
+  },
+  {
+   "w": "shares",
+   "s": 4.719,
+   "e": 5.159,
+   "si": 1,
+   "src": "measured",
+   "s_est": 5.034
+  },
+  {
+   "w": "the",
+   "s": 5.159,
+   "e": 5.379,
+   "si": 1,
+   "src": "measured",
+   "s_est": 5.402
+  },
+  {
+   "w": "host's",
+   "s": 5.379,
+   "e": 5.719,
+   "si": 1,
+   "src": "measured",
+   "s_est": 5.617
+  },
+  {
+   "w": "kernel,",
+   "s": 5.719,
+   "e": 5.959,
+   "si": 1,
+   "src": "measured",
+   "s_est": 5.935
+  },
+  {
+   "w": "so",
+   "s": 6.539,
+   "e": 6.619,
+   "si": 1,
+   "src": "measured",
+   "s_est": 6.431
+  },
+  {
+   "w": "it's",
+   "s": 6.619,
+   "e": 6.799,
+   "si": 1,
+   "src": "measured",
+   "s_est": 6.595
+  },
+  {
+   "w": "lighter",
+   "s": 6.799,
+   "e": 7.059,
+   "si": 1,
+   "src": "measured",
+   "s_est": 6.81
+  },
+  {
+   "w": "and",
+   "s": 7.059,
+   "e": 7.339,
+   "si": 1,
+   "src": "measured",
+   "s_est": 7.23
+  },
+  {
+   "w": "starts",
+   "s": 7.339,
+   "e": 7.579,
+   "si": 1,
+   "src": "measured",
+   "s_est": 7.445
+  },
+  {
+   "w": "in",
+   "s": 7.579,
+   "e": 7.839,
+   "si": 1,
+   "src": "measured",
+   "s_est": 7.813
+  },
+  {
+   "w": "seconds.",
+   "s": 7.839,
+   "e": 8.079,
+   "si": 1,
+   "src": "measured",
+   "s_est": 7.977
+  }
+ ],
+ "alignment": {
+  "engine": "faster-whisper base.en, per sentence",
+  "measured": 25,
+  "words": 25
+ },
+ "voice": "am_michael",
+ "speed": 1.1
+}

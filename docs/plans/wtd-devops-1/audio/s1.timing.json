@@ -1,0 +1,125 @@
+{
+ "duration": 4.121,
+ "sentences": [
+  {
+   "text": "This is a container.",
+   "s": 0.0,
+   "e": 1.186
+  },
+  {
+   "text": "This is a virtual machine.",
+   "s": 1.306,
+   "e": 2.823
+  },
+  {
+   "text": "What's the difference?",
+   "s": 2.943,
+   "e": 4.121
+  }
+ ],
+ "words": [
+  {
+   "w": "This",
+   "s": 0.0,
+   "e": 0.14,
+   "si": 0,
+   "src": "measured",
+   "s_est": 0.03
+  },
+  {
+   "w": "is",
+   "s": 0.14,
+   "e": 0.28,
+   "si": 0,
+   "src": "measured",
+   "s_est": 0.282
+  },
+  {
+   "w": "a",
+   "s": 0.28,
+   "e": 0.38,
+   "si": 0,
+   "src": "measured",
+   "s_est": 0.437
+  },
+  {
+   "w": "container.",
+   "s": 0.38,
+   "e": 0.72,
+   "si": 0,
+   "src": "measured",
+   "s_est": 0.544
+  },
+  {
+   "w": "This",
+   "s": 1.256,
+   "e": 1.436,
+   "si": 1,
+   "src": "measured",
+   "s_est": 1.336
+  },
+  {
+   "w": "is",
+   "s": 1.436,
+   "e": 1.576,
+   "si": 1,
+   "src": "measured",
+   "s_est": 1.594
+  },
+  {
+   "w": "a",
+   "s": 1.576,
+   "e": 1.676,
+   "si": 1,
+   "src": "measured",
+   "s_est": 1.752
+  },
+  {
+   "w": "virtual",
+   "s": 1.676,
+   "e": 1.956,
+   "si": 1,
+   "src": "measured",
+   "s_est": 1.861
+  },
+  {
+   "w": "machine.",
+   "s": 1.956,
+   "e": 2.436,
+   "si": 1,
+   "src": "measured",
+   "s_est": 2.267
+  },
+  {
+   "w": "What's",
+   "s": 2.893,
+   "e": 3.213,
+   "si": 2,
+   "src": "measured",
+   "s_est": 2.973
+  },
+  {
+   "w": "the",
+   "s": 3.213,
+   "e": 3.313,
+   "si": 2,
+   "src": "measured",
+   "s_est": 3.26
+  },
+  {
+   "w": "difference?",
+   "s": 3.313,
+   "e": 3.593,
+   "si": 2,
+   "src": "measured",
+   "s_est": 3.455
+  }
+ ],
+ "alignment": {
+  "engine": "faster-whisper base.en, per sentence",
+  "measured": 12,
+  "words": 12
+ },
+ "voice": "am_michael",
+ "speed": 1.1
+}

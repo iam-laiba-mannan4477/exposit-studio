@@ -1,0 +1,200 @@
+{
+ "duration": 7.846,
+ "sentences": [
+  {
+   "text": "From containers to latency: six differences worth knowing for your next interview.",
+   "s": 0.0,
+   "e": 4.804
+  },
+  {
+   "text": "Save this, and tell me which pair to explain next.",
+   "s": 4.924,
+   "e": 7.846
+  }
+ ],
+ "words": [
+  {
+   "w": "From",
+   "s": 0.0,
+   "e": 0.14,
+   "si": 0,
+   "src": "measured",
+   "s_est": 0.03
+  },
+  {
+   "w": "containers",
+   "s": 0.14,
+   "e": 0.5,
+   "si": 0,
+   "src": "measured",
+   "s_est": 0.31
+  },
+  {
+   "w": "to",
+   "s": 0.5,
+   "e": 0.9,
+   "si": 0,
+   "src": "measured",
+   "s_est": 0.912
+  },
+  {
+   "w": "latency:",
+   "s": 0.9,
+   "e": 1.42,
+   "si": 0,
+   "src": "measured",
+   "s_est": 1.084
+  },
+  {
+   "w": "six",
+   "s": 1.84,
+   "e": 2.18,
+   "si": 0,
+   "src": "measured",
+   "s_est": 1.66
+  },
+  {
+   "w": "differences",
+   "s": 2.18,
+   "e": 2.54,
+   "si": 0,
+   "src": "measured",
+   "s_est": 1.886
+  },
+  {
+   "w": "worth",
+   "s": 2.54,
+   "e": 3.0,
+   "si": 0,
+   "src": "measured",
+   "s_est": 2.542
+  },
+  {
+   "w": "knowing",
+   "s": 3.0,
+   "e": 3.38,
+   "si": 0,
+   "src": "measured",
+   "s_est": 2.875
+  },
+  {
+   "w": "for",
+   "s": 3.38,
+   "e": 3.68,
+   "si": 0,
+   "src": "measured",
+   "s_est": 3.316
+  },
+  {
+   "w": "your",
+   "s": 3.68,
+   "e": 3.8,
+   "si": 0,
+   "src": "measured",
+   "s_est": 3.542
+  },
+  {
+   "w": "next",
+   "s": 3.8,
+   "e": 4.0,
+   "si": 0,
+   "src": "measured",
+   "s_est": 3.822
+  },
+  {
+   "w": "interview.",
+   "s": 4.0,
+   "e": 4.42,
+   "si": 0,
+   "src": "measured",
+   "s_est": 4.102
+  },
+  {
+   "w": "Save",
+   "s": 4.874,
+   "e": 5.114,
+   "si": 1,
+   "src": "measured",
+   "s_est": 4.954
+  },
+  {
+   "w": "this,",
+   "s": 5.114,
+   "e": 5.374,
+   "si": 1,
+   "src": "measured",
+   "s_est": 5.221
+  },
+  {
+   "w": "and",
+   "s": 5.654,
+   "e": 5.814,
+   "si": 1,
+   "src": "measured",
+   "s_est": 5.615
+  },
+  {
+   "w": "tell",
+   "s": 5.814,
+   "e": 6.014,
+   "si": 1,
+   "src": "measured",
+   "s_est": 5.83
+  },
+  {
+   "w": "me",
+   "s": 6.014,
+   "e": 6.154,
+   "si": 1,
+   "src": "measured",
+   "s_est": 6.097
+  },
+  {
+   "w": "which",
+   "s": 6.154,
+   "e": 6.334,
+   "si": 1,
+   "src": "measured",
+   "s_est": 6.26
+  },
+  {
+   "w": "pair",
+   "s": 6.334,
+   "e": 6.534,
+   "si": 1,
+   "src": "measured",
+   "s_est": 6.578
+  },
+  {
+   "w": "to",
+   "s": 6.534,
+   "e": 6.734,
+   "si": 1,
+   "src": "measured",
+   "s_est": 6.844
+  },
+  {
+   "w": "explain",
+   "s": 6.734,
+   "e": 6.934,
+   "si": 1,
+   "src": "measured",
+   "s_est": 7.008
+  },
+  {
+   "w": "next.",
+   "s": 6.934,
+   "e": 7.554,
+   "si": 1,
+   "src": "measured",
+   "s_est": 7.428
+  }
+ ],
+ "alignment": {
+  "engine": "faster-whisper base.en, per sentence",
+  "measured": 22,
+  "words": 22
+ },
+ "voice": "am_michael",
+ "speed": 1.1
+}

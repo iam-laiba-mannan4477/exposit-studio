@@ -249,7 +249,7 @@
   "links": [
    [
     "container",
-    "VM"
+    "vm"
    ],
    [
     "docker",
@@ -278,7 +278,7 @@
     "text": "Pair 1: A VM runs a full OS (with its own kernel); containers share the host's kernel. (c1)",
     "components": [
      "container",
-     "VM"
+     "vm"
     ]
    },
    {

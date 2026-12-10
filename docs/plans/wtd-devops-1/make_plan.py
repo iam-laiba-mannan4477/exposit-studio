@@ -25,7 +25,7 @@ for m in re.finditer(r"\*\*(c\d+)\. (.+?)\*\*(.*?)(?=\n\*\*c\d+\.|\n## |\Z)", sr
     claims.append({"id": cid, "text": text, "sources": sources, "confidence": "high"})
 assert len(claims) == 13, len(claims)
 
-PAIRS = [("container", "VM", "c1"), ("docker", "kubernetes", "c3"), ("vertical", "horizontal", "c6"),
+PAIRS = [("container", "vm", "c1"), ("docker", "kubernetes", "c3"), ("vertical", "horizontal", "c6"),
          ("lb", "gateway", "c8"), ("authn", "authz", "c11"), ("latency", "throughput", "c13")]
 research = {
     "arrangement": "Six independent pairs, each shown the same way: X on the left card (red), Y on the right card "

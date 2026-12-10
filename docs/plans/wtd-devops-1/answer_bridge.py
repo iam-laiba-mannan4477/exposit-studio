@@ -10,7 +10,7 @@ from exposit import store
 
 PID = (H / "pid.txt").read_text().strip()
 FILES = {"researcher": "research.json", "creative_director": "strategy.json", "storyteller": "script.json", "visual_planner": "board.json"}
-answered = {"t58b5ddeb98"}                    # a stale researcher task from 2026-12-09 (superseded by t15ffb34bd7)
+answered = {"t58b5ddeb98", "t15ffb34bd7", "t3dfc4318a9"}   # earlier research tasks (stale or already answered)
 
 
 def tasks():

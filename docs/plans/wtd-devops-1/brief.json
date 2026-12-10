@@ -14,11 +14,26 @@
   "review_mode": "every_gate",
   "budget_paid_usd": 0,
   "objective": "Viewers can state the one-line difference for each of the six pairs and save the cheat sheet.",
-  "cover_headline": "WHAT'S THE DIFFERENCE?",
+  "cover_headline": "What's the difference?",
   "series_tag": "DevOps edition #1",
-  "disclaimers": ["Not affiliated with Docker, the Kubernetes project, or any cloud provider. Names are used as plain text; no logos."],
+  "disclaimers": [
+    "Simplified for a short explainer; the sources have the detail.",
+    "Product names belong to their owners. Not affiliated with or endorsed by them."
+  ],
   "three_d": "auto",
   "music": true,
   "captions": false,
-  "score": {"mood": "lofi-uplifting"}
+  "score": {
+    "mood": "lofi-uplifting"
+  },
+  "caption_instagram": "This is X. This is Y. What's the difference?\nSix pairs developers mix up, one line each:\n\n1. Container vs virtual machine: a virtual machine runs a full operating system with its own kernel; a container shares the host's kernel, so it's lighter and starts in seconds.\n2. Docker vs Kubernetes: Docker builds and runs containers; Kubernetes runs them across many machines, scheduling, scaling and restarting them when they fail.\n3. Vertical vs horizontal scaling: more CPU and memory for one server vs more servers (usually behind a load balancer).\n4. Load balancer vs API gateway: one spreads traffic across servers; the other is the front door for your APIs (authentication, rate limits, routing).\n5. Authentication vs authorization: who you are vs what you're allowed to do.\n6. Latency vs throughput: how long one request takes vs how many requests you handle per second.\n\nSave this for your next interview. Which pair should I explain next?\n\nSources: the official documentation from Docker, Kubernetes, Microsoft, AWS and OWASP, and Google's SRE book.\nSimplified for a short explainer; the sources have the detail.\nProduct names belong to their owners. Not affiliated with or endorsed by them.",
+  "youtube_title": "What's the difference? 6 DevOps pairs, one line each",
+  "youtube_description": "Six pairs developers mix up, one line each. DevOps edition #1.\n\n1. Container vs virtual machine: a virtual machine runs a full operating system with its own kernel; a container shares the host's kernel, so it's lighter and starts in seconds.\n2. Docker vs Kubernetes: Docker builds and runs containers; Kubernetes runs them across many machines, scheduling, scaling and restarting them when they fail.\n3. Vertical vs horizontal scaling: more CPU and memory for one server vs more servers (usually behind a load balancer).\n4. Load balancer vs API gateway: one spreads traffic across servers; the other is the front door for your APIs (authentication, rate limits, routing).\n5. Authentication vs authorization: who you are vs what you're allowed to do.\n6. Latency vs throughput: how long one request takes vs how many requests you handle per second.\n\nWhich pair should I explain next? Tell me in the comments.",
+  "hashtags": [
+    "DevOps",
+    "SystemDesign",
+    "Kubernetes",
+    "Docker",
+    "TechInterview"
+  ]
 }

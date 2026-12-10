@@ -36,7 +36,8 @@ KIN_X, KIN_Y, KIN_W = 350.0, 1340.0, 540.0     # kinetic text: left of Stick, be
 PANEL_K = 0.955                          # the panel layer's scale about (540, 320)
 STICK_Y = 1500.0
 STICK_SCALE = 1.22
-PT_DUR = 0.42          # paper transitions, each side of the cut
+PT_DUR = 0.42          # paper transitions, outgoing side of the cut
+PT_IN = 0.30           # incoming side: the picture is clear <= 0.15 s after the voice starts (pad 0.2 + 0.15 lead rule)
 
 PAIRS = {
     1: dict(L="CONTAINER", R="VIRTUAL MACHINE"),
@@ -447,13 +448,13 @@ def _p1_lift(cx, t, intro):
     """The stacks sit centred in the card; they slide down when the stopwatch race needs the top (no half-empty card)."""
     if intro:
         return -78.0
-    return -78.0 * (1 - io((t - (cx.e("seconds") - 0.9)) / 0.5))
+    return -78.0 * (1 - io((t - (cx.e("seconds") - 0.1)) / 0.4))
 
 
 def p1_container(cx, c, t, intro):
     w, h = local(c, "L")
     c.translate(0, _p1_lift(cx, t, intro))
-    t0 = (cx.e("lslam", 0.0) + 0.15 if intro else -10.0)          # explanation: already built in the intro
+    t0 = (cx.e("lslam", 0.0) + 0.0 if intro else -10.0)          # explanation: already built in the intro
     for i, (lab, yy) in enumerate((("Hardware", 388), ("Host OS + kernel", 340), ("Container runtime", 292))):
         k = io((t - t0 - 0.12 * i) / 0.35)
         glow = cx.k(t, "shares", 0.35) if lab.startswith("Host") else 0.0
@@ -480,7 +481,7 @@ def p1_container(cx, c, t, intro):
 def p1_vm(cx, c, t, intro):
     w, h = local(c, "R")
     c.translate(0, _p1_lift(cx, t, intro))
-    t0 = (cx.e("rslam", 0.0) + 0.15 if intro else -10.0)          # explanation: already built in the intro
+    t0 = (cx.e("rslam", 0.0) + 0.0 if intro else -10.0)          # explanation: already built in the intro
     for i, (lab, yy) in enumerate((("Hardware", 388), ("Hypervisor", 340))):
         k = io((t - t0 - 0.12 * i) / 0.35)
         hl = cx.k(t, "virtual", 0.35) * (1 - cx.k(t, "shares", 0.35)) if lab == "Hypervisor" else 0.0
@@ -524,7 +525,7 @@ def _race(cx, c, t, w, fast):
 
 def p2_docker(cx, c, t, intro):
     w, h = local(c, "L")
-    t0 = (cx.e("lslam", 0.0) + 0.15 if intro else -10.0)          # explanation: already built in the intro
+    t0 = (cx.e("lslam", 0.0) + 0.0 if intro else -10.0)          # explanation: already built in the intro
     kb = cx.k(t, "builds", 0.5) if not intro else 0.0             # intro: the Dockerfile waits; the build is explained
     k1 = pop(t, t0)
     c.save(); c.translate(80, 92); c.scale(k1, k1); c.translate(-80, -92)
@@ -532,7 +533,7 @@ def p2_docker(cx, c, t, intro):
     txt(c, "Dockerfile", 80, 148, 30, K["ink"], clamp(k1), "center")
     c.restore()
     arrow(c, 128, 80, 200, 80, kb, K["ink"], 5)
-    k2 = pop(t, cx.e("builds") + 0.35) if not intro else 0.0
+    k2 = pop(t, cx.e("builds")) if not intro else 0.0
     c.save(); c.translate(250, 80); c.scale(k2, k2); c.translate(-250, -80)
     icon(c, "package", 250, 78 + math.sin(t * 2 + 1) * 3, 62, K["red"], clamp(k2))
     txt(c, "Image", 250, 148, 30, K["ink"], clamp(k2), "center")
@@ -542,7 +543,7 @@ def p2_docker(cx, c, t, intro):
     ink_rect(c, 20, 190, w - 40, 238, 61, clamp(k1), K["card"], r=14)
     txt(c, "One machine", 44, 232, 30, K["ink2"], clamp(k1))
     for j in range(3):
-        k = pop(t, cx.e("runs") + 0.2 + 0.15 * j) if not intro else 0.0
+        k = pop(t, cx.e("runs") + 0.12 * j) if not intro else 0.0
         bx = 44 + j * 136
         c.save(); c.translate(bx + 56, 330); c.scale(k, k); c.translate(-(bx + 56), -330)
         ink_rect(c, bx, 262, 114, 136, 70 + j, clamp(k), "#FDECEC", r=10)
@@ -557,7 +558,7 @@ NODES = [(28, 140), (172, 140), (316, 140), (100, 290), (244, 290)]
 
 def p2_k8s(cx, c, t, intro):
     w, h = local(c, "R")
-    t0 = (cx.e("rslam", 0.0) + 0.15 if intro else -10.0)          # explanation: already built in the intro
+    t0 = (cx.e("rslam", 0.0) + 0.0 if intro else -10.0)          # explanation: already built in the intro
     t_fail = cx.e("restarting")
     fail = io((t - t_fail) / 0.35)
     for i, (nx, ny) in enumerate(NODES):
@@ -616,7 +617,7 @@ def p2_k8s(cx, c, t, intro):
 
 def p3_vertical(cx, c, t, intro):
     w, h = local(c, "L")
-    t0 = (cx.e("lslam", 0.0) + 0.15 if intro else -10.0)          # explanation: already built in the intro
+    t0 = (cx.e("lslam", 0.0) + 0.0 if intro else -10.0)          # explanation: already built in the intro
     grow = 0.35 * io((t - t0 - 0.2) / 0.6) if intro else lerp(0.35, 1.0, io((t - cx.e("CPU")) / 0.9))
     bump_t = cx.e("ceiling")
     bump = math.exp(-(t - bump_t) * 7) * math.sin((t - bump_t) * 30) * 8 if t > bump_t else 0.0
@@ -646,7 +647,7 @@ def p3_vertical(cx, c, t, intro):
 
 def p3_horizontal(cx, c, t, intro):
     w, h = local(c, "R")
-    t0 = (cx.e("rslam", 0.0) + 0.15 if intro else -10.0)          # explanation: already built in the intro
+    t0 = (cx.e("rslam", 0.0) + 0.0 if intro else -10.0)          # explanation: already built in the intro
     t_add = cx.e("adds")                                  # intro: 1 -> 2 servers; explanation: 2 -> 4 on "adds"
     t_lb = cx.e("load")
     klb = pop(t, t_lb, 0.4)
@@ -682,7 +683,7 @@ def draw_lb(c, x, y, k, t, color=K["blue"]):
 
 def p4_lb(cx, c, t, intro):
     w, h = local(c, "L")
-    t0 = (cx.e("lslam", 0.0) + 0.15 if intro else -10.0)          # explanation: already built in the intro
+    t0 = (cx.e("lslam", 0.0) + 0.0 if intro else -10.0)          # explanation: already built in the intro
     lx, ly = w / 2, 114
     for i in range(3):
         k = pop(t, t0 + 0.2 + 0.1 * i)
@@ -713,7 +714,7 @@ def p4_lb(cx, c, t, intro):
 
 def p4_gateway(cx, c, t, intro):
     w, h = local(c, "R")
-    t0 = (cx.e("rslam", 0.0) + 0.15 if intro else -10.0)          # explanation: already built in the intro
+    t0 = (cx.e("rslam", 0.0) + 0.0 if intro else -10.0)          # explanation: already built in the intro
     k = pop(t, t0)
     door = cx.k(t, "front", 0.4)
     # the front door
@@ -769,7 +770,7 @@ def p4_gateway(cx, c, t, intro):
 
 def p5_authn(cx, c, t, intro):
     w, h = local(c, "L")
-    t0 = (cx.e("lslam", 0.0) + 0.15 if intro else -10.0)          # explanation: already built in the intro
+    t0 = (cx.e("lslam", 0.0) + 0.0 if intro else -10.0)          # explanation: already built in the intro
     k = pop(t, t0)
     t_scan = cx.e("who") if not intro else 1e9                   # intro: the scanner waits
     # the door with a scanner
@@ -795,7 +796,7 @@ def p5_authn(cx, c, t, intro):
 
 def p5_authz(cx, c, t, intro):
     w, h = local(c, "R")
-    t0 = (cx.e("rslam", 0.0) + 0.15 if intro else -10.0)          # explanation: already built in the intro
+    t0 = (cx.e("rslam", 0.0) + 0.0 if intro else -10.0)          # explanation: already built in the intro
     k = pop(t, t0)
     t_open = cx.e("allowed") if not intro else 1e9
     for i, (badge, ok) in enumerate((("read", True), ("admin", False))):
@@ -836,7 +837,7 @@ def p5_timeline(cx, c, t):
 
 def p6_latency(cx, c, t, intro):
     w, h = local(c, "L")
-    t0 = (cx.e("lslam", 0.0) + 0.15 if intro else -10.0)          # explanation: already built in the intro
+    t0 = (cx.e("lslam", 0.0) + 0.0 if intro else -10.0)          # explanation: already built in the intro
     k = pop(t, t0)
     road(c, 10, 250, w - 20, 1, clamp(k), t)
     trip = 2.0
@@ -849,7 +850,7 @@ def p6_latency(cx, c, t, intro):
 
 def p6_throughput(cx, c, t, intro):
     w, h = local(c, "R")
-    t0 = (cx.e("rslam", 0.0) + 0.15 if intro else -10.0)          # explanation: already built in the intro
+    t0 = (cx.e("rslam", 0.0) + 0.0 if intro else -10.0)          # explanation: already built in the intro
     k = pop(t, t0)
     t_lane = cx.e("other")
     lanes = 2 if t >= t_lane else 1
@@ -988,8 +989,8 @@ def frame(s, c, t, explain: bool):
     kL = 1.0 if explain else clamp((t - cx.e("lslam", 0.0)) / 0.38)
     kR = 1.0 if explain else clamp((t - cx.e("rslam", 1e9)) / 0.38)
     # intro: each card drops in just before its label slams (no empty card waits on screen)
-    inL = 1.0 if explain else io((t - (cx.e("lslam", 0.0) - 0.32)) / 0.3)
-    inR = 1.0 if explain else io((t - (cx.e("rslam", 1e9) - 0.32)) / 0.3)
+    inL = 1.0 if explain else io((t - (cx.e("lslam", 0.0) - 0.1)) / 0.1)
+    inR = 1.0 if explain else io((t - (cx.e("rslam", 1e9) - 0.1)) / 0.1)
     panel(c, "L", labs["L"], K["red"], t, k_in * inL, kL, 7 + pair)
     panel(c, "R", labs["R"], K["blue"], t, k_in * inR, kR, 9 + pair)
     fL, fR = DIAGRAMS[pair]
@@ -1019,8 +1020,8 @@ def frame(s, c, t, explain: bool):
 def _paper_transitions(s, c, t):
     sp = s.sp
     tin, tout = sp.get("ptin"), sp.get("ptout")
-    if tin and t < PT_DUR:                              # the incoming cover starts 30 % gone: no blank page frame
-        paper_transition(c, tin, 0.5 + 0.5 * t / PT_DUR, True)
+    if tin and t < PT_IN:                               # the incoming cover starts half gone: no blank page frame
+        paper_transition(c, tin, 0.5 + 0.5 * t / PT_IN, True)
     if tout and t > s.dur - PT_DUR:
         paper_transition(c, tout, (t - (s.dur - PT_DUR)) / PT_DUR, False)
 
@@ -1034,8 +1035,8 @@ def _camera(s, t):
     tin, tout = sp.get("ptin"), sp.get("ptout")
     if tin == "whip" and t < CAM_DUR:
         m.setTranslate(600 * (1 - io(t / CAM_DUR)), 0)          # arrives from the right; never an empty frame
-    elif tin == "zoom" and t < CAM_DUR + 0.1:
-        z = lerp(0.8, 1.0, io(t / (CAM_DUR + 0.1)))
+    elif tin == "zoom" and t < CAM_DUR:
+        z = lerp(0.8, 1.0, io(t / CAM_DUR))
         m.setScale(z, z, 540, 760)
     if tout == "whip" and t > s.dur - CAM_DUR:
         k = (t - (s.dur - CAM_DUR)) / CAM_DUR

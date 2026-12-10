@@ -31,7 +31,7 @@ W, H = 1080.0, 1920.0
 K = dict(paper="#F7F1E3", card="#FFFDF7", ink="#1B1A17", ink2="#5B564C", faint="#B9B1A0", red="#E5484D",
          blue="#2F6FEB", yellow="#FFD43B", green="#2F9E5B", shadow="#1B1A17")
 RECT = {"L": (55.0, 342.0, 470.0, 540.0), "R": (555.0, 342.0, 470.0, 540.0)}
-WATCH_Y = 900.0                          # the P1 stopwatches in the Blender shot (top of the dial)
+WATCH_Y = 930.0                          # the P1 stopwatches in the Blender shot (top of the dial)
 KIN_X, KIN_Y, KIN_W = 350.0, 1340.0, 540.0     # kinetic text: left of Stick, below his pointing hand
 PANEL_K = 0.955                          # the panel layer's scale about (540, 320)
 STICK_Y = 1500.0
@@ -513,7 +513,7 @@ def _race(cx, c, t, w, fast):
     t0 = cx.e("seconds")
     if t0 > 1e8:
         return
-    a = io((t - t0 + 0.4) / 0.3)
+    a = io((t - t0 + 0.1) / 0.2)                     # on "starts": after the kernel note has gone
     frac = clamp((t - t0) / (0.9 if fast else 3.2))
     stopwatch(c, w / 2 - 70, 86, 56, frac, None, a, frac >= 1 and fast, K["red"] if fast else K["blue"])
     if fast:
@@ -1205,10 +1205,14 @@ def shot_overlay(self, c, t, f):
             c.translate(x, WATCH_Y + 66)                         # under the 3D stacks, clear of Stick's cap
             t0 = cx.e("seconds")
             if t0 < 1e8:
-                a = io((t - t0 + 0.4) / 0.3)
+                a = io((t - t0 + 0.1) / 0.2)                     # on "starts": after the kernel note has gone
                 frac = clamp((t - t0) / (0.9 if fast else 3.2))
                 stopwatch(c, w / 2 - 80, -66, 44, frac, None, a, frac >= 1 and fast, K["red"] if fast else K["blue"])
-                txt(c, "~1 s" if fast else "Boots a full OS", w / 2 - 20, -54, 30, K["ink"], a * (clamp((t - t0 - 0.9) / 0.2) if fast else clamp((t - t0 - 0.6) / 0.3)))
+                ka = a * (clamp((t - t0 - 0.9) / 0.2) if fast else clamp((t - t0 - 0.6) / 0.3))
+                if fast:
+                    txt(c, "~1 s", w / 2 - 20, -54, 30, K["ink"], ka)
+                else:                                       # left of its dial: clear of the slab and Stick's cap
+                    txt(c, "Boots a full OS", w / 2 - 140, -54, 30, K["ink"], ka, "right")
             c.restore()
     draw_note(cx, c, t)
     cx.stick.draw(c, t)

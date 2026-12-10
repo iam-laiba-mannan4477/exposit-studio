@@ -3,12 +3,12 @@ recognised words are matched to the script's words, so every cue can be anchored
 
 measure(wav, timing) -> timing with each word's "s"/"e" replaced by the measured times ("src": "measured"); words the
 recogniser missed keep times interpolated between their measured neighbours ("src": "interpolated"). The model
-(small.en by default, EXPOSIT_ALIGN_MODEL to change) is downloaded once from Hugging Face (Systran, MIT) and cached.
+(base.en by default, EXPOSIT_ALIGN_MODEL to change) is downloaded once from Hugging Face (Systran, MIT) and cached.
 """
 import difflib, os, re
 
 _model = None
-MODEL = os.environ.get("EXPOSIT_ALIGN_MODEL", "small.en")
+MODEL = os.environ.get("EXPOSIT_ALIGN_MODEL", "base.en")      # small.en does not fit in this laptop's free memory
 
 
 def _norm(w: str) -> str:
@@ -25,7 +25,14 @@ def model():
 
 def recognise(wav: str, prompt: str = "") -> list[dict]:
     """[{w, s, e}] for every recognised word."""
-    segs, _ = model().transcribe(str(wav), language="en", word_timestamps=True, beam_size=5,
+    import numpy as np, soundfile as sf
+    from scipy.signal import resample_poly
+    a, sr = sf.read(str(wav), dtype="float32", always_2d=True)       # decoded here: PyAV 17 dropped an argument
+    a = a.mean(axis=1)                                                # faster-whisper 1.2.1 passes to av.open()
+    if sr != 16000:
+        g = np.gcd(sr, 16000)
+        a = resample_poly(a, 16000 // g, sr // g).astype(np.float32)
+    segs, _ = model().transcribe(a, language="en", word_timestamps=True, beam_size=5,
                                  initial_prompt=prompt or None, vad_filter=False, condition_on_previous_text=False)
     return [{"w": x.word.strip(), "s": round(x.start, 3), "e": round(x.end, 3)} for s in segs for x in (s.words or [])]
 

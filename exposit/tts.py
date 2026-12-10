@@ -1,7 +1,7 @@
 """Narration. Each sentence is synthesised separately, so sentence boundaries are exact.
 Word times inside a sentence are estimated from word length unless an aligner is installed."""
 from __future__ import annotations
-import json, re
+import json, os, re
 from pathlib import Path
 import numpy as np
 import soundfile as sf
@@ -113,7 +113,7 @@ def _word_weights(words: list[str]) -> list[float]:
 
 
 def narrate_scene(sentences: list[str], out_wav: Path, voice: str = "am_michael", speed: float = 1.0,
-                  gap: float = 0.22, lang: str = "en-us", pron: dict | None = None) -> dict:
+                  gap: float = 0.22, lang: str = "en-us", pron: dict | None = None, measure: bool = True) -> dict:
     """Synthesise a scene. Returns the timing document and writes the wav."""
     chunks, timing_s, words = [], [], []
     t = 0.0
@@ -141,5 +141,11 @@ def narrate_scene(sentences: list[str], out_wav: Path, voice: str = "am_michael"
     sf.write(str(out_wav), audio, SR)
     timing = {"duration": round(len(audio) / SR, 3), "sentences": timing_s, "words": words,
               "alignment": "sentence-exact, word-estimated", "voice": voice, "speed": speed}
+    if measure and os.environ.get("EXPOSIT_ALIGN", "1") != "0":   # default: measure every word's real start
+        try:
+            from . import align
+            timing = align.measure(str(out_wav), timing)
+        except Exception as e:                                       # keep the estimate, and say so in the file
+            timing["alignment"] = f"sentence-exact, word-estimated (measuring failed: {str(e)[:120]})"
     out_wav.with_suffix(".timing.json").write_text(json.dumps(timing, indent=1), encoding="utf-8")
     return timing

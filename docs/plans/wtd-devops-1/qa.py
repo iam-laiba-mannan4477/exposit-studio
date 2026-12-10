@@ -72,3 +72,8 @@ for si in range(0, len(frames), per):
 (O / "checks.txt").write_text("\n".join(notes) or "no automatic findings", encoding="utf-8")
 print(len(frames), "stills;", len(notes), "automatic findings")
 print("\n".join(notes[:60]))
+
+import sync_check                                   # every cue against the current word timings (AGENTS.md section 5)
+if sync_check.run():
+    print("SYNC CHECK FAILED: see out/qa/sync.md")
+    sys.exit(1)

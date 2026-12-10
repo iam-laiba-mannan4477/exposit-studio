@@ -3,7 +3,7 @@
 score(duration, markers, mood) returns mono float32 at 48 kHz. The structure follows markers, (time, name) pairs that
 productions place on their scenes as cue actions "score:<name>":
   sec:<section>  switch the layer mix (drone, pulse, thin, dark, resolve, build, swell, end). Section changes start
-                 0.3 s early (a J-cut: the music moves before the picture cuts).
+                 0.15 s early (a J-cut: the music moves before the picture cuts).
   boom           a deep sub boom.            gap    0.4 s of near-silence (tension gap).
   riser          a ~3 s riser that lands with a soft hit at the marker (ends there).
   swell          a short reverse swell into the marker (before a reveal).
@@ -32,7 +32,7 @@ MOODS = {
 SECTIONS = {"drone": (1.0, 0.8, 0.0, 0.0, 0.0, 0.5), "pulse": (1.0, 0.8, 1.0, 1.0, 0.0, 0.6), "thin": (1.0, 0.7, 0.0, 0.0, 0.0, 0.4),
             "dark": (1.1, 0.5, 0.9, 1.0, 1.0, 0.5), "resolve": (1.0, 0.5, 0.6, 1.0, 0.8, 0.6), "build": (1.0, 0.9, 1.0, 1.0, 0.5, 0.7),
             "swell": (1.25, 1.0, 1.1, 1.2, 1.0, 1.0), "end": (0.6, 0.0, 0.0, 0.0, 0.0, 0.3)}
-J_CUT = 0.3
+J_CUT = 0.15
 
 
 def _filt(x, f, kind="low", order=2):
@@ -55,7 +55,7 @@ def _reverb(x, secs=2.6, seed=11, wet=0.45):
 
 
 def _env_from(markers, n, beat):
-    """Per-sample gains for the 6 layers, following sec:* markers (0.3 s early, 0.6 s crossfades)."""
+    """Per-sample gains for the 6 layers, following sec:* markers (0.15 s early, 0.6 s crossfades)."""
     g = np.zeros((6, n), dtype=np.float32)
     secs = sorted((max(0.0, t - J_CUT), nm[4:]) for t, nm in markers if nm.startswith("sec:") and nm[4:] in SECTIONS)
     if not secs or secs[0][0] > 0:

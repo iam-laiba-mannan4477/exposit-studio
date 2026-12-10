@@ -9,7 +9,7 @@ PAIRS = """1. Container vs virtual machine: a virtual machine runs a full operat
 4. Load balancer vs API gateway: one spreads traffic across servers; the other is the front door for your APIs (authentication, rate limits, routing).
 5. Authentication vs authorization: who you are vs what you're allowed to do.
 6. Latency vs throughput: how long one request takes vs how many requests you handle per second."""
-SOURCES = "Sources: the official documentation from Docker, Kubernetes, Microsoft, AWS and OWASP, and Google's SRE book."
+SOURCES = "Sources: official documentation from Docker, Kubernetes, Microsoft, AWS, OWASP and the IETF, plus Google's SRE book."
 DISC = ["Simplified for a short explainer; the sources have the detail.",
         "Product names belong to their owners. Not affiliated with or endorsed by them."]
 T = {

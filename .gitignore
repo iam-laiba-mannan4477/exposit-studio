@@ -15,3 +15,5 @@ web/node_modules/
 *.wav
 docs/plans/*/out/
 docs/plans/*/audio/*.wav
+
+.venv-tts/

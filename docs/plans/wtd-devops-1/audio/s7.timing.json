@@ -1,0 +1,125 @@
+{
+ "duration": 4.663,
+ "sentences": [
+  {
+   "text": "This is a load balancer.",
+   "s": 0.0,
+   "e": 1.587
+  },
+  {
+   "text": "This is an API gateway.",
+   "s": 1.707,
+   "e": 3.625
+  },
+  {
+   "text": "What's the difference?",
+   "s": 3.745,
+   "e": 4.663
+  }
+ ],
+ "words": [
+  {
+   "w": "This",
+   "s": 0.0,
+   "e": 0.28,
+   "si": 0,
+   "src": "measured"
+  },
+  {
+   "w": "is",
+   "s": 0.28,
+   "e": 0.56,
+   "si": 0,
+   "src": "measured"
+  },
+  {
+   "w": "a",
+   "s": 0.56,
+   "e": 0.66,
+   "si": 0,
+   "src": "measured"
+  },
+  {
+   "w": "load",
+   "s": 0.66,
+   "e": 0.82,
+   "si": 0,
+   "src": "measured"
+  },
+  {
+   "w": "balancer.",
+   "s": 0.82,
+   "e": 1.3,
+   "si": 0,
+   "src": "measured"
+  },
+  {
+   "w": "This",
+   "s": 1.657,
+   "e": 1.977,
+   "si": 1,
+   "src": "measured"
+  },
+  {
+   "w": "is",
+   "s": 1.977,
+   "e": 2.237,
+   "si": 1,
+   "src": "measured"
+  },
+  {
+   "w": "an",
+   "s": 2.237,
+   "e": 2.377,
+   "si": 1,
+   "src": "measured"
+  },
+  {
+   "w": "API",
+   "s": 2.377,
+   "e": 2.577,
+   "si": 1,
+   "src": "measured"
+  },
+  {
+   "w": "gateway.",
+   "s": 2.577,
+   "e": 3.237,
+   "si": 1,
+   "src": "measured"
+  },
+  {
+   "w": "What's",
+   "s": 3.695,
+   "e": 3.935,
+   "si": 2,
+   "src": "measured"
+  },
+  {
+   "w": "the",
+   "s": 3.935,
+   "e": 4.035,
+   "si": 2,
+   "src": "measured"
+  },
+  {
+   "w": "difference?",
+   "s": 4.035,
+   "e": 4.275,
+   "si": 2,
+   "src": "measured"
+  }
+ ],
+ "alignment": {
+  "engine": "faster-whisper base.en, per sentence",
+  "measured": 13,
+  "words": 13
+ },
+ "voice": "chatterbox (ref_voice.wav), per-line emotion",
+ "speed": 1.0,
+ "emotions": [
+  "explain",
+  "explain",
+  "question"
+ ]
+}

@@ -1,0 +1,236 @@
+{
+ "duration": 9.55,
+ "sentences": [
+  {
+   "text": "Latency is how long one request takes.",
+   "s": 0.0,
+   "e": 2.289
+  },
+  {
+   "text": "Throughput is how many requests you handle per second.",
+   "s": 2.409,
+   "e": 5.557
+  },
+  {
+   "text": "One is trip time.",
+   "s": 5.677,
+   "e": 7.109
+  },
+  {
+   "text": "The other is how many cars get through.",
+   "s": 7.229,
+   "e": 9.55
+  }
+ ],
+ "words": [
+  {
+   "w": "Latency",
+   "s": 0.0,
+   "e": 0.36,
+   "si": 0,
+   "src": "measured"
+  },
+  {
+   "w": "is",
+   "s": 0.36,
+   "e": 0.58,
+   "si": 0,
+   "src": "measured"
+  },
+  {
+   "w": "how",
+   "s": 0.58,
+   "e": 0.76,
+   "si": 0,
+   "src": "measured"
+  },
+  {
+   "w": "long",
+   "s": 0.76,
+   "e": 1.0,
+   "si": 0,
+   "src": "measured"
+  },
+  {
+   "w": "one",
+   "s": 1.0,
+   "e": 1.28,
+   "si": 0,
+   "src": "measured"
+  },
+  {
+   "w": "request",
+   "s": 1.28,
+   "e": 1.5,
+   "si": 0,
+   "src": "measured"
+  },
+  {
+   "w": "takes.",
+   "s": 1.5,
+   "e": 1.92,
+   "si": 0,
+   "src": "measured"
+  },
+  {
+   "w": "Throughput",
+   "s": 2.359,
+   "e": 2.979,
+   "si": 1,
+   "src": "measured"
+  },
+  {
+   "w": "is",
+   "s": 2.979,
+   "e": 3.339,
+   "si": 1,
+   "src": "measured"
+  },
+  {
+   "w": "how",
+   "s": 3.339,
+   "e": 3.499,
+   "si": 1,
+   "src": "measured"
+  },
+  {
+   "w": "many",
+   "s": 3.499,
+   "e": 3.719,
+   "si": 1,
+   "src": "measured"
+  },
+  {
+   "w": "requests",
+   "s": 3.719,
+   "e": 4.059,
+   "si": 1,
+   "src": "measured"
+  },
+  {
+   "w": "you",
+   "s": 4.059,
+   "e": 4.459,
+   "si": 1,
+   "src": "measured"
+  },
+  {
+   "w": "handle",
+   "s": 4.459,
+   "e": 4.659,
+   "si": 1,
+   "src": "measured"
+  },
+  {
+   "w": "per",
+   "s": 4.659,
+   "e": 4.939,
+   "si": 1,
+   "src": "measured"
+  },
+  {
+   "w": "second.",
+   "s": 4.939,
+   "e": 5.299,
+   "si": 1,
+   "src": "measured"
+  },
+  {
+   "w": "One",
+   "s": 5.627,
+   "e": 5.927,
+   "si": 2,
+   "src": "measured"
+  },
+  {
+   "w": "is",
+   "s": 5.927,
+   "e": 6.287,
+   "si": 2,
+   "src": "measured"
+  },
+  {
+   "w": "trip",
+   "s": 6.287,
+   "e": 6.527,
+   "si": 2,
+   "src": "measured"
+  },
+  {
+   "w": "time.",
+   "s": 6.527,
+   "e": 6.847,
+   "si": 2,
+   "src": "measured"
+  },
+  {
+   "w": "The",
+   "s": 7.179,
+   "e": 7.539,
+   "si": 3,
+   "src": "measured"
+  },
+  {
+   "w": "other",
+   "s": 7.539,
+   "e": 7.739,
+   "si": 3,
+   "src": "measured"
+  },
+  {
+   "w": "is",
+   "s": 7.739,
+   "e": 8.139,
+   "si": 3,
+   "src": "measured"
+  },
+  {
+   "w": "how",
+   "s": 8.139,
+   "e": 8.319,
+   "si": 3,
+   "src": "measured"
+  },
+  {
+   "w": "many",
+   "s": 8.319,
+   "e": 8.479,
+   "si": 3,
+   "src": "measured"
+  },
+  {
+   "w": "cars",
+   "s": 8.479,
+   "e": 8.799,
+   "si": 3,
+   "src": "measured"
+  },
+  {
+   "w": "get",
+   "s": 8.799,
+   "e": 8.999,
+   "si": 3,
+   "src": "measured"
+  },
+  {
+   "w": "through.",
+   "s": 8.999,
+   "e": 9.239,
+   "si": 3,
+   "src": "measured"
+  }
+ ],
+ "alignment": {
+  "engine": "faster-whisper base.en, per sentence",
+  "measured": 28,
+  "words": 28
+ },
+ "voice": "chatterbox (ref_voice.wav), per-line emotion",
+ "speed": 1.0,
+ "emotions": [
+  "explain",
+  "explain",
+  "aha",
+  "aha"
+ ]
+}

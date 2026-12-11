@@ -97,12 +97,12 @@ strategy = {
                            "an aha beat; HUD 1/6..6/6; close on a cheat sheet with 'Save this' and 'which pair next?'.",
     "visual_direction": "paper-explainer: warm paper, ink outlines, red = left term, blue = right term, yellow marker on "
                         "the key word; Nunito Black; Lucide-style icons drawn in code; no logos.",
-    "narration_approach": "Friendly teacher, senior-engineer accuracy; am_michael at 1.1.",
+    "narration_approach": "Friendly teacher, senior-engineer accuracy; Chatterbox with per-line emotion (question curious, explanation mature, aha confident; owner-approved samples).",
     "scene_breakdown": [{"title": script[sp["id"]]["title"] if sp["id"] in script else sp["title"],
                          "treatment": sp.get("treatment", "motion"),
                          "effect": sp.get("shot") if sp.get("treatment") == "blender3d" else f"dev_scene:{sp['kind']}",
                          "seconds": seconds(sp), "purpose": purpose(sp)} for sp in board],
-    "tools": ["Exposit renderer", "Kokoro voice", "Blender (2 hero shots)"],
+    "tools": ["Exposit renderer", "Chatterbox voice", "Blender (2 hero shots)"],
     "decisions": [
         {"key": "template", "choice": "paper-explainer", "reason": "Owner's brief.", "tier": "preference"},
         {"key": "presenter", "choice": "Stick, a stick-figure teacher (cap, lab coat, glasses, telescopic pointer)",
@@ -113,7 +113,7 @@ strategy = {
          "reason": "Consistency across pairs.", "tier": "preference"},
         {"key": "sourcing", "choice": "Two wordings softened to match the sources: 'usually needs a load balancer', "
                                       "'Usually, login first, permissions second'", "reason": "sources.md.", "tier": "preference"},
-        {"key": "length", "choice": "91.34 s of content, brief target 92 s", "reason": "Owner raised the target (2026-12-11) "
+        {"key": "length", "choice": "94.42 s of content (Chatterbox narration), brief target 92 s", "reason": "Owner raised the target (2026-12-11) "
                                     "after the spoken 'What's the difference?' was added to every pair.", "tier": "preference"},
         {"key": "music", "choice": "lofi-uplifting, about 29 dB under the voice", "reason": "Owner's brief (at least 28 dB).",
          "tier": "preference"}],

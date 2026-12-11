@@ -496,7 +496,7 @@ async def voice_preview(req: Request):
     if store.q("SELECT id FROM jobs WHERE state='running'"):
         raise HTTPException(409, "A job is running. Preview the voice when it has finished, to keep memory low.")
     out = config.DATA / "cache" / "preview.wav"
-    guard(lambda: tts.narrate_scene([b.get("text") or "This is how your narration will sound."], out, b.get("voice", "am_michael"), float(b.get("speed", 1.0))))
+    guard(lambda: tts.narrate_scene([b.get("text") or "This is how your narration will sound."], out, b.get("voice", "am_michael"), float(b.get("speed", 1.0)), measure=False))
     tts.unload()
     return _file(out)
 

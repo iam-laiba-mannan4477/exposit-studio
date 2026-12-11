@@ -1,0 +1,111 @@
+{
+ "duration": 3.957,
+ "sentences": [
+  {
+   "text": "This is vertical scaling.",
+   "s": 0.0,
+   "e": 1.243
+  },
+  {
+   "text": "This is horizontal scaling.",
+   "s": 1.363,
+   "e": 2.919
+  },
+  {
+   "text": "What's the difference?",
+   "s": 3.039,
+   "e": 3.957
+  }
+ ],
+ "words": [
+  {
+   "w": "This",
+   "s": 0.0,
+   "e": 0.12,
+   "si": 0,
+   "src": "measured"
+  },
+  {
+   "w": "is",
+   "s": 0.12,
+   "e": 0.22,
+   "si": 0,
+   "src": "measured"
+  },
+  {
+   "w": "vertical",
+   "s": 0.22,
+   "e": 0.48,
+   "si": 0,
+   "src": "measured"
+  },
+  {
+   "w": "scaling.",
+   "s": 0.48,
+   "e": 0.86,
+   "si": 0,
+   "src": "measured"
+  },
+  {
+   "w": "This",
+   "s": 1.313,
+   "e": 1.553,
+   "si": 1,
+   "src": "measured"
+  },
+  {
+   "w": "is",
+   "s": 1.553,
+   "e": 1.653,
+   "si": 1,
+   "src": "measured"
+  },
+  {
+   "w": "horizontal",
+   "s": 1.653,
+   "e": 2.093,
+   "si": 1,
+   "src": "measured"
+  },
+  {
+   "w": "scaling.",
+   "s": 2.093,
+   "e": 2.553,
+   "si": 1,
+   "src": "measured"
+  },
+  {
+   "w": "What's",
+   "s": 3.149,
+   "e": 3.209,
+   "si": 2,
+   "src": "measured"
+  },
+  {
+   "w": "the",
+   "s": 3.209,
+   "e": 3.329,
+   "si": 2,
+   "src": "measured"
+  },
+  {
+   "w": "difference?",
+   "s": 3.329,
+   "e": 3.569,
+   "si": 2,
+   "src": "measured"
+  }
+ ],
+ "alignment": {
+  "engine": "faster-whisper base.en, per sentence",
+  "measured": 11,
+  "words": 11
+ },
+ "voice": "chatterbox (ref_voice.wav), per-line emotion",
+ "speed": 1.0,
+ "emotions": [
+  "explain",
+  "explain",
+  "question"
+ ]
+}

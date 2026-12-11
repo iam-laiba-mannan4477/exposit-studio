@@ -1,0 +1,97 @@
+{
+ "duration": 3.885,
+ "sentences": [
+  {
+   "text": "This is latency.",
+   "s": 0.0,
+   "e": 1.476
+  },
+  {
+   "text": "This is throughput.",
+   "s": 1.596,
+   "e": 2.847
+  },
+  {
+   "text": "What's the difference?",
+   "s": 2.967,
+   "e": 3.885
+  }
+ ],
+ "words": [
+  {
+   "w": "This",
+   "s": 0.0,
+   "e": 0.3,
+   "si": 0,
+   "src": "measured"
+  },
+  {
+   "w": "is",
+   "s": 0.3,
+   "e": 0.68,
+   "si": 0,
+   "src": "measured"
+  },
+  {
+   "w": "latency.",
+   "s": 0.68,
+   "e": 0.94,
+   "si": 0,
+   "src": "measured"
+  },
+  {
+   "w": "This",
+   "s": 1.546,
+   "e": 1.866,
+   "si": 1,
+   "src": "measured"
+  },
+  {
+   "w": "is",
+   "s": 1.866,
+   "e": 2.106,
+   "si": 1,
+   "src": "measured"
+  },
+  {
+   "w": "throughput.",
+   "s": 2.106,
+   "e": 2.466,
+   "si": 1,
+   "src": "measured"
+  },
+  {
+   "w": "What's",
+   "s": 2.917,
+   "e": 3.157,
+   "si": 2,
+   "src": "measured"
+  },
+  {
+   "w": "the",
+   "s": 3.157,
+   "e": 3.257,
+   "si": 2,
+   "src": "measured"
+  },
+  {
+   "w": "difference?",
+   "s": 3.257,
+   "e": 3.497,
+   "si": 2,
+   "src": "measured"
+  }
+ ],
+ "alignment": {
+  "engine": "faster-whisper base.en, per sentence",
+  "measured": 9,
+  "words": 9
+ },
+ "voice": "chatterbox (ref_voice.wav), per-line emotion",
+ "speed": 1.0,
+ "emotions": [
+  "explain",
+  "explain",
+  "question"
+ ]
+}

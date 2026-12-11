@@ -618,3 +618,19 @@ Sync check: 230 timed cues, 0 failures, 27 exempt (scene structure).
 | s13 | sound: score:sec:end | - | - | 7.75 | - | exempt: music ending |
 | s13 | J-cut: zoom in covers the picture until 0.30 | From | 0.23 | 0.30 | +0.07 | ok |
 | all | music section changes lead the cut by 0.15 s | - | - | - | -0.15 | ok |
+
+## Pass 8 (2026-12-11): final 1080p exports
+
+Studio restarted with today's code; the stale clip (rendered by the 00:13 process) was deleted and produce re-run.
+
+| # | Problem | Fix |
+|---|---|---|
+| 40 | P1 stopwatches appeared 0.4 s before "starts", over the kernel note; "Boots a full OS" touched the VM slab | Watches on "starts"; label left of its dial |
+| 41 | Caption source line left out the IETF (RFC 6585 is cited) | "...AWS, OWASP and the IETF, plus Google's SRE book." |
+
+Final gate: all checks passed for both videos (1080x1920, 30 fps, 97.0 s content for a 95 s target, no black,
+frozen, silent or empty frames, peak -1.3 dB, narrated end slides, same content). Instagram Reel 20.9 MB, YouTube
+Short 21.0 MB (105.9 s). Sync check: 230 timed cues, 0 failures. Frames from the export confirm the kernel note,
+the identity/permission checks, the P6 tagline and both end slides. Cover and thumbnail: cover.py (hook frame,
+Stick thinking, "DevOps edition #1", TechHub / Tech with Laiba). Texts proofread: no emojis, wording follows the
+narration, YouTube title 52 characters, 5 hashtags with #Shorts.

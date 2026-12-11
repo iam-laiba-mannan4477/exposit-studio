@@ -94,12 +94,14 @@ everything you find:
   same wording as the narration.
 - **Audio:** every spoken line matches the script, pronunciations are correct (play them back), no clipped words,
   and the music stays under the voice.
-- **Sync:** anchor every visual cue to the CURRENT word timings of the latest narration (never to times copied
-  from an older narration): label slams, kinetic text, the presenter's poses and pointing, diagram actions (fade,
+- **Sync:** anchor every visual cue to the CURRENT, MEASURED word timings of the latest narration (never to times
+  copied from an older narration, never to estimates). `tts.narrate_scene` measures every word's real start by
+  default (`exposit/align.py`: faster-whisper, one sentence at a time); the sync check fails a cue whose word was not
+  measured. Cues to anchor: label slams, kinetic text, the presenter's poses and pointing, diagram actions (fade,
   split, restart, scale-out, door, stopwatch, counters), highlighter strokes, sound effects, and the frame cues inside
   Blender shots. Write cues as word anchors (`{"word", "offset", "occurrence"}`), not fixed seconds.
   - Each action starts ON its spoken word: from 0.10 s before to 0.05 s after the word starts. Poses and pointing may
-    lead by up to 0.15 s, so the presenter is already pointing when the word lands. A label slam lands on the term's
+    lead by 0.10 s (at most 0.15 s), so the presenter is already pointing when the word lands. A label slam lands on the term's
     own word ("container"), not on "This is".
   - Only scene structure may use fixed times (transitions, a hook element already built on frame 1, music); mark
     them as exempt with the reason.

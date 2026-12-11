@@ -87,7 +87,7 @@
      {
       "at": {
        "word": "What's",
-       "offset": -0.05,
+       "offset": -0.1,
        "occurrence": 1
       },
       "pose": "think"
@@ -139,7 +139,7 @@
     },
     {
      "at": {
-      "t": 4.321,
+      "t": 4.546,
       "struct": "transition out"
      },
      "action": "transition"
@@ -272,7 +272,7 @@
      {
       "at": {
        "word": "shares",
-       "offset": -0.05,
+       "offset": -0.1,
        "occurrence": 1
       },
       "pose": "aha"
@@ -299,7 +299,7 @@
    },
    "pe_hud": {
     "done_at": {
-     "t": 8.198,
+     "t": 8.26,
      "struct": "end-of-scene HUD tick"
     }
    },
@@ -354,14 +354,14 @@
     },
     {
      "at": {
-      "t": 8.198,
+      "t": 8.26,
       "struct": "end-of-scene highlight"
      },
      "action": "highlight"
     },
     {
      "at": {
-      "t": 8.528,
+      "t": 8.59,
       "struct": "transition out"
      },
      "action": "tear"
@@ -515,7 +515,7 @@
        {
         "at": {
          "word": "shares",
-         "offset": -0.05,
+         "offset": -0.1,
          "occurrence": 1
         },
         "pose": "aha"
@@ -573,8 +573,8 @@
       }
      }
     },
-    "dissolve_f": 154,
-    "glow_f": 114
+    "dissolve_f": 128,
+    "glow_f": 97
    },
    "camera": {
     "orbit": 40,
@@ -714,7 +714,7 @@
       {
        "at": {
         "word": "shares",
-        "offset": -0.05,
+        "offset": -0.1,
         "occurrence": 1
        },
        "pose": "aha"
@@ -741,7 +741,7 @@
     },
     "pe_hud": {
      "done_at": {
-      "t": 8.198,
+      "t": 8.26,
       "struct": "end-of-scene HUD tick"
      }
     },
@@ -796,14 +796,14 @@
      },
      {
       "at": {
-       "t": 8.198,
+       "t": 8.26,
        "struct": "end-of-scene highlight"
       },
       "action": "highlight"
      },
      {
       "at": {
-       "t": 8.528,
+       "t": 8.59,
        "struct": "transition out"
       },
       "action": "tear"
@@ -816,13 +816,13 @@
    "sync3d": [
     {
      "what": "3D: guest OS dissolves",
-     "frame": 154,
+     "frame": 128,
      "word": "shares",
      "occ": 1
     },
     {
      "what": "3D: kernel glows",
-     "frame": 114,
+     "frame": 97,
      "word": "kernel,",
      "occ": 1
     }
@@ -917,7 +917,7 @@
      {
       "at": {
        "word": "What's",
-       "offset": -0.05,
+       "offset": -0.1,
        "occurrence": 1
       },
       "pose": "think"
@@ -970,7 +970,7 @@
     },
     {
      "at": {
-      "t": 4.324,
+      "t": 4.618,
       "struct": "transition out"
      },
      "action": "transition"
@@ -1109,7 +1109,7 @@
      {
       "at": {
        "word": "many",
-       "offset": -0.05,
+       "offset": -0.1,
        "occurrence": 1
       },
       "pose": "aha"
@@ -1145,7 +1145,7 @@
    },
    "pe_hud": {
     "done_at": {
-     "t": 8.044,
+     "t": 8.52,
      "struct": "end-of-scene HUD tick"
     }
    },
@@ -1200,14 +1200,14 @@
     },
     {
      "at": {
-      "t": 8.044,
+      "t": 8.52,
       "struct": "end-of-scene highlight"
      },
      "action": "highlight"
     },
     {
      "at": {
-      "t": 8.374,
+      "t": 8.85,
       "struct": "transition out"
      },
      "action": "flip"
@@ -1377,7 +1377,7 @@
        {
         "at": {
          "word": "many",
-         "offset": -0.05,
+         "offset": -0.1,
          "occurrence": 1
         },
         "pose": "aha"
@@ -1441,13 +1441,13 @@
     },
     "pop_f": [
      16,
-     34,
-     43
+     44,
+     50
     ],
-    "pull_f": 67,
-    "sched_f": 149,
-    "scale_f": 173,
-    "fail_f": 194
+    "pull_f": 77,
+    "sched_f": 178,
+    "scale_f": 202,
+    "fail_f": 223
    },
    "camera": {
     "orbit": 70,
@@ -1592,7 +1592,7 @@
       {
        "at": {
         "word": "many",
-        "offset": -0.05,
+        "offset": -0.1,
         "occurrence": 1
        },
        "pose": "aha"
@@ -1628,7 +1628,7 @@
     },
     "pe_hud": {
      "done_at": {
-      "t": 8.044,
+      "t": 8.52,
       "struct": "end-of-scene HUD tick"
      }
     },
@@ -1683,14 +1683,14 @@
      },
      {
       "at": {
-       "t": 8.044,
+       "t": 8.52,
        "struct": "end-of-scene highlight"
       },
       "action": "highlight"
      },
      {
       "at": {
-       "t": 8.374,
+       "t": 8.85,
        "struct": "transition out"
       },
       "action": "flip"
@@ -1708,38 +1708,38 @@
     },
     {
      "what": "3D: container pops",
-     "frame": 34,
+     "frame": 44,
      "word": "runs",
      "occ": 1
     },
     {
      "what": "3D: container pops",
-     "frame": 43,
+     "frame": 50,
      "word": "containers.",
      "occ": 1
     },
     {
      "what": "3D: camera pulls back",
-     "frame": 67,
+     "frame": 77,
      "word": "Kubernetes",
      "occ": 1,
      "pose": true
     },
     {
      "what": "3D: pods scheduled",
-     "frame": 149,
+     "frame": 178,
      "word": "scheduling,",
      "occ": 1
     },
     {
      "what": "3D: replicas 3 to 5",
-     "frame": 173,
+     "frame": 202,
      "word": "scaling",
      "occ": 1
     },
     {
      "what": "3D: node fails",
-     "frame": 194,
+     "frame": 223,
      "word": "restarting",
      "occ": 1
     }
@@ -1834,7 +1834,7 @@
      {
       "at": {
        "word": "What's",
-       "offset": -0.05,
+       "offset": -0.1,
        "occurrence": 1
       },
       "pose": "think"
@@ -1887,7 +1887,7 @@
     },
     {
      "at": {
-      "t": 5.155,
+      "t": 4.457,
       "struct": "transition out"
      },
      "action": "transition"
@@ -1986,7 +1986,7 @@
      {
       "at": {
        "word": "CPU",
-       "offset": -0.15,
+       "offset": -0.1,
        "occurrence": 1
       },
       "pose": "explain-pointer",
@@ -2021,7 +2021,7 @@
      {
       "at": {
        "word": "load",
-       "offset": -0.15,
+       "offset": -0.1,
        "occurrence": 1
       },
       "pose": "explain-pointer",
@@ -2031,7 +2031,7 @@
    },
    "pe_hud": {
     "done_at": {
-     "t": 9.32,
+     "t": 8.892,
      "struct": "end-of-scene HUD tick"
     }
    },
@@ -2078,7 +2078,7 @@
     },
     {
      "at": {
-      "t": 9.32,
+      "t": 8.892,
       "struct": "end-of-scene highlight"
      },
      "action": "highlight"
@@ -2174,7 +2174,7 @@
      {
       "at": {
        "word": "What's",
-       "offset": -0.05,
+       "offset": -0.1,
        "occurrence": 1
       },
       "pose": "think"
@@ -2227,7 +2227,7 @@
     },
     {
      "at": {
-      "t": 5.18,
+      "t": 5.163,
       "struct": "transition out"
      },
      "action": "transition"
@@ -2353,7 +2353,7 @@
      {
       "at": {
        "word": "front",
-       "offset": -0.05,
+       "offset": -0.1,
        "occurrence": 1
       },
       "pose": "aha"
@@ -2389,7 +2389,7 @@
    },
    "pe_hud": {
     "done_at": {
-     "t": 9.294,
+     "t": 8.733,
      "struct": "end-of-scene HUD tick"
     }
    },
@@ -2444,14 +2444,14 @@
     },
     {
      "at": {
-      "t": 9.294,
+      "t": 8.733,
       "struct": "end-of-scene highlight"
      },
      "action": "highlight"
     },
     {
      "at": {
-      "t": 9.624,
+      "t": 9.063,
       "struct": "transition out"
      },
      "action": "splat"
@@ -2548,7 +2548,7 @@
      {
       "at": {
        "word": "What's",
-       "offset": -0.05,
+       "offset": -0.1,
        "occurrence": 1
       },
       "pose": "think"
@@ -2601,7 +2601,7 @@
     },
     {
      "at": {
-      "t": 5.048,
+      "t": 5.005,
       "struct": "transition out"
      },
      "action": "transition"
@@ -2727,7 +2727,7 @@
      {
       "at": {
        "word": "One",
-       "offset": -0.05,
+       "offset": -0.1,
        "occurrence": 1
       },
       "pose": "aha"
@@ -2736,7 +2736,7 @@
    },
    "pe_hud": {
     "done_at": {
-     "t": 7.293,
+     "t": 7.051,
      "struct": "end-of-scene HUD tick"
     }
    },
@@ -2783,14 +2783,14 @@
     },
     {
      "at": {
-      "t": 7.293,
+      "t": 7.051,
       "struct": "end-of-scene highlight"
      },
      "action": "highlight"
     },
     {
      "at": {
-      "t": 7.683,
+      "t": 7.441,
       "struct": "transition out"
      },
      "action": "transition"
@@ -2887,7 +2887,7 @@
      {
       "at": {
        "word": "What's",
-       "offset": -0.05,
+       "offset": -0.1,
        "occurrence": 1
       },
       "pose": "think"
@@ -2940,7 +2940,7 @@
     },
     {
      "at": {
-      "t": 4.22,
+      "t": 4.385,
       "struct": "transition out"
      },
      "action": "transition"
@@ -3051,7 +3051,7 @@
      {
       "at": {
        "word": "trip",
-       "offset": -0.05,
+       "offset": -0.1,
        "occurrence": 1
       },
       "pose": "aha"
@@ -3069,7 +3069,7 @@
    },
    "pe_hud": {
     "done_at": {
-     "t": 8.904,
+     "t": 9.2,
      "struct": "end-of-scene HUD tick"
     }
    },
@@ -3116,14 +3116,14 @@
     },
     {
      "at": {
-      "t": 8.904,
+      "t": 9.2,
       "struct": "end-of-scene highlight"
      },
      "action": "highlight"
     },
     {
      "at": {
-      "t": 9.294,
+      "t": 9.59,
       "struct": "transition out"
      },
      "action": "transition"
@@ -3263,7 +3263,7 @@
     },
     {
      "at": {
-      "t": 7.746,
+      "t": 7.805,
       "struct": "music ending"
      },
      "action": "score:sec:end"

@@ -35,103 +35,103 @@
  "hook": "Frame 1: the CONTAINER card is already built; Stick says 'This is a container', then the VM card slams in.",
  "narrative_structure": "Six pairs, each: label slams + 'What's the difference?' (Stick thinks), then the explanation with an aha beat; HUD 1/6..6/6; close on a cheat sheet with 'Save this' and 'which pair next?'.",
  "visual_direction": "paper-explainer: warm paper, ink outlines, red = left term, blue = right term, yellow marker on the key word; Nunito Black; Lucide-style icons drawn in code; no logos.",
- "narration_approach": "Friendly teacher, senior-engineer accuracy; am_michael at 1.1.",
+ "narration_approach": "Friendly teacher, senior-engineer accuracy; Chatterbox with per-line emotion (question curious, explanation mature, aha confident; owner-approved samples).",
  "scene_breakdown": [
   {
    "title": "P1 intro: container vs VM",
    "treatment": "motion",
    "effect": "dev_scene:pe_intro",
-   "seconds": 4.62,
+   "seconds": 4.83,
    "purpose": "Label slam left, label slam right, Stick points at each, then thinks: A CONTAINER / A VIRTUAL MACHINE / WHAT'S THE DIFFERENCE?."
   },
   {
    "title": "P1 explained",
    "treatment": "blender3d",
    "effect": "vmstack3d",
-   "seconds": 8.95,
+   "seconds": 9.01,
    "purpose": "Blender: two layered stacks side by side, camera orbits ~40 deg: left (container) Hardware -> Host OS + kernel -> runtime -> 3 apps; right (VM) Hardware -> Hypervisor -> 3 x (Guest OS + App). On 'shares' the guest-OS slabs dissolve and the one kernel slab glows; on 'starts in seconds' a stopwatch race (skia) - the container finishes first. Kinetic text: FULL OPERATING SYSTEM / ITS OWN KERNEL / SHARES THE HOST'S KERNEL / LIGHTER / STARTS IN SECONDS."
   },
   {
    "title": "P2 intro: Docker vs Kubernetes",
    "treatment": "motion",
    "effect": "dev_scene:pe_intro",
-   "seconds": 4.62,
+   "seconds": 5.04,
    "purpose": "Label slam left, label slam right, Stick points at each, then thinks: DOCKER / KUBERNETES / WHAT'S THE DIFFERENCE?."
   },
   {
    "title": "P2 explained",
    "treatment": "blender3d",
    "effect": "cluster3d",
-   "seconds": 8.79,
+   "seconds": 9.27,
    "purpose": "Blender: one box (a machine) with containers popping in on 'builds and runs'; the camera pulls back and orbits to reveal a 5-node cluster; pods are scheduled onto nodes; a replica counter 3 -> 5 on 'scaling'; a node turns red and fails, its pod arcs to another node (rescheduled). Kinetic text: BUILDS AND RUNS / MANY MACHINES / SCHEDULING / SCALING / RESTARTING."
   },
   {
    "title": "P3 intro: vertical vs horizontal",
    "treatment": "motion",
    "effect": "dev_scene:pe_intro",
-   "seconds": 5.46,
+   "seconds": 4.97,
    "purpose": "Label slam left, label slam right, Stick points at each, then thinks: VERTICAL SCALING / HORIZONTAL SCALING / WHAT'S THE DIFFERENCE?."
   },
   {
    "title": "P3 explained",
    "treatment": "motion",
    "effect": "dev_scene:pe_explain",
-   "seconds": 10.07,
+   "seconds": 9.64,
    "purpose": "Stick points at each element as it is named; the diagram animates on the words: MORE CPU AND MEMORY / ADDS MORE SERVERS / HITS A CEILING / USUALLY A LOAD BALANCER."
   },
   {
    "title": "P4 intro: load balancer vs API gateway",
    "treatment": "motion",
    "effect": "dev_scene:pe_intro",
-   "seconds": 5.48,
+   "seconds": 5.46,
    "purpose": "Label slam left, label slam right, Stick points at each, then thinks: A LOAD BALANCER / AN API GATEWAY / WHAT'S THE DIFFERENCE?."
   },
   {
    "title": "P4 explained",
    "treatment": "motion",
    "effect": "dev_scene:pe_explain",
-   "seconds": 10.04,
+   "seconds": 9.48,
    "purpose": "Stick points at each element as it is named; the diagram animates on the words: SPREADS TRAFFIC / THE FRONT DOOR / AUTHENTICATION / RATE LIMITS / ROUTING."
   },
   {
    "title": "P5 intro: authentication vs authorization",
    "treatment": "motion",
    "effect": "dev_scene:pe_intro",
-   "seconds": 5.35,
+   "seconds": 5.29,
    "purpose": "Label slam left, label slam right, Stick points at each, then thinks: AUTHENTICATION / AUTHORIZATION / WHAT'S THE DIFFERENCE?."
   },
   {
    "title": "P5 explained",
    "treatment": "motion",
    "effect": "dev_scene:pe_explain",
-   "seconds": 8.04,
+   "seconds": 7.8,
    "purpose": "Stick points at each element as it is named; the diagram animates on the words: WHO YOU ARE / WHAT YOU'RE ALLOWED / CHECKS IDENTITY / CHECKS PERMISSIONS."
   },
   {
    "title": "P6 intro: latency vs throughput",
    "treatment": "motion",
    "effect": "dev_scene:pe_intro",
-   "seconds": 4.52,
+   "seconds": 4.67,
    "purpose": "Label slam left, label slam right, Stick points at each, then thinks: LATENCY / THROUGHPUT / WHAT'S THE DIFFERENCE?."
   },
   {
    "title": "P6 explained",
    "treatment": "motion",
    "effect": "dev_scene:pe_explain",
-   "seconds": 9.65,
+   "seconds": 9.95,
    "purpose": "Stick points at each element as it is named; the diagram animates on the words: HOW LONG IT TAKES / REQUESTS PER SECOND / TRIP TIME / CARS GET THROUGH."
   },
   {
    "title": "Close",
    "treatment": "motion",
    "effect": "dev_scene:pe_close",
-   "seconds": 8.95,
+   "seconds": 9.01,
    "purpose": "Cheat-sheet grid of the six pairs with one-line taglines; Stick gives a thumbs-up: SAVE THIS / WHICH PAIR NEXT?."
   }
  ],
  "tools": [
   "Exposit renderer",
-  "Kokoro voice",
+  "Chatterbox voice",
   "Blender (2 hero shots)"
  ],
  "decisions": [
@@ -167,7 +167,7 @@
   },
   {
    "key": "length",
-   "choice": "91.34 s of content, brief target 92 s",
+   "choice": "94.42 s of content (Chatterbox narration), brief target 92 s",
    "reason": "Owner raised the target (2026-12-11) after the spoken 'What's the difference?' was added to every pair.",
    "tier": "preference"
   },

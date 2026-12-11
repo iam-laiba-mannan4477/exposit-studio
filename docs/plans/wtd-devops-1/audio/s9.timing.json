@@ -1,0 +1,97 @@
+{
+ "duration": 4.505,
+ "sentences": [
+  {
+   "text": "This is authentication.",
+   "s": 0.0,
+   "e": 1.724
+  },
+  {
+   "text": "This is authorization.",
+   "s": 1.844,
+   "e": 3.467
+  },
+  {
+   "text": "What's the difference?",
+   "s": 3.587,
+   "e": 4.505
+  }
+ ],
+ "words": [
+  {
+   "w": "This",
+   "s": 0.0,
+   "e": 0.3,
+   "si": 0,
+   "src": "measured"
+  },
+  {
+   "w": "is",
+   "s": 0.3,
+   "e": 0.66,
+   "si": 0,
+   "src": "measured"
+  },
+  {
+   "w": "authentication.",
+   "s": 0.66,
+   "e": 1.06,
+   "si": 0,
+   "src": "measured"
+  },
+  {
+   "w": "This",
+   "s": 1.794,
+   "e": 2.134,
+   "si": 1,
+   "src": "measured"
+  },
+  {
+   "w": "is",
+   "s": 2.134,
+   "e": 2.414,
+   "si": 1,
+   "src": "measured"
+  },
+  {
+   "w": "authorization.",
+   "s": 2.414,
+   "e": 2.854,
+   "si": 1,
+   "src": "measured"
+  },
+  {
+   "w": "What's",
+   "s": 3.697,
+   "e": 3.757,
+   "si": 2,
+   "src": "measured"
+  },
+  {
+   "w": "the",
+   "s": 3.757,
+   "e": 3.877,
+   "si": 2,
+   "src": "measured"
+  },
+  {
+   "w": "difference?",
+   "s": 3.877,
+   "e": 4.117,
+   "si": 2,
+   "src": "measured"
+  }
+ ],
+ "alignment": {
+  "engine": "faster-whisper base.en, per sentence",
+  "measured": 9,
+  "words": 9
+ },
+ "voice": "chatterbox (ref_voice.wav), per-line emotion",
+ "speed": 1.0,
+ "emotions": [
+  "explain",
+  "explain",
+  "question"
+ ]
+}

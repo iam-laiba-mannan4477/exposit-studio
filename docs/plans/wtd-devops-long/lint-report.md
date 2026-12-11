@@ -2,13 +2,7 @@
 
 ## Script lint: PASS
 
-100 lines, 1381 words, ~560.9 s; mean grade 4.5; 'you' in 38% of lines.
-
-**Warnings**
-
-| Rule | Line | t (s) | Issue |
-|---|---|---|---|
-| passive | 35 | 180.6 | passive voice: 'gets paged' |
+100 lines, 1345 words, ~547.0 s; mean grade 4.5; 'you' in 37% of lines.
 
 **Waived (with reasons; the reviewer checks them)**
 

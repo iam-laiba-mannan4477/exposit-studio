@@ -68,7 +68,7 @@
    "chapter": "ch1"
   },
   {
-   "text": "Picture a street of separate houses. Each house has its own foundation, its own plumbing, its own everything.",
+   "text": "Picture a street of separate houses. Each has its own foundation and plumbing.",
    "claims": [],
    "kind": null,
    "n": 9,
@@ -150,7 +150,7 @@
    "chapter": "ch1"
   },
   {
-   "text": "Say you run three small web apps. On virtual machines, each one boots a whole operating system first, and that can be slow.",
+   "text": "Say you run three web apps. On virtual machines, each one boots a whole operating system first. That can be slow.",
    "claims": [
     "c15"
    ],
@@ -188,7 +188,7 @@
    "chapter": "ch1"
   },
   {
-   "text": "And it gives you a stronger isolation boundary than a container.",
+   "text": "And it isolates your apps more strongly than a container.",
    "claims": [
     "c16"
    ],
@@ -208,7 +208,7 @@
    "chapter": "ch1"
   },
   {
-   "text": "Okay, containers are tiny and fast. But what happens when you have thousands of them?",
+   "text": "Containers are tiny and fast. But what about thousands of them?",
    "claims": [],
    "kind": null,
    "n": 24,
@@ -234,7 +234,7 @@
    "chapter": "ch2"
   },
   {
-   "text": "Now think of a whole port, with thousands of containers across many docks. Someone has to decide where everything goes.",
+   "text": "Now think of a whole port, with thousands of containers across many docks. The port authority decides where every container goes.",
    "claims": [],
    "kind": null,
    "n": 27,
@@ -279,7 +279,7 @@
    "chapter": "ch2"
   },
   {
-   "text": "Here's a real example. An online shop, on sale day. You tell Kubernetes: I want five copies of the checkout service.",
+   "text": "Say it's sale day at an online shop. You tell Kubernetes: I want five copies of the checkout service.",
    "claims": [
     "c18"
    ],
@@ -310,7 +310,7 @@
    "chapter": "ch2"
   },
   {
-   "text": "Nobody gets paged at three in the morning to restart it by hand. That's why people call it self-healing.",
+   "text": "Nobody wakes up at night to restart it. People call that self-healing.",
    "claims": [
     "c5"
    ],
@@ -522,7 +522,7 @@
    "chapter": "ch4"
   },
   {
-   "text": "Good question. A load balancer cares about spreading the load. A gateway cares about the rules: who's calling, how often, and where the request should go.",
+   "text": "A load balancer cares about spreading the load. A gateway cares about the rules: who's calling, how often, and where the request should go.",
    "claims": [
     "c8",
     "c10"
@@ -663,7 +663,7 @@
    "chapter": "ch5"
   },
   {
-   "text": "Nope. Logging in proves who you are. It doesn't give you every permission. A logged-in user often can't touch every resource.",
+   "text": "Nope. Logging in proves who you are. It doesn't give you every permission.",
    "claims": [
     "c12"
    ],
@@ -764,7 +764,7 @@
    "chapter": "ch6"
   },
   {
-   "text": "For an API, here are example numbers: 120 milliseconds per request is latency. 2,000 requests per second is throughput.",
+   "text": "Example numbers for an API: 120 milliseconds per request is latency. 2,000 requests per second is throughput.",
    "claims": [
     "c13"
    ],
@@ -871,7 +871,7 @@
    "chapter": "recap"
   },
   {
-   "text": "Latency and throughput, to see where it's slow. If requests only slow down at peak, you're hitting a throughput limit. Then horizontal scaling adds servers to handle the load.",
+   "text": "Latency and throughput, to see where it's slow. If requests only slow down at peak, you're hitting a throughput limit. Then horizontal scaling adds servers.",
    "claims": [
     "c13",
     "c6"
@@ -925,14 +925,7 @@
  "lint": {
   "ok": true,
   "errors": [],
-  "warnings": [
-   {
-    "rule": "passive",
-    "line": 35,
-    "t": 180.6,
-    "msg": "passive voice: 'gets paged'"
-   }
-  ],
+  "warnings": [],
   "waived": [
    {
     "rule": "hook",
@@ -944,9 +937,9 @@
   ],
   "stats": {
    "lines": 100,
-   "words": 1381,
-   "seconds": 560.9,
-   "you_share": 0.38,
+   "words": 1345,
+   "seconds": 547.0,
+   "you_share": 0.37,
    "mean_grade": 4.5
   }
  },
@@ -1019,7 +1012,7 @@
    },
    {
     "line": 9,
-    "text": "Picture a street of separate houses. Each house has its own foundation, its own plumbing, its own everything.",
+    "text": "Picture a street of separate houses. Each has its own foundation and plumbing.",
     "claims": [],
     "factual": true,
     "best_tier": null
@@ -1092,7 +1085,7 @@
    },
    {
     "line": 18,
-    "text": "Say you run three small web apps. On virtual machines, each one boots a whole operating system first, and that can be slow.",
+    "text": "Say you run three web apps. On virtual machines, each one boots a whole operating system first. That can be slow.",
     "claims": [
      "c15"
     ],
@@ -1126,7 +1119,7 @@
    },
    {
     "line": 22,
-    "text": "And it gives you a stronger isolation boundary than a container.",
+    "text": "And it isolates your apps more strongly than a container.",
     "claims": [
      "c16"
     ],
@@ -1144,7 +1137,7 @@
    },
    {
     "line": 24,
-    "text": "Okay, containers are tiny and fast. But what happens when you have thousands of them?",
+    "text": "Containers are tiny and fast. But what about thousands of them?",
     "claims": [],
     "factual": false,
     "best_tier": null
@@ -1167,7 +1160,7 @@
    },
    {
     "line": 27,
-    "text": "Now think of a whole port, with thousands of containers across many docks. Someone has to decide where everything goes.",
+    "text": "Now think of a whole port, with thousands of containers across many docks. The port authority decides where every container goes.",
     "claims": [],
     "factual": true,
     "best_tier": null
@@ -1207,7 +1200,7 @@
    },
    {
     "line": 32,
-    "text": "Here's a real example. An online shop, on sale day. You tell Kubernetes: I want five copies of the checkout service.",
+    "text": "Say it's sale day at an online shop. You tell Kubernetes: I want five copies of the checkout service.",
     "claims": [
      "c18"
     ],
@@ -1235,7 +1228,7 @@
    },
    {
     "line": 35,
-    "text": "Nobody gets paged at three in the morning to restart it by hand. That's why people call it self-healing.",
+    "text": "Nobody wakes up at night to restart it. People call that self-healing.",
     "claims": [
      "c5"
     ],
@@ -1424,7 +1417,7 @@
    },
    {
     "line": 58,
-    "text": "Good question. A load balancer cares about spreading the load. A gateway cares about the rules: who's calling, how often, and where the request should go.",
+    "text": "A load balancer cares about spreading the load. A gateway cares about the rules: who's calling, how often, and where the request should go.",
     "claims": [
      "c8",
      "c10"
@@ -1550,7 +1543,7 @@
    },
    {
     "line": 73,
-    "text": "Nope. Logging in proves who you are. It doesn't give you every permission. A logged-in user often can't touch every resource.",
+    "text": "Nope. Logging in proves who you are. It doesn't give you every permission.",
     "claims": [
      "c12"
     ],
@@ -1640,7 +1633,7 @@
    },
    {
     "line": 84,
-    "text": "For an API, here are example numbers: 120 milliseconds per request is latency. 2,000 requests per second is throughput.",
+    "text": "Example numbers for an API: 120 milliseconds per request is latency. 2,000 requests per second is throughput.",
     "claims": [
      "c13"
     ],
@@ -1736,7 +1729,7 @@
    },
    {
     "line": 95,
-    "text": "Latency and throughput, to see where it's slow. If requests only slow down at peak, you're hitting a throughput limit. Then horizontal scaling adds servers to handle the load.",
+    "text": "Latency and throughput, to see where it's slow. If requests only slow down at peak, you're hitting a throughput limit. Then horizontal scaling adds servers.",
     "claims": [
      "c13",
      "c6"

@@ -79,6 +79,12 @@ for cid, title, target, ls in LL.CHAPTERS:
     out.append("")
 words_all = sum(LL.words(l[2]) for _c, _t, _g, ls in LL.CHAPTERS for l in ls)
 out.insert(4, f"Length: {words_all} spoken words; estimated total ~{tot_s:.0f} s = {tot_s / 60:.1f} min (hard range 7-10 min).")
+# YouTube chapters (estimated from the script; final times come from compose.youtube_timestamps after narration)
+chap, t = ["## Chapters (estimated)", ""], 0.0
+for cid, title, target, ls in LL.CHAPTERS:
+    chap.append(f"- {int(t // 60)}:{int(t % 60):02d} {'Intro' if cid == 'cold' else title}")
+    t += sum(LL.words(l[2]) for l in ls) / LL.WPS + LL.EXTRA.get(cid, 0) + (LL.CARD if cid.startswith("ch") else 0)
+out[5:5] = chap + [""]
 out += ["# Script lint", "", lint_md]
 (P / "script.md").write_text("\n".join(out) + "\n", encoding="utf-8")
 

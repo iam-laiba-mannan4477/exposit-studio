@@ -21,9 +21,9 @@ Uncited lines for the reviewer to decide (claim id, or kind story/opinion/joke):
 - line 5: Load balancers and API gateways. Who you are, and what you can do. How fast, and how much.
 - line 6: By the end, you'll explain all six like a senior engineer.
 - line 7: Coming up first: containers and virtual machines.
-- line 9: Picture a street of separate houses. Each house has its own foundation, its own plumbing, its own everything.
+- line 9: Picture a street of separate houses. Each has its own foundation and plumbing.
 - line 13: Now picture an apartment building. Every apartment shares one foundation.
-- line 27: Now think of a whole port, with thousands of containers across many docks. Someone has to decide where everything goes.
+- line 27: Now think of a whole port, with thousands of containers across many docks. The port authority decides where every container goes.
 - line 30: No. They work together.
 - line 37: Ohh! So Docker packs the box, and Kubernetes runs the port.
 - line 39: Five copies sounds great. But what if one bigger server would do? There's a catch.

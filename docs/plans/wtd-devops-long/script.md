@@ -2,7 +2,19 @@
 
 Speakers: **T** = the teacher (Stick), **B** = the student (Byte). Emotion per line. `|` = the emphasis pause (not spoken). Claims: `sources.md`.
 Revision 2026-12-12: linter fixes (kernel explained by Byte's question and Stick's analogy before first use; a forward pointer at the end of the cold open, ch5, ch6 and the recap; three lines rewritten below grade 10; the cold-open hook kept, its lint finding waived on the owner's word).
-Length: 1381 spoken words; estimated total ~553 s = 9.2 min (hard range 7-10 min).
+Length: 1345 spoken words; estimated total ~539 s = 9.0 min (hard range 7-10 min).
+## Chapters (estimated)
+
+- 0:00 Intro
+- 0:33 Containers vs Virtual Machines
+- 1:58 Docker vs Kubernetes
+- 3:21 Vertical vs Horizontal Scaling
+- 4:36 Load Balancer vs API Gateway
+- 5:48 Authentication vs Authorization
+- 6:53 Latency vs Throughput
+- 7:59 Recap and quiz
+- 8:43 Outro
+
 
 ## Cold open  (~33 s, target 30 s, 76 words)
 
@@ -16,12 +28,12 @@ Length: 1381 spoken words; estimated total ~553 s = 9.2 min (hard range 7-10 min
 | 6 | T | confident | By the end, you'll explain all six | like a senior engineer. | - | - |
 | 7 | T | warm | Coming up first: containers and virtual machines. | - | chapter card 1 slides in |
 
-## Containers vs Virtual Machines  (~89 s, target 80 s, 226 words)
+## Containers vs Virtual Machines  (~85 s, target 80 s, 214 words)
 
 | # | who | emotion | line | claims | on screen |
 |---|---|---|---|---|---|
 | 1 | B | curious | What's the difference? | - | chapter card 1 |
-| 2 | T | mature | Picture a street of separate houses. Each house has its own foundation, its own plumbing, its own everything. | - | analogy: houses |
+| 2 | T | mature | Picture a street of separate houses. Each has its own foundation and plumbing. | - | analogy: houses |
 | 3 | B | curious | Wait, what's a kernel? | - | kernel label on the foundation |
 | 4 | T | mature | The kernel is the core of an operating system. Think of it as the foundation: every program stands on it. | c29 | foundation glows |
 | 5 | T | mature | That's a virtual machine. Each one runs a full operating system, with its own kernel. | c1 | - |
@@ -30,29 +42,29 @@ Length: 1381 spoken words; estimated total ~553 s = 9.2 min (hard range 7-10 min
 | 8 | B | curious | So a container is just a tiny virtual machine? | - | myth card |
 | 9 | T | mature | Not quite. A container doesn't carry its own kernel. It borrows the host's. That's why it's so small. | c1, c2 | myth vs fact stamp |
 | 10 | B | curious | So how much faster is it, really? | - | - |
-| 11 | T | mature | Say you run three small web apps. On virtual machines, each one boots a whole operating system first, and that can be slow. | c15 | example: three web apps |
+| 11 | T | mature | Say you run three web apps. On virtual machines, each one boots a whole operating system first. That can be slow. | c15 | example: three web apps |
 | 12 | T | mature | A container has no operating system to boot. It starts in about a second. | c15 | stopwatch race |
 | 13 | B | curious | Then why would anyone still use a virtual machine? | - | - |
 | 14 | T | mature | Two good reasons. A virtual machine can run just about any operating system, like Windows on a Linux server. | c16 | - |
-| 15 | T | mature | And it gives you a stronger isolation boundary than a container. | c16 | - |
+| 15 | T | mature | And it isolates your apps more strongly than a container. | c16 | - |
 | 16 | T | confident | Here's your interview answer. A virtual machine fakes a whole computer. A container | shares the host's operating system. | c14 | Interview answer card |
-| 17 | T | warm | Okay, containers are tiny and fast. But what happens when you have thousands of them? | - | open loop |
+| 17 | T | warm | Containers are tiny and fast. But what about thousands of them? | - | open loop |
 
-## Docker vs Kubernetes  (~87 s, target 90 s, 219 words)
+## Docker vs Kubernetes  (~84 s, target 90 s, 211 words)
 
 | # | who | emotion | line | claims | on screen |
 |---|---|---|---|---|---|
 | 1 | B | curious | What's the difference? | - | chapter card 2 |
 | 2 | T | mature | Think of a shipping container and one crane. Docker builds the container and runs it. | c3 | analogy: crane |
-| 3 | T | mature | Now think of a whole port, with thousands of containers across many docks. Someone has to decide where everything goes. | - | analogy: port |
+| 3 | T | mature | Now think of a whole port, with thousands of containers across many docks. The port authority decides where every container goes. | - | analogy: port authority |
 | 4 | T | mature | That's Kubernetes. It runs containers across many machines, and schedules, scales and restarts them. | c4 | - |
 | 5 | B | curious | So they're competitors? | - | myth card |
 | 6 | T | warm | No. They work together. | - | myth vs fact stamp |
 | 7 | T | mature | You build an image with Docker, and Kubernetes runs it. Kubernetes uses runtimes like containerd under the hood, but images built with Docker still work. | c3, c20 | fact card: dockershim removed in v1.24 |
-| 8 | T | mature | Here's a real example. An online shop, on sale day. You tell Kubernetes: I want five copies of the checkout service. | c18 | desired: 5 |
+| 8 | T | mature | Say it's sale day at an online shop. You tell Kubernetes: I want five copies of the checkout service. | c18 | desired: 5 |
 | 9 | T | confident | That's the desired state. Kubernetes keeps comparing it with the actual state, | and closes the gap. | c17 | desired vs actual counter |
 | 10 | T | mature | A copy crashes? Kubernetes starts a new one. A whole machine goes down? The work moves to a healthy node. | c4, c5 | 3D: node fails, pod moves |
-| 11 | T | warm | Nobody gets paged at three in the morning to restart it by hand. That's why people call it self-healing. | c5 | - |
+| 11 | T | warm | Nobody wakes up at night to restart it. People call that self-healing. | c5 | - |
 | 12 | T | mature | And when you ship a new version, a rolling update swaps the copies one by one, with zero downtime. | c19 | 3D: v1 to v2 one by one |
 | 13 | B | warm | Ohh! So Docker packs the box, and Kubernetes runs the port. | - | lightbulb |
 | 14 | T | confident | Exactly. Interview answer: Docker builds and runs containers. Kubernetes runs them | across many machines. | c3, c4 | Interview answer card |
@@ -77,7 +89,7 @@ Length: 1381 spoken words; estimated total ~553 s = 9.2 min (hard range 7-10 min
 | 13 | T | confident | Here's your interview answer. Vertical means one bigger server. Horizontal | means more servers. | c6 | Interview answer card |
 | 14 | T | warm | Now you've got lots of servers. Who decides which one gets the next request? | - | open loop |
 
-## Load Balancer vs API Gateway  (~73 s, target 80 s, 183 words)
+## Load Balancer vs API Gateway  (~72 s, target 80 s, 181 words)
 
 | # | who | emotion | line | claims | on screen |
 |---|---|---|---|---|---|
@@ -85,7 +97,7 @@ Length: 1381 spoken words; estimated total ~553 s = 9.2 min (hard range 7-10 min
 | 2 | T | mature | A load balancer is like a restaurant host. Guests come in, and the host seats them evenly across the tables. | c8 | analogy: host; round-robin dots |
 | 3 | T | mature | An API gateway is more like a hotel front desk. It checks your ID, applies the rules, and sends you to the right department. | c9, c10 | analogy: front desk |
 | 4 | B | curious | Isn't a gateway just a fancy load balancer? | - | comment bubble (illustrative) |
-| 5 | T | mature | Good question. A load balancer cares about spreading the load. A gateway cares about the rules: who's calling, how often, and where the request should go. | c8, c10 | - |
+| 5 | T | mature | A load balancer cares about spreading the load. A gateway cares about the rules: who's calling, how often, and where the request should go. | c8, c10 | - |
 | 6 | T | mature | Say your app has two services: users and orders. Every request hits the gateway first. | - | example: /users, /orders |
 | 7 | T | mature | The gateway checks who's calling, applies rate limits, and routes each request to the right service. | c10 | key, speedometer, signs |
 | 8 | T | mature | Too many requests too fast? The gateway answers with a 429. | c10 | 429 card |
@@ -94,7 +106,7 @@ Length: 1381 spoken words; estimated total ~553 s = 9.2 min (hard range 7-10 min
 | 11 | T | confident | Interview answer: a load balancer spreads traffic. A gateway | decides who gets in and where they go. | c8, c10 | Interview answer card |
 | 12 | T | warm | Speaking of who gets in, that's the next pair. And people mix these two up all the time. | - | open loop |
 
-## Authentication vs Authorization  (~68 s, target 70 s, 169 words)
+## Authentication vs Authorization  (~64 s, target 70 s, 161 words)
 
 | # | who | emotion | line | claims | on screen |
 |---|---|---|---|---|---|
@@ -105,13 +117,13 @@ Length: 1381 spoken words; estimated total ~553 s = 9.2 min (hard range 7-10 min
 | 5 | T | mature | A 401 means the request lacks valid credentials. The server doesn't know who you are. | c25 | 401 card |
 | 6 | T | mature | A 403 means the server understood you, and refuses. It knows who you are, and you're not allowed. | c25 | 403 card |
 | 7 | B | curious | Wait. So once I'm logged in, I can do anything? | - | myth card |
-| 8 | T | mature | Nope. Logging in proves who you are. It doesn't give you every permission. A logged-in user often can't touch every resource. | c12 | myth vs fact stamp |
+| 8 | T | mature | Nope. Logging in proves who you are. It doesn't give you every permission. | c12 | myth vs fact stamp |
 | 9 | B | warm | Ohh! 401 is the passport desk. 403 is the lounge door! | - | lightbulb |
 | 10 | T | mature | You'll also hear two standards. OpenID Connect adds identity on top of OAuth 2.0. OAuth 2.0 grants limited access. | c26 | - |
 | 11 | T | confident | Interview answer: authentication checks who you are. Authorization checks | what you're allowed to do. | c11, c12 | Interview answer card |
 | 12 | T | warm | Next up, the last pair: the one that decides whether your app feels fast. | - | open loop |
 
-## Latency vs Throughput  (~67 s, target 70 s, 168 words)
+## Latency vs Throughput  (~66 s, target 70 s, 166 words)
 
 | # | who | emotion | line | claims | on screen |
 |---|---|---|---|---|---|
@@ -121,14 +133,14 @@ Length: 1381 spoken words; estimated total ~553 s = 9.2 min (hard range 7-10 min
 | 4 | T | confident | Add more lanes, and more cars get through. But each trip | isn't any shorter. | - | lanes added |
 | 5 | B | curious | So more lanes won't make my app feel faster? | - | - |
 | 6 | T | mature | Not for one user. If every request is slow, you have to fix the trip itself. So when someone says it's slow, ask: slow for one request, or slow because too many arrive at once? | c13 | pause and think card |
-| 7 | T | mature | For an API, here are example numbers: 120 milliseconds per request is latency. 2,000 requests per second is throughput. | c13 | labelled: example numbers |
+| 7 | T | mature | Example numbers for an API: 120 milliseconds per request is latency. 2,000 requests per second is throughput. | c13 | labelled: example numbers |
 | 8 | B | curious | And what's p99? | - | comment bubble (illustrative) |
 | 9 | T | mature | Averages hide slow requests. The 99th percentile shows you a near worst case: the slow tail your users actually feel. | c27 | p99 bar |
 | 10 | T | mature | One trade-off to remember: batching. Grouping work into fewer requests helps throughput, but each item may wait a little longer. | c28 | batching truck |
 | 11 | T | confident | Interview answer: latency is time per request. Throughput is | requests per second. | c13 | Interview answer card |
 | 12 | T | warm | Next, let's put all six together, with a quick quiz. | - | cheat sheet slides in |
 
-## Recap and quiz  (~46 s, target 45 s, 111 words)
+## Recap and quiz  (~44 s, target 45 s, 107 words)
 
 | # | who | emotion | line | claims | on screen |
 |---|---|---|---|---|---|
@@ -137,7 +149,7 @@ Length: 1381 spoken words; estimated total ~553 s = 9.2 min (hard range 7-10 min
 | 3 | T | mature | Load balancers spread traffic; gateways guard the door. Who you are, then what you may do. Trip time and cars per hour. | c8, c10, c11, c12, c13 | grid row 4-6 |
 | 4 | T | warm | Quick quiz. Your app gets slow at peak hours. Which two ideas do you check first? Pause and think. | - | pause and think card |
 | 5 | B | warm | Ooh, I know this one. Hang on... | - | Byte typing |
-| 6 | T | confident | Latency and throughput, to see where it's slow. If requests only slow down at peak, you're hitting a throughput limit. Then | horizontal scaling adds servers to handle the load. | c13, c6 | answer card |
+| 6 | T | confident | Latency and throughput, to see where it's slow. If requests only slow down at peak, you're hitting a throughput limit. Then | horizontal scaling adds servers. | c13, c6 | answer card |
 | 7 | T | warm | But before we wrap up, Byte has one last thing to say. | - | Byte steps in |
 
 ## Outro  (~16 s, target 20 s, 41 words)
@@ -153,13 +165,7 @@ Length: 1381 spoken words; estimated total ~553 s = 9.2 min (hard range 7-10 min
 
 ## Script lint: PASS
 
-100 lines, 1381 words, ~560.9 s; mean grade 4.5; 'you' in 38% of lines.
-
-**Warnings**
-
-| Rule | Line | t (s) | Issue |
-|---|---|---|---|
-| passive | 35 | 180.6 | passive voice: 'gets paged' |
+100 lines, 1345 words, ~547.0 s; mean grade 4.5; 'you' in 37% of lines.
 
 **Waived (with reasons; the reviewer checks them)**
 

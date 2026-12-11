@@ -1,0 +1,3 @@
+[{"text": "What's the difference?", "out": "docs/plans/voice-samples/q_curious.wav", "ref": "docs/plans/wtd-devops-1/audio/s2.wav", "exaggeration": 0.7, "cfg_weight": 0.35, "temperature": 0.8},
+ {"text": "A container shares the host's kernel, so it's lighter and starts in seconds.", "out": "docs/plans/voice-samples/a_mature.wav", "ref": "docs/plans/wtd-devops-1/audio/s2.wav", "exaggeration": 0.4, "cfg_weight": 0.5, "temperature": 0.7},
+ {"text": "One checks identity. The other checks permissions.", "out": "docs/plans/voice-samples/aha_emphasis.wav", "ref": "docs/plans/wtd-devops-1/audio/s2.wav", "exaggeration": 0.6, "cfg_weight": 0.4, "temperature": 0.8, "pause_before": ["permissions.", 0.35]}]

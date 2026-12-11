@@ -1,126 +1,113 @@
 {
- "duration": 4.68,
+ "duration": 4.663,
  "sentences": [
   {
    "text": "This is a load balancer.",
    "s": 0.0,
-   "e": 1.486
+   "e": 1.587
   },
   {
    "text": "This is an API gateway.",
-   "s": 1.606,
-   "e": 3.382
+   "s": 1.707,
+   "e": 3.625
   },
   {
    "text": "What's the difference?",
-   "s": 3.502,
-   "e": 4.68
+   "s": 3.745,
+   "e": 4.663
   }
  ],
  "words": [
   {
    "w": "This",
    "s": 0.0,
-   "e": 0.12,
+   "e": 0.28,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.03
+   "src": "measured"
   },
   {
    "w": "is",
-   "s": 0.12,
-   "e": 0.26,
+   "s": 0.28,
+   "e": 0.56,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.301
+   "src": "measured"
   },
   {
    "w": "a",
-   "s": 0.26,
-   "e": 0.38,
+   "s": 0.56,
+   "e": 0.66,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.468
+   "src": "measured"
   },
   {
    "w": "load",
-   "s": 0.38,
-   "e": 0.6,
+   "s": 0.66,
+   "e": 0.82,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.583
+   "src": "measured"
   },
   {
    "w": "balancer.",
-   "s": 0.6,
-   "e": 1.16,
+   "s": 0.82,
+   "e": 1.3,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.854
+   "src": "measured"
   },
   {
    "w": "This",
-   "s": 1.556,
-   "e": 1.736,
+   "s": 1.657,
+   "e": 1.977,
    "si": 1,
-   "src": "measured",
-   "s_est": 1.636
+   "src": "measured"
   },
   {
    "w": "is",
-   "s": 1.736,
-   "e": 1.836,
+   "s": 1.977,
+   "e": 2.237,
    "si": 1,
-   "src": "measured",
-   "s_est": 1.965
+   "src": "measured"
   },
   {
    "w": "an",
-   "s": 1.836,
-   "e": 1.956,
+   "s": 2.237,
+   "e": 2.377,
    "si": 1,
-   "src": "measured",
-   "s_est": 2.168
+   "src": "measured"
   },
   {
    "w": "API",
-   "s": 1.956,
-   "e": 2.196,
+   "s": 2.377,
+   "e": 2.577,
    "si": 1,
-   "src": "measured",
-   "s_est": 2.37
+   "src": "measured"
   },
   {
    "w": "gateway.",
-   "s": 2.196,
-   "e": 3.016,
+   "s": 2.577,
+   "e": 3.237,
    "si": 1,
-   "src": "measured",
-   "s_est": 2.7
+   "src": "measured"
   },
   {
    "w": "What's",
-   "s": 3.452,
-   "e": 3.772,
+   "s": 3.695,
+   "e": 3.935,
    "si": 2,
-   "src": "measured",
-   "s_est": 3.532
+   "src": "measured"
   },
   {
    "w": "the",
-   "s": 3.772,
-   "e": 3.872,
+   "s": 3.935,
+   "e": 4.035,
    "si": 2,
-   "src": "measured",
-   "s_est": 3.82
+   "src": "measured"
   },
   {
    "w": "difference?",
-   "s": 3.872,
-   "e": 4.152,
+   "s": 4.035,
+   "e": 4.275,
    "si": 2,
-   "src": "measured",
-   "s_est": 4.014
+   "src": "measured"
   }
  ],
  "alignment": {
@@ -128,6 +115,11 @@
   "measured": 13,
   "words": 13
  },
- "voice": "am_michael",
- "speed": 1.1
+ "voice": "chatterbox (ref_voice.wav), per-line emotion",
+ "speed": 1.0,
+ "emotions": [
+  "explain",
+  "explain",
+  "question"
+ ]
 }

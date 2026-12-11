@@ -1,94 +1,85 @@
 {
- "duration": 3.824,
+ "duration": 4.243,
  "sentences": [
   {
    "text": "This is Docker.",
    "s": 0.0,
-   "e": 1.051
+   "e": 1.523
   },
   {
    "text": "This is Kubernetes.",
-   "s": 1.171,
-   "e": 2.526
+   "s": 1.643,
+   "e": 3.08
   },
   {
    "text": "What's the difference?",
-   "s": 2.646,
-   "e": 3.824
+   "s": 3.2,
+   "e": 4.243
   }
  ],
  "words": [
   {
    "w": "This",
    "s": 0.0,
-   "e": 0.16,
+   "e": 0.32,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.03
+   "src": "measured"
   },
   {
    "w": "is",
-   "s": 0.16,
-   "e": 0.28,
+   "s": 0.32,
+   "e": 0.8,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.318
+   "src": "measured"
   },
   {
    "w": "Docker.",
-   "s": 0.28,
-   "e": 0.56,
+   "s": 0.8,
+   "e": 1.08,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.496
+   "src": "measured"
   },
   {
    "w": "This",
-   "s": 1.121,
-   "e": 1.321,
+   "s": 1.593,
+   "e": 1.913,
    "si": 1,
-   "src": "measured",
-   "s_est": 1.201
+   "src": "measured"
   },
   {
    "w": "is",
-   "s": 1.321,
-   "e": 1.421,
+   "s": 1.913,
+   "e": 2.233,
    "si": 1,
-   "src": "measured",
-   "s_est": 1.51
+   "src": "measured"
   },
   {
    "w": "Kubernetes.",
-   "s": 1.421,
-   "e": 2.221,
+   "s": 2.233,
+   "e": 2.813,
    "si": 1,
-   "src": "measured",
-   "s_est": 1.7
+   "src": "measured"
   },
   {
    "w": "What's",
-   "s": 2.596,
-   "e": 2.916,
+   "s": 3.29,
+   "e": 3.41,
    "si": 2,
-   "src": "measured",
-   "s_est": 2.676
+   "src": "measured"
   },
   {
    "w": "the",
-   "s": 2.916,
-   "e": 3.016,
+   "s": 3.41,
+   "e": 3.49,
    "si": 2,
-   "src": "measured",
-   "s_est": 2.964
+   "src": "measured"
   },
   {
    "w": "difference?",
-   "s": 3.016,
-   "e": 3.296,
+   "s": 3.49,
+   "e": 3.79,
    "si": 2,
-   "src": "measured",
-   "s_est": 3.158
+   "src": "measured"
   }
  ],
  "alignment": {
@@ -96,6 +87,11 @@
   "measured": 9,
   "words": 9
  },
- "voice": "am_michael",
- "speed": 1.1
+ "voice": "chatterbox (ref_voice.wav), per-line emotion",
+ "speed": 1.0,
+ "emotions": [
+  "explain",
+  "explain",
+  "question"
+ ]
 }

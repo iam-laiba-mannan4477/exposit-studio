@@ -1,169 +1,150 @@
 {
- "duration": 8.394,
+ "duration": 8.87,
  "sentences": [
   {
    "text": "Docker builds and runs containers.",
    "s": 0.0,
-   "e": 2.077
+   "e": 2.494
   },
   {
    "text": "Kubernetes runs them across many machines: scheduling, scaling and restarting them when they fail.",
-   "s": 2.197,
-   "e": 8.394
+   "s": 2.614,
+   "e": 8.87
   }
  ],
  "words": [
   {
    "w": "Docker",
    "s": 0.0,
-   "e": 0.22,
+   "e": 0.42,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.03
+   "src": "measured"
   },
   {
    "w": "builds",
-   "s": 0.22,
-   "e": 0.58,
+   "s": 0.42,
+   "e": 0.86,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.419
+   "src": "measured"
   },
   {
    "w": "and",
-   "s": 0.58,
-   "e": 0.9,
+   "s": 0.86,
+   "e": 1.36,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.809
+   "src": "measured"
   },
   {
    "w": "runs",
-   "s": 0.9,
-   "e": 1.1,
+   "s": 1.36,
+   "e": 1.56,
    "si": 0,
-   "src": "measured",
-   "s_est": 1.036
+   "src": "measured"
   },
   {
    "w": "containers.",
-   "s": 1.1,
-   "e": 1.6,
+   "s": 1.56,
+   "e": 1.88,
    "si": 0,
-   "src": "measured",
-   "s_est": 1.317
+   "src": "measured"
   },
   {
    "w": "Kubernetes",
-   "s": 2.147,
-   "e": 2.827,
+   "s": 2.564,
+   "e": 3.344,
    "si": 1,
-   "src": "measured",
-   "s_est": 2.227
+   "src": "measured"
   },
   {
    "w": "runs",
-   "s": 2.827,
-   "e": 3.107,
+   "s": 3.344,
+   "e": 3.624,
    "si": 1,
-   "src": "measured",
-   "s_est": 2.875
+   "src": "measured"
   },
   {
    "w": "them",
-   "s": 3.107,
-   "e": 3.387,
+   "s": 3.624,
+   "e": 3.864,
    "si": 1,
-   "src": "measured",
-   "s_est": 3.176
+   "src": "measured"
   },
   {
    "w": "across",
-   "s": 3.387,
-   "e": 3.587,
+   "s": 3.864,
+   "e": 4.144,
    "si": 1,
-   "src": "measured",
-   "s_est": 3.477
+   "src": "measured"
   },
   {
    "w": "many",
-   "s": 3.587,
-   "e": 3.847,
+   "s": 4.144,
+   "e": 4.564,
    "si": 1,
-   "src": "measured",
-   "s_est": 3.894
+   "src": "measured"
   },
   {
    "w": "machines:",
-   "s": 3.847,
-   "e": 4.247,
+   "s": 4.564,
+   "e": 5.324,
    "si": 1,
-   "src": "measured",
-   "s_est": 4.195
+   "src": "measured"
   },
   {
    "w": "scheduling,",
-   "s": 4.987,
-   "e": 5.427,
+   "s": 5.824,
+   "e": 6.204,
    "si": 1,
-   "src": "measured",
-   "s_est": 4.872
+   "src": "measured"
   },
   {
    "w": "scaling",
-   "s": 5.907,
-   "e": 6.207,
+   "s": 6.624,
+   "e": 6.884,
    "si": 1,
-   "src": "measured",
-   "s_est": 5.666
+   "src": "measured"
   },
   {
    "w": "and",
-   "s": 6.207,
-   "e": 6.667,
+   "s": 6.884,
+   "e": 7.324,
    "si": 1,
-   "src": "measured",
-   "s_est": 6.14
+   "src": "measured"
   },
   {
    "w": "restarting",
-   "s": 6.667,
-   "e": 7.367,
+   "s": 7.324,
+   "e": 7.884,
    "si": 1,
-   "src": "measured",
-   "s_est": 6.383
+   "src": "measured"
   },
   {
    "w": "them",
-   "s": 7.367,
-   "e": 7.527,
+   "s": 7.884,
+   "e": 8.024,
    "si": 1,
-   "src": "measured",
-   "s_est": 7.032
+   "src": "measured"
   },
   {
    "w": "when",
-   "s": 7.527,
-   "e": 7.687,
+   "s": 8.024,
+   "e": 8.244,
    "si": 1,
-   "src": "measured",
-   "s_est": 7.333
+   "src": "measured"
   },
   {
    "w": "they",
-   "s": 7.687,
-   "e": 7.827,
+   "s": 8.244,
+   "e": 8.384,
    "si": 1,
-   "src": "measured",
-   "s_est": 7.634
+   "src": "measured"
   },
   {
    "w": "fail.",
-   "s": 7.827,
-   "e": 8.167,
+   "s": 8.384,
+   "e": 8.624,
    "si": 1,
-   "src": "measured",
-   "s_est": 7.935
+   "src": "measured"
   }
  ],
  "alignment": {
@@ -171,6 +152,10 @@
   "measured": 19,
   "words": 19
  },
- "voice": "am_michael",
- "speed": 1.1
+ "voice": "chatterbox (ref_voice.wav), per-line emotion",
+ "speed": 1.0,
+ "emotions": [
+  "explain",
+  "aha"
+ ]
 }

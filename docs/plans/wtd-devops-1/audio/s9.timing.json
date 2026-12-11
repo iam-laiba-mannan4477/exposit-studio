@@ -1,94 +1,85 @@
 {
- "duration": 4.548,
+ "duration": 4.49,
  "sentences": [
   {
    "text": "This is authentication.",
    "s": 0.0,
-   "e": 1.564
+   "e": 1.724
   },
   {
    "text": "This is authorization.",
-   "s": 1.684,
-   "e": 3.25
+   "s": 1.844,
+   "e": 3.467
   },
   {
    "text": "What's the difference?",
-   "s": 3.37,
-   "e": 4.548
+   "s": 3.587,
+   "e": 4.49
   }
  ],
  "words": [
   {
    "w": "This",
    "s": 0.0,
-   "e": 0.18,
+   "e": 0.3,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.03
+   "src": "measured"
   },
   {
    "w": "is",
-   "s": 0.18,
-   "e": 0.34,
+   "s": 0.3,
+   "e": 0.66,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.333
+   "src": "measured"
   },
   {
    "w": "authentication.",
-   "s": 0.34,
-   "e": 0.8,
+   "s": 0.66,
+   "e": 1.06,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.52
+   "src": "measured"
   },
   {
    "w": "This",
-   "s": 1.634,
-   "e": 1.854,
+   "s": 1.794,
+   "e": 2.134,
    "si": 1,
-   "src": "measured",
-   "s_est": 1.714
+   "src": "measured"
   },
   {
    "w": "is",
-   "s": 1.854,
-   "e": 2.034,
+   "s": 2.134,
+   "e": 2.414,
    "si": 1,
-   "src": "measured",
-   "s_est": 2.031
+   "src": "measured"
   },
   {
    "w": "authorization.",
-   "s": 2.034,
-   "e": 2.534,
+   "s": 2.414,
+   "e": 2.854,
    "si": 1,
-   "src": "measured",
-   "s_est": 2.225
+   "src": "measured"
   },
   {
    "w": "What's",
-   "s": 3.32,
-   "e": 3.64,
+   "s": 3.697,
+   "e": 3.797,
    "si": 2,
-   "src": "measured",
-   "s_est": 3.4
+   "src": "measured"
   },
   {
    "w": "the",
-   "s": 3.64,
-   "e": 3.74,
+   "s": 3.797,
+   "e": 3.897,
    "si": 2,
-   "src": "measured",
-   "s_est": 3.688
+   "src": "measured"
   },
   {
    "w": "difference?",
-   "s": 3.74,
-   "e": 4.02,
+   "s": 3.897,
+   "e": 4.137,
    "si": 2,
-   "src": "measured",
-   "s_est": 3.883
+   "src": "measured"
   }
  ],
  "alignment": {
@@ -96,6 +87,11 @@
   "measured": 9,
   "words": 9
  },
- "voice": "am_michael",
- "speed": 1.1
+ "voice": "chatterbox (ref_voice.wav), per-line emotion",
+ "speed": 1.0,
+ "emotions": [
+  "explain",
+  "explain",
+  "question"
+ ]
 }

@@ -1,118 +1,106 @@
 {
- "duration": 4.121,
+ "duration": 4.334,
  "sentences": [
   {
    "text": "This is a container.",
    "s": 0.0,
-   "e": 1.186
+   "e": 1.543
   },
   {
    "text": "This is a virtual machine.",
-   "s": 1.306,
-   "e": 2.823
+   "s": 1.663,
+   "e": 3.308
   },
   {
    "text": "What's the difference?",
-   "s": 2.943,
-   "e": 4.121
+   "s": 3.428,
+   "e": 4.334
   }
  ],
  "words": [
   {
    "w": "This",
    "s": 0.0,
-   "e": 0.14,
+   "e": 0.3,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.03
+   "src": "measured"
   },
   {
    "w": "is",
-   "s": 0.14,
-   "e": 0.28,
+   "s": 0.3,
+   "e": 0.72,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.282
+   "src": "measured"
   },
   {
    "w": "a",
-   "s": 0.28,
-   "e": 0.38,
+   "s": 0.72,
+   "e": 0.84,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.437
+   "src": "measured"
   },
   {
    "w": "container.",
-   "s": 0.38,
-   "e": 0.72,
+   "s": 0.84,
+   "e": 1.08,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.544
+   "src": "measured"
   },
   {
    "w": "This",
-   "s": 1.256,
-   "e": 1.436,
+   "s": 1.613,
+   "e": 1.933,
    "si": 1,
-   "src": "measured",
-   "s_est": 1.336
+   "src": "measured"
   },
   {
    "w": "is",
-   "s": 1.436,
-   "e": 1.576,
+   "s": 1.933,
+   "e": 2.113,
    "si": 1,
-   "src": "measured",
-   "s_est": 1.594
+   "src": "measured"
   },
   {
    "w": "a",
-   "s": 1.576,
-   "e": 1.676,
+   "s": 2.113,
+   "e": 2.253,
    "si": 1,
-   "src": "measured",
-   "s_est": 1.752
+   "src": "measured"
   },
   {
    "w": "virtual",
-   "s": 1.676,
-   "e": 1.956,
+   "s": 2.253,
+   "e": 2.493,
    "si": 1,
-   "src": "measured",
-   "s_est": 1.861
+   "src": "measured"
   },
   {
    "w": "machine.",
-   "s": 1.956,
-   "e": 2.436,
+   "s": 2.493,
+   "e": 2.973,
    "si": 1,
-   "src": "measured",
-   "s_est": 2.267
+   "src": "measured"
   },
   {
    "w": "What's",
-   "s": 2.893,
-   "e": 3.213,
+   "s": 3.378,
+   "e": 3.638,
    "si": 2,
-   "src": "measured",
-   "s_est": 2.973
+   "src": "measured"
   },
   {
    "w": "the",
-   "s": 3.213,
-   "e": 3.313,
+   "s": 3.638,
+   "e": 3.738,
    "si": 2,
-   "src": "measured",
-   "s_est": 3.26
+   "src": "measured"
   },
   {
    "w": "difference?",
-   "s": 3.313,
-   "e": 3.593,
+   "s": 3.738,
+   "e": 3.938,
    "si": 2,
-   "src": "measured",
-   "s_est": 3.455
+   "src": "measured"
   }
  ],
  "alignment": {
@@ -120,6 +108,11 @@
   "measured": 12,
   "words": 12
  },
- "voice": "am_michael",
- "speed": 1.1
+ "voice": "chatterbox (ref_voice.wav), per-line emotion",
+ "speed": 1.0,
+ "emotions": [
+  "explain",
+  "explain",
+  "question"
+ ]
 }

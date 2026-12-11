@@ -1,217 +1,192 @@
 {
- "duration": 8.548,
+ "duration": 8.61,
  "sentences": [
   {
    "text": "A virtual machine runs a full operating system, with its own kernel.",
    "s": 0.0,
-   "e": 4.249
+   "e": 3.688
   },
   {
    "text": "A container shares the host's kernel, so it's lighter and starts in seconds.",
-   "s": 4.369,
-   "e": 8.548
+   "s": 3.808,
+   "e": 8.61
   }
  ],
  "words": [
   {
    "w": "A",
    "s": 0.0,
-   "e": 0.06,
+   "e": 0.1,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.03
+   "src": "measured"
   },
   {
    "w": "virtual",
-   "s": 0.06,
-   "e": 0.32,
+   "s": 0.1,
+   "e": 0.3,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.154
+   "src": "measured"
   },
   {
    "w": "machine",
-   "s": 0.32,
+   "s": 0.3,
    "e": 0.78,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.618
+   "src": "measured"
   },
   {
    "w": "runs",
    "s": 0.78,
-   "e": 1.18,
+   "e": 1.08,
    "si": 0,
-   "src": "measured",
-   "s_est": 1.081
+   "src": "measured"
   },
   {
    "w": "a",
-   "s": 1.18,
-   "e": 1.32,
+   "s": 1.08,
+   "e": 1.24,
    "si": 0,
-   "src": "measured",
-   "s_est": 1.375
+   "src": "measured"
   },
   {
    "w": "full",
-   "s": 1.32,
-   "e": 1.58,
+   "s": 1.24,
+   "e": 1.48,
    "si": 0,
-   "src": "measured",
-   "s_est": 1.499
+   "src": "measured"
   },
   {
    "w": "operating",
-   "s": 1.58,
-   "e": 1.84,
+   "s": 1.48,
+   "e": 1.72,
    "si": 0,
-   "src": "measured",
-   "s_est": 1.793
+   "src": "measured"
   },
   {
    "w": "system,",
-   "s": 1.84,
-   "e": 2.56,
+   "s": 1.72,
+   "e": 2.26,
    "si": 0,
-   "src": "measured",
-   "s_est": 2.369
+   "src": "measured"
   },
   {
    "w": "with",
-   "s": 3.12,
-   "e": 3.22,
+   "s": 2.72,
+   "e": 2.82,
    "si": 0,
-   "src": "measured",
-   "s_est": 2.917
+   "src": "measured"
   },
   {
    "w": "its",
-   "s": 3.22,
-   "e": 3.4,
+   "s": 2.82,
+   "e": 3.02,
    "si": 0,
-   "src": "measured",
-   "s_est": 3.211
+   "src": "measured"
   },
   {
    "w": "own",
-   "s": 3.4,
-   "e": 3.62,
+   "s": 3.02,
+   "e": 3.14,
    "si": 0,
-   "src": "measured",
-   "s_est": 3.449
+   "src": "measured"
   },
   {
    "w": "kernel.",
-   "s": 3.62,
-   "e": 3.88,
+   "s": 3.14,
+   "e": 3.34,
    "si": 0,
-   "src": "measured",
-   "s_est": 3.686
+   "src": "measured"
   },
   {
    "w": "A",
-   "s": 4.319,
-   "e": 4.439,
+   "s": 3.758,
+   "e": 3.878,
    "si": 1,
-   "src": "measured",
-   "s_est": 4.399
+   "src": "measured"
   },
   {
    "w": "container",
-   "s": 4.439,
-   "e": 4.719,
+   "s": 3.878,
+   "e": 4.178,
    "si": 1,
-   "src": "measured",
-   "s_est": 4.512
+   "src": "measured"
   },
   {
    "w": "shares",
-   "s": 4.719,
-   "e": 5.159,
+   "s": 4.178,
+   "e": 4.718,
    "si": 1,
-   "src": "measured",
-   "s_est": 5.034
+   "src": "measured"
   },
   {
    "w": "the",
-   "s": 5.159,
-   "e": 5.379,
+   "s": 4.718,
+   "e": 4.958,
    "si": 1,
-   "src": "measured",
-   "s_est": 5.402
+   "src": "measured"
   },
   {
    "w": "host's",
-   "s": 5.379,
-   "e": 5.719,
+   "s": 4.958,
+   "e": 5.318,
    "si": 1,
-   "src": "measured",
-   "s_est": 5.617
+   "src": "measured"
   },
   {
    "w": "kernel,",
-   "s": 5.719,
-   "e": 5.959,
+   "s": 5.318,
+   "e": 5.518,
    "si": 1,
-   "src": "measured",
-   "s_est": 5.935
+   "src": "measured"
   },
   {
    "w": "so",
-   "s": 6.539,
-   "e": 6.619,
+   "s": 6.338,
+   "e": 6.418,
    "si": 1,
-   "src": "measured",
-   "s_est": 6.431
+   "src": "measured"
   },
   {
    "w": "it's",
-   "s": 6.619,
-   "e": 6.799,
+   "s": 6.418,
+   "e": 6.618,
    "si": 1,
-   "src": "measured",
-   "s_est": 6.595
+   "src": "measured"
   },
   {
    "w": "lighter",
-   "s": 6.799,
-   "e": 7.059,
+   "s": 6.618,
+   "e": 6.898,
    "si": 1,
-   "src": "measured",
-   "s_est": 6.81
+   "src": "measured"
   },
   {
    "w": "and",
-   "s": 7.059,
-   "e": 7.339,
+   "s": 6.898,
+   "e": 7.438,
    "si": 1,
-   "src": "measured",
-   "s_est": 7.23
+   "src": "measured"
   },
   {
    "w": "starts",
-   "s": 7.339,
-   "e": 7.579,
+   "s": 7.438,
+   "e": 7.678,
    "si": 1,
-   "src": "measured",
-   "s_est": 7.445
+   "src": "measured"
   },
   {
    "w": "in",
-   "s": 7.579,
-   "e": 7.839,
+   "s": 7.678,
+   "e": 7.938,
    "si": 1,
-   "src": "measured",
-   "s_est": 7.813
+   "src": "measured"
   },
   {
    "w": "seconds.",
-   "s": 7.839,
-   "e": 8.079,
+   "s": 7.938,
+   "e": 8.178,
    "si": 1,
-   "src": "measured",
-   "s_est": 7.977
+   "src": "measured"
   }
  ],
  "alignment": {
@@ -219,6 +194,10 @@
   "measured": 25,
   "words": 25
  },
- "voice": "am_michael",
- "speed": 1.1
+ "voice": "chatterbox (ref_voice.wav), per-line emotion",
+ "speed": 1.0,
+ "emotions": [
+  "explain",
+  "aha"
+ ]
 }

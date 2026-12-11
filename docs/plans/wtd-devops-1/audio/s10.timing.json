@@ -1,179 +1,160 @@
 {
- "duration": 7.643,
+ "duration": 7.401,
  "sentences": [
   {
    "text": "Authentication asks who you are.",
    "s": 0.0,
-   "e": 1.913
+   "e": 2.043
   },
   {
    "text": "Authorization asks what you're allowed to do.",
-   "s": 2.033,
-   "e": 4.573
+   "s": 2.163,
+   "e": 4.673
   },
   {
    "text": "One checks identity.",
-   "s": 4.693,
-   "e": 6.014
+   "s": 4.793,
+   "e": 6.028
   },
   {
    "text": "The other checks permissions.",
-   "s": 6.134,
-   "e": 7.643
+   "s": 6.148,
+   "e": 7.401
   }
  ],
  "words": [
   {
    "w": "Authentication",
    "s": 0.0,
-   "e": 0.24,
+   "e": 0.28,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.03
+   "src": "measured"
   },
   {
    "w": "asks",
-   "s": 0.24,
-   "e": 0.96,
+   "s": 0.28,
+   "e": 0.94,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.827
+   "src": "measured"
   },
   {
    "w": "who",
-   "s": 0.96,
-   "e": 1.3,
+   "s": 0.94,
+   "e": 1.38,
    "si": 0,
-   "src": "measured",
-   "s_est": 1.1
+   "src": "measured"
   },
   {
    "w": "you",
-   "s": 1.3,
-   "e": 1.46,
+   "s": 1.38,
+   "e": 1.54,
    "si": 0,
-   "src": "measured",
-   "s_est": 1.32
+   "src": "measured"
   },
   {
    "w": "are.",
-   "s": 1.46,
-   "e": 1.7,
+   "s": 1.54,
+   "e": 1.8,
    "si": 0,
-   "src": "measured",
-   "s_est": 1.54
+   "src": "measured"
   },
   {
    "w": "Authorization",
-   "s": 1.983,
-   "e": 2.343,
+   "s": 2.113,
+   "e": 2.453,
    "si": 1,
-   "src": "measured",
-   "s_est": 2.063
+   "src": "measured"
   },
   {
    "w": "asks",
-   "s": 2.343,
-   "e": 3.043,
+   "s": 2.453,
+   "e": 3.173,
    "si": 1,
-   "src": "measured",
-   "s_est": 2.8
+   "src": "measured"
   },
   {
    "w": "what",
-   "s": 3.043,
-   "e": 3.503,
+   "s": 3.173,
+   "e": 3.593,
    "si": 1,
-   "src": "measured",
-   "s_est": 3.07
+   "src": "measured"
   },
   {
    "w": "you're",
-   "s": 3.503,
-   "e": 3.683,
+   "s": 3.593,
+   "e": 3.813,
    "si": 1,
-   "src": "measured",
-   "s_est": 3.34
+   "src": "measured"
   },
   {
    "w": "allowed",
-   "s": 3.683,
-   "e": 3.863,
+   "s": 3.813,
+   "e": 3.993,
    "si": 1,
-   "src": "measured",
-   "s_est": 3.662
+   "src": "measured"
   },
   {
    "w": "to",
-   "s": 3.863,
-   "e": 4.123,
+   "s": 3.993,
+   "e": 4.213,
    "si": 1,
-   "src": "measured",
-   "s_est": 4.088
+   "src": "measured"
   },
   {
    "w": "do.",
-   "s": 4.123,
-   "e": 4.343,
+   "s": 4.213,
+   "e": 4.413,
    "si": 1,
-   "src": "measured",
-   "s_est": 4.255
+   "src": "measured"
   },
   {
    "w": "One",
-   "s": 4.643,
-   "e": 4.823,
+   "s": 4.743,
+   "e": 4.943,
    "si": 2,
-   "src": "measured",
-   "s_est": 4.723
+   "src": "measured"
   },
   {
    "w": "checks",
-   "s": 4.823,
-   "e": 5.123,
+   "s": 4.943,
+   "e": 5.183,
    "si": 2,
-   "src": "measured",
-   "s_est": 4.954
+   "src": "measured"
   },
   {
    "w": "identity.",
-   "s": 5.123,
+   "s": 5.183,
    "e": 5.543,
    "si": 2,
-   "src": "measured",
-   "s_est": 5.351
+   "src": "measured"
   },
   {
    "w": "The",
-   "s": 6.084,
-   "e": 6.204,
+   "s": 6.098,
+   "e": 6.218,
    "si": 3,
-   "src": "measured",
-   "s_est": 6.164
+   "src": "measured"
   },
   {
    "w": "other",
-   "s": 6.204,
-   "e": 6.404,
+   "s": 6.218,
+   "e": 6.338,
    "si": 3,
-   "src": "measured",
-   "s_est": 6.352
+   "src": "measured"
   },
   {
    "w": "checks",
-   "s": 6.404,
-   "e": 6.684,
+   "s": 6.338,
+   "e": 6.558,
    "si": 3,
-   "src": "measured",
-   "s_est": 6.629
+   "src": "measured"
   },
   {
    "w": "permissions.",
-   "s": 6.684,
-   "e": 7.104,
+   "s": 6.558,
+   "e": 6.918,
    "si": 3,
-   "src": "measured",
-   "s_est": 6.952
+   "src": "measured"
   }
  ],
  "alignment": {
@@ -181,6 +162,12 @@
   "measured": 19,
   "words": 19
  },
- "voice": "am_michael",
- "speed": 1.1
+ "voice": "chatterbox (ref_voice.wav), per-line emotion",
+ "speed": 1.0,
+ "emotions": [
+  "explain",
+  "explain",
+  "aha",
+  "aha"
+ ]
 }

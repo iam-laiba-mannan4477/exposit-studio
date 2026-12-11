@@ -1,94 +1,85 @@
 {
- "duration": 3.72,
+ "duration": 3.867,
  "sentences": [
   {
    "text": "This is latency.",
    "s": 0.0,
-   "e": 1.203
+   "e": 1.476
   },
   {
    "text": "This is throughput.",
-   "s": 1.323,
-   "e": 2.421
+   "s": 1.596,
+   "e": 2.847
   },
   {
    "text": "What's the difference?",
-   "s": 2.541,
-   "e": 3.72
+   "s": 2.967,
+   "e": 3.867
   }
  ],
  "words": [
   {
    "w": "This",
    "s": 0.0,
-   "e": 0.16,
+   "e": 0.3,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.03
+   "src": "measured"
   },
   {
    "w": "is",
-   "s": 0.16,
-   "e": 0.32,
+   "s": 0.3,
+   "e": 0.68,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.347
+   "src": "measured"
   },
   {
    "w": "latency.",
-   "s": 0.32,
-   "e": 0.64,
+   "s": 0.68,
+   "e": 0.94,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.542
+   "src": "measured"
   },
   {
    "w": "This",
-   "s": 1.273,
-   "e": 1.473,
+   "s": 1.546,
+   "e": 1.866,
    "si": 1,
-   "src": "measured",
-   "s_est": 1.353
+   "src": "measured"
   },
   {
    "w": "is",
-   "s": 1.473,
-   "e": 1.613,
+   "s": 1.866,
+   "e": 2.106,
    "si": 1,
-   "src": "measured",
-   "s_est": 1.597
+   "src": "measured"
   },
   {
    "w": "throughput.",
-   "s": 1.613,
-   "e": 2.053,
+   "s": 2.106,
+   "e": 2.466,
    "si": 1,
-   "src": "measured",
-   "s_est": 1.748
+   "src": "measured"
   },
   {
    "w": "What's",
-   "s": 2.491,
-   "e": 2.811,
+   "s": 2.917,
+   "e": 3.137,
    "si": 2,
-   "src": "measured",
-   "s_est": 2.571
+   "src": "measured"
   },
   {
    "w": "the",
-   "s": 2.811,
-   "e": 2.911,
+   "s": 3.137,
+   "e": 3.217,
    "si": 2,
-   "src": "measured",
-   "s_est": 2.859
+   "src": "measured"
   },
   {
    "w": "difference?",
-   "s": 2.911,
-   "e": 3.191,
+   "s": 3.217,
+   "e": 3.477,
    "si": 2,
-   "src": "measured",
-   "s_est": 3.054
+   "src": "measured"
   }
  ],
  "alignment": {
@@ -96,6 +87,11 @@
   "measured": 9,
   "words": 9
  },
- "voice": "am_michael",
- "speed": 1.1
+ "voice": "chatterbox (ref_voice.wav), per-line emotion",
+ "speed": 1.0,
+ "emotions": [
+  "explain",
+  "explain",
+  "question"
+ ]
 }

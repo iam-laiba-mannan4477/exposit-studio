@@ -1,217 +1,192 @@
 {
- "duration": 9.644,
+ "duration": 9.083,
  "sentences": [
   {
    "text": "A load balancer spreads traffic across servers.",
    "s": 0.0,
-   "e": 2.628
+   "e": 2.614
   },
   {
    "text": "A gateway is the front door for your APIs: authentication, rate limits, and routing to the right service.",
-   "s": 2.748,
-   "e": 9.644
+   "s": 2.734,
+   "e": 9.083
   }
  ],
  "words": [
   {
    "w": "A",
    "s": 0.0,
-   "e": 0.06,
+   "e": 0.08,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.03
+   "src": "measured"
   },
   {
    "w": "load",
-   "s": 0.06,
-   "e": 0.22,
+   "s": 0.08,
+   "e": 0.26,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.141
+   "src": "measured"
   },
   {
    "w": "balancer",
-   "s": 0.22,
-   "e": 0.72,
+   "s": 0.26,
+   "e": 0.68,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.404
+   "src": "measured"
   },
   {
    "w": "spreads",
-   "s": 0.72,
-   "e": 1.06,
+   "s": 0.68,
+   "e": 1.02,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.869
+   "src": "measured"
   },
   {
    "w": "traffic",
-   "s": 1.06,
-   "e": 1.42,
+   "s": 1.02,
+   "e": 1.38,
    "si": 0,
-   "src": "measured",
-   "s_est": 1.284
+   "src": "measured"
   },
   {
    "w": "across",
-   "s": 1.42,
-   "e": 1.92,
+   "s": 1.38,
+   "e": 1.88,
    "si": 0,
-   "src": "measured",
-   "s_est": 1.699
+   "src": "measured"
   },
   {
    "w": "servers.",
-   "s": 1.92,
-   "e": 2.24,
+   "s": 1.88,
+   "e": 2.26,
    "si": 0,
-   "src": "measured",
-   "s_est": 2.063
+   "src": "measured"
   },
   {
    "w": "A",
-   "s": 2.698,
-   "e": 2.818,
+   "s": 2.684,
+   "e": 3.044,
    "si": 1,
-   "src": "measured",
-   "s_est": 2.778
+   "src": "measured"
   },
   {
    "w": "gateway",
-   "s": 2.818,
-   "e": 2.998,
+   "s": 3.044,
+   "e": 3.244,
    "si": 1,
-   "src": "measured",
-   "s_est": 2.905
+   "src": "measured"
   },
   {
    "w": "is",
-   "s": 2.998,
-   "e": 3.458,
+   "s": 3.244,
+   "e": 3.564,
    "si": 1,
-   "src": "measured",
-   "s_est": 3.379
+   "src": "measured"
   },
   {
    "w": "the",
-   "s": 3.458,
-   "e": 3.598,
+   "s": 3.564,
+   "e": 3.684,
    "si": 1,
-   "src": "measured",
-   "s_est": 3.564
+   "src": "measured"
   },
   {
    "w": "front",
-   "s": 3.598,
-   "e": 3.798,
+   "s": 3.684,
+   "e": 3.924,
    "si": 1,
-   "src": "measured",
-   "s_est": 3.806
+   "src": "measured"
   },
   {
    "w": "door",
-   "s": 3.798,
-   "e": 4.058,
+   "s": 3.924,
+   "e": 4.164,
    "si": 1,
-   "src": "measured",
-   "s_est": 4.165
+   "src": "measured"
   },
   {
    "w": "for",
-   "s": 4.058,
-   "e": 4.338,
+   "s": 4.164,
+   "e": 4.364,
    "si": 1,
-   "src": "measured",
-   "s_est": 4.465
+   "src": "measured"
   },
   {
    "w": "your",
-   "s": 4.338,
-   "e": 4.478,
+   "s": 4.364,
+   "e": 4.504,
    "si": 1,
-   "src": "measured",
-   "s_est": 4.708
+   "src": "measured"
   },
   {
    "w": "APIs:",
-   "s": 4.478,
-   "e": 4.838,
+   "s": 4.504,
+   "e": 4.824,
    "si": 1,
-   "src": "measured",
-   "s_est": 5.008
+   "src": "measured"
   },
   {
    "w": "authentication,",
-   "s": 5.858,
-   "e": 6.318,
+   "s": 5.644,
+   "e": 5.984,
    "si": 1,
-   "src": "measured",
-   "s_est": 5.626
+   "src": "measured"
   },
   {
    "w": "rate",
-   "s": 7.138,
-   "e": 7.218,
+   "s": 6.824,
+   "e": 6.884,
    "si": 1,
-   "src": "measured",
-   "s_est": 6.649
+   "src": "measured"
   },
   {
    "w": "limits,",
-   "s": 7.218,
-   "e": 7.598,
+   "s": 6.884,
+   "e": 7.184,
    "si": 1,
-   "src": "measured",
-   "s_est": 6.95
+   "src": "measured"
   },
   {
    "w": "and",
-   "s": 8.018,
-   "e": 8.058,
+   "s": 7.604,
+   "e": 7.644,
    "si": 1,
-   "src": "measured",
-   "s_est": 7.51
+   "src": "measured"
   },
   {
    "w": "routing",
-   "s": 8.058,
-   "e": 8.298,
+   "s": 7.644,
+   "e": 7.904,
    "si": 1,
-   "src": "measured",
-   "s_est": 7.753
+   "src": "measured"
   },
   {
    "w": "to",
-   "s": 8.298,
-   "e": 8.658,
+   "s": 7.904,
+   "e": 8.164,
    "si": 1,
-   "src": "measured",
-   "s_est": 8.227
+   "src": "measured"
   },
   {
    "w": "the",
-   "s": 8.658,
-   "e": 8.738,
+   "s": 8.164,
+   "e": 8.264,
    "si": 1,
-   "src": "measured",
-   "s_est": 8.412
+   "src": "measured"
   },
   {
    "w": "right",
-   "s": 8.738,
-   "e": 8.878,
+   "s": 8.264,
+   "e": 8.404,
    "si": 1,
-   "src": "measured",
-   "s_est": 8.654
+   "src": "measured"
   },
   {
    "w": "service.",
-   "s": 8.878,
-   "e": 9.238,
+   "s": 8.404,
+   "e": 8.704,
    "si": 1,
-   "src": "measured",
-   "s_est": 9.013
+   "src": "measured"
   }
  ],
  "alignment": {
@@ -219,6 +194,10 @@
   "measured": 25,
   "words": 25
  },
- "voice": "am_michael",
- "speed": 1.1
+ "voice": "chatterbox (ref_voice.wav), per-line emotion",
+ "speed": 1.0,
+ "emotions": [
+  "explain",
+  "aha"
+ ]
 }

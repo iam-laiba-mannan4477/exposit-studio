@@ -1,251 +1,223 @@
 {
- "duration": 9.254,
+ "duration": 9.55,
  "sentences": [
   {
    "text": "Latency is how long one request takes.",
    "s": 0.0,
-   "e": 2.633
+   "e": 2.289
   },
   {
    "text": "Throughput is how many requests you handle per second.",
-   "s": 2.753,
-   "e": 5.725
+   "s": 2.409,
+   "e": 5.557
   },
   {
    "text": "One is trip time.",
-   "s": 5.845,
-   "e": 7.018
+   "s": 5.677,
+   "e": 7.109
   },
   {
    "text": "The other is how many cars get through.",
-   "s": 7.138,
-   "e": 9.254
+   "s": 7.229,
+   "e": 9.55
   }
  ],
  "words": [
   {
    "w": "Latency",
    "s": 0.0,
-   "e": 0.46,
+   "e": 0.36,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.03
+   "src": "measured"
   },
   {
    "w": "is",
-   "s": 0.46,
-   "e": 0.82,
+   "s": 0.36,
+   "e": 0.58,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.538
+   "src": "measured"
   },
   {
    "w": "how",
-   "s": 0.82,
-   "e": 0.98,
+   "s": 0.58,
+   "e": 0.76,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.736
+   "src": "measured"
   },
   {
    "w": "long",
-   "s": 0.98,
-   "e": 1.24,
+   "s": 0.76,
+   "e": 1.0,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.996
+   "src": "measured"
   },
   {
    "w": "one",
-   "s": 1.24,
-   "e": 1.56,
+   "s": 1.0,
+   "e": 1.28,
    "si": 0,
-   "src": "measured",
-   "s_est": 1.319
+   "src": "measured"
   },
   {
    "w": "request",
-   "s": 1.56,
-   "e": 1.82,
+   "s": 1.28,
+   "e": 1.5,
    "si": 0,
-   "src": "measured",
-   "s_est": 1.579
+   "src": "measured"
   },
   {
    "w": "takes.",
-   "s": 1.82,
-   "e": 2.28,
+   "s": 1.5,
+   "e": 1.92,
    "si": 0,
-   "src": "measured",
-   "s_est": 2.087
+   "src": "measured"
   },
   {
    "w": "Throughput",
-   "s": 2.703,
-   "e": 3.123,
+   "s": 2.359,
+   "e": 2.979,
    "si": 1,
-   "src": "measured",
-   "s_est": 2.783
+   "src": "measured"
   },
   {
    "w": "is",
-   "s": 3.123,
-   "e": 3.363,
+   "s": 2.979,
+   "e": 3.339,
    "si": 1,
-   "src": "measured",
-   "s_est": 3.343
+   "src": "measured"
   },
   {
    "w": "how",
-   "s": 3.363,
-   "e": 3.583,
+   "s": 3.339,
+   "e": 3.499,
    "si": 1,
-   "src": "measured",
-   "s_est": 3.503
+   "src": "measured"
   },
   {
    "w": "many",
-   "s": 3.583,
-   "e": 3.823,
+   "s": 3.499,
+   "e": 3.719,
    "si": 1,
-   "src": "measured",
-   "s_est": 3.714
+   "src": "measured"
   },
   {
    "w": "requests",
-   "s": 3.823,
-   "e": 4.223,
+   "s": 3.719,
+   "e": 4.059,
    "si": 1,
-   "src": "measured",
-   "s_est": 3.974
+   "src": "measured"
   },
   {
    "w": "you",
-   "s": 4.223,
-   "e": 4.603,
+   "s": 4.059,
+   "e": 4.459,
    "si": 1,
-   "src": "measured",
-   "s_est": 4.434
+   "src": "measured"
   },
   {
    "w": "handle",
-   "s": 4.603,
-   "e": 4.803,
+   "s": 4.459,
+   "e": 4.659,
    "si": 1,
-   "src": "measured",
-   "s_est": 4.644
+   "src": "measured"
   },
   {
    "w": "per",
-   "s": 4.803,
-   "e": 5.123,
+   "s": 4.659,
+   "e": 4.939,
    "si": 1,
-   "src": "measured",
-   "s_est": 5.005
+   "src": "measured"
   },
   {
    "w": "second.",
-   "s": 5.123,
-   "e": 5.463,
+   "s": 4.939,
+   "e": 5.299,
    "si": 1,
-   "src": "measured",
-   "s_est": 5.215
+   "src": "measured"
   },
   {
    "w": "One",
-   "s": 5.795,
-   "e": 5.995,
+   "s": 5.627,
+   "e": 5.927,
    "si": 2,
-   "src": "measured",
-   "s_est": 5.875
+   "src": "measured"
   },
   {
    "w": "is",
-   "s": 5.995,
-   "e": 6.115,
+   "s": 5.927,
+   "e": 6.287,
    "si": 2,
-   "src": "measured",
-   "s_est": 6.108
+   "src": "measured"
   },
   {
    "w": "trip",
-   "s": 6.115,
-   "e": 6.355,
+   "s": 6.287,
+   "e": 6.527,
    "si": 2,
-   "src": "measured",
-   "s_est": 6.286
+   "src": "measured"
   },
   {
    "w": "time.",
-   "s": 6.355,
-   "e": 6.675,
+   "s": 6.527,
+   "e": 6.847,
    "si": 2,
-   "src": "measured",
-   "s_est": 6.574
+   "src": "measured"
   },
   {
    "w": "The",
-   "s": 7.088,
-   "e": 7.228,
+   "s": 7.179,
+   "e": 7.539,
    "si": 3,
-   "src": "measured",
-   "s_est": 7.168
+   "src": "measured"
   },
   {
    "w": "other",
-   "s": 7.228,
-   "e": 7.408,
+   "s": 7.539,
+   "e": 7.739,
    "si": 3,
-   "src": "measured",
-   "s_est": 7.368
+   "src": "measured"
   },
   {
    "w": "is",
-   "s": 7.408,
-   "e": 7.688,
+   "s": 7.739,
+   "e": 8.139,
    "si": 3,
-   "src": "measured",
-   "s_est": 7.664
+   "src": "measured"
   },
   {
    "w": "how",
-   "s": 7.688,
-   "e": 7.908,
+   "s": 8.139,
+   "e": 8.319,
    "si": 3,
-   "src": "measured",
-   "s_est": 7.817
+   "src": "measured"
   },
   {
    "w": "many",
-   "s": 7.908,
-   "e": 8.088,
+   "s": 8.319,
+   "e": 8.479,
    "si": 3,
-   "src": "measured",
-   "s_est": 8.017
+   "src": "measured"
   },
   {
    "w": "cars",
-   "s": 8.088,
-   "e": 8.428,
+   "s": 8.479,
+   "e": 8.799,
    "si": 3,
-   "src": "measured",
-   "s_est": 8.266
+   "src": "measured"
   },
   {
    "w": "get",
-   "s": 8.428,
-   "e": 8.728,
+   "s": 8.799,
+   "e": 8.999,
    "si": 3,
-   "src": "measured",
-   "s_est": 8.514
+   "src": "measured"
   },
   {
    "w": "through.",
-   "s": 8.728,
-   "e": 9.008,
+   "s": 8.999,
+   "e": 9.239,
    "si": 3,
-   "src": "measured",
-   "s_est": 8.714
+   "src": "measured"
   }
  ],
  "alignment": {
@@ -253,6 +225,12 @@
   "measured": 28,
   "words": 28
  },
- "voice": "am_michael",
- "speed": 1.1
+ "voice": "chatterbox (ref_voice.wav), per-line emotion",
+ "speed": 1.0,
+ "emotions": [
+  "explain",
+  "explain",
+  "aha",
+  "aha"
+ ]
 }

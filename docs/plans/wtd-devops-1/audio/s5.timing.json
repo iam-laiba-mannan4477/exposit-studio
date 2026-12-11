@@ -1,110 +1,99 @@
 {
- "duration": 4.655,
+ "duration": 4.167,
  "sentences": [
   {
    "text": "This is vertical scaling.",
    "s": 0.0,
-   "e": 1.536
+   "e": 1.243
   },
   {
    "text": "This is horizontal scaling.",
-   "s": 1.656,
-   "e": 3.357
+   "s": 1.363,
+   "e": 2.919
   },
   {
    "text": "What's the difference?",
-   "s": 3.477,
-   "e": 4.655
+   "s": 3.039,
+   "e": 4.167
   }
  ],
  "words": [
   {
    "w": "This",
    "s": 0.0,
-   "e": 0.14,
+   "e": 0.12,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.03
+   "src": "measured"
   },
   {
    "w": "is",
-   "s": 0.14,
-   "e": 0.26,
+   "s": 0.12,
+   "e": 0.22,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.303
+   "src": "measured"
   },
   {
    "w": "vertical",
-   "s": 0.26,
-   "e": 0.62,
+   "s": 0.22,
+   "e": 0.48,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.471
+   "src": "measured"
   },
   {
    "w": "scaling.",
-   "s": 0.62,
-   "e": 1.2,
+   "s": 0.48,
+   "e": 0.86,
    "si": 0,
-   "src": "measured",
-   "s_est": 0.953
+   "src": "measured"
   },
   {
    "w": "This",
-   "s": 1.606,
-   "e": 1.786,
+   "s": 1.313,
+   "e": 1.553,
    "si": 1,
-   "src": "measured",
-   "s_est": 1.686
+   "src": "measured"
   },
   {
    "w": "is",
-   "s": 1.786,
-   "e": 1.886,
+   "s": 1.553,
+   "e": 1.653,
    "si": 1,
-   "src": "measured",
-   "s_est": 1.969
+   "src": "measured"
   },
   {
    "w": "horizontal",
-   "s": 1.886,
-   "e": 2.446,
+   "s": 1.653,
+   "e": 2.093,
    "si": 1,
-   "src": "measured",
-   "s_est": 2.144
+   "src": "measured"
   },
   {
    "w": "scaling.",
-   "s": 2.446,
-   "e": 3.066,
+   "s": 2.093,
+   "e": 2.553,
    "si": 1,
-   "src": "measured",
-   "s_est": 2.755
+   "src": "measured"
   },
   {
    "w": "What's",
-   "s": 3.427,
-   "e": 3.747,
+   "s": 2.989,
+   "e": 3.489,
    "si": 2,
-   "src": "measured",
-   "s_est": 3.507
+   "src": "measured"
   },
   {
    "w": "the",
-   "s": 3.747,
-   "e": 3.847,
+   "s": 3.489,
+   "e": 3.569,
    "si": 2,
-   "src": "measured",
-   "s_est": 3.794
+   "src": "measured"
   },
   {
    "w": "difference?",
-   "s": 3.847,
-   "e": 4.127,
+   "s": 3.569,
+   "e": 3.809,
    "si": 2,
-   "src": "measured",
-   "s_est": 3.989
+   "src": "measured"
   }
  ],
  "alignment": {
@@ -112,6 +101,11 @@
   "measured": 11,
   "words": 11
  },
- "voice": "am_michael",
- "speed": 1.1
+ "voice": "chatterbox (ref_voice.wav), per-line emotion",
+ "speed": 1.0,
+ "emotions": [
+  "explain",
+  "explain",
+  "question"
+ ]
 }

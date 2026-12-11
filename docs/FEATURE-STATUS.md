@@ -197,5 +197,6 @@ Nothing was run on Windows. The risks, and what the scripts do about them:
 | Upgrade | Status | Checked by |
 |---|---|---|
 | 1. Broadcast voice chain (high-pass 80 Hz, presence EQ, de-esser, compressor, latency-compensated limiter, two-pass loudnorm to a -16 LUFS voice stem), room tone at -62 dBFS, breath gaps by punctuation (`exposit/voice.py`; default in `tts.narrate_scene`) | Tested | `tests/test_voice.py` (no time shift within 2 ms, rumble cut, loudness, gaps, room tone); demo `docs/research/demos/01_voice_chain.mp4` |
+| 2. Automatic best-take selection (`exposit/voice_takes.py`): N takes per line, scored on word errors vs the script (faster-whisper), tail artefacts, clipping, inner gaps, length, and a YIN pitch rise for curious lines; scores written to `<line>.takes.json` | Tested | `tests/test_voice_takes.py`; on the 15 real wtd-devops-1 question takes all 3 with artefacts/misreads ranked last; demo `docs/research/demos/02_best_take.mp4` |
 
 **Voices.** Chatterbox (Resemble AI, MIT) is pinned at 0.1.7 in `.venv-tts`. Its README says "As of August 2026, Chatterbox is retired research and is no longer maintained"; Kokoro (Apache-2.0) stays the fallback. **Every Chatterbox file carries Resemble AI's Perth watermark** (an inaudible watermark that can be detected), so our narration can be identified as AI-generated.

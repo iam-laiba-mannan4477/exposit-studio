@@ -121,4 +121,6 @@ Every production uses these by default; do not turn them off without the owner's
   presence EQ, de-esser, compressor, limiter, -16 LUFS voice stem), adds room tone under the gaps, and uses breath gaps
   by punctuation (`gap="auto"`). The chain does not move sound in time, so measured word times stay valid.
   Chatterbox is pinned (retired upstream; every file carries the Perth watermark); Kokoro is the fallback.
-
+- **Takes:** generate several Chatterbox takes per line (`voice_takes.make_takes`, one model load) and keep the
+  best with `voice_takes.pick(takes, text, emotion, out=...)`. Never pick takes by ear alone; the scores are saved
+  next to the audio (`<line>.takes.json`). For Byte's single reused "What's the difference?" take, use emotion "curious".

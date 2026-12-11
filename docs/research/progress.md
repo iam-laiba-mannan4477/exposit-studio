@@ -6,8 +6,8 @@ not committed: `*.mp4` is gitignored; each demo has a script `demo_NN_*.py` that
 | # | Upgrade | Status | Commit / demo |
 |---|---|---|---|
 | 1 | Broadcast voice chain + room tone + breath gaps | done | demos/01_voice_chain.mp4 |
-| 2 | Automatic best-take selection | next | |
-| 3 | Lip-flap for Stick and Byte | | |
+| 2 | Automatic best-take selection | done | demos/02_best_take.mp4 |
+| 3 | Lip-flap for Stick and Byte | next | |
 | 4 | Camera rig + easing set + indicate / circumscribe / flash / lagged-start | | |
 | 5 | Path draw-on + shape morphs | | |
 | 6 | Code block: typing, line focus, diff morph | | |
@@ -19,6 +19,5 @@ not committed: `*.mp4` is gitignored; each demo has a script `demo_NN_*.py` that
 | 12 | Chapter markers + OpenTimelineIO export | | |
 
 ## Next step
-Upgrade 2: `exposit/voice_takes.py`. N Chatterbox takes per line; score = ASR word errors vs the script
-(faster-whisper) + speech after the last scripted word (artefact) + clipping + long inner silences + pitch rise for
-"curious" lines + length outlier; keep the best; write the scores next to the audio.
+Upgrade 3: lip-flap for Stick and Byte. Mouth shape per frame from the measured word times (timing.json) and the
+line's RMS envelope: closed / small / open / wide; draw it in render/stick.py (Stick) and the Byte character.

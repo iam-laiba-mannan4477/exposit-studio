@@ -135,3 +135,6 @@ Every production uses these by default; do not turn them off without the owner's
 - **Code on screen:** use `render/codeblock.py`, not screenshots or static text. Type it in (`cps` 30-50) timed to the
   narration (`typing_done` gives the end time for cues), focus the line being talked about, and show changes with
   `draw_morph`, never a hard cut.
+- **Mix:** `sound.mix` masters to -14 LUFS / -1 dBTP (two-pass) and ducks the bed with FFmpeg sidechain; take
+  intro / chapter sting / thinking / outro from `music_lib.cue` (cached), not new one-off synthesis; effects come
+  from the Kenney CC0 packs (`music_lib.KENNEY`). Music stays >= 28 dB under the voice, effects >= 18 dB under.

@@ -46,7 +46,7 @@ def audio_ab(before_wav, after_wav, out_mp4, title, notes_before=(), notes_after
             png = d / f"c{k}.png"
             png.write_bytes(card(title, notes, tag, col))
             a, sr = sf.read(str(wav), dtype="float32")
-            pad = np.zeros(int(0.6 * sr), np.float32)
+            pad = np.zeros((int(0.6 * sr),) + a.shape[1:], np.float32)
             w2 = d / f"a{k}.wav"
             sf.write(str(w2), np.concatenate([pad, a, pad]), sr)
             mp = d / f"p{k}.mp4"

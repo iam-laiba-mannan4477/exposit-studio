@@ -570,7 +570,7 @@ def assemble(pid: str, man: dict, out: Path, silent: Path, mixwav: Path, ctx: Ct
     mixinfo = sound.mix(narr, events, man["duration"], str(mixwav), rs["music"], rs["sfx"], recorded, score=score)
     if ctx:
         ctx.say("Encoding the final MP4", 0.95)
-    compose.mux(str(silent), str(mixwav), str(out), normalize=score is None)
+    compose.mux(str(silent), str(mixwav), str(out), normalize=False)   # sound.mix masters every path to -14 LUFS (pro upgrade 7)
     for f in (silent, silent.with_suffix(".txt"), mixwav):   # intermediates (the join list too)
         f.unlink(missing_ok=True)
     return mixinfo

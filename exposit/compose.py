@@ -36,8 +36,9 @@ MAX_EXPORT_MB = 80.0
 
 
 def mux(video: str, audio: str, out: str, normalize: bool = True) -> None:
-    """normalize=False keeps an already mastered mix as it is (the generated-score path: -14 LUFS, -1.5 dBFS)."""
-    af = ["-af", "loudnorm=I=-16:TP=-1.5:LRA=11"] if normalize else []
+    """normalize=False keeps an already mastered mix as it is (sound.mix masters to -14 LUFS since pro upgrade 7).
+    normalize=True is a one-pass safety net at the YouTube target (-14 LUFS, -1 dBTP)."""
+    af = ["-af", "loudnorm=I=-14:TP=-1:LRA=11"] if normalize else []
     o = _run(["-y", "-i", video, "-i", audio, *EXPORT_VIDEO, *af, "-ar", "48000",
               "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", out])
     if not Path(out).exists():

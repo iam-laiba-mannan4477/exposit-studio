@@ -221,6 +221,19 @@ def server_box(c, x, y, w, h, a=1.0, seed=3, tint=None, lights=0.0, t=0.0, fillc
 
 
 # ------------------------------------------------------------------ the scene frame
+def _scene_audio(s):
+    """The scene's narration samples (timing "wav", written by tts.narrate_scene), or None (words only)."""
+    w = s.timing.get("wav")
+    if not w:
+        return None
+    try:
+        import soundfile as sf
+        a, _ = sf.read(w, dtype="float32")
+        return a if a.ndim == 1 else a.mean(axis=1)
+    except Exception:
+        return None
+
+
 class Ctx:
     """Per-scene state built once: cue times, Stick, kinetic items."""
 
@@ -238,6 +251,9 @@ class Ctx:
         aim = st.get("start_aim")
         self.stick = ST.Stick(x=x0, y=STICK_Y, scale=STICK_SCALE, seed=self.pair)
         self.stick.keys = [(-10.0, self.stick._resolve(st.get("start", "idle"), self.aim(aim, 0.0), x0))]
+        if st.get("talk", True):                               # lip-flap from the measured words (pro upgrade 3)
+            from . import lipsync
+            self.stick.talk = lipsync.Mouth(s.timing.get("words", []), _scene_audio(s), offset=s.pad0, duration=s.dur)
         for act in st.get("acts", []):
             t = s.at(act["at"], 0.0)
             if "hop" in act:

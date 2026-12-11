@@ -148,7 +148,7 @@ def narrate_scene(sentences: list[str], out_wav: Path, voice: str = "am_michael"
     sf.write(str(out_wav), audio, SR)
     timing = {"duration": round(len(audio) / SR, 3), "sentences": timing_s, "words": words,
               "alignment": "sentence-exact, word-estimated", "voice": voice, "speed": speed,
-              "gap": gap, "polish": bool(polish)}
+              "gap": gap, "polish": bool(polish), "wav": str(out_wav)}
     if measure and os.environ.get("EXPOSIT_ALIGN", "1") != "0":   # default: measure every word's real start
         try:
             from . import align

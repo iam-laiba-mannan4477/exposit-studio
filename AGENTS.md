@@ -124,3 +124,5 @@ Every production uses these by default; do not turn them off without the owner's
 - **Takes:** generate several Chatterbox takes per line (`voice_takes.make_takes`, one model load) and keep the
   best with `voice_takes.pick(takes, text, emotion, out=...)`. Never pick takes by ear alone; the scores are saved
   next to the audio (`<line>.takes.json`). For Byte's single reused "What's the difference?" take, use emotion "curious".
+- **Lip-flap:** every talking character uses `render/lipsync.Mouth` (measured words + the audio loudness). Stick talks
+  by default in paper-explainer scenes; give any new character (Byte) a `talk` Mouth too, built from its own lines only.

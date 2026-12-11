@@ -7,8 +7,8 @@ not committed: `*.mp4` is gitignored; each demo has a script `demo_NN_*.py` that
 |---|---|---|---|
 | 1 | Broadcast voice chain + room tone + breath gaps | done | demos/01_voice_chain.mp4 |
 | 2 | Automatic best-take selection | done | demos/02_best_take.mp4 |
-| 3 | Lip-flap for Stick and Byte | next | |
-| 4 | Camera rig + easing set + indicate / circumscribe / flash / lagged-start | | |
+| 3 | Lip-flap for Stick and Byte | done | demos/03_lipflap.mp4 |
+| 4 | Camera rig + easing set + indicate / circumscribe / flash / lagged-start | next | |
 | 5 | Path draw-on + shape morphs | | |
 | 6 | Code block: typing, line focus, diff morph | | |
 | 7 | Music -14 LUFS + sidechain + cached library + Kenney SFX | | |
@@ -19,5 +19,5 @@ not committed: `*.mp4` is gitignored; each demo has a script `demo_NN_*.py` that
 | 12 | Chapter markers + OpenTimelineIO export | | |
 
 ## Next step
-Upgrade 3: lip-flap for Stick and Byte. Mouth shape per frame from the measured word times (timing.json) and the
-line's RMS envelope: closed / small / open / wide; draw it in render/stick.py (Stick) and the Byte character.
+Upgrade 4: `exposit/render/motion2.py`: Manim's rate functions, indicate / circumscribe / flash / focus_on /
+passing_flash / wiggle, lagged(), and a Camera(keys) applied to the stage layer.

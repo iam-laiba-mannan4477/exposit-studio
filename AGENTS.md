@@ -141,3 +141,7 @@ Every production uses these by default; do not turn them off without the owner's
 - **Script gate:** run `script_lint.lint(lines, glossary)` before asking for script approval and put `report_md`
   in the script document. Errors block the gate. A waiver needs a written reason on the line (`waive`), and the
   independent reviewer must check every waiver.
+- **Word timings:** measured by known-script CTC alignment (`align_ctc`, the default in `narrate_scene`), which is
+  about 3x more accurate than faster-whisper on our narration (docs/research/aligner-bench.md). For a whole
+  production use `align_ctc.measure_many` (one model load). Check `timing["alignment"]["engine"]`; if it fell back to
+  whisper, say so at the gate.

@@ -150,10 +150,30 @@ def narrate_scene(sentences: list[str], out_wav: Path, voice: str = "am_michael"
               "alignment": "sentence-exact, word-estimated", "voice": voice, "speed": speed,
               "gap": gap, "polish": bool(polish), "wav": str(out_wav)}
     if measure and os.environ.get("EXPOSIT_ALIGN", "1") != "0":   # default: measure every word's real start
-        try:
-            from . import align
-            timing = align.measure(str(out_wav), timing)
-        except Exception as e:                                       # keep the estimate, and say so in the file
-            timing["alignment"] = f"sentence-exact, word-estimated (measuring failed: {str(e)[:120]})"
+        timing = _measure(out_wav, timing)
     out_wav.with_suffix(".timing.json").write_text(json.dumps(timing, indent=1), encoding="utf-8")
     return timing
+
+
+def _measure(out_wav: Path, timing: dict) -> dict:
+    """Known-script CTC alignment (pro upgrade 8, docs/research/aligner-bench.md), else faster-whisper, else the
+    estimate (and the file says so). EXPOSIT_ALIGN_ENGINE=whisper forces the old engine."""
+    errs = []
+    if os.environ.get("EXPOSIT_ALIGN_ENGINE", "ctc") == "ctc":
+        try:
+            from . import align_ctc
+            if align_ctc.available():
+                return align_ctc.measure(str(out_wav), timing)
+            errs.append("CTC model not downloaded")
+        except Exception as e:
+            errs.append(f"CTC: {str(e)[:80]}")
+    try:
+        from . import align
+        t = align.measure(str(out_wav), timing)
+        if errs:
+            t["alignment"]["fallback_reason"] = errs[0]
+        return t
+    except Exception as e:
+        timing["alignment"] = f"sentence-exact, word-estimated (measuring failed: {'; '.join(errs + [str(e)[:120]])})"
+        return timing
+

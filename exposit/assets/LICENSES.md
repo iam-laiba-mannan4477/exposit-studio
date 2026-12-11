@@ -68,3 +68,10 @@ textstat 0.7.13 (https://github.com/textstat/textstat), MIT. Used by `exposit/sc
 grades (the linter falls back to its own formula if it is missing). Its dependencies: nltk 3.10.4 (Apache-2.0) and
 pyphen 0.19.0 (tri-licensed GPL-2.0-or-later OR LGPL-2.1-or-later OR MPL-1.1; we use it under MPL-1.1, unmodified,
 so the GPL rule does not apply).
+
+## Model: wav2vec2 ASR base 960h (pro upgrade 8, added 2026-12-11)
+torchaudio pipeline `WAV2VEC2_ASR_BASE_960H` (file `wav2vec2_fairseq_base_ls960_asr_ls960.pth`, 360 MB), downloaded
+once to `models/torch/` (gitignored). The torchaudio 2.6 documentation says: "Originally published by the authors of
+wav2vec 2.0 [Baevski et al., 2020] under MIT License and redistributed with the same license." Trained on
+LibriSpeech (CC BY 4.0). Used only for forced alignment of our own script (`exposit/align_ctc_worker.py`, in
+`.venv-tts`). The MMS_FA aligner (CC-BY-NC weights) is NOT used.

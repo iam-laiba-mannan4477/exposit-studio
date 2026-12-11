@@ -12,13 +12,12 @@ not committed: `*.mp4` is gitignored; each demo has a script `demo_NN_*.py` that
 | 5 | Path draw-on + shape morphs | done | demos/05_paths.mp4 |
 | 6 | Code block: typing, line focus, diff morph | done | demos/06_code.mp4 |
 | 7 | Music -14 LUFS + sidechain + cached library + Kenney SFX | done | demos/07_music.mp4 |
-| 8 | Known-script word aligner (only if it beats faster-whisper) | next | |
+| 8 | Known-script word aligner (only if it beats faster-whisper) | done: kept (36 vs 108 ms mean error) | demos/08_aligner.mp4, aligner-bench.md |
 | 9 | Script linter gate | done | demos/09_lint.mp4, demos/09_lint_report.md |
-| 10 | Final QC suite | | |
+| 10 | Final QC suite | next | |
 | 11 | Reviewer upgrade | | |
 | 12 | Chapter markers + OpenTimelineIO export | | |
 
 ## Next step
-Upgrade 8: check the wav2vec2 weight licence first (torchaudio WAV2VEC2_ASR_BASE_960H: fairseq MIT, LibriSpeech
-CC-BY 4.0), download (~360 MB) into models/, build exposit/align_ctc.py (torchaudio 2.6 forced_align in .venv-tts),
-hand-mark word starts on 20 lines and compare against align.py. Keep only if clearly better.
+Upgrade 10: `exposit/qc_final.py` is written and tested (tests/test_qc_final.py); make its demo (run it on a real
+export) and commit. Then 11 (reviewer) and 12 (chapters + OTIO).

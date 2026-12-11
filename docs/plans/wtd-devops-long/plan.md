@@ -71,3 +71,13 @@ Commands are given at G3, after narration, with the frame cues anchored to measu
 - ch3 "may need a restart" and "databases often scale up first": not in the sources; the script says "one path".
 - Voice tests: 4 lines per character (the owner's G1 request), not 3.
 - Cold open uses "virtual machine" in Byte's line instead of "VM" (plainer for the first seconds).
+
+## Build status (2026-12-12, "go straight to the finished video")
+| Step | State |
+|---|---|
+| A script, B review (FAIL minor), fixes 1-7 applied | done; lint PASS; 59/59 quotes (reviewer to re-check lines 36, 48, 71, 95) |
+| D narration (`narrate_long.py`: one take per line, tail trim, retakes only on failure, resumable) | written; **owner runs it** (`audio/report.md` afterwards) |
+| Byte (student costume in `render/stick.py`: hoodie, backpack, laptop, big eyes; poses raise-hand, scratch, think, aha + lightbulb, nod, typing, thumbs-up) | done, see `characters.png` |
+| 16:9 scene toolkit (HUD with progress line, kinetic text, stamp and comment cards, chapter cards, transitions, diagram scenes per chapter) | next; no audio needed |
+| Blender shots (5) | scripts are written once the narration is measured: their frame cues anchor to measured words, so the commands come with the timings, not before |
+| Word alignment, sync to measured times, e2e sync, export, QC, subtitles, thumbnails, youtube-long.txt | after the narration |

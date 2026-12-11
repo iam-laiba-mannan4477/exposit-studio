@@ -37,6 +37,9 @@ COAT = "#FFFFFF"
 YELLOW = "#FFD43B"
 PEN = "#2F6FEB"
 POINTER = "#B07A3B"
+HOODIE = "#8EC5FF"
+HOODIE_DARK = "#5F9FE6"
+LAPTOP = "#9AA3AE"
 
 # lengths at scale 1
 HEAD_R = 50.0
@@ -65,6 +68,13 @@ POSES: dict[str, dict] = {
     "shrug":       dict(lu=128, lf=205, ru=52, rf=-25, lean=0, tilt=8, brow=0.8, mouth=-0.25, lh="palm", rh="palm", look=(0, 0), shoulders=1.0),
     "thumbs-up":   dict(lu=108, lf=96, ru=40, rf=-58, lean=3, tilt=-5, brow=0.35, mouth=0.95, lh="rest", rh="thumb", look=(0.2, 0)),
 }
+# Byte's poses (the "student" costume). The left arm always holds the laptop, so only the right arm gestures.
+POSES.update({
+    "raise-hand": dict(lu=112, lf=100, ru=-58, rf=-92, lean=-2, tilt=-4, brow=0.8, mouth=0.55, lh="rest", rh="palm", look=(0.3, -0.5)),
+    "scratch":    dict(lu=112, lf=100, ru=-52, rf=-168, lean=-1, tilt=6, brow=-0.6, mouth=-0.2, lh="rest", rh="palm", look=(0.2, -0.3), q=1.0),
+    "nod":        dict(lu=112, lf=100, ru=68, rf=80, lean=1, tilt=7, brow=0.35, mouth=0.6, lh="rest", rh="rest", look=(0, 0.5)),
+    "typing":     dict(lu=70, lf=60, ru=110, rf=120, lean=3, tilt=0, brow=0.2, mouth=0.1, lh="rest", rh="rest", look=(0, 0.6)),
+})
 NUM_KEYS = ("lu", "lf", "ru", "rf", "lean", "tilt", "brow", "mouth", "q", "spark", "o", "shoulders", "push")
 AIMED = ("point-left", "point-right", "explain", "explain-pointer")
 
@@ -116,6 +126,7 @@ class Stick:
     keys: list = field(default_factory=list)       # (t, pose dict)
     moves: list = field(default_factory=list)      # (t0, t1, x0, x1, kind)
     talk: object = None                            # lipsync.Mouth: lip-flap while narrating (pro upgrade 3)
+    costume: str = "teacher"                       # "student" = Byte: hoodie, backpack, laptop, big eyes (no cap, no glasses)
 
     def __post_init__(self):
         self.keys = [(-10.0, self._resolve("idle", None))]
@@ -128,6 +139,10 @@ class Stick:
             sh = (SHOULDER_DX, TOP_Y + 14)
             u, f = _ik(sh, (HEAD_R * 0.95, HEAD_Y + 30), "R")
             p.update(ru=u, rf=f)
+        if name == "typing":                           # both hands on the keys of the laptop on the table
+            for side, kx in (("L", -20.0), ("R", 20.0)):
+                u, f = _ik((-SHOULDER_DX if side == "L" else SHOULDER_DX, TOP_Y + 14), (kx, TOP_Y + TORSO * 0.78), side)
+                p.update({"lu" if side == "L" else "ru": u, "lf" if side == "L" else "rf": f})
         if aim is not None and name in AIMED:
             x = self.x if x is None else x
             s = self.scale
@@ -299,12 +314,18 @@ class Stick:
             c.drawPath(_poly([hip, k, f]), ink)
             c.drawLine(f[0], f[1], f[0] + (-14 if ua > 90 else 14), f[1], ink)
 
-        # torso + coat
+        # torso + coat (Byte: backpack behind, hoodie)
         lean = st["lean"] + bob * 0.15
         top = _pt(*hip, -90 + lean, TORSO)
         neck = _pt(*top, -90 + lean, NECK * 0.4)
         shrug = st["shoulders"] * 10
-        _coat(c, hip, top, lean, flare, shrug)
+        student = self.costume == "student"
+        if student:
+            _backpack(c, hip, top, lean)
+            _hoodie(c, hip, top, lean, flare, shrug)
+        else:
+            _coat(c, hip, top, lean, flare, shrug)
+        sleeve_col = HOODIE if student else COAT
 
         # arms (with short coat sleeves); a hand at the face is drawn after the head
         anchors = {}
@@ -321,7 +342,9 @@ class Stick:
                 cuff = _pt(sx, sy, u, UPPER * 0.62)
                 sleeve = _stroke(INK, 30)
                 c.drawLine(sx, sy, *cuff, sleeve)
-                c.drawLine(sx, sy, *cuff, _stroke(COAT, 30 - 2 * 4.5))
+                c.drawLine(sx, sy, *cuff, _stroke(sleeve_col, 30 - 2 * 4.5))
+                if student and side == "L":                         # the laptop he carries, held along the forearm
+                    _laptop_carried(c, e, w)
                 # the hand points at the aim when this side is aiming
                 hand_dir = f_
                 reach = None
@@ -367,23 +390,27 @@ class Stick:
         push = st["push"] * max(0.0, math.sin(clamp((st["since"] - 0.18) / 0.45) * math.pi)) if st["name"] == "aha-glasses" else 0.0
         gy = -6 - push * 7                                       # glasses ride up as they are pushed
         thin = _stroke(INK, 6)
+        ew = 8.5 if student else 6.0                              # Byte: big curious eyes
         for ex in (-19, 19):
             cx, cy = hc[0] + ex + lx * 4, hc[1] - 6 + ly * 3
-            eh = (12 + o * 3) * (1 - blink * 0.88)
-            c.drawOval(skia.Rect.MakeXYWH(cx - 6, cy - eh / 2, 12, eh), dot)
+            eh = ((19 if student else 12) + o * 4) * (1 - blink * 0.88)
+            c.drawOval(skia.Rect.MakeXYWH(cx - ew, cy - eh / 2, 2 * ew, eh), dot)
             if blink < 0.5:
-                c.drawCircle(cx + 2.2, cy - eh * 0.22, 2.3, fill)
+                c.drawCircle(cx + ew * 0.35, cy - eh * 0.24, 3.6 if student else 2.3, fill)
+                if student:
+                    c.drawCircle(cx - ew * 0.3, cy + eh * 0.2, 1.8, fill)
             by = hc[1] - 31 - st["brow"] * 5 - push * 3
             inner = -st["brow"] * 4 if st["brow"] < 0 else st["brow"] * 1.5
             c.drawLine(cx - 9, by + (inner if ex > 0 else 0), cx + 9, by + (inner if ex < 0 else 0), thin)
-            # round glasses
-            c.drawCircle(hc[0] + ex, hc[1] + gy, 15, _stroke(INK, 4.5))
-        bridge = skia.Path()
-        bridge.moveTo(hc[0] - 5, hc[1] + gy - 2)
-        bridge.quadTo(hc[0], hc[1] + gy - 7, hc[0] + 5, hc[1] + gy - 2)
-        c.drawPath(bridge, _stroke(INK, 4.5))
-        for ex in (-1, 1):                                        # temples to the edge of the head
-            c.drawLine(hc[0] + ex * 34, hc[1] + gy - 2, hc[0] + ex * 47, hc[1] + gy - 6, _stroke(INK, 4.5))
+            if not student:                                       # round glasses
+                c.drawCircle(hc[0] + ex, hc[1] + gy, 15, _stroke(INK, 4.5))
+        if not student:
+            bridge = skia.Path()
+            bridge.moveTo(hc[0] - 5, hc[1] + gy - 2)
+            bridge.quadTo(hc[0], hc[1] + gy - 7, hc[0] + 5, hc[1] + gy - 2)
+            c.drawPath(bridge, _stroke(INK, 4.5))
+            for ex in (-1, 1):                                    # temples to the edge of the head
+                c.drawLine(hc[0] + ex * 34, hc[1] + gy - 2, hc[0] + ex * 47, hc[1] + gy - 6, _stroke(INK, 4.5))
         my = hc[1] + 24
         mo = self.talk.open(t) if self.talk is not None else 0.0
         if o > 0.5:
@@ -399,8 +426,13 @@ class Stick:
             path.moveTo(hc[0] - 14 + lx * 3, my)
             path.quadTo(hc[0] + lx * 3, my + m * 16, hc[0] + 14 + lx * 3, my - (0.3 if m < 0 else 0))
             c.drawPath(path, thin)
-        _cap(c, hc, tassel - tilt, flare)
+        if student:
+            _hair(c, hc, t)
+        else:
+            _cap(c, hc, tassel - tilt, flare)
         c.restore()
+        if student and st["name"] == "typing":                    # the laptop on the table, drawn over the wrists
+            _laptop_open(c, hip, top)
         for side in front:
             arm(side)
         anchors["head"] = scr(hc)
@@ -416,7 +448,9 @@ class Stick:
                 c.rotate(12 + math.sin(t * 3) * 4, qx, qy)
                 c.drawString("?", qx - 18 * k, qy + 28 * k, f, dot)
                 c.restore()
-        if st["spark"] > 0.01 and st["name"] in ("aha", "aha-glasses"):
+        if student and st["name"] == "aha":                       # the "ohh!" lightbulb above Byte's head
+            _bulb(c, hc[0] + 6, hc[1] - HEAD_R - 58, spring(clamp((st["since"] - 0.05) / 0.4), 2.2), t)
+        if st["spark"] > 0.01 and st["name"] in ("aha", "aha-glasses") and not student:
             tip = loc(anchors["handR"]) if st["name"] == "aha" else (hc[0] + 44, hc[1] - 40)
             k = clamp((st["since"] - 0.12) / 0.5)
             for i, (dx, dy, r) in enumerate(((0, -40, 28), (30, -22, 16), (-28, -24, 13))):
@@ -605,3 +639,118 @@ def _sparkle(c, x, y, r, rot):
     c.drawPath(p, skia.Paint(AntiAlias=True, Color=_c(YELLOW)))
     c.drawPath(p, skia.Paint(AntiAlias=True, Color=_c(INK), Style=skia.Paint.kStroke_Style, StrokeWidth=3,
                              StrokeJoin=skia.Paint.kRound_Join))
+
+
+# ------------------------------------------------------------------ Byte's costume
+def _fillstroke(c, path, col, w=6):
+    c.drawPath(path, skia.Paint(AntiAlias=True, Color=_c(col)))
+    c.drawPath(path, _stroke(INK, w))
+
+
+def _hoodie(c, hip, top, lean, flare, shrug):
+    """A short hoodie: the hood bunched round the neck, a kangaroo pocket, two drawstrings."""
+    c.save()
+    c.rotate(lean, hip[0], hip[1])
+    tx, ty = hip[0], top[1] + 4 - shrug * 0.5
+    hem = hip[1] + 34
+    hw = 44 + flare * 0.6
+    hood = skia.Path()
+    hood.addOval(skia.Rect.MakeXYWH(tx - 40, ty - 16, 80, 36))
+    _fillstroke(c, hood, HOODIE_DARK, 5)
+    p = skia.Path()
+    p.moveTo(tx - 30, ty + 4)
+    p.lineTo(tx + 30, ty + 4)
+    p.quadTo(tx + 38, (ty + hem) / 2, tx + hw, hem + flare * 0.1)
+    p.quadTo(tx, hem + 8, tx - hw, hem + flare * 0.1)
+    p.quadTo(tx - 38, (ty + hem) / 2, tx - 30, ty + 4)
+    p.close()
+    _fillstroke(c, p, HOODIE, 6)
+    thin = _stroke(INK, 4.5)
+    c.drawLine(tx - 9, ty + 6, tx - 11, ty + 40, thin)             # drawstrings
+    c.drawLine(tx + 9, ty + 6, tx + 11, ty + 40, thin)
+    c.drawCircle(tx - 11, ty + 42, 3, skia.Paint(AntiAlias=True, Color=_c(INK)))
+    c.drawCircle(tx + 11, ty + 42, 3, skia.Paint(AntiAlias=True, Color=_c(INK)))
+    pocket = skia.Path()                                           # kangaroo pocket
+    pocket.moveTo(tx - 30, ty + 62)
+    pocket.lineTo(tx + 30, ty + 62)
+    pocket.lineTo(tx + 38, hem - 4)
+    pocket.lineTo(tx - 38, hem - 4)
+    pocket.close()
+    c.drawPath(pocket, thin)
+    c.restore()
+
+
+def _backpack(c, hip, top, lean):
+    """The backpack behind Byte: it peeks out on the screen-right side, with a strap over the shoulder."""
+    c.save()
+    c.rotate(lean, hip[0], hip[1])
+    tx, ty = hip[0], top[1]
+    bag = skia.Path()
+    bag.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(tx + 6, ty + 4, 58, 84), 16, 16))
+    _fillstroke(c, bag, "#FFB03B", 6)
+    flap = skia.Path()
+    flap.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(tx + 14, ty + 12, 42, 28), 10, 10))
+    c.drawPath(flap, _stroke(INK, 4.5))
+    c.drawLine(tx + 35, ty + 40, tx + 35, ty + 48, _stroke(INK, 4.5))
+    c.restore()
+
+
+def _laptop_carried(c, e, w):
+    """A closed laptop held along the forearm (elbow e -> wrist w): a thin grey slab with a plain round sticker."""
+    ang = math.degrees(math.atan2(w[1] - e[1], w[0] - e[0]))
+    mid = ((e[0] + w[0]) / 2, (e[1] + w[1]) / 2)
+    c.save()
+    c.translate(*mid)
+    c.rotate(ang)
+    slab = skia.Path()
+    slab.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-34, -16, 88, 12), 4, 4))
+    _fillstroke(c, slab, LAPTOP, 5)
+    c.drawCircle(10, -10, 3.2, skia.Paint(AntiAlias=True, Color=_c(YELLOW)))
+    c.restore()
+
+
+def _laptop_open(c, hip, top):
+    """The open laptop on a small table in front of Byte, seen from behind the lid: lid, base, a plain sticker."""
+    cx, ky = hip[0], top[1] + TORSO * 0.80
+    lid = skia.Path()
+    lid.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(cx - 52, ky - 70, 104, 66), 6, 6))
+    _fillstroke(c, lid, LAPTOP, 5)
+    c.drawCircle(cx, ky - 38, 8, skia.Paint(AntiAlias=True, Color=_c(YELLOW)))
+    c.drawCircle(cx, ky - 38, 8, _stroke(INK, 3))
+    base = skia.Path()
+    base.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(cx - 62, ky - 4, 124, 12), 4, 4))
+    _fillstroke(c, base, "#C4CBD3", 5)
+
+
+def _hair(c, hc, t):
+    """A small tuft with a cowlick, so Byte reads as the younger one."""
+    cx, cy = hc[0], hc[1] - HEAD_R
+    sway = math.sin(t * 2.2) * 1.5
+    for dx, h, lean in ((-12, 16, -5), (0, 24, 2), (13, 17, 9)):
+        pth = skia.Path()
+        pth.moveTo(cx + dx, cy + 3)
+        pth.quadTo(cx + dx + lean * 0.5 + sway, cy - h * 0.5, cx + dx + lean + sway, cy - h)
+        c.drawPath(pth, _stroke(INK, 7))
+
+
+def _bulb(c, x, y, k, t):
+    """The "ohh!" lightbulb: pops in with a spring, glows, short rays."""
+    if k <= 0.01:
+        return
+    c.save()
+    c.translate(x, y)
+    c.scale(k, k)
+    glow = skia.Paint(AntiAlias=True, Color=_c(YELLOW, 70))
+    c.drawCircle(0, 0, 44 + math.sin(t * 8) * 2, glow)
+    b = skia.Path()
+    b.addCircle(0, -4, 26)
+    _fillstroke(c, b, YELLOW, 5)
+    c.drawRect(skia.Rect.MakeXYWH(-11, 20, 22, 14), skia.Paint(AntiAlias=True, Color=_c(LAPTOP)))
+    c.drawRect(skia.Rect.MakeXYWH(-11, 20, 22, 14), _stroke(INK, 4))
+    fil = skia.Path()
+    fil.moveTo(-8, 16); fil.lineTo(-4, 4); fil.lineTo(4, 10); fil.lineTo(8, -2)
+    c.drawPath(fil, _stroke(INK, 3))
+    for a_ in range(-60, 61, 30):
+        r = math.radians(a_ - 90)
+        c.drawLine(math.cos(r) * 38, -4 + math.sin(r) * 38, math.cos(r) * 52, -4 + math.sin(r) * 52, _stroke(INK, 4))
+    c.restore()

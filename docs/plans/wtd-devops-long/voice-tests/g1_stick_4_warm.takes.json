@@ -1,0 +1,43 @@
+{
+ "text": "Nobody gets paged at three in the morning to restart it by hand.",
+ "emotion": "warm",
+ "picked": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_4_warm_take2.wav",
+ "takes": [
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_4_warm_take2.wav",
+   "heard": "Nobody gets paged at three in the morning to restart it by hand.",
+   "words": 0.0,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.388,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.776
+  },
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_4_warm_take1.wav",
+   "heard": "Nobody gets paged at three in the morning to restart it by hand.",
+   "words": 0.0,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.488,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.976
+  },
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_4_warm_take0.wav",
+   "heard": "Nobody gets paged at three in the morning to restart it by hand.",
+   "words": 0.0,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.516,
+   "rise_st": null,
+   "range_st": null,
+   "score": 1.033
+  }
+ ]
+}

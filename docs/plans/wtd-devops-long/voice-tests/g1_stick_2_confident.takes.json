@@ -1,0 +1,43 @@
+{
+ "text": "By the end, you'll explain all six like a senior engineer.",
+ "emotion": "confident",
+ "picked": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_2_confident_take0.wav",
+ "takes": [
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_2_confident_take0.wav",
+   "heard": "by the end, you'll explain all six like a senior engineer. here. 7",
+   "words": 0.182,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.05,
+   "length": 0.136,
+   "rise_st": null,
+   "range_st": null,
+   "score": 2.24
+  },
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_2_confident_take2.wav",
+   "heard": "by the end, you'll explain all six like a senior engineer. in the near. 7",
+   "words": 0.364,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.19,
+   "length": 0.142,
+   "rise_st": null,
+   "range_st": null,
+   "score": 4.489
+  },
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_2_confident_take1.wav",
+   "heard": "Like a senior engineer. near. 8 8 9 9 8",
+   "words": 1.182,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.16,
+   "length": 0.079,
+   "rise_st": null,
+   "range_st": null,
+   "score": 12.456
+  }
+ ]
+}

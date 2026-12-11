@@ -1,0 +1,43 @@
+{
+ "text": "My interviewer asked me the difference between a container and a virtual machine... and I froze.",
+ "emotion": "warm",
+ "picked": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_3_warm_take0.wav",
+ "takes": [
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_3_warm_take0.wav",
+   "heard": "My interviewer asked me the difference between a container and a virtual machine... and I froze.",
+   "words": 0.0,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.367,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.733
+  },
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_3_warm_take2.wav",
+   "heard": "My interviewer asked me the difference between a container and a virtual machine... and I froze. Rose.",
+   "words": 0.062,
+   "tail": 0.03,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.198,
+   "rise_st": null,
+   "range_st": null,
+   "score": 1.17
+  },
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_3_warm_take1.wav",
+   "heard": "My interviewer asked me the difference between a container and a virtual machine... and I froze. videos. Thanks for watching.",
+   "words": 0.25,
+   "tail": 0.02,
+   "clip": 0.00012,
+   "gaps": 0.0,
+   "length": 0.25,
+   "rise_st": null,
+   "range_st": null,
+   "score": 3.102
+  }
+ ]
+}

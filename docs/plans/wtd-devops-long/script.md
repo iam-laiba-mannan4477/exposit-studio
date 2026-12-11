@@ -2,18 +2,18 @@
 
 Speakers: **T** = the teacher (Stick), **B** = the student (Byte). Emotion per line. `|` = the emphasis pause (not spoken). Claims: `sources.md`.
 Revision 2026-12-12: linter fixes (kernel explained by Byte's question and Stick's analogy before first use; a forward pointer at the end of the cold open, ch5, ch6 and the recap; three lines rewritten below grade 10; the cold-open hook kept, its lint finding waived on the owner's word).
-Length: 1345 spoken words; estimated total ~539 s = 9.0 min (hard range 7-10 min).
+Length: 1350 spoken words; estimated total ~541 s = 9.0 min (hard range 7-10 min).
 ## Chapters (estimated)
 
 - 0:00 Intro
 - 0:33 Containers vs Virtual Machines
-- 1:58 Docker vs Kubernetes
-- 3:21 Vertical vs Horizontal Scaling
-- 4:36 Load Balancer vs API Gateway
-- 5:48 Authentication vs Authorization
-- 6:53 Latency vs Throughput
-- 7:59 Recap and quiz
-- 8:43 Outro
+- 2:02 Docker vs Kubernetes
+- 3:25 Vertical vs Horizontal Scaling
+- 4:40 Load Balancer vs API Gateway
+- 5:52 Authentication vs Authorization
+- 6:58 Latency vs Throughput
+- 8:01 Recap and quiz
+- 8:45 Outro
 
 
 ## Cold open  (~33 s, target 30 s, 76 words)
@@ -28,17 +28,17 @@ Length: 1345 spoken words; estimated total ~539 s = 9.0 min (hard range 7-10 min
 | 6 | T | confident | By the end, you'll explain all six | like a senior engineer. | - | - |
 | 7 | T | warm | Coming up first: containers and virtual machines. | - | chapter card 1 slides in |
 
-## Containers vs Virtual Machines  (~85 s, target 80 s, 214 words)
+## Containers vs Virtual Machines  (~89 s, target 80 s, 225 words)
 
 | # | who | emotion | line | claims | on screen |
 |---|---|---|---|---|---|
 | 1 | B | curious | What's the difference? | - | chapter card 1 |
-| 2 | T | mature | Picture a street of separate houses. Each has its own foundation and plumbing. | - | analogy: houses |
+| 2 | T | mature | Picture a street of separate houses. Each has its own foundation and plumbing. | - | analogy: houses (2.5D parallax) |
 | 3 | B | curious | Wait, what's a kernel? | - | kernel label on the foundation |
 | 4 | T | mature | The kernel is the core of an operating system. Think of it as the foundation: every program stands on it. | c29 | foundation glows |
 | 5 | T | mature | That's a virtual machine. Each one runs a full operating system, with its own kernel. | c1 | - |
 | 6 | T | mature | Now picture an apartment building. Every apartment shares one foundation. | - | analogy: apartments |
-| 7 | T | mature | That's a container. Containers share the host's kernel, so each one is lighter. | c1, c2 | - |
+| 7 | T | mature | That's a container. Containers share the host's kernel, so each one is lighter. | c1, c2 | houses and apartments morph into the stacks; 3D: VM/container stack orbit |
 | 8 | B | curious | So a container is just a tiny virtual machine? | - | myth card |
 | 9 | T | mature | Not quite. A container doesn't carry its own kernel. It borrows the host's. That's why it's so small. | c1, c2 | myth vs fact stamp |
 | 10 | B | curious | So how much faster is it, really? | - | - |
@@ -48,7 +48,8 @@ Length: 1345 spoken words; estimated total ~539 s = 9.0 min (hard range 7-10 min
 | 14 | T | mature | Two good reasons. A virtual machine can run just about any operating system, like Windows on a Linux server. | c16 | - |
 | 15 | T | mature | And it isolates your apps more strongly than a container. | c16 | - |
 | 16 | T | confident | Here's your interview answer. A virtual machine fakes a whole computer. A container | shares the host's operating system. | c14 | Interview answer card |
-| 17 | T | warm | Containers are tiny and fast. But what about thousands of them? | - | open loop |
+| 17 | T | warm | Quick favour: if that clicked, subscribe. Five more pairs to go. | - | soft subscribe chip (after the first payoff) |
+| 18 | T | warm | Containers are tiny and fast. But what about thousands of them? | - | open loop |
 
 ## Docker vs Kubernetes  (~84 s, target 90 s, 211 words)
 
@@ -106,16 +107,16 @@ Length: 1345 spoken words; estimated total ~539 s = 9.0 min (hard range 7-10 min
 | 11 | T | confident | Interview answer: a load balancer spreads traffic. A gateway | decides who gets in and where they go. | c8, c10 | Interview answer card |
 | 12 | T | warm | Speaking of who gets in, that's the next pair. And people mix these two up all the time. | - | open loop |
 
-## Authentication vs Authorization  (~64 s, target 70 s, 161 words)
+## Authentication vs Authorization  (~65 s, target 70 s, 163 words)
 
 | # | who | emotion | line | claims | on screen |
 |---|---|---|---|---|---|
 | 1 | B | curious | What's the difference? | - | chapter card 5 |
 | 2 | T | mature | Think of an airport. At passport control, they check who you are. That's authentication. | c11 | passport scanner |
-| 3 | T | mature | Your boarding pass decides what you're allowed to do: which plane, which seat, whether the lounge door opens. That's authorization. | c12 | gate, lounge door |
+| 3 | T | mature | Your boarding pass decides what you're allowed to do: which plane, which seat, whether the lounge door opens. That's authorization. | c12 | gate, lounge door opens or stays locked; optional 3D: airport gate |
 | 4 | T | mature | On the web, you'll see this in two status codes. | - | - |
-| 5 | T | mature | A 401 means the request lacks valid credentials. The server doesn't know who you are. | c25 | 401 card |
-| 6 | T | mature | A 403 means the server understood you, and refuses. It knows who you are, and you're not allowed. | c25 | 403 card |
+| 5 | T | mature | A 401, Unauthorized, means the request lacks valid credentials. The server doesn't know who you are. | c25 | 401 card |
+| 6 | T | mature | A 403, Forbidden, means the server understood you, and refuses. It knows who you are, and you're not allowed. | c25 | 403 card |
 | 7 | B | curious | Wait. So once I'm logged in, I can do anything? | - | myth card |
 | 8 | T | mature | Nope. Logging in proves who you are. It doesn't give you every permission. | c12 | myth vs fact stamp |
 | 9 | B | warm | Ohh! 401 is the passport desk. 403 is the lounge door! | - | lightbulb |
@@ -123,16 +124,16 @@ Length: 1345 spoken words; estimated total ~539 s = 9.0 min (hard range 7-10 min
 | 11 | T | confident | Interview answer: authentication checks who you are. Authorization checks | what you're allowed to do. | c11, c12 | Interview answer card |
 | 12 | T | warm | Next up, the last pair: the one that decides whether your app feels fast. | - | open loop |
 
-## Latency vs Throughput  (~66 s, target 70 s, 166 words)
+## Latency vs Throughput  (~63 s, target 70 s, 158 words)
 
 | # | who | emotion | line | claims | on screen |
 |---|---|---|---|---|---|
 | 1 | B | curious | What's the difference? | - | chapter card 6 |
-| 2 | T | mature | Picture a highway. Latency is how long one car takes to make the trip. | c13 | stopwatch |
+| 2 | T | mature | Picture a highway. Latency is how long one car takes to make the trip. | c13 | 3D: highway with cars; stopwatch |
 | 3 | T | mature | Throughput is how many cars get through per hour. | c13 | cars-per-hour meter |
 | 4 | T | confident | Add more lanes, and more cars get through. But each trip | isn't any shorter. | - | lanes added |
 | 5 | B | curious | So more lanes won't make my app feel faster? | - | - |
-| 6 | T | mature | Not for one user. If every request is slow, you have to fix the trip itself. So when someone says it's slow, ask: slow for one request, or slow because too many arrive at once? | c13 | pause and think card |
+| 6 | T | mature | Not for one user. If every request is slow, fix the trip itself. So ask: slow for one request, or slow because too many arrive at once? | c13 | pause and think card |
 | 7 | T | mature | Example numbers for an API: 120 milliseconds per request is latency. 2,000 requests per second is throughput. | c13 | labelled: example numbers |
 | 8 | B | curious | And what's p99? | - | comment bubble (illustrative) |
 | 9 | T | mature | Averages hide slow requests. The 99th percentile shows you a near worst case: the slow tail your users actually feel. | c27 | p99 bar |
@@ -165,7 +166,7 @@ Length: 1345 spoken words; estimated total ~539 s = 9.0 min (hard range 7-10 min
 
 ## Script lint: PASS
 
-100 lines, 1345 words, ~547.0 s; mean grade 4.5; 'you' in 37% of lines.
+101 lines, 1350 words, ~549.2 s; mean grade 4.4; 'you' in 36% of lines.
 
 **Waived (with reasons; the reviewer checks them)**
 

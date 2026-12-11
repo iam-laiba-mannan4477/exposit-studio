@@ -2,7 +2,7 @@
 
 ## Script lint: PASS
 
-100 lines, 1345 words, ~547.0 s; mean grade 4.5; 'you' in 37% of lines.
+101 lines, 1350 words, ~549.2 s; mean grade 4.4; 'you' in 36% of lines.
 
 **Waived (with reasons; the reviewer checks them)**
 

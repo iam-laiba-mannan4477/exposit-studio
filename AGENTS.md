@@ -153,3 +153,6 @@ Every production uses these by default; do not turn them off without the owner's
   claim id; decide every "uncited factual line" (add a claim id, or mark the line `kind: story/opinion/joke`). Fill in
   `rubric` (1-5 for hook, clarity, pacing, interrupts, payoff, cta) with one concrete fix each, plus
   `quotes_checked` / `quotes_not_found`.
+- **Chapters and timeline:** long-form exports carry MP4 chapters (`compose.add_chapters`), pass
+  `compose.check_chapters`, and use the same times for the description (`compose.youtube_timestamps`). Every
+  production also writes `<production>.otio` (`otio_export.write`) next to the export so the owner can edit it.

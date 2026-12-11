@@ -1,6 +1,6 @@
 # Feature-status register
 
-Last updated 17 November 2026 (9:16 vertical added). Every line says what was actually checked.
+Last updated 11 December 2026 (pro upgrades 1-12 added at the end). Every line says what was actually checked.
 
 **Status key.**
 - **Tested**: implemented, and an automated test or a recorded manual check exercised it.
@@ -207,5 +207,6 @@ Nothing was run on Windows. The risks, and what the scripts do about them:
 | 8. Known-script word aligner (`exposit/align_ctc.py` + `align_ctc_worker.py` in `.venv-tts`): wav2vec2 CTC forced alignment of our script; default in `tts.narrate_scene`, faster-whisper is the fallback (`EXPOSIT_ALIGN_ENGINE=whisper` forces it) | Tested | `docs/research/aligner-bench.md`: on real narration, mean error 36 ms vs 108 ms, 95% vs 74% within 100 ms; `tests/test_align_ctc.py` (one slow test on real audio); demo `docs/research/demos/08_aligner.mp4` |
 | 10. Final QC suite (`exposit/qc_final.py`): spec (h264/yuv420p/size/fps/AAC 48k/faststart), EBU R128 loudness + true peak, CAMBI banding and VMAF vs a master (libvmaf), broadcast-range levels (counted on the decoded planes), long-form end-screen and bottom-12% checks, thumbnail legibility at 168x94 (Otsu tone contrast + edges) | Tested | `tests/test_qc_final.py`; on the pre-upgrade Short pbefe34368b it caught -15.8 LUFS and CAMBI 16.9 banding that compose.checks passed; demo `docs/research/demos/10_qc.mp4` |
 | 11. Reviewer tools (`exposit/review_tools.py`): source tiers 1-4, `parse_sources` for sources.md (with "same page" references), claim coverage (uncited factual lines, unknown ids, missing quotes/URLs, tier 3-4 only), cached page snapshots in `data/sources/` (GitHub blob links read from the raw file), quote verification; `schemas.Review` gains an optional 1-5 rubric with fixes, quote counts and tier issues | Tested | `tests/test_review_tools.py`; on wtd-devops-long all 28 claims have tier 1-2 sources and all 57 quotes were found in their pages; demo `docs/research/demos/11_review.mp4` |
+| 12. Chapters and timeline export: `compose.add_chapters` (MP4 chapter markers, stream copy), `check_chapters` (YouTube: first at 0:00, >= 3, each >= 10 s), `youtube_timestamps` for the description; `exposit/otio_export.py` writes an OpenTimelineIO .otio (video track + voice/music/sfx tracks + chapter markers) by hand from the schema | Tested | `tests/test_chapters_otio.py`; demo `docs/research/demos/12_chapters.mp4` (+ `12_reel.otio`, `12_timestamps.txt`). Not yet opened in Kdenlive/Resolve on this laptop |
 
 **Voices.** Chatterbox (Resemble AI, MIT) is pinned at 0.1.7 in `.venv-tts`. Its README says "As of August 2026, Chatterbox is retired research and is no longer maintained"; Kokoro (Apache-2.0) stays the fallback. **Every Chatterbox file carries Resemble AI's Perth watermark** (an inaudible watermark that can be detected), so our narration can be identified as AI-generated.

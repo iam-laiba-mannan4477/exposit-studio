@@ -16,12 +16,11 @@ not committed: `*.mp4` is gitignored; each demo has a script `demo_NN_*.py` that
 | 9 | Script linter gate | done | demos/09_lint.mp4, demos/09_lint_report.md |
 | 10 | Final QC suite | done | demos/10_qc.mp4, demos/10_qc_report.md |
 | 11 | Reviewer upgrade | done | demos/11_review.mp4, demos/11_review_report.md |
-| 12 | Chapter markers + OpenTimelineIO export | next | |
+| 12 | Chapter markers + OpenTimelineIO export | done | demos/12_chapters.mp4, 12_reel.otio, 12_timestamps.txt |
 
 ## Next step
-Upgrade 12: compose.chapters (FFMETADATA1 [CHAPTER] blocks -> -map_metadata; the same times feed the youtube-long.txt
-timestamps; YouTube needs the first at 0:00, >= 3 chapters, each >= 10 s) and exposit/otio_export.py (a hand-written
-.otio JSON: Timeline > Stack > video track of scene clips + voice / music / sfx tracks + chapter markers).
+All 12 upgrades are done (pending the owner's review). Full fast test suite: 605 passed. Waiting on the owner for:
+the long-form G1 OK (with the linter findings below), and the paused wtd-devops-1 sync work.
 
 ## Findings to look at (not fixed here: production work)
 - pbefe34368b (a pre-upgrade Short): -15.8 LUFS (the old -16 target) and CAMBI banding 16.9 in its dark gradients

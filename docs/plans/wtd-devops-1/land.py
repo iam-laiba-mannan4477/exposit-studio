@@ -5,8 +5,9 @@ returns how long after its start it lands:
   - Stick poses without an aim (think, aha, thumbs-up): when the arm is 90% of the way (spring over stick.ARM_DUR);
   - Stick hops: when the feet are back on the ground (the hop's duration);
   - kinetic text and the cards' label slams: when the slam has settled (scale within 2% of 1, fully opaque);
-  - diagram actions (the board's "ev"): when the element is half visible, from a render diff (the scene rendered with
-    and without that cue: the difference is exactly that element) at 360x640, 60 fps;
+  - diagram actions (the board's "ev"): when the element is half visible: inside its own pixels (the scene rendered
+    with and without that cue differ exactly there), half way from the frame before the cue to its look 0.6 s later
+    (360x640, 60 fps);
   - labels drawn on the Blender shots: 90% faded in (io over 0.35 s, paperexp.shot_overlay);
   - Blender frame cues: from the keyframes in render/blender3d.py (dissolve: alpha over 16 frames -> half at +8; glow:
     ramps from 6 frames before -> half at -3; pops: scale over 6 frames -> +3; pods appear over 4 frames -> +2;
@@ -107,21 +108,38 @@ def _render(tr, t, w=360, h=640):
     return a[..., :3].astype(np.int16)
 
 
+DIAG_FIN = 0.6                         # a diagram element's "final" look: 0.6 s after its cue
+
+
+def diagram_mask(fs, timing, name, t_fin, w=360, h=640):
+    """The element's own pixels: where the scene with the cue differs from the scene without it, at t_fin."""
+    off = copy.deepcopy(fs)
+    off["ev"][name] = {"t": 1e6, "struct": "off"}
+    a = engine.build(fs, timing, TH, portrait=True)
+    m = np.abs(_render(a, t_fin, w, h) - _render(engine.build(off, timing, TH, portrait=True), t_fin, w, h)).sum(axis=2) > 60
+    from scipy import ndimage
+    return ndimage.binary_dilation(m, iterations=2), a
+
+
 def diagram_land(sp, timing, name):
-    """Seconds from a diagram cue's start until its element is half visible (render diff with / without the cue)."""
+    """Seconds from a diagram cue's start until its element is half visible: inside its own pixels, half way from the
+    frame before the cue to its look DIAG_FIN s later (the same measure e2e_sync.py uses)."""
     fs = flat(sp)
     t0 = _Sh(fs, timing).at(fs["ev"][name], None)
     if t0 is None:
         return None
-    off = copy.deepcopy(fs)
-    off["ev"][name] = {"t": 1e6, "struct": "off"}
-    a, b = engine.build(fs, timing, TH, portrait=True), engine.build(off, timing, TH, portrait=True)
-    ts = [t0 + k / 60 for k in range(0, 61)]
-    ds = [float(np.abs(_render(a, t) - _render(b, t)).sum()) for t in ts]
-    top = max(ds)
-    if top <= 0:
+    m, tr = diagram_mask(fs, timing, name, t0 + DIAG_FIN)
+    if m.sum() < 20:
         return 0.0                                     # nothing on screen depends on it (e.g. drawn only in 3D)
-    return next(t for t, d in zip(ts, ds) if d >= 0.5 * top) - t0
+    pre, fin = _render(tr, t0 - 1 / 60)[m], _render(tr, t0 + DIAG_FIN)[m]
+    tot = float(np.abs(fin - pre).mean())
+    if tot < 0.5:
+        return 0.0
+    for k in range(0, int(DIAG_FIN * 60) + 1):
+        t = t0 + k / 60
+        if 1 - float(np.abs(_render(tr, t)[m] - fin).mean()) / tot >= 0.5:
+            return t - t0
+    return DIAG_FIN
 
 
 def diagram_lands(scenes, timings, refresh=False):

@@ -68,7 +68,7 @@
    "chapter": "ch1"
   },
   {
-   "text": "Picture a street of separate houses. Each has its own foundation and plumbing.",
+   "text": "Picture a street of separate houses. Each has its own foundation, its own kernel, and its own plumbing.",
    "claims": [],
    "kind": null,
    "n": 9,
@@ -307,7 +307,7 @@
    "chapter": "ch2"
   },
   {
-   "text": "A copy crashes? Kubernetes starts a new one. A whole machine goes down? The work moves to a healthy node.",
+   "text": "A copy crashes? Kubernetes starts a new one. A whole machine goes down? The work moves to a healthy machine.",
    "claims": [
     "c4",
     "c5"
@@ -428,7 +428,7 @@
    "chapter": "ch3"
   },
   {
-   "text": "So why not just add servers forever?",
+   "text": "So I can just add servers forever?",
    "claims": [],
    "kind": null,
    "n": 48,
@@ -436,7 +436,7 @@
    "chapter": "ch3"
   },
   {
-   "text": "Because your servers need to be stateless. If a user's session lives on one server, the next request might land on another.",
+   "text": "Only if your servers are stateless. If a user's session lives on one server, the next request might land on another.",
    "claims": [
     "c21"
    ],
@@ -446,7 +446,7 @@
    "chapter": "ch3"
   },
   {
-   "text": "Otherwise you log in on server one, and server two has never heard of you.",
+   "text": "You log in on server one, and server two has never heard of you.",
    "claims": [],
    "kind": null,
    "n": 50,
@@ -653,7 +653,7 @@
    "chapter": "ch5"
   },
   {
-   "text": "A 403, Forbidden, means the server understood you, and refuses. It knows who you are, and you're not allowed.",
+   "text": "Yes, it's named Unauthorized, but it really means unauthenticated. Interviewers love that one.",
    "claims": [
     "c25"
    ],
@@ -663,10 +663,20 @@
    "chapter": "ch5"
   },
   {
+   "text": "A 403, Forbidden, means the server understood you, and refuses. It knows who you are, and you're not allowed.",
+   "claims": [
+    "c25"
+   ],
+   "kind": null,
+   "n": 73,
+   "speaker": "T",
+   "chapter": "ch5"
+  },
+  {
    "text": "Wait. So once I'm logged in, I can do anything?",
    "claims": [],
    "kind": null,
-   "n": 73,
+   "n": 74,
    "speaker": "B",
    "chapter": "ch5"
   },
@@ -676,7 +686,7 @@
     "c12"
    ],
    "kind": null,
-   "n": 74,
+   "n": 75,
    "speaker": "T",
    "chapter": "ch5"
   },
@@ -684,17 +694,17 @@
    "text": "Ohh! 401 is the passport desk. 403 is the lounge door!",
    "claims": [],
    "kind": null,
-   "n": 75,
+   "n": 76,
    "speaker": "B",
    "chapter": "ch5"
   },
   {
-   "text": "You'll also hear two standards. OpenID Connect adds identity on top of OAuth 2.0. OAuth 2.0 grants limited access.",
+   "text": "You'll also hear two standards. OAuth 2.0 grants limited access. OpenID Connect adds identity on top of it.",
    "claims": [
     "c26"
    ],
    "kind": null,
-   "n": 76,
+   "n": 77,
    "speaker": "T",
    "chapter": "ch5"
   },
@@ -705,7 +715,7 @@
     "c12"
    ],
    "kind": null,
-   "n": 77,
+   "n": 78,
    "speaker": "T",
    "chapter": "ch5"
   },
@@ -713,7 +723,7 @@
    "text": "Next up, the last pair: the one that decides whether your app feels fast.",
    "claims": [],
    "kind": null,
-   "n": 78,
+   "n": 79,
    "speaker": "T",
    "chapter": "ch5"
   },
@@ -721,7 +731,7 @@
    "text": "What's the difference?",
    "claims": [],
    "kind": "q",
-   "n": 79,
+   "n": 80,
    "speaker": "B",
    "chapter": "ch6"
   },
@@ -731,7 +741,7 @@
     "c13"
    ],
    "kind": null,
-   "n": 80,
+   "n": 81,
    "speaker": "T",
    "chapter": "ch6"
   },
@@ -741,7 +751,7 @@
     "c13"
    ],
    "kind": null,
-   "n": 81,
+   "n": 82,
    "speaker": "T",
    "chapter": "ch6"
   },
@@ -749,7 +759,7 @@
    "text": "Add more lanes, and more cars get through. But each trip isn't any shorter.",
    "claims": [],
    "kind": null,
-   "n": 82,
+   "n": 83,
    "speaker": "T",
    "chapter": "ch6"
   },
@@ -757,7 +767,7 @@
    "text": "So more lanes won't make my app feel faster?",
    "claims": [],
    "kind": null,
-   "n": 83,
+   "n": 84,
    "speaker": "B",
    "chapter": "ch6"
   },
@@ -767,7 +777,7 @@
     "c13"
    ],
    "kind": null,
-   "n": 84,
+   "n": 85,
    "speaker": "T",
    "chapter": "ch6"
   },
@@ -777,7 +787,7 @@
     "c13"
    ],
    "kind": null,
-   "n": 85,
+   "n": 86,
    "speaker": "T",
    "chapter": "ch6"
   },
@@ -785,17 +795,17 @@
    "text": "And what's p99?",
    "claims": [],
    "kind": null,
-   "n": 86,
+   "n": 87,
    "speaker": "B",
    "chapter": "ch6"
   },
   {
-   "text": "Averages hide slow requests. The 99th percentile shows you a near worst case: the slow tail your users actually feel.",
+   "text": "Averages hide slow requests. p99 means 99 out of 100 requests are faster than this. It's the slow tail your users actually feel.",
    "claims": [
     "c27"
    ],
    "kind": null,
-   "n": 87,
+   "n": 88,
    "speaker": "T",
    "chapter": "ch6"
   },
@@ -805,7 +815,7 @@
     "c28"
    ],
    "kind": null,
-   "n": 88,
+   "n": 89,
    "speaker": "T",
    "chapter": "ch6"
   },
@@ -815,7 +825,7 @@
     "c13"
    ],
    "kind": null,
-   "n": 89,
+   "n": 90,
    "speaker": "T",
    "chapter": "ch6"
   },
@@ -823,7 +833,7 @@
    "text": "Next, let's put all six together, with a quick quiz.",
    "claims": [],
    "kind": null,
-   "n": 90,
+   "n": 91,
    "speaker": "T",
    "chapter": "ch6"
   },
@@ -831,7 +841,7 @@
    "text": "Let's lock it in.",
    "claims": [],
    "kind": null,
-   "n": 91,
+   "n": 92,
    "speaker": "T",
    "chapter": "recap"
   },
@@ -844,7 +854,7 @@
     "c6"
    ],
    "kind": null,
-   "n": 92,
+   "n": 93,
    "speaker": "T",
    "chapter": "recap"
   },
@@ -858,7 +868,7 @@
     "c13"
    ],
    "kind": null,
-   "n": 93,
+   "n": 94,
    "speaker": "T",
    "chapter": "recap"
   },
@@ -866,26 +876,26 @@
    "text": "Quick quiz. Your app gets slow at peak hours. Which two ideas do you check first? Pause and think.",
    "claims": [],
    "kind": null,
-   "n": 94,
+   "n": 95,
    "speaker": "T",
    "chapter": "recap"
   },
   {
-   "text": "Ooh, I know this one. Hang on...",
+   "text": "Latency and throughput!",
    "claims": [],
    "kind": null,
-   "n": 95,
+   "n": 96,
    "speaker": "B",
    "chapter": "recap"
   },
   {
-   "text": "Latency and throughput, to see where it's slow. If requests only slow down at peak, you're hitting a throughput limit. Then horizontal scaling adds servers.",
+   "text": "Right. If it's only slow at peak, you've hit a throughput limit. So scale horizontally: more servers behind a load balancer.",
    "claims": [
     "c13",
     "c6"
    ],
    "kind": null,
-   "n": 96,
+   "n": 97,
    "speaker": "T",
    "chapter": "recap"
   },
@@ -893,7 +903,7 @@
    "text": "But before we wrap up, Byte has one last thing to say.",
    "claims": [],
    "kind": null,
-   "n": 97,
+   "n": 98,
    "speaker": "T",
    "chapter": "recap"
   },
@@ -901,7 +911,7 @@
    "text": "Okay... I'm ready for that interview.",
    "claims": [],
    "kind": null,
-   "n": 98,
+   "n": 99,
    "speaker": "B",
    "chapter": "outro"
   },
@@ -909,15 +919,15 @@
    "text": "Comment which pair confused you most, and I'll make the next video on it.",
    "claims": [],
    "kind": null,
-   "n": 99,
+   "n": 100,
    "speaker": "T",
    "chapter": "outro"
   },
   {
-   "text": "If you want tech to make sense to you, like, share, and subscribe to Tech with Laiba.",
+   "text": "If you want tech to make sense to you, Like. Share. And subscribe to Tech with Laiba.",
    "claims": [],
    "kind": null,
-   "n": 100,
+   "n": 101,
    "speaker": "T",
    "chapter": "outro"
   },
@@ -925,7 +935,7 @@
    "text": "And wish me luck!",
    "claims": [],
    "kind": null,
-   "n": 101,
+   "n": 102,
    "speaker": "B",
    "chapter": "outro"
   }
@@ -941,14 +951,21 @@
     "t": 10.2,
     "msg": "no question or promise in the first 5 s (first at 10.2 s)",
     "reason": "owner accepted 2026-12-12: the story hook '...and I froze' (0-4 s) is the hook; the first question follows it"
+   },
+   {
+    "rule": "jargon",
+    "line": 9,
+    "t": 32.8,
+    "msg": "'kernel' is used before it is defined",
+    "reason": "owner 2026-12-12: Stick names the word first so Byte can ask 'what's a kernel?'; defined two lines later"
    }
   ],
   "stats": {
-   "lines": 101,
-   "words": 1350,
-   "seconds": 549.2,
-   "you_share": 0.36,
-   "mean_grade": 4.4
+   "lines": 102,
+   "words": 1360,
+   "seconds": 553.4,
+   "you_share": 0.35,
+   "mean_grade": 4.5
   }
  },
  "waivers_to_check": [
@@ -958,6 +975,13 @@
    "t": 10.2,
    "msg": "no question or promise in the first 5 s (first at 10.2 s)",
    "reason": "owner accepted 2026-12-12: the story hook '...and I froze' (0-4 s) is the hook; the first question follows it"
+  },
+  {
+   "rule": "jargon",
+   "line": 9,
+   "t": 32.8,
+   "msg": "'kernel' is used before it is defined",
+   "reason": "owner 2026-12-12: Stick names the word first so Byte can ask 'what's a kernel?'; defined two lines later"
   }
  ],
  "coverage": {
@@ -1020,7 +1044,7 @@
    },
    {
     "line": 9,
-    "text": "Picture a street of separate houses. Each has its own foundation and plumbing.",
+    "text": "Picture a street of separate houses. Each has its own foundation, its own kernel, and its own plumbing.",
     "claims": [],
     "factual": true,
     "best_tier": null
@@ -1233,7 +1257,7 @@
    },
    {
     "line": 35,
-    "text": "A copy crashes? Kubernetes starts a new one. A whole machine goes down? The work moves to a healthy node.",
+    "text": "A copy crashes? Kubernetes starts a new one. A whole machine goes down? The work moves to a healthy machine.",
     "claims": [
      "c4",
      "c5"
@@ -1341,14 +1365,14 @@
    },
    {
     "line": 48,
-    "text": "So why not just add servers forever?",
+    "text": "So I can just add servers forever?",
     "claims": [],
     "factual": false,
     "best_tier": null
    },
    {
     "line": 49,
-    "text": "Because your servers need to be stateless. If a user's session lives on one server, the next request might land on another.",
+    "text": "Only if your servers are stateless. If a user's session lives on one server, the next request might land on another.",
     "claims": [
      "c21"
     ],
@@ -1357,7 +1381,7 @@
    },
    {
     "line": 50,
-    "text": "Otherwise you log in on server one, and server two has never heard of you.",
+    "text": "You log in on server one, and server two has never heard of you.",
     "claims": [],
     "factual": true,
     "best_tier": null
@@ -1542,7 +1566,7 @@
    },
    {
     "line": 72,
-    "text": "A 403, Forbidden, means the server understood you, and refuses. It knows who you are, and you're not allowed.",
+    "text": "Yes, it's named Unauthorized, but it really means unauthenticated. Interviewers love that one.",
     "claims": [
      "c25"
     ],
@@ -1551,13 +1575,22 @@
    },
    {
     "line": 73,
+    "text": "A 403, Forbidden, means the server understood you, and refuses. It knows who you are, and you're not allowed.",
+    "claims": [
+     "c25"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 74,
     "text": "Wait. So once I'm logged in, I can do anything?",
     "claims": [],
     "factual": false,
     "best_tier": null
    },
    {
-    "line": 74,
+    "line": 75,
     "text": "Nope. Logging in proves who you are. It doesn't give you every permission.",
     "claims": [
      "c12"
@@ -1566,15 +1599,15 @@
     "best_tier": 1
    },
    {
-    "line": 75,
+    "line": 76,
     "text": "Ohh! 401 is the passport desk. 403 is the lounge door!",
     "claims": [],
     "factual": true,
     "best_tier": null
    },
    {
-    "line": 76,
-    "text": "You'll also hear two standards. OpenID Connect adds identity on top of OAuth 2.0. OAuth 2.0 grants limited access.",
+    "line": 77,
+    "text": "You'll also hear two standards. OAuth 2.0 grants limited access. OpenID Connect adds identity on top of it.",
     "claims": [
      "c26"
     ],
@@ -1582,7 +1615,7 @@
     "best_tier": 1
    },
    {
-    "line": 77,
+    "line": 78,
     "text": "Interview answer: authentication checks who you are. Authorization checks what you're allowed to do.",
     "claims": [
      "c11",
@@ -1592,21 +1625,21 @@
     "best_tier": 1
    },
    {
-    "line": 78,
+    "line": 79,
     "text": "Next up, the last pair: the one that decides whether your app feels fast.",
     "claims": [],
     "factual": true,
     "best_tier": null
    },
    {
-    "line": 79,
+    "line": 80,
     "text": "What's the difference?",
     "claims": [],
     "factual": false,
     "best_tier": null
    },
    {
-    "line": 80,
+    "line": 81,
     "text": "Picture a highway. Latency is how long one car takes to make the trip.",
     "claims": [
      "c13"
@@ -1615,7 +1648,7 @@
     "best_tier": 1
    },
    {
-    "line": 81,
+    "line": 82,
     "text": "Throughput is how many cars get through per hour.",
     "claims": [
      "c13"
@@ -1624,21 +1657,21 @@
     "best_tier": 1
    },
    {
-    "line": 82,
+    "line": 83,
     "text": "Add more lanes, and more cars get through. But each trip isn't any shorter.",
     "claims": [],
     "factual": true,
     "best_tier": null
    },
    {
-    "line": 83,
+    "line": 84,
     "text": "So more lanes won't make my app feel faster?",
     "claims": [],
     "factual": false,
     "best_tier": null
    },
    {
-    "line": 84,
+    "line": 85,
     "text": "Not for one user. If every request is slow, fix the trip itself. So ask: slow for one request, or slow because too many arrive at once?",
     "claims": [
      "c13"
@@ -1647,7 +1680,7 @@
     "best_tier": 1
    },
    {
-    "line": 85,
+    "line": 86,
     "text": "Example numbers for an API: 120 milliseconds per request is latency. 2,000 requests per second is throughput.",
     "claims": [
      "c13"
@@ -1656,15 +1689,15 @@
     "best_tier": 1
    },
    {
-    "line": 86,
+    "line": 87,
     "text": "And what's p99?",
     "claims": [],
     "factual": false,
     "best_tier": null
    },
    {
-    "line": 87,
-    "text": "Averages hide slow requests. The 99th percentile shows you a near worst case: the slow tail your users actually feel.",
+    "line": 88,
+    "text": "Averages hide slow requests. p99 means 99 out of 100 requests are faster than this. It's the slow tail your users actually feel.",
     "claims": [
      "c27"
     ],
@@ -1672,7 +1705,7 @@
     "best_tier": 1
    },
    {
-    "line": 88,
+    "line": 89,
     "text": "One trade-off to remember: batching. Grouping work into fewer requests helps throughput, but each item may wait a little longer.",
     "claims": [
      "c28"
@@ -1681,7 +1714,7 @@
     "best_tier": 1
    },
    {
-    "line": 89,
+    "line": 90,
     "text": "Interview answer: latency is time per request. Throughput is requests per second.",
     "claims": [
      "c13"
@@ -1690,21 +1723,21 @@
     "best_tier": 1
    },
    {
-    "line": 90,
+    "line": 91,
     "text": "Next, let's put all six together, with a quick quiz.",
     "claims": [],
     "factual": true,
     "best_tier": null
    },
    {
-    "line": 91,
+    "line": 92,
     "text": "Let's lock it in.",
     "claims": [],
     "factual": true,
     "best_tier": null
    },
    {
-    "line": 92,
+    "line": 93,
     "text": "VMs virtualize hardware; containers share the kernel. Docker builds; Kubernetes runs at scale. Bigger server or more servers.",
     "claims": [
      "c14",
@@ -1716,7 +1749,7 @@
     "best_tier": 1
    },
    {
-    "line": 93,
+    "line": 94,
     "text": "Load balancers spread traffic; gateways guard the door. Who you are, then what you may do. Trip time and cars per hour.",
     "claims": [
      "c8",
@@ -1729,22 +1762,22 @@
     "best_tier": 1
    },
    {
-    "line": 94,
+    "line": 95,
     "text": "Quick quiz. Your app gets slow at peak hours. Which two ideas do you check first? Pause and think.",
     "claims": [],
     "factual": true,
     "best_tier": null
    },
    {
-    "line": 95,
-    "text": "Ooh, I know this one. Hang on...",
+    "line": 96,
+    "text": "Latency and throughput!",
     "claims": [],
-    "factual": true,
+    "factual": false,
     "best_tier": null
    },
    {
-    "line": 96,
-    "text": "Latency and throughput, to see where it's slow. If requests only slow down at peak, you're hitting a throughput limit. Then horizontal scaling adds servers.",
+    "line": 97,
+    "text": "Right. If it's only slow at peak, you've hit a throughput limit. So scale horizontally: more servers behind a load balancer.",
     "claims": [
      "c13",
      "c6"
@@ -1753,35 +1786,35 @@
     "best_tier": 1
    },
    {
-    "line": 97,
+    "line": 98,
     "text": "But before we wrap up, Byte has one last thing to say.",
     "claims": [],
     "factual": true,
     "best_tier": null
    },
    {
-    "line": 98,
+    "line": 99,
     "text": "Okay... I'm ready for that interview.",
     "claims": [],
     "factual": true,
     "best_tier": null
    },
    {
-    "line": 99,
+    "line": 100,
     "text": "Comment which pair confused you most, and I'll make the next video on it.",
     "claims": [],
     "factual": true,
     "best_tier": null
    },
    {
-    "line": 100,
-    "text": "If you want tech to make sense to you, like, share, and subscribe to Tech with Laiba.",
+    "line": 101,
+    "text": "If you want tech to make sense to you, Like. Share. And subscribe to Tech with Laiba.",
     "claims": [],
     "factual": true,
     "best_tier": null
    },
    {
-    "line": 101,
+    "line": 102,
     "text": "And wish me luck!",
     "claims": [],
     "factual": true,
@@ -1808,18 +1841,17 @@
    60,
    66,
    70,
-   75,
-   78,
-   82,
-   90,
+   76,
+   79,
+   83,
    91,
-   94,
+   92,
    95,
-   97,
    98,
    99,
    100,
-   101
+   101,
+   102
   ],
   "unknown_ids": [],
   "no_quote": [],

@@ -61,7 +61,7 @@ rmd += [f"- line {n}: {rev_lines[n - 1]['text']}" for n in cov["uncited_factual_
 out = ["# 6 DevOps & System Design Differences Every Engineer Must Know: script (G1, pending review)", "",
        "Speakers: **T** = the teacher (Stick), **B** = the student (Byte). Emotion per line. `|` = the emphasis pause "
        "(not spoken). Claims: `sources.md`.",
-       "Revision 2026-12-12: linter fixes (kernel explained by Byte's question and Stick's analogy before first use; a "
+       "Revision 2026-12-12 (2): the owner's G1 review (kernel named before Byte asks; stateless logic; Byte answers the quiz; 401 Unauthorized = unauthenticated; OAuth before OIDC; machine, not node; p99 in plain words; sheepish cold open; pronunciation table PRON in lines.py; outro on the end-slide rule with 0.55 s pauses).", "Revision 2026-12-12: linter fixes (kernel explained by Byte's question and Stick's analogy before first use; a "
        "forward pointer at the end of the cold open, ch5, ch6 and the recap; three lines rewritten below grade 10; the "
        "cold-open hook kept, its lint finding waived on the owner's word).", ""]
 tot_s = 0.0
@@ -70,12 +70,12 @@ for cid, title, target, ls in LL.CHAPTERS:
     s = w / LL.WPS + LL.EXTRA.get(cid, 0) + (LL.CARD if cid.startswith("ch") else 0)
     tot_s += s
     out += [f"## {title}  (~{s:.0f} s, target {target} s, {w} words)", "",
-            "| # | who | emotion | line | claims | on screen |", "|---|---|---|---|---|---|"]
+            "| # | who | emotion | line | claims | on screen | lint note (never spoken or shown) |", "|---|---|---|---|---|---|---|"]
     for k, ln in enumerate(ls, 1):
         spk, emo, text, claims, note = ln[:5]
         wv = (ln[5] if len(ln) > 5 else {}).get("waive")
-        extra = f" *(waived: {', '.join(wv)})*" if wv else ""
-        out.append(f"| {k} | {spk} | {emo} | {text}{extra} | {', '.join(claims) or '-'} | {note or '-'} |")
+        lnote = f"waived: {', '.join(wv)}" if wv else "-"
+        out.append(f"| {k} | {spk} | {emo} | {text} | {', '.join(claims) or '-'} | {note or '-'} | {lnote} |")
     out.append("")
 words_all = sum(LL.words(l[2]) for _c, _t, _g, ls in LL.CHAPTERS for l in ls)
 out.insert(4, f"Length: {words_all} spoken words; estimated total ~{tot_s:.0f} s = {tot_s / 60:.1f} min (hard range 7-10 min).")

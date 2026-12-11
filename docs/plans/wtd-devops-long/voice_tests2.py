@@ -2,8 +2,11 @@
 tts.PRONUNCIATION: VMs, p99, 429, 401, 403, OAuth, 2.0, containerd, API, Laiba), Byte's new sheepish and confident
 lines, a re-take of "Wait, what's a kernel?" (round 1 fell in pitch), and the outro on the end-slide rule (4 parts
 joined with 0.55 s pauses). 3 Chatterbox takes per line; voice_takes.pick scores against the WRITTEN text.
-Out: voice-tests/g2_*.wav (+ .takes.json). Run: .venv/Scripts/python.exe docs/plans/wtd-devops-long/voice_tests2.py"""
-import sys
+Out: voice-tests/g2_*.wav (+ .takes.json).
+Run one speaker at a time (one model load per run; takes already on disk are skipped, so a stopped run resumes):
+  .venv/Scripts/python.exe docs/plans/wtd-devops-long/voice_tests2.py --who stick
+  .venv/Scripts/python.exe docs/plans/wtd-devops-long/voice_tests2.py --who byte"""
+import json, subprocess, sys
 from pathlib import Path
 import numpy as np
 import soundfile as sf
@@ -39,20 +42,52 @@ OUTRO = ["If you want tech to make sense to you,", "Like.", "Share.", "And subsc
 for k, t in enumerate(OUTRO):
     LINES.append((f"outro_part{k + 1}", ST, "warm", t))
 
-jobs = []
-for name, ref, emo, text in LINES:
-    jobs.append(dict(text=tts.spoken(text, LL.PRON), out=f"docs/plans/wtd-devops-long/voice-tests/g2_{name}.wav", ref=ref,
-                     **PRESET[emo]))
-takes = VT.make_takes(jobs, 3, D / "takes")
-for j, (name, _ref, emo, text) in zip(jobs, LINES):
-    out = R / j["out"]
-    b = VT.pick(takes[j["out"]], text, emo, out=out)
-    print(f"{Path(j['out']).as_posix()}  score {b['score']:.2f}  heard: {b.get('heard')!r}  spoken as: {j['text']!r}")
+N = 3                                       # takes per line
+WHO = sys.argv[sys.argv.index("--who") + 1] if "--who" in sys.argv else "all"
+if WHO not in ("stick", "byte", "all"):
+    sys.exit("usage: voice_tests2.py [--who stick|byte]")
+BATCH = [ln for ln in LINES if WHO == "all" or (ln[1] == ST) == (WHO == "stick")]   # outro parts are Stick's
 
-# the outro, joined on the end-slide rule
-parts, sr = [], 24000
-for k in range(len(OUTRO)):
-    a, sr = sf.read(str(D / f"g2_outro_part{k + 1}.wav"), dtype="float32")
-    parts += [a, np.zeros(int(LL.END_PAUSE * sr), dtype="float32")]
-sf.write(str(D / "g2_outro_end_slide.wav"), np.concatenate(parts[:-1]), sr)
-print("docs/plans/wtd-devops-long/voice-tests/g2_outro_end_slide.wav  (4 parts, 0.55 s pauses)")
+
+def ok(path: Path) -> bool:
+    """A finished take: readable and not empty (a run stopped mid-write leaves a broken or empty file)."""
+    try:
+        return path.stat().st_size > 1000 and sf.info(str(path)).frames > 0
+    except Exception:
+        return False
+
+
+TK = D / "takes"; TK.mkdir(parents=True, exist_ok=True)
+todo, takes = [], {}
+for name, ref, emo, text in BATCH:
+    ps = [TK / f"g2_{name}_take{k}.wav" for k in range(N)]
+    takes[name] = ps
+    todo += [dict(text=tts.spoken(text, LL.PRON), out=str(t), ref=str(R / ref), **PRESET[emo]) for t in ps if not ok(t)]
+print(f"--who {WHO}: {len(BATCH)} lines, {len(BATCH) * N - len(todo)} takes on disk, {len(todo)} to make", flush=True)
+if todo:                                     # one worker process = one model load for the whole batch
+    jf = TK / f"takes_jobs_{WHO}.json"
+    jf.write_text(json.dumps(todo, indent=1), encoding="utf-8")
+    py = R / ".venv-tts" / "Scripts" / "python.exe"
+    r = subprocess.run([str(py), str(R / "exposit" / "tts_chatterbox_worker.py"), str(jf)])
+    if r.returncode:
+        print(f"worker stopped (exit {r.returncode}); picking from the takes that exist; re-run to finish", flush=True)
+
+# the picker, on whatever takes exist
+for name, _ref, emo, text in BATCH:
+    have = [str(t) for t in takes[name] if ok(t)]
+    if not have:
+        print(f"g2_{name}: no takes yet"); continue
+    out = D / f"g2_{name}.wav"
+    b = VT.pick(have, text, emo, out=out)
+    print(f"{out.relative_to(R).as_posix()}  score {b['score']:.2f}  ({len(have)}/{N} takes)  heard: {b.get('heard')!r}")
+
+# the outro, joined on the end-slide rule, once all 4 parts are picked
+if WHO in ("stick", "all"):
+    pp = [D / f"g2_outro_part{k + 1}.wav" for k in range(len(OUTRO))]
+    if all(x.exists() for x in pp):
+        parts, sr = [], 24000
+        for x in pp:
+            a, sr = sf.read(str(x), dtype="float32")
+            parts += [a, np.zeros(int(LL.END_PAUSE * sr), dtype="float32")]
+        sf.write(str(D / "g2_outro_end_slide.wav"), np.concatenate(parts[:-1]), sr)
+        print("docs/plans/wtd-devops-long/voice-tests/g2_outro_end_slide.wav  (4 parts, 0.55 s pauses)")

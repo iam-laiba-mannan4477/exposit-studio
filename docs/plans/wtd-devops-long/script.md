@@ -2,18 +2,18 @@
 
 Speakers: **T** = the teacher (Stick), **B** = the student (Byte). Emotion per line. `|` = the emphasis pause (not spoken). Claims: `sources.md`.
 Revision 2026-12-12 (2): the owner's G1 review (kernel named before Byte asks; stateless logic; Byte answers the quiz; 401 Unauthorized = unauthenticated; OAuth before OIDC; machine, not node; p99 in plain words; sheepish cold open; pronunciation table PRON in lines.py; outro on the end-slide rule with 0.55 s pauses).
-Length: 1360 spoken words; estimated total ~545 s = 9.1 min (hard range 7-10 min).
+Length: 1359 spoken words; estimated total ~545 s = 9.1 min (hard range 7-10 min).
 ## Chapters (estimated)
 
 - 0:00 Intro
 - 0:33 Containers vs Virtual Machines
-- 2:04 Docker vs Kubernetes
-- 3:27 Vertical vs Horizontal Scaling
-- 4:41 Load Balancer vs API Gateway
-- 5:54 Authentication vs Authorization
-- 7:03 Latency vs Throughput
-- 8:08 Recap and quiz
-- 8:49 Outro
+- 2:03 Docker vs Kubernetes
+- 3:28 Vertical vs Horizontal Scaling
+- 4:38 Load Balancer vs API Gateway
+- 5:50 Authentication vs Authorization
+- 7:01 Latency vs Throughput
+- 8:06 Recap and quiz
+- 8:48 Outro
 
 Revision 2026-12-12: linter fixes (kernel explained by Byte's question and Stick's analogy before first use; a forward pointer at the end of the cold open, ch5, ch6 and the recap; three lines rewritten below grade 10; the cold-open hook kept, its lint finding waived on the owner's word).
 
@@ -22,14 +22,14 @@ Revision 2026-12-12: linter fixes (kernel explained by Byte's question and Stick
 | # | who | emotion | line | claims | on screen | lint note (never spoken or shown) |
 |---|---|---|---|---|---|---|
 | 1 | B | sheepish | My interviewer asked me the difference between a container and a virtual machine... and I froze. | - | - | - |
-| 2 | T | warm | Happens to everyone. Today we fix that. Six times. | - | - | - |
+| 2 | T | warm | Happens to everyone. Today we fix that. Six times. | - | on screen: SIX TIMES | - |
 | 3 | B | curious | What's the difference? | - | montage: the six pairs flash past | waived: hook |
 | 4 | T | mature | Containers and virtual machines. Docker and Kubernetes. Scaling up and scaling out. | - | montage | - |
 | 5 | T | mature | Load balancers and API gateways. Who you are, and what you can do. How fast, and how much. | - | montage | - |
 | 6 | T | confident | By the end, you'll explain all six | like a senior engineer. | - | - | - |
 | 7 | T | warm | Coming up first: containers and virtual machines. | - | chapter card 1 slides in | - |
 
-## Containers vs Virtual Machines  (~91 s, target 80 s, 230 words)
+## Containers vs Virtual Machines  (~91 s, target 80 s, 229 words)
 
 | # | who | emotion | line | claims | on screen | lint note (never spoken or shown) |
 |---|---|---|---|---|---|---|
@@ -48,11 +48,11 @@ Revision 2026-12-12: linter fixes (kernel explained by Byte's question and Stick
 | 13 | B | curious | Then why would anyone still use a virtual machine? | - | - | - |
 | 14 | T | mature | Two good reasons. A virtual machine can run just about any operating system, like Windows on a Linux server. | c16 | - | - |
 | 15 | T | mature | And it isolates your apps more strongly than a container. | c16 | - | - |
-| 16 | T | confident | Here's your interview answer. A virtual machine fakes a whole computer. A container | shares the host's operating system. | c14 | Interview answer card | - |
+| 16 | T | confident | Here's your interview answer. A virtual machine fakes a whole computer. A container | shares the host's kernel. | c14 | Interview answer card | - |
 | 17 | T | warm | Quick favour: if that clicked, subscribe. Five more pairs to go. | - | soft subscribe chip (after the first payoff) | - |
 | 18 | T | warm | Containers are tiny and fast. But what about thousands of them? | - | open loop | - |
 
-## Docker vs Kubernetes  (~84 s, target 90 s, 211 words)
+## Docker vs Kubernetes  (~84 s, target 90 s, 213 words)
 
 | # | who | emotion | line | claims | on screen | lint note (never spoken or shown) |
 |---|---|---|---|---|---|---|
@@ -65,14 +65,14 @@ Revision 2026-12-12: linter fixes (kernel explained by Byte's question and Stick
 | 7 | T | mature | You build an image with Docker, and Kubernetes runs it. Kubernetes uses runtimes like containerd under the hood, but images built with Docker still work. | c3, c20 | fact card: dockershim removed in v1.24 | - |
 | 8 | T | mature | Say it's sale day at an online shop. You tell Kubernetes: I want five copies of the checkout service. | c18 | desired: 5 | - |
 | 9 | T | confident | That's the desired state. Kubernetes keeps comparing it with the actual state, | and closes the gap. | c17 | desired vs actual counter | - |
-| 10 | T | mature | A copy crashes? Kubernetes starts a new one. A whole machine goes down? The work moves to a healthy machine. | c4, c5 | 3D: node fails, pod moves | - |
+| 10 | T | mature | A copy crashes? Kubernetes restarts it. A whole machine goes down? The work moves to a healthy machine. | c4, c5 | 3D: node fails, pod moves | - |
 | 11 | T | warm | Nobody wakes up at night to restart it. People call that self-healing. | c5 | - | - |
-| 12 | T | mature | And when you ship a new version, a rolling update swaps the copies one by one, with zero downtime. | c19 | 3D: v1 to v2 one by one | - |
+| 12 | T | mature | And when you ship a new version, a rolling update swaps the copies a few at a time, so the shop stays up. | c19 | 3D: v1 to v2, a few pods at a time | - |
 | 13 | B | warm | Ohh! So Docker packs the box, and Kubernetes runs the port. | - | lightbulb | - |
 | 14 | T | confident | Exactly. Interview answer: Docker builds and runs containers. Kubernetes runs them | across many machines. | c3, c4 | Interview answer card | - |
 | 15 | T | warm | Five copies sounds great. But what if one bigger server would do? There's a catch. | - | open loop | - |
 
-## Vertical vs Horizontal Scaling  (~74 s, target 80 s, 186 words)
+## Vertical vs Horizontal Scaling  (~70 s, target 80 s, 176 words)
 
 | # | who | emotion | line | claims | on screen | lint note (never spoken or shown) |
 |---|---|---|---|---|---|---|
@@ -84,12 +84,11 @@ Revision 2026-12-12: linter fixes (kernel explained by Byte's question and Stick
 | 6 | T | warm | Then you've bought the biggest truck there is. Time to add more trucks. | - | truck at the ceiling | - |
 | 7 | T | mature | More trucks is horizontal scaling. You add more servers, usually behind a load balancer. | c6, c7 | servers multiply | - |
 | 8 | B | curious | So I can just add servers forever? | - | comment bubble (illustrative) | - |
-| 9 | T | mature | Only if your servers are stateless. If a user's session lives on one server, the next request might land on another. | c21 | - | - |
-| 10 | T | warm | You log in on server one, and server two has never heard of you. | - | Byte shrugs | - |
-| 11 | T | confident | So you move state out, | into a shared store, like a cache. | c21 | session icon moves to cache | - |
-| 12 | T | mature | Databases are harder to clone. One path: a bigger server first, then read replicas for reads, then splitting the data into shards. | c22, c23 | replicas, shards | - |
-| 13 | T | confident | Here's your interview answer. Vertical means one bigger server. Horizontal | means more servers. | c6 | Interview answer card | - |
-| 14 | T | warm | Now you've got lots of servers. Who decides which one gets the next request? | - | open loop | - |
+| 9 | T | mature | It works best when your servers are stateless. If a user's session lives on one server, the next request might land on another, and server two has never heard of you. | c21 | Byte shrugs | - |
+| 10 | T | confident | So you move state out, | into a shared store, like a cache. | c21 | session icon moves to cache | - |
+| 11 | T | mature | Databases are harder to clone. One path: a bigger server first, then read replicas, then shards. | c22, c23 | replicas, shards | - |
+| 12 | T | confident | Here's your interview answer. Vertical means one bigger server. Horizontal | means more servers. | c6 | Interview answer card | - |
+| 13 | T | warm | Now you've got lots of servers. Who decides which one gets the next request? | - | open loop | - |
 
 ## Load Balancer vs API Gateway  (~72 s, target 80 s, 181 words)
 
@@ -108,7 +107,7 @@ Revision 2026-12-12: linter fixes (kernel explained by Byte's question and Stick
 | 11 | T | confident | Interview answer: a load balancer spreads traffic. A gateway | decides who gets in and where they go. | c8, c10 | Interview answer card | - |
 | 12 | T | warm | Speaking of who gets in, that's the next pair. And people mix these two up all the time. | - | open loop | - |
 
-## Authentication vs Authorization  (~70 s, target 70 s, 175 words)
+## Authentication vs Authorization  (~71 s, target 70 s, 179 words)
 
 | # | who | emotion | line | claims | on screen | lint note (never spoken or shown) |
 |---|---|---|---|---|---|---|
@@ -118,7 +117,7 @@ Revision 2026-12-12: linter fixes (kernel explained by Byte's question and Stick
 | 4 | T | mature | On the web, you'll see this in two status codes. | - | - | - |
 | 5 | T | mature | A 401, Unauthorized, means the request lacks valid credentials. The server doesn't know who you are. | c25 | 401 card | - |
 | 6 | T | warm | Yes, it's named Unauthorized, but it really means unauthenticated. Interviewers love that one. | c25 | stamp: Unauthorized = unauthenticated | - |
-| 7 | T | mature | A 403, Forbidden, means the server understood you, and refuses. It knows who you are, and you're not allowed. | c25 | 403 card | - |
+| 7 | T | mature | A 403, Forbidden, means the server understood the request, and refuses it. Usually it knows who you are, and you're just not allowed. | c25 | 403 card | - |
 | 8 | B | curious | Wait. So once I'm logged in, I can do anything? | - | myth card | - |
 | 9 | T | mature | Nope. Logging in proves who you are. It doesn't give you every permission. | c12 | myth vs fact stamp | - |
 | 10 | B | warm | Ohh! 401 is the passport desk. 403 is the lounge door! | - | lightbulb | - |
@@ -143,7 +142,7 @@ Revision 2026-12-12: linter fixes (kernel explained by Byte's question and Stick
 | 11 | T | confident | Interview answer: latency is time per request. Throughput is | requests per second. | c13 | Interview answer card | - |
 | 12 | T | warm | Next, let's put all six together, with a quick quiz. | - | cheat sheet slides in | - |
 
-## Recap and quiz  (~41 s, target 45 s, 99 words)
+## Recap and quiz  (~43 s, target 45 s, 103 words)
 
 | # | who | emotion | line | claims | on screen | lint note (never spoken or shown) |
 |---|---|---|---|---|---|---|
@@ -152,7 +151,7 @@ Revision 2026-12-12: linter fixes (kernel explained by Byte's question and Stick
 | 3 | T | mature | Load balancers spread traffic; gateways guard the door. Who you are, then what you may do. Trip time and cars per hour. | c8, c10, c11, c12, c13 | grid row 4-6 | - |
 | 4 | T | warm | Quick quiz. Your app gets slow at peak hours. Which two ideas do you check first? Pause and think. | - | pause and think card | - |
 | 5 | B | confident | Latency and throughput! | - | Byte raises hand | - |
-| 6 | T | confident | Right. If it's only slow at peak, you've hit a throughput limit. So scale | horizontally: more servers behind a load balancer. | c13, c6 | answer card | - |
+| 6 | T | confident | Right. If it's only slow at peak, you've probably hit a throughput limit. Find the bottleneck. If it's your app servers, scale | horizontally: add more. | c13, c6 | answer card | - |
 | 7 | T | warm | But before we wrap up, Byte has one last thing to say. | - | Byte steps in | - |
 
 ## Outro  (~16 s, target 20 s, 41 words)
@@ -168,7 +167,14 @@ Revision 2026-12-12: linter fixes (kernel explained by Byte's question and Stick
 
 ## Script lint: PASS
 
-102 lines, 1360 words, ~553.4 s; mean grade 4.5; 'you' in 35% of lines.
+101 lines, 1359 words, ~552.7 s; mean grade 4.5; 'you' in 35% of lines.
+
+**Warnings**
+
+| Rule | Line | t (s) | Issue |
+|---|---|---|---|
+| long | 37 | 185.8 | 23 words in one sentence |
+| long | 49 | 248.2 | 23 words in one sentence |
 
 **Waived (with reasons; the reviewer checks them)**
 

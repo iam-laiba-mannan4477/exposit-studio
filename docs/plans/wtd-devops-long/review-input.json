@@ -328,7 +328,7 @@
    "chapter": "ch2"
   },
   {
-   "text": "And when you ship a new version, a rolling update swaps the copies a few at a time, so the shop stays up.",
+   "text": "Ship a new version? A rolling update swaps the copies a few at a time, so the shop stays up.",
    "claims": [
     "c19"
    ],
@@ -436,7 +436,7 @@
    "chapter": "ch3"
   },
   {
-   "text": "It works best when your servers are stateless. If a user's session lives on one server, the next request might land on another, and server two has never heard of you.",
+   "text": "It works best when your servers are stateless. If a user's session lives on one server, the next request might land on another. Server two has never heard of you.",
    "claims": [
     "c21"
    ],
@@ -935,20 +935,7 @@
  "lint": {
   "ok": true,
   "errors": [],
-  "warnings": [
-   {
-    "rule": "long",
-    "line": 37,
-    "t": 185.8,
-    "msg": "23 words in one sentence"
-   },
-   {
-    "rule": "long",
-    "line": 49,
-    "t": 248.2,
-    "msg": "23 words in one sentence"
-   }
-  ],
+  "warnings": [],
   "waived": [
    {
     "rule": "hook",
@@ -967,9 +954,9 @@
   ],
   "stats": {
    "lines": 101,
-   "words": 1359,
-   "seconds": 552.7,
-   "you_share": 0.35,
+   "words": 1355,
+   "seconds": 551.2,
+   "you_share": 0.34,
    "mean_grade": 4.5
   }
  },
@@ -1281,7 +1268,7 @@
    },
    {
     "line": 37,
-    "text": "And when you ship a new version, a rolling update swaps the copies a few at a time, so the shop stays up.",
+    "text": "Ship a new version? A rolling update swaps the copies a few at a time, so the shop stays up.",
     "claims": [
      "c19"
     ],
@@ -1377,7 +1364,7 @@
    },
    {
     "line": 49,
-    "text": "It works best when your servers are stateless. If a user's session lives on one server, the next request might land on another, and server two has never heard of you.",
+    "text": "It works best when your servers are stateless. If a user's session lives on one server, the next request might land on another. Server two has never heard of you.",
     "claims": [
      "c21"
     ],

@@ -1,7 +1,7 @@
 # 6 DevOps & System Design Differences Every Engineer Must Know (YouTube long-form): sources
 
 c1-c13 are carried over from wtd-devops-1 (checked 2026-12-08; see `sources_base.md` for their quotes and URLs).
-c14-c28 were checked 2026-12-11 against the official pages below. Quotes are verbatim and short. Claim ids match `lines.py`.
+c14-c28 were checked 2026-12-11 (c29 on 2026-12-12) against the official pages below. Quotes are verbatim and short. Claim ids match `lines.py`.
 
 ## Carried over (c1-c13)
 
@@ -73,6 +73,10 @@ c14-c28 were checked 2026-12-11 against the official pages below. Quotes are ver
 **c28. Batching groups work into fewer requests, which helps throughput, but each item can wait a little longer.**
 - Apache Kafka, producer configuration (the official documentation text, from ProducerConfig.java): batch.size "will attempt to batch records together into fewer requests ... This helps performance on both the client and the server."; linger.ms batches "by adding a small amount of artificial delay". https://kafka.apache.org/documentation/#producerconfigs and https://github.com/apache/kafka/blob/trunk/clients/src/main/java/org/apache/kafka/clients/producer/ProducerConfig.java
 - Google's SRE chapters on overload say queued requests "increase latency", but they do not state the batching trade-off. Kafka is the source here.
+
+**c29. The kernel is the core of an operating system.** (added 2026-12-12 for the "what's a kernel?" line)
+- Microsoft Learn, User mode and kernel mode: "Core operating system components function in kernel mode."; "If a kernel-mode driver crashes, it causes the entire operating system to crash." https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode
+- The foundation analogy ("every program stands on it") is ours; it extends the houses vs apartments analogy of c1.
 
 ## Not sourced, so not in the script
 - "VM boot in minutes": no source gives a figure. The script says "slow to boot".

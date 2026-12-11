@@ -1,39 +1,42 @@
 # 6 DevOps & System Design Differences Every Engineer Must Know: script (G1, pending review)
 
 Speakers: **T** = the teacher (Stick), **B** = the student (Byte). Emotion per line. `|` = the emphasis pause (not spoken). Claims: `sources.md`.
-Length: 1316 spoken words, estimated at 2.6 words/s plus the chapter cards, montage and quiz pause.
-Estimated total: ~528 s = 8.8 min (hard range 7-10 min).
+Revision 2026-12-12: linter fixes (kernel explained by Byte's question and Stick's analogy before first use; a forward pointer at the end of the cold open, ch5, ch6 and the recap; three lines rewritten below grade 10; the cold-open hook kept, its lint finding waived on the owner's word).
+Length: 1381 spoken words; estimated total ~553 s = 9.2 min (hard range 7-10 min).
 
-## Cold open  (~28 s, target 30 s, 62 words)
+## Cold open  (~33 s, target 30 s, 76 words)
 
 | # | who | emotion | line | claims | on screen |
 |---|---|---|---|---|---|
 | 1 | B | warm | My interviewer asked me the difference between a container and a virtual machine... and I froze. | - | - |
 | 2 | T | warm | Happens to everyone. Today we fix that. Six times. | - | - |
-| 3 | B | curious | What's the difference? | - | montage: the six pairs flash past |
+| 3 | B | curious | What's the difference? *(waived: hook)* | - | montage: the six pairs flash past |
 | 4 | T | mature | Containers and virtual machines. Docker and Kubernetes. Scaling up and scaling out. | - | montage |
-| 5 | T | mature | Load balancers and API gateways. Authentication and authorization. Latency and throughput. | - | montage |
+| 5 | T | mature | Load balancers and API gateways. Who you are, and what you can do. How fast, and how much. | - | montage |
 | 6 | T | confident | By the end, you'll explain all six | like a senior engineer. | - | - |
+| 7 | T | warm | Coming up first: containers and virtual machines. | - | chapter card 1 slides in |
 
-## Containers vs Virtual Machines  (~79 s, target 80 s, 200 words)
+## Containers vs Virtual Machines  (~89 s, target 80 s, 226 words)
 
 | # | who | emotion | line | claims | on screen |
 |---|---|---|---|---|---|
 | 1 | B | curious | What's the difference? | - | chapter card 1 |
 | 2 | T | mature | Picture a street of separate houses. Each house has its own foundation, its own plumbing, its own everything. | - | analogy: houses |
-| 3 | T | mature | That's a virtual machine. Each one runs a full operating system, with its own kernel. | c1 | - |
-| 4 | T | mature | Now picture an apartment building. Every apartment shares one foundation. | - | analogy: apartments |
-| 5 | T | mature | That's a container. Containers share the host's kernel, so each one is lighter. | c1, c2 | - |
-| 6 | B | curious | So a container is just a tiny virtual machine? | - | myth card |
-| 7 | T | mature | Not quite. A container doesn't carry its own kernel. It borrows the host's. That's why it's so small. | c1, c2 | myth vs fact stamp |
-| 8 | B | curious | So how much faster is it, really? | - | - |
-| 9 | T | mature | Say you run three small web apps. On virtual machines, each one boots a whole operating system first, and that can be slow. | c15 | example: three web apps |
-| 10 | T | mature | A container has no operating system to boot. It starts in about a second. | c15 | stopwatch race |
-| 11 | B | curious | Then why would anyone still use a virtual machine? | - | - |
-| 12 | T | mature | Two good reasons. A virtual machine can run just about any operating system, like Windows on a Linux server. | c16 | - |
-| 13 | T | mature | And it gives you a stronger isolation boundary than a container. | c16 | - |
-| 14 | T | confident | Here's your interview answer. A virtual machine virtualizes the hardware. A container | virtualizes the operating system. | c14 | Interview answer card |
-| 15 | T | warm | Okay, containers are tiny and fast. But what happens when you have thousands of them? | - | open loop |
+| 3 | B | curious | Wait, what's a kernel? | - | kernel label on the foundation |
+| 4 | T | mature | The kernel is the core of an operating system. Think of it as the foundation: every program stands on it. | c29 | foundation glows |
+| 5 | T | mature | That's a virtual machine. Each one runs a full operating system, with its own kernel. | c1 | - |
+| 6 | T | mature | Now picture an apartment building. Every apartment shares one foundation. | - | analogy: apartments |
+| 7 | T | mature | That's a container. Containers share the host's kernel, so each one is lighter. | c1, c2 | - |
+| 8 | B | curious | So a container is just a tiny virtual machine? | - | myth card |
+| 9 | T | mature | Not quite. A container doesn't carry its own kernel. It borrows the host's. That's why it's so small. | c1, c2 | myth vs fact stamp |
+| 10 | B | curious | So how much faster is it, really? | - | - |
+| 11 | T | mature | Say you run three small web apps. On virtual machines, each one boots a whole operating system first, and that can be slow. | c15 | example: three web apps |
+| 12 | T | mature | A container has no operating system to boot. It starts in about a second. | c15 | stopwatch race |
+| 13 | B | curious | Then why would anyone still use a virtual machine? | - | - |
+| 14 | T | mature | Two good reasons. A virtual machine can run just about any operating system, like Windows on a Linux server. | c16 | - |
+| 15 | T | mature | And it gives you a stronger isolation boundary than a container. | c16 | - |
+| 16 | T | confident | Here's your interview answer. A virtual machine fakes a whole computer. A container | shares the host's operating system. | c14 | Interview answer card |
+| 17 | T | warm | Okay, containers are tiny and fast. But what happens when you have thousands of them? | - | open loop |
 
 ## Docker vs Kubernetes  (~87 s, target 90 s, 219 words)
 
@@ -55,7 +58,7 @@ Estimated total: ~528 s = 8.8 min (hard range 7-10 min).
 | 14 | T | confident | Exactly. Interview answer: Docker builds and runs containers. Kubernetes runs them | across many machines. | c3, c4 | Interview answer card |
 | 15 | T | warm | Five copies sounds great. But what if one bigger server would do? There's a catch. | - | open loop |
 
-## Vertical vs Horizontal Scaling  (~74 s, target 80 s, 186 words)
+## Vertical vs Horizontal Scaling  (~75 s, target 80 s, 188 words)
 
 | # | who | emotion | line | claims | on screen |
 |---|---|---|---|---|---|
@@ -71,7 +74,7 @@ Estimated total: ~528 s = 8.8 min (hard range 7-10 min).
 | 10 | T | warm | Otherwise you log in on server one, and server two has never heard of you. | - | Byte shrugs |
 | 11 | T | confident | So you move state out, | into a shared store, like a cache. | c21 | session icon moves to cache |
 | 12 | T | mature | Databases are harder to clone. One path: a bigger server first, then read replicas for reads, then splitting the data into shards. | c22, c23 | replicas, shards |
-| 13 | T | confident | Interview answer: vertical makes one server bigger. Horizontal | adds more servers. | c6 | Interview answer card |
+| 13 | T | confident | Here's your interview answer. Vertical means one bigger server. Horizontal | means more servers. | c6 | Interview answer card |
 | 14 | T | warm | Now you've got lots of servers. Who decides which one gets the next request? | - | open loop |
 
 ## Load Balancer vs API Gateway  (~73 s, target 80 s, 183 words)
@@ -91,7 +94,7 @@ Estimated total: ~528 s = 8.8 min (hard range 7-10 min).
 | 11 | T | confident | Interview answer: a load balancer spreads traffic. A gateway | decides who gets in and where they go. | c8, c10 | Interview answer card |
 | 12 | T | warm | Speaking of who gets in, that's the next pair. And people mix these two up all the time. | - | open loop |
 
-## Authentication vs Authorization  (~67 s, target 70 s, 168 words)
+## Authentication vs Authorization  (~68 s, target 70 s, 169 words)
 
 | # | who | emotion | line | claims | on screen |
 |---|---|---|---|---|---|
@@ -106,9 +109,9 @@ Estimated total: ~528 s = 8.8 min (hard range 7-10 min).
 | 9 | B | warm | Ohh! 401 is the passport desk. 403 is the lounge door! | - | lightbulb |
 | 10 | T | mature | You'll also hear two standards. OpenID Connect adds identity on top of OAuth 2.0. OAuth 2.0 grants limited access. | c26 | - |
 | 11 | T | confident | Interview answer: authentication checks who you are. Authorization checks | what you're allowed to do. | c11, c12 | Interview answer card |
-| 12 | T | warm | Last pair. And it's the one that decides whether your app feels fast. | - | open loop |
+| 12 | T | warm | Next up, the last pair: the one that decides whether your app feels fast. | - | open loop |
 
-## Latency vs Throughput  (~63 s, target 70 s, 158 words)
+## Latency vs Throughput  (~67 s, target 70 s, 168 words)
 
 | # | who | emotion | line | claims | on screen |
 |---|---|---|---|---|---|
@@ -123,8 +126,9 @@ Estimated total: ~528 s = 8.8 min (hard range 7-10 min).
 | 9 | T | mature | Averages hide slow requests. The 99th percentile shows you a near worst case: the slow tail your users actually feel. | c27 | p99 bar |
 | 10 | T | mature | One trade-off to remember: batching. Grouping work into fewer requests helps throughput, but each item may wait a little longer. | c28 | batching truck |
 | 11 | T | confident | Interview answer: latency is time per request. Throughput is | requests per second. | c13 | Interview answer card |
+| 12 | T | warm | Next, let's put all six together, with a quick quiz. | - | cheat sheet slides in |
 
-## Recap and quiz  (~41 s, target 45 s, 99 words)
+## Recap and quiz  (~46 s, target 45 s, 111 words)
 
 | # | who | emotion | line | claims | on screen |
 |---|---|---|---|---|---|
@@ -134,6 +138,7 @@ Estimated total: ~528 s = 8.8 min (hard range 7-10 min).
 | 4 | T | warm | Quick quiz. Your app gets slow at peak hours. Which two ideas do you check first? Pause and think. | - | pause and think card |
 | 5 | B | warm | Ooh, I know this one. Hang on... | - | Byte typing |
 | 6 | T | confident | Latency and throughput, to see where it's slow. If requests only slow down at peak, you're hitting a throughput limit. Then | horizontal scaling adds servers to handle the load. | c13, c6 | answer card |
+| 7 | T | warm | But before we wrap up, Byte has one last thing to say. | - | Byte steps in |
 
 ## Outro  (~16 s, target 20 s, 41 words)
 
@@ -143,4 +148,22 @@ Estimated total: ~528 s = 8.8 min (hard range 7-10 min).
 | 2 | T | warm | Comment which pair confused you most, and I'll make the next video on it. | - | end-screen safe |
 | 3 | T | warm | If you want tech to make sense to you, like, share, and subscribe to Tech with Laiba. | - | end-screen safe |
 | 4 | B | warm | And wish me luck! | - | thumbs-up |
+
+# Script lint
+
+## Script lint: PASS
+
+100 lines, 1381 words, ~560.9 s; mean grade 4.5; 'you' in 38% of lines.
+
+**Warnings**
+
+| Rule | Line | t (s) | Issue |
+|---|---|---|---|
+| passive | 35 | 180.6 | passive voice: 'gets paged' |
+
+**Waived (with reasons; the reviewer checks them)**
+
+| Rule | Line | Issue | Reason |
+|---|---|---|---|
+| hook | 3 | no question or promise in the first 5 s (first at 10.2 s) | owner accepted 2026-12-12: the story hook '...and I froze' (0-4 s) is the hook; the first question follows it |
 

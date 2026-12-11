@@ -12,14 +12,18 @@ CHAPTERS = [
  ("cold", "Cold open", 30, [
   ("B", "warm", "My interviewer asked me the difference between a container and a virtual machine... and I froze.", [], ""),
   ("T", "warm", "Happens to everyone. Today we fix that. Six times.", [], ""),
-  ("B", "curious", Q, [], "montage: the six pairs flash past"),
+  ("B", "curious", Q, [], "montage: the six pairs flash past",
+   {"waive": {"hook": "owner accepted 2026-12-12: the story hook '...and I froze' (0-4 s) is the hook; the first question follows it"}}),
   ("T", "mature", "Containers and virtual machines. Docker and Kubernetes. Scaling up and scaling out.", [], "montage"),
-  ("T", "mature", "Load balancers and API gateways. Authentication and authorization. Latency and throughput.", [], "montage"),
+  ("T", "mature", "Load balancers and API gateways. Who you are, and what you can do. How fast, and how much.", [], "montage"),
   ("T", "confident", "By the end, you'll explain all six | like a senior engineer.", [], ""),
+  ("T", "warm", "Coming up first: containers and virtual machines.", [], "chapter card 1 slides in"),
  ]),
  ("ch1", "Containers vs Virtual Machines", 80, [
   ("B", "curious", Q, [], "chapter card 1"),
   ("T", "mature", "Picture a street of separate houses. Each house has its own foundation, its own plumbing, its own everything.", [], "analogy: houses"),
+  ("B", "curious", "Wait, what's a kernel?", [], "kernel label on the foundation"),
+  ("T", "mature", "The kernel is the core of an operating system. Think of it as the foundation: every program stands on it.", ["c29"], "foundation glows"),
   ("T", "mature", "That's a virtual machine. Each one runs a full operating system, with its own kernel.", ["c1"], ""),
   ("T", "mature", "Now picture an apartment building. Every apartment shares one foundation.", [], "analogy: apartments"),
   ("T", "mature", "That's a container. Containers share the host's kernel, so each one is lighter.", ["c1", "c2"], ""),
@@ -31,7 +35,7 @@ CHAPTERS = [
   ("B", "curious", "Then why would anyone still use a virtual machine?", [], ""),
   ("T", "mature", "Two good reasons. A virtual machine can run just about any operating system, like Windows on a Linux server.", ["c16"], ""),
   ("T", "mature", "And it gives you a stronger isolation boundary than a container.", ["c16"], ""),
-  ("T", "confident", "Here's your interview answer. A virtual machine virtualizes the hardware. A container | virtualizes the operating system.", ["c14"], "Interview answer card"),
+  ("T", "confident", "Here's your interview answer. A virtual machine fakes a whole computer. A container | shares the host's operating system.", ["c14"], "Interview answer card"),
   ("T", "warm", "Okay, containers are tiny and fast. But what happens when you have thousands of them?", [], "open loop"),
  ]),
  ("ch2", "Docker vs Kubernetes", 90, [
@@ -64,7 +68,7 @@ CHAPTERS = [
   ("T", "warm", "Otherwise you log in on server one, and server two has never heard of you.", [], "Byte shrugs"),
   ("T", "confident", "So you move state out, | into a shared store, like a cache.", ["c21"], "session icon moves to cache"),
   ("T", "mature", "Databases are harder to clone. One path: a bigger server first, then read replicas for reads, then splitting the data into shards.", ["c22", "c23"], "replicas, shards"),
-  ("T", "confident", "Interview answer: vertical makes one server bigger. Horizontal | adds more servers.", ["c6"], "Interview answer card"),
+  ("T", "confident", "Here's your interview answer. Vertical means one bigger server. Horizontal | means more servers.", ["c6"], "Interview answer card"),
   ("T", "warm", "Now you've got lots of servers. Who decides which one gets the next request?", [], "open loop"),
  ]),
  ("ch4", "Load Balancer vs API Gateway", 80, [
@@ -93,7 +97,7 @@ CHAPTERS = [
   ("B", "warm", "Ohh! 401 is the passport desk. 403 is the lounge door!", [], "lightbulb"),
   ("T", "mature", "You'll also hear two standards. OpenID Connect adds identity on top of OAuth 2.0. OAuth 2.0 grants limited access.", ["c26"], ""),
   ("T", "confident", "Interview answer: authentication checks who you are. Authorization checks | what you're allowed to do.", ["c11", "c12"], "Interview answer card"),
-  ("T", "warm", "Last pair. And it's the one that decides whether your app feels fast.", [], "open loop"),
+  ("T", "warm", "Next up, the last pair: the one that decides whether your app feels fast.", [], "open loop"),
  ]),
  ("ch6", "Latency vs Throughput", 70, [
   ("B", "curious", Q, [], "chapter card 6"),
@@ -107,6 +111,7 @@ CHAPTERS = [
   ("T", "mature", "Averages hide slow requests. The 99th percentile shows you a near worst case: the slow tail your users actually feel.", ["c27"], "p99 bar"),
   ("T", "mature", "One trade-off to remember: batching. Grouping work into fewer requests helps throughput, but each item may wait a little longer.", ["c28"], "batching truck"),
   ("T", "confident", "Interview answer: latency is time per request. Throughput is | requests per second.", ["c13"], "Interview answer card"),
+  ("T", "warm", "Next, let's put all six together, with a quick quiz.", [], "cheat sheet slides in"),
  ]),
  ("recap", "Recap and quiz", 45, [
   ("T", "mature", "Let's lock it in.", [], "cheat sheet builds"),
@@ -115,6 +120,7 @@ CHAPTERS = [
   ("T", "warm", "Quick quiz. Your app gets slow at peak hours. Which two ideas do you check first? Pause and think.", [], "pause and think card"),
   ("B", "warm", "Ooh, I know this one. Hang on...", [], "Byte typing"),
   ("T", "confident", "Latency and throughput, to see where it's slow. If requests only slow down at peak, you're hitting a throughput limit. Then | horizontal scaling adds servers to handle the load.", ["c13", "c6"], "answer card"),
+  ("T", "warm", "But before we wrap up, Byte has one last thing to say.", [], "Byte steps in"),
  ]),
  ("outro", "Outro", 20, [
   ("B", "warm", "Okay... I'm ready for that interview.", [], ""),

@@ -1,0 +1,43 @@
+{
+ "text": "Latency and throughput!",
+ "emotion": "confident",
+ "picked": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_quiz_take0.wav",
+ "takes": [
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_quiz_take0.wav",
+   "heard": "Latency and throughput!",
+   "words": 0.0,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.097,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.193
+  },
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_quiz_take1.wav",
+   "heard": "Latency and throughput! But.",
+   "words": 0.333,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.105,
+   "rise_st": null,
+   "range_st": null,
+   "score": 3.543
+  },
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_quiz_take2.wav",
+   "heard": "Latency and throughput! Put.",
+   "words": 0.333,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.216,
+   "rise_st": null,
+   "range_st": null,
+   "score": 3.766
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "text": "My interviewer asked me the difference between a container and a virtual machine... and I froze.",
+ "emotion": "sheepish",
+ "picked": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_sheepish_take2.wav",
+ "takes": [
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_sheepish_take2.wav",
+   "heard": "My interviewer asked me the difference between a container and a virtual machine... and I froze.",
+   "words": 0.0,
+   "tail": 0.03,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.243,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.637
+  },
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_sheepish_take0.wav",
+   "heard": "My interviewer asked me the difference between a container and a virtual machine and I froze. close.",
+   "words": 0.062,
+   "tail": 0.01,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.308,
+   "rise_st": null,
+   "range_st": null,
+   "score": 1.291
+  },
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_sheepish_take1.wav",
+   "heard": "My interviewer asked me the difference between a container and a virtual machine... and I froze. Rose.",
+   "words": 0.062,
+   "tail": 0.05,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.327,
+   "rise_st": null,
+   "range_st": null,
+   "score": 1.529
+  }
+ ]
+}

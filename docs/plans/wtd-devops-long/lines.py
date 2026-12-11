@@ -135,7 +135,14 @@ CHAPTERS = [
 # production pronunciation (added to tts.PRONUNCIATION, which already has API -> "eh P I", VM, Laiba -> "Lye-bah");
 # owner's list 2026-12-12. Applied with tts.spoken(text, PRON) before synthesis only; never shown.
 PRON = {"VMs": "V Ms", "p99": "P ninety-nine", "429": "four twenty-nine", "401": "four oh one", "403": "four oh three",
-        "OAuth": "Oh-auth", "2.0": "two point oh", "containerd": "container-dee"}
+        "OAuth": "Oh-auth", "2.0": "two point oh", "containerd": "container-dee",
+        "99": "ninety-nine", "100": "one hundred", "120": "one hundred twenty", "2,000": "two thousand"}
+def tts_spoken(text):
+    """What the voice is asked to say: tts.PRONUNCIATION plus this production's PRON."""
+    from exposit import tts
+    return tts.spoken(text, PRON)
+
+
 END_PAUSE = 0.55    # the outro's "|" pauses follow the YouTube end-slide rule (0.55 s), not the emphasis pause
 
 WPS = 2.6           # words per second, measured on the Chatterbox narration of wtd-devops-1 (2.94 incl. 0.12 s gaps),

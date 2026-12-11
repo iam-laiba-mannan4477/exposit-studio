@@ -1,0 +1,98 @@
+[
+ {
+  "text": "My interviewer asked me the difference between a container and a virtual machine... and I froze.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_sheepish_take0.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\ref_byte_am_puck.wav",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.5,
+  "temperature": 0.75
+ },
+ {
+  "text": "My interviewer asked me the difference between a container and a virtual machine... and I froze.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_sheepish_take1.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\ref_byte_am_puck.wav",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.5,
+  "temperature": 0.75
+ },
+ {
+  "text": "My interviewer asked me the difference between a container and a virtual machine... and I froze.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_sheepish_take2.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\ref_byte_am_puck.wav",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.5,
+  "temperature": 0.75
+ },
+ {
+  "text": "Wait, what's a kernel?",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_kernel_take0.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\ref_byte_am_puck.wav",
+  "exaggeration": 0.7,
+  "cfg_weight": 0.3,
+  "temperature": 0.9
+ },
+ {
+  "text": "Wait, what's a kernel?",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_kernel_take1.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\ref_byte_am_puck.wav",
+  "exaggeration": 0.7,
+  "cfg_weight": 0.3,
+  "temperature": 0.9
+ },
+ {
+  "text": "Wait, what's a kernel?",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_kernel_take2.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\ref_byte_am_puck.wav",
+  "exaggeration": 0.7,
+  "cfg_weight": 0.3,
+  "temperature": 0.9
+ },
+ {
+  "text": "And what's P ninety-nine?",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_p99_take0.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\ref_byte_am_puck.wav",
+  "exaggeration": 0.7,
+  "cfg_weight": 0.3,
+  "temperature": 0.9
+ },
+ {
+  "text": "And what's P ninety-nine?",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_p99_take1.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\ref_byte_am_puck.wav",
+  "exaggeration": 0.7,
+  "cfg_weight": 0.3,
+  "temperature": 0.9
+ },
+ {
+  "text": "And what's P ninety-nine?",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_p99_take2.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\ref_byte_am_puck.wav",
+  "exaggeration": 0.7,
+  "cfg_weight": 0.3,
+  "temperature": 0.9
+ },
+ {
+  "text": "Latency and throughput!",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_quiz_take0.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\ref_byte_am_puck.wav",
+  "exaggeration": 0.6,
+  "cfg_weight": 0.4,
+  "temperature": 0.8
+ },
+ {
+  "text": "Latency and throughput!",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_quiz_take1.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\ref_byte_am_puck.wav",
+  "exaggeration": 0.6,
+  "cfg_weight": 0.4,
+  "temperature": 0.8
+ },
+ {
+  "text": "Latency and throughput!",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_quiz_take2.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\ref_byte_am_puck.wav",
+  "exaggeration": 0.6,
+  "cfg_weight": 0.4,
+  "temperature": 0.8
+ }
+]

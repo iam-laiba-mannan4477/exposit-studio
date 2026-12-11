@@ -1,0 +1,43 @@
+{
+ "text": "A 403, Forbidden, means the server understood you, and refuses.",
+ "emotion": "mature",
+ "picked": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_403_take2.wav",
+ "takes": [
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_403_take2.wav",
+   "heard": "A 403, Forbidden means the server understood you, and refuses. uses.",
+   "words": 0.1,
+   "tail": 0.06,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.15,
+   "rise_st": null,
+   "range_st": null,
+   "score": 1.6
+  },
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_403_take1.wav",
+   "heard": "A 403, Forbidden, means the server understood you, and refuses. uses.",
+   "words": 0.1,
+   "tail": 0.07,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.186,
+   "rise_st": null,
+   "range_st": null,
+   "score": 1.721
+  },
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_403_take0.wav",
+   "heard": "A 403, Forbidden means the server understood you, and refuses. Use this.",
+   "words": 0.2,
+   "tail": 0.13,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.181,
+   "rise_st": null,
+   "range_st": null,
+   "score": 3.012
+  }
+ ]
+}

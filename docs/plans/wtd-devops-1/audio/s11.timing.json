@@ -1,5 +1,5 @@
 {
- "duration": 3.867,
+ "duration": 3.885,
  "sentences": [
   {
    "text": "This is latency.",
@@ -14,7 +14,7 @@
   {
    "text": "What's the difference?",
    "s": 2.967,
-   "e": 3.867
+   "e": 3.885
   }
  ],
  "words": [
@@ -63,21 +63,21 @@
   {
    "w": "What's",
    "s": 2.917,
-   "e": 3.137,
+   "e": 3.157,
    "si": 2,
    "src": "measured"
   },
   {
    "w": "the",
-   "s": 3.137,
-   "e": 3.217,
+   "s": 3.157,
+   "e": 3.257,
    "si": 2,
    "src": "measured"
   },
   {
    "w": "difference?",
-   "s": 3.217,
-   "e": 3.477,
+   "s": 3.257,
+   "e": 3.497,
    "si": 2,
    "src": "measured"
   }

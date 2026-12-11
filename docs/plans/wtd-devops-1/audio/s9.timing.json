@@ -1,5 +1,5 @@
 {
- "duration": 4.49,
+ "duration": 4.505,
  "sentences": [
   {
    "text": "This is authentication.",
@@ -14,7 +14,7 @@
   {
    "text": "What's the difference?",
    "s": 3.587,
-   "e": 4.49
+   "e": 4.505
   }
  ],
  "words": [
@@ -63,21 +63,21 @@
   {
    "w": "What's",
    "s": 3.697,
-   "e": 3.797,
+   "e": 3.757,
    "si": 2,
    "src": "measured"
   },
   {
    "w": "the",
-   "s": 3.797,
-   "e": 3.897,
+   "s": 3.757,
+   "e": 3.877,
    "si": 2,
    "src": "measured"
   },
   {
    "w": "difference?",
-   "s": 3.897,
-   "e": 4.137,
+   "s": 3.877,
+   "e": 4.117,
    "si": 2,
    "src": "measured"
   }

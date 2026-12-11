@@ -1,5 +1,5 @@
 {
- "duration": 4.167,
+ "duration": 3.957,
  "sentences": [
   {
    "text": "This is vertical scaling.",
@@ -14,7 +14,7 @@
   {
    "text": "What's the difference?",
    "s": 3.039,
-   "e": 4.167
+   "e": 3.957
   }
  ],
  "words": [
@@ -76,22 +76,22 @@
   },
   {
    "w": "What's",
-   "s": 2.989,
-   "e": 3.489,
+   "s": 3.149,
+   "e": 3.209,
    "si": 2,
    "src": "measured"
   },
   {
    "w": "the",
-   "s": 3.489,
-   "e": 3.569,
+   "s": 3.209,
+   "e": 3.329,
    "si": 2,
    "src": "measured"
   },
   {
    "w": "difference?",
-   "s": 3.569,
-   "e": 3.809,
+   "s": 3.329,
+   "e": 3.569,
    "si": 2,
    "src": "measured"
   }

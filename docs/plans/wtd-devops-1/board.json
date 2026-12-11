@@ -139,7 +139,7 @@
     },
     {
      "at": {
-      "t": 4.534,
+      "t": 4.546,
       "struct": "transition out"
      },
      "action": "transition"
@@ -970,7 +970,7 @@
     },
     {
      "at": {
-      "t": 4.743,
+      "t": 4.618,
       "struct": "transition out"
      },
      "action": "transition"
@@ -1887,7 +1887,7 @@
     },
     {
      "at": {
-      "t": 4.667,
+      "t": 4.457,
       "struct": "transition out"
      },
      "action": "transition"
@@ -2601,7 +2601,7 @@
     },
     {
      "at": {
-      "t": 4.99,
+      "t": 5.005,
       "struct": "transition out"
      },
      "action": "transition"
@@ -2940,7 +2940,7 @@
     },
     {
      "at": {
-      "t": 4.367,
+      "t": 4.385,
       "struct": "transition out"
      },
      "action": "transition"

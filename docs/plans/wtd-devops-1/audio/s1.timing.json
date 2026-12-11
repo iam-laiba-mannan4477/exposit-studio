@@ -1,5 +1,5 @@
 {
- "duration": 4.334,
+ "duration": 4.346,
  "sentences": [
   {
    "text": "This is a container.",
@@ -14,7 +14,7 @@
   {
    "text": "What's the difference?",
    "s": 3.428,
-   "e": 4.334
+   "e": 4.346
   }
  ],
  "words": [
@@ -83,22 +83,22 @@
   },
   {
    "w": "What's",
-   "s": 3.378,
-   "e": 3.638,
+   "s": 3.538,
+   "e": 3.618,
    "si": 2,
    "src": "measured"
   },
   {
    "w": "the",
-   "s": 3.638,
-   "e": 3.738,
+   "s": 3.618,
+   "e": 3.718,
    "si": 2,
    "src": "measured"
   },
   {
    "w": "difference?",
-   "s": 3.738,
-   "e": 3.938,
+   "s": 3.718,
+   "e": 3.978,
    "si": 2,
    "src": "measured"
   }

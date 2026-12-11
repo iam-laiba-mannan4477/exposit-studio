@@ -21,6 +21,9 @@ AHA = {  # (scene, sentence index) -> the word an emphasis pause goes before (No
     ("s10", 2): None, ("s10", 3): None, ("s12", 2): None, ("s12", 3): None, ("s13", 0): "six"}
 PAUSE = 0.25
 CB = H / "audio" / "cb"
+# "What's the difference?": ONE take, reused in all six pairs (owner, 2026-12-11). Picked from 15 curious takes for a
+# clear rise without exaggeration (pyin: +3.9 semitones over the line, 5.9 semitone range; the others fell or ranged 8-16).
+QUESTION = R / "docs" / "plans" / "voice-samples" / "question_pick.wav"
 
 
 def emotion(sid, i, text):
@@ -50,7 +53,8 @@ if __name__ == "__main__":
         (H / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=1), encoding="utf-8")
         cur = {}
         def synth(text, voice, speed, lang="en-us", pron=None):       # the Chatterbox line instead of Kokoro
-            a, sr = sf.read(str(CB / f"{cur['sid']}_{cur['texts'].index(text)}.wav"), dtype="float32")
+            f = QUESTION if text == "What's the difference?" else CB / f"{cur['sid']}_{cur['texts'].index(text)}.wav"
+            a, sr = sf.read(str(f), dtype="float32")
             assert sr == tts.SR, sr
             return tts._trim(a)
         tts.synth_sentence = synth

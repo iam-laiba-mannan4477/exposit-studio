@@ -121,7 +121,7 @@ SC["s2"] = explain("s2", 1, X0 + 70,
                          {"at": w("own", -0.1), "pose": "explain-pointer", "aim": "R:guestos"},
                          {"at": w("container", -0.1), "hop": X0 - 60, "dur": 0.36},
                          {"at": w("shares", -0.1), "pose": "aha"},
-                         {"at": w("kernel,", -0.1), "pose": "explain-pointer", "aim": "L:kernel"},
+                         {"at": w("kernel,", -0.1, 2), "pose": "explain-pointer", "aim": "L:kernel"},   # the HOST kernel (2nd "kernel"; the 1st is the VM's own)
                          {"at": w("starts", -0.1), "pose": "explain-pointer", "aim": "L:watch"}],
                    aha_at=w("shares"), ptout="tear")
 SC["s2"]["note"] = "kernel = the core of the operating system"     # on screen only, the first time "kernel" is spoken
@@ -200,7 +200,9 @@ SC["s13"] = dict(kind="pe_close", pair=7, pad_start=pad_of("s13")[0], pad_end=pa
 
 # Blender hero shots (S2, S4): the 2D pe_explain above is their fallback; labels are drawn by paperexp.shot_overlay
 B = {"bg": "#F7F1E3", "base": "#FFFDF7", "accent": "#E5484D", "glow": "#FFD43B", "rim": "#2F6FEB", "text": "#1B1A17"}
-fr = lambda sid, word, occ=1, off=0.0: int(round(wt(sid, word, occ, off) * 30))
+import land
+# a Blender frame cue starts early by its keyframe lead, so the change is half visible TARGET s from its word
+fr = lambda sid, word, occ=1, off=0.0, p="": int(round((wt(sid, word, occ, land.TARGET) - land.FRAME3D[p] / 30) * 30))
 BL = {
  "s2": dict(shot="vmstack3d", palette=B,
             params={"place": {"dy": -380.0, "s": 1.3}, "paper": {"labels": [         # every layer named, as on the 2D card
@@ -211,7 +213,7 @@ BL = {
                 {"anchor": "vm_hw", "text": "Hardware", "size": 22, "color": "#2F6FEB"},
                 {"anchor": "vm_hv", "text": "Hypervisor", "size": 22, "color": "#2F6FEB"},
                 {"anchor": "vm_os", "text": "Guest OS ×3", "size": 22, "until": w("shares", 0.6), "color": "#2F6FEB"}]},
-                    "dissolve_f": fr("s2", "shares"), "glow_f": fr("s2", "kernel,")},
+                    "dissolve_f": fr("s2", "shares", p="dissolve_f"), "glow_f": fr("s2", "kernel,", 2, p="glow_f")},
             camera={"orbit": 40, "orbit_from": -20, "dolly": 0.6, "distance": 12.5, "elevation": 22, "target": [0, 0, 1.55], "lens": 40},
             objective="Blender: two layered stacks side by side, camera orbits ~40 deg: left (container) Hardware -> Host OS + kernel -> runtime -> 3 apps; right (VM) Hardware -> Hypervisor -> 3 x (Guest OS + App). On 'shares' the guest-OS slabs dissolve and the one kernel slab glows; on 'starts in seconds' a stopwatch race (skia) - the container finishes first."),
  "s4": dict(shot="cluster3d", palette=B,
@@ -220,23 +222,23 @@ BL = {
                 {"anchor": "cluster", "text": "Five nodes", "at": w("many"), "until": w("scaling"), "color": "#2F6FEB"},
                 {"anchor": "counter", "text": "Replicas: 3 to 5", "at": w("scaling"), "until": w("restarting"), "color": "#2F6FEB"},
                 {"anchor": "fail", "text": "Node down: pod moved", "at": w("restarting"), "color": "#E5484D"}]},
-                    "pop_f": [fr("s4", "builds"), fr("s4", "runs"), fr("s4", "containers.")],
-                    "pull_f": fr("s4", "Kubernetes", 1, -0.1), "sched_f": fr("s4", "scheduling,"), "scale_f": fr("s4", "scaling"),
-                    "fail_f": fr("s4", "restarting")},
+                    "pop_f": [fr("s4", "builds", p="pop_f"), fr("s4", "runs", p="pop_f"), fr("s4", "containers.", p="pop_f")],
+                    "pull_f": fr("s4", "Kubernetes", p="pull_f"), "sched_f": fr("s4", "scheduling,", p="sched_f"), "scale_f": fr("s4", "scaling", p="scale_f"),
+                    "fail_f": fr("s4", "restarting", p="fail_f")},
             camera={"orbit": 70, "orbit_from": -15, "dolly": -7.0, "distance": 7.0, "elevation": 26, "target": [0, 0, 0.7], "lens": 40},
             objective="Blender: one box (a machine) with containers popping in on 'builds and runs'; the camera pulls back and orbits to reveal a 5-node cluster; pods are scheduled onto nodes; a replica counter 3 -> 5 on 'scaling'; a node turns red and fails, its pod arcs to another node (rescheduled)."),
 }
 
 SYNC3D = {  # the frame cues inside the Blender shots, with the word each one is cued on
- "s2": [{"what": "3D: guest OS dissolves", "frame": BL["s2"]["params"]["dissolve_f"], "word": "shares", "occ": 1},
-        {"what": "3D: kernel glows", "frame": BL["s2"]["params"]["glow_f"], "word": "kernel,", "occ": 1}],
- "s4": [{"what": "3D: container pops", "frame": BL["s4"]["params"]["pop_f"][0], "word": "builds", "occ": 1},
-        {"what": "3D: container pops", "frame": BL["s4"]["params"]["pop_f"][1], "word": "runs", "occ": 1},
-        {"what": "3D: container pops", "frame": BL["s4"]["params"]["pop_f"][2], "word": "containers.", "occ": 1},
-        {"what": "3D: camera pulls back", "frame": BL["s4"]["params"]["pull_f"], "word": "Kubernetes", "occ": 1, "pose": True},
-        {"what": "3D: pods scheduled", "frame": BL["s4"]["params"]["sched_f"], "word": "scheduling,", "occ": 1},
-        {"what": "3D: replicas 3 to 5", "frame": BL["s4"]["params"]["scale_f"], "word": "scaling", "occ": 1},
-        {"what": "3D: node fails", "frame": BL["s4"]["params"]["fail_f"], "word": "restarting", "occ": 1}]}
+ "s2": [{"what": "3D: guest OS dissolves", "param": "dissolve_f", "frame": BL["s2"]["params"]["dissolve_f"], "word": "shares", "occ": 1},
+        {"what": "3D: kernel glows", "param": "glow_f", "frame": BL["s2"]["params"]["glow_f"], "word": "kernel,", "occ": 2}],
+ "s4": [{"what": "3D: container pops", "param": "pop_f", "frame": BL["s4"]["params"]["pop_f"][0], "word": "builds", "occ": 1},
+        {"what": "3D: container pops", "param": "pop_f", "frame": BL["s4"]["params"]["pop_f"][1], "word": "runs", "occ": 1},
+        {"what": "3D: container pops", "param": "pop_f", "frame": BL["s4"]["params"]["pop_f"][2], "word": "containers.", "occ": 1},
+        {"what": "3D: camera pulls back", "param": "pull_f", "frame": BL["s4"]["params"]["pull_f"], "word": "Kubernetes", "occ": 1, "pose": True},
+        {"what": "3D: pods scheduled", "param": "sched_f", "frame": BL["s4"]["params"]["sched_f"], "word": "scheduling,", "occ": 1},
+        {"what": "3D: replicas 3 to 5", "param": "scale_f", "frame": BL["s4"]["params"]["scale_f"], "word": "scaling", "occ": 1},
+        {"what": "3D: node fails", "param": "fail_f", "frame": BL["s4"]["params"]["fail_f"], "word": "restarting", "occ": 1}]}
 
 for _sp in SC.values():                    # whip / zoom are drawn by paperexp as opaque camera moves
     for a, b in (("tin", "ptin"), ("tout", "ptout")):
@@ -266,6 +268,7 @@ for s in script["scenes"]:
         sp["transition"] = "fade"
     scenes.append(sp)
 
+land.apply(scenes, {i: TM[i] for i in TM})            # every cue LANDS on its word (land.py)
 total = sum(dur(s["id"]) for s in script["scenes"])
 (H / "board.json").write_text(json.dumps({"scenes": scenes}, ensure_ascii=False, indent=1), encoding="utf-8")
 print(len(scenes), "scenes;", round(total, 2), "s of content before the end slide")

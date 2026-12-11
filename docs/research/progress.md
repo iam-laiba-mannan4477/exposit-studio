@@ -15,12 +15,13 @@ not committed: `*.mp4` is gitignored; each demo has a script `demo_NN_*.py` that
 | 8 | Known-script word aligner (only if it beats faster-whisper) | done: kept (36 vs 108 ms mean error) | demos/08_aligner.mp4, aligner-bench.md |
 | 9 | Script linter gate | done | demos/09_lint.mp4, demos/09_lint_report.md |
 | 10 | Final QC suite | done | demos/10_qc.mp4, demos/10_qc_report.md |
-| 11 | Reviewer upgrade | next | |
-| 12 | Chapter markers + OpenTimelineIO export | | |
+| 11 | Reviewer upgrade | done | demos/11_review.mp4, demos/11_review_report.md |
+| 12 | Chapter markers + OpenTimelineIO export | next | |
 
 ## Next step
-Upgrade 11: exposit/review_tools.py: source tiers in sources.md, claim coverage report (lines -> claim ids -> quote +
-URL), cached source snapshots (data/sources/<sha>.txt), and a 1-5 engagement rubric added to the reviewer task schema.
+Upgrade 12: compose.chapters (FFMETADATA1 [CHAPTER] blocks -> -map_metadata; the same times feed the youtube-long.txt
+timestamps; YouTube needs the first at 0:00, >= 3 chapters, each >= 10 s) and exposit/otio_export.py (a hand-written
+.otio JSON: Timeline > Stack > video track of scene clips + voice / music / sfx tracks + chapter markers).
 
 ## Findings to look at (not fixed here: production work)
 - pbefe34368b (a pre-upgrade Short): -15.8 LUFS (the old -16 target) and CAMBI banding 16.9 in its dark gradients

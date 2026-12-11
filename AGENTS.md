@@ -148,3 +148,8 @@ Every production uses these by default; do not turn them off without the owner's
 - **Final QC:** before the export gate, run `qc_final.run(mp4, expect, thumbnails=[...], long_form=...)` as well as
   `compose.checks` and the e2e sync check, and put `report_md` in qa-report.md. Error-level failures block the gate;
   explain any warning (for example CAMBI banding: add dither/grain to large gradients).
+- **Independent review:** the reviewer runs `review_tools.coverage` and `verify_quotes` (snapshots are cached in
+  `data/sources/`). Fail any claim backed only by tier 3-4 sources, any quote not found on its page, and any unknown
+  claim id; decide every "uncited factual line" (add a claim id, or mark the line `kind: story/opinion/joke`). Fill in
+  `rubric` (1-5 for hook, clarity, pacing, interrupts, payoff, cta) with one concrete fix each, plus
+  `quotes_checked` / `quotes_not_found`.

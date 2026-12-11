@@ -191,3 +191,11 @@ Nothing was run on Windows. The risks, and what the scripts do about them:
   speaking, about 14 dB under it in gaps); effects stay >= 18 dB under the voice; the master is set to about -14 LUFS
   integrated (ITU-R BS.1770 gating) with a -1.5 dBFS look-ahead peak limiter. Productions without a score keep the
   previous ambient bed and mix unchanged.
+
+## Pro upgrade (2026-12, docs/research/pro-upgrade-report.md)
+
+| Upgrade | Status | Checked by |
+|---|---|---|
+| 1. Broadcast voice chain (high-pass 80 Hz, presence EQ, de-esser, compressor, latency-compensated limiter, two-pass loudnorm to a -16 LUFS voice stem), room tone at -62 dBFS, breath gaps by punctuation (`exposit/voice.py`; default in `tts.narrate_scene`) | Tested | `tests/test_voice.py` (no time shift within 2 ms, rumble cut, loudness, gaps, room tone); demo `docs/research/demos/01_voice_chain.mp4` |
+
+**Voices.** Chatterbox (Resemble AI, MIT) is pinned at 0.1.7 in `.venv-tts`. Its README says "As of August 2026, Chatterbox is retired research and is no longer maintained"; Kokoro (Apache-2.0) stays the fallback. **Every Chatterbox file carries Resemble AI's Perth watermark** (an inaudible watermark that can be detected), so our narration can be identified as AI-generated.

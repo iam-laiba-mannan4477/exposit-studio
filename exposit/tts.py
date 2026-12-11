@@ -113,8 +113,12 @@ def _word_weights(words: list[str]) -> list[float]:
 
 
 def narrate_scene(sentences: list[str], out_wav: Path, voice: str = "am_michael", speed: float = 1.0,
-                  gap: float = 0.22, lang: str = "en-us", pron: dict | None = None, measure: bool = True) -> dict:
-    """Synthesise a scene. Returns the timing document and writes the wav."""
+                  gap: float | str = "auto", lang: str = "en-us", pron: dict | None = None, measure: bool = True,
+                  polish: bool = True) -> dict:
+    """Synthesise a scene. Returns the timing document and writes the wav.
+    gap: seconds between sentences, or "auto" (voice.breath_gap: by the sentence's end punctuation).
+    polish: the broadcast voice chain + room tone (voice.polish); it does not move any sound in time."""
+    from . import voice as V
     chunks, timing_s, words = [], [], []
     t = 0.0
     for si, s in enumerate(sentences):
@@ -134,13 +138,17 @@ def narrate_scene(sentences: list[str], out_wav: Path, voice: str = "am_michael"
         chunks.append(a)
         t += d
         if si < len(sentences) - 1:
-            chunks.append(np.zeros(int(gap * SR), dtype=np.float32))
-            t += gap
+            g = V.breath_gap(s) if gap == "auto" else float(gap)
+            chunks.append(np.zeros(int(g * SR), dtype=np.float32))
+            t += g
     audio = np.concatenate(chunks) if chunks else np.zeros(SR, dtype=np.float32)
+    if polish:
+        audio = V.polish(audio, SR)
     out_wav.parent.mkdir(parents=True, exist_ok=True)
     sf.write(str(out_wav), audio, SR)
     timing = {"duration": round(len(audio) / SR, 3), "sentences": timing_s, "words": words,
-              "alignment": "sentence-exact, word-estimated", "voice": voice, "speed": speed}
+              "alignment": "sentence-exact, word-estimated", "voice": voice, "speed": speed,
+              "gap": gap, "polish": bool(polish)}
     if measure and os.environ.get("EXPOSIT_ALIGN", "1") != "0":   # default: measure every word's real start
         try:
             from . import align

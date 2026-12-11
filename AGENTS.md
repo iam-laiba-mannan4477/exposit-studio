@@ -113,3 +113,12 @@ everything you find:
 - List every problem found and how it was fixed in `docs/plans/<video>/qa-report.md`.
 - Commit and push after EVERY fix (small commits, clear messages, "pending review"), not just at the end.
 - Then show the owner the stills sheet, the preview and the QA report.
+
+## 6. Pro defaults (pro upgrade, 2026-12; docs/research/pro-upgrade-report.md, docs/research/progress.md)
+
+Every production uses these by default; do not turn them off without the owner's OK.
+- **Voice:** `tts.narrate_scene` polishes every scene (`exposit/voice.py`). It runs the broadcast chain (high-pass,
+  presence EQ, de-esser, compressor, limiter, -16 LUFS voice stem), adds room tone under the gaps, and uses breath gaps
+  by punctuation (`gap="auto"`). The chain does not move sound in time, so measured word times stay valid.
+  Chatterbox is pinned (retired upstream; every file carries the Perth watermark); Kokoro is the fallback.
+

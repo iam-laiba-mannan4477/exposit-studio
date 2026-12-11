@@ -428,7 +428,7 @@ def run_produce(pid: str, ctx: Ctx) -> bool:
         hfile = d / "audio" / f"{s['id']}.hash"
         if not (wav.exists() and hfile.exists() and hfile.read_text() == s["audio_hash"]):
             ctx.say(f"Audio Producer: narrating scene {i + 1} of {n}", 0.40 + 0.15 * i / n)
-            tts.narrate_scene(s["sentences"], wav, rs["voice"], rs["speed"], gap=s.get("gap", 0.22))
+            tts.narrate_scene(s["sentences"], wav, rs["voice"], rs["speed"], gap=s.get("gap", "auto"))
             hfile.write_text(s["audio_hash"])
         s["timing"] = json.loads(wav.with_suffix(".timing.json").read_text(encoding="utf-8"))
         if s["spec"].get("treatment") == "footage":

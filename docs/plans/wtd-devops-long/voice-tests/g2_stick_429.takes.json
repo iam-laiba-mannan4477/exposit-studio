@@ -1,0 +1,43 @@
+{
+ "text": "Too many requests too fast? The gateway answers with a 429.",
+ "emotion": "mature",
+ "picked": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_429_take1.wav",
+ "takes": [
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_429_take1.wav",
+   "heard": "Too many requests too fast? The gateway answers with a 429. 29.",
+   "words": 0.091,
+   "tail": 0.08,
+   "clip": 0.0,
+   "gaps": 0.15,
+   "length": 0.069,
+   "rise_st": null,
+   "range_st": null,
+   "score": 1.897
+  },
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_429_take2.wav",
+   "heard": "The gateway answers with a 429. 29.",
+   "words": 0.545,
+   "tail": 0.1,
+   "clip": 0.0,
+   "gaps": 0.06,
+   "length": 0.12,
+   "rise_st": null,
+   "range_st": null,
+   "score": 6.375
+  },
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_429_take0.wav",
+   "heard": "Too many requests too fast? The gateway answers with a 429. They got back at it, it's about are at the beating. A lot of driving that's a lot, right?",
+   "words": 1.727,
+   "tail": 0.02,
+   "clip": 0.0,
+   "gaps": 0.05,
+   "length": 0.035,
+   "rise_st": null,
+   "range_st": null,
+   "score": 17.593
+  }
+ ]
+}

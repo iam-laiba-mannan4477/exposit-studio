@@ -1,0 +1,43 @@
+{
+ "text": "And what's p99?",
+ "emotion": "curious",
+ "picked": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_p99_take2.wav",
+ "takes": [
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_p99_take2.wav",
+   "heard": "And what's p99?",
+   "words": 0.0,
+   "tail": 0.13,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.267,
+   "rise_st": -0.61,
+   "range_st": 4.76,
+   "score": 2.99
+  },
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_p99_take0.wav",
+   "heard": "And what's p99?",
+   "words": 0.0,
+   "tail": 0.06,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.03,
+   "rise_st": -4.55,
+   "range_st": 6.48,
+   "score": 4.133
+  },
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_p99_take1.wav",
+   "heard": "And what's p99?",
+   "words": 0.0,
+   "tail": 0.06,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.193,
+   "rise_st": -3.91,
+   "range_st": 4.87,
+   "score": 4.141
+  }
+ ]
+}

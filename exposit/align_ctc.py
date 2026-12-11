@@ -59,3 +59,19 @@ def measure_many(items) -> list[dict]:
     items = list(items)
     res = _run([_job(w, t) for w, t in items])
     return [_apply(t, r) for (_, t), r in zip(items, res)]
+
+
+def word_ends_many(items) -> list[dict | None]:
+    """items: [(wav, spoken_text, limit_s or None)] -> [{"end", "score", "n"} or None], one worker process for all.
+    Aligns the SPOKEN text (what the voice was asked to say: "four twenty-nine", not "429") inside [0, limit_s]; `end` is
+    the end of the last spoken word. Used by voice_takes to cut the tail junk after the last scripted word."""
+    jobs = []
+    for wav, spoken, limit in items:
+        words = spoken.split()
+        jobs.append({"wav": str(wav), "words": words, "spans": [[0.0, float(limit), 0, len(words)]] if limit else None})
+    out = []
+    for j, r in zip(jobs, _run(jobs) if jobs else []):
+        last = next((w for w in reversed(r["words"]) if w), None)
+        out.append(None if last is None or r["words"][-1] is None else
+                   {"end": r["words"][-1]["e"], "score": r["words"][-1]["score"], "n": len(j["words"])})
+    return out

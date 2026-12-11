@@ -1,0 +1,43 @@
+{
+ "text": "You'll also hear two standards. OAuth 2.0 grants limited access. OpenID Connect adds identity on top of it.",
+ "emotion": "mature",
+ "picked": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_oauth_take2.wav",
+ "takes": [
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_oauth_take2.wav",
+   "heard": "You'll also hear two standards. OAuth 2 .0 grants limited access. OpenID Connect adds identity on top of it.",
+   "words": 0.167,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.245,
+   "rise_st": null,
+   "range_st": null,
+   "score": 2.156
+  },
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_oauth_take0.wav",
+   "heard": "You'll also hear two standards. OAuth 2 .0 grants limited access. OpenID Connect adds identity on top of it.",
+   "words": 0.167,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.284,
+   "rise_st": null,
+   "range_st": null,
+   "score": 2.235
+  },
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_oauth_take1.wav",
+   "heard": "You'll also hear two standards. OAuth 2 .0 grants limited access. OpenID Connect adds identity on top of it.",
+   "words": 0.167,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.11,
+   "length": 0.187,
+   "rise_st": null,
+   "range_st": null,
+   "score": 2.371
+  }
+ ]
+}

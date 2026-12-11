@@ -1,0 +1,43 @@
+{
+ "text": "Wait, what's a kernel?",
+ "emotion": "curious",
+ "picked": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_kernel_take0.wav",
+ "takes": [
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_kernel_take0.wav",
+   "heard": "Wait, what's a kernel?",
+   "words": 0.0,
+   "tail": 0.0,
+   "clip": 0.00014,
+   "gaps": 0.0,
+   "length": 0.2,
+   "rise_st": 2.06,
+   "range_st": 11.32,
+   "score": 1.269
+  },
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_kernel_take1.wav",
+   "heard": "Wait, what's a kernel?",
+   "words": 0.0,
+   "tail": 0.0,
+   "clip": 3e-05,
+   "gaps": 0.0,
+   "length": 0.298,
+   "rise_st": -5.49,
+   "range_st": 9.9,
+   "score": 4.842
+  },
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_kernel_take2.wav",
+   "heard": "Wait, what's a kernel?",
+   "words": 0.0,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.473,
+   "rise_st": -5.28,
+   "range_st": 4.86,
+   "score": 5.085
+  }
+ ]
+}

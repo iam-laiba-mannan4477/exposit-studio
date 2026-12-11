@@ -1,0 +1,43 @@
+{
+ "text": "A 401, Unauthorized, means the request lacks valid credentials.",
+ "emotion": "mature",
+ "picked": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_401_take2.wav",
+ "takes": [
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_401_take2.wav",
+   "heard": "A 401, Unauthorized, means the request lacks valid credentials.",
+   "words": 0.0,
+   "tail": 0.2,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.241,
+   "rise_st": null,
+   "range_st": null,
+   "score": 1.482
+  },
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_401_take1.wav",
+   "heard": "A 401, Unauthorized, means the request lacks valid credentials. officials. 7",
+   "words": 0.222,
+   "tail": 0.14,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.248,
+   "rise_st": null,
+   "range_st": null,
+   "score": 3.419
+  },
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_401_take0.wav",
+   "heard": "A 401 unauthorized means the request lacks valid credentials. in the financials. 3 3",
+   "words": 0.556,
+   "tail": 0.1,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.293,
+   "rise_st": null,
+   "range_st": null,
+   "score": 6.642
+  }
+ ]
+}

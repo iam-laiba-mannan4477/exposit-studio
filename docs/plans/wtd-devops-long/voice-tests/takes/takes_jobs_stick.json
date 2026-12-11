@@ -1,0 +1,98 @@
+[
+ {
+  "text": "If you want tech to make sense to you,",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_outro_part1_take0.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.75
+ },
+ {
+  "text": "If you want tech to make sense to you,",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_outro_part1_take1.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.75
+ },
+ {
+  "text": "If you want tech to make sense to you,",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_outro_part1_take2.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.75
+ },
+ {
+  "text": "Like.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_outro_part2_take0.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.75
+ },
+ {
+  "text": "Like.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_outro_part2_take1.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.75
+ },
+ {
+  "text": "Like.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_outro_part2_take2.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.75
+ },
+ {
+  "text": "Share.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_outro_part3_take0.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.75
+ },
+ {
+  "text": "Share.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_outro_part3_take1.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.75
+ },
+ {
+  "text": "Share.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_outro_part3_take2.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.75
+ },
+ {
+  "text": "And subscribe to Tech with Lye-bah.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_outro_part4_take0.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.75
+ },
+ {
+  "text": "And subscribe to Tech with Lye-bah.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_outro_part4_take1.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.75
+ },
+ {
+  "text": "And subscribe to Tech with Lye-bah.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_outro_part4_take2.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.75
+ }
+]

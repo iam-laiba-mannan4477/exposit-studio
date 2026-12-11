@@ -1,0 +1,43 @@
+{
+ "text": "VMs virtualize hardware; containers share the kernel.",
+ "emotion": "mature",
+ "picked": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_vms_take2.wav",
+ "takes": [
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_vms_take2.wav",
+   "heard": "VMs virtualize hardware, containers share the kernel. juvenile. mineral",
+   "words": 0.286,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.237,
+   "rise_st": null,
+   "range_st": null,
+   "score": 3.332
+  },
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_vms_take1.wav",
+   "heard": "VMs virtualize hardware, containers share the kernel. for internal. 8",
+   "words": 0.429,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.316,
+   "rise_st": null,
+   "range_st": null,
+   "score": 4.918
+  },
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_vms_take0.wav",
+   "heard": "VMs virtualize hardware, containers share the kernel. So we're starting tomorrow. The next day, we'll have a",
+   "words": 1.429,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.205,
+   "rise_st": null,
+   "range_st": null,
+   "score": 14.696
+  }
+ ]
+}

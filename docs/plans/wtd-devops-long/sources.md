@@ -40,13 +40,13 @@ c14-c28 were checked 2026-12-11 (c29 on 2026-12-12) against the official pages b
 **c18. Kubernetes keeps a set number of copies (replicas) running.**
 - Kubernetes, ReplicaSet: "A ReplicaSet's purpose is to maintain a stable set of replica Pods running at any given time." https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/
 
-**c19. A rolling update replaces pods one by one with zero downtime.**
+**c19. A rolling update incrementally replaces pods, so the app stays up (the script says "a few at a time", not "one by one": the Deployment default replaces up to 25% at once; reviewer 2026-12-12).**
 - Kubernetes, Performing a rolling update: "A rolling update allows a Deployment update to take place with zero downtime"; "by incrementally replacing the current Pods with new ones". https://kubernetes.io/docs/tutorials/kubernetes-basics/update/update-intro/
 
 **c20. Kubernetes runs images built with Docker, but through runtimes like containerd or CRI-O; dockershim was removed in v1.24.**
 - Kubernetes, Dockershim removal FAQ: "The Kubernetes v1.24 release actually removed the dockershim from Kubernetes."; "the images produced from `docker build` will work with all CRI implementations"; containerd and CRI-O are named as runtimes. https://kubernetes.io/blog/2022/02/17/dockershim-faq/
 
-**c21. Scaling out works best with stateless servers; keep state (like sessions) in an external store.**
+**c21. Scaling out works best with stateless servers ("works best", not "must": sticky sessions exist; reviewer 2026-12-12); keep state (like sessions) in an external store.**
 - Azure Well-Architected, Scale and partition: "stateless components that can be easily distributed across multiple instances"; "For stateful applications, you should use a state store that's external to your server." https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/scale-partition
 
 **c22. Read replicas let a database scale reads beyond one instance.**
@@ -59,7 +59,7 @@ c14-c28 were checked 2026-12-11 (c29 on 2026-12-12) against the official pages b
 - Azure Architecture Center, API gateways: "API Management doesn't perform any load balancing, so you should use it with a load balancer". https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway
 - The script says "often you use both", not "always".
 
-**c25. 401 means the request lacks valid authentication; 403 means the server understood it and refuses.**
+**c25. 401 means the request lacks valid authentication; 403 means the server understood it and refuses (usually the server knows who you are; RFC 9110 says a request might be forbidden for reasons unrelated to credentials; reviewer 2026-12-12).**
 - IETF RFC 9110, section 15.5.2: "The 401 (Unauthorized) status code indicates that the request has not been applied because it lacks valid authentication credentials for the target resource."
 - Section 15.5.4: "The 403 (Forbidden) status code indicates that the server understood the request but refuses to fulfill it."; "If authentication credentials were provided in the request, the server considers them insufficient to grant access." https://www.rfc-editor.org/rfc/rfc9110
 

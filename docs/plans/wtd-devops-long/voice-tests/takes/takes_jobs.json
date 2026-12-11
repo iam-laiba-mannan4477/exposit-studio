@@ -1,204 +1,384 @@
 [
  {
-  "text": "The kernel is the core of an operating system. Think of it as the foundation: every program stands on it.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_1_mature_take0.wav",
+  "text": "V Ms virtualize hardware; containers share the kernel.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_vms_take0.wav",
   "ref": "docs/plans/voice-samples/ref_voice.wav",
   "exaggeration": 0.4,
   "cfg_weight": 0.5,
   "temperature": 0.7
  },
  {
-  "text": "The kernel is the core of an operating system. Think of it as the foundation: every program stands on it.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_1_mature_take1.wav",
+  "text": "V Ms virtualize hardware; containers share the kernel.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_vms_take1.wav",
   "ref": "docs/plans/voice-samples/ref_voice.wav",
   "exaggeration": 0.4,
   "cfg_weight": 0.5,
   "temperature": 0.7
  },
  {
-  "text": "The kernel is the core of an operating system. Think of it as the foundation: every program stands on it.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_1_mature_take2.wav",
+  "text": "V Ms virtualize hardware; containers share the kernel.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_vms_take2.wav",
   "ref": "docs/plans/voice-samples/ref_voice.wav",
   "exaggeration": 0.4,
   "cfg_weight": 0.5,
   "temperature": 0.7
  },
  {
-  "text": "By the end, you'll explain all six like a senior engineer.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_2_confident_take0.wav",
-  "ref": "docs/plans/voice-samples/ref_voice.wav",
-  "exaggeration": 0.6,
-  "cfg_weight": 0.4,
-  "temperature": 0.8,
-  "pause_before": [
-   "like",
-   0.25
-  ]
- },
- {
-  "text": "By the end, you'll explain all six like a senior engineer.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_2_confident_take1.wav",
-  "ref": "docs/plans/voice-samples/ref_voice.wav",
-  "exaggeration": 0.6,
-  "cfg_weight": 0.4,
-  "temperature": 0.8,
-  "pause_before": [
-   "like",
-   0.25
-  ]
- },
- {
-  "text": "By the end, you'll explain all six like a senior engineer.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_2_confident_take2.wav",
-  "ref": "docs/plans/voice-samples/ref_voice.wav",
-  "exaggeration": 0.6,
-  "cfg_weight": 0.4,
-  "temperature": 0.8,
-  "pause_before": [
-   "like",
-   0.25
-  ]
- },
- {
-  "text": "That's Kubernetes. It runs containers across many machines, and schedules, scales and restarts them.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_3_mature_take0.wav",
+  "text": "Kubernetes uses runtimes like container-dee under the hood, but images built with Docker still work.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_containerd_take0.wav",
   "ref": "docs/plans/voice-samples/ref_voice.wav",
   "exaggeration": 0.4,
   "cfg_weight": 0.5,
   "temperature": 0.7
  },
  {
-  "text": "That's Kubernetes. It runs containers across many machines, and schedules, scales and restarts them.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_3_mature_take1.wav",
+  "text": "Kubernetes uses runtimes like container-dee under the hood, but images built with Docker still work.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_containerd_take1.wav",
   "ref": "docs/plans/voice-samples/ref_voice.wav",
   "exaggeration": 0.4,
   "cfg_weight": 0.5,
   "temperature": 0.7
  },
  {
-  "text": "That's Kubernetes. It runs containers across many machines, and schedules, scales and restarts them.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_3_mature_take2.wav",
+  "text": "Kubernetes uses runtimes like container-dee under the hood, but images built with Docker still work.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_containerd_take2.wav",
   "ref": "docs/plans/voice-samples/ref_voice.wav",
   "exaggeration": 0.4,
   "cfg_weight": 0.5,
   "temperature": 0.7
  },
  {
-  "text": "Nobody gets paged at three in the morning to restart it by hand.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_4_warm_take0.wav",
+  "text": "Too many requests too fast? The gateway answers with a four twenty-nine.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_429_take0.wav",
   "ref": "docs/plans/voice-samples/ref_voice.wav",
-  "exaggeration": 0.55,
-  "cfg_weight": 0.45,
-  "temperature": 0.75
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
  },
  {
-  "text": "Nobody gets paged at three in the morning to restart it by hand.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_4_warm_take1.wav",
+  "text": "Too many requests too fast? The gateway answers with a four twenty-nine.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_429_take1.wav",
   "ref": "docs/plans/voice-samples/ref_voice.wav",
-  "exaggeration": 0.55,
-  "cfg_weight": 0.45,
-  "temperature": 0.75
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
  },
  {
-  "text": "Nobody gets paged at three in the morning to restart it by hand.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_4_warm_take2.wav",
+  "text": "Too many requests too fast? The gateway answers with a four twenty-nine.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_429_take2.wav",
   "ref": "docs/plans/voice-samples/ref_voice.wav",
-  "exaggeration": 0.55,
-  "cfg_weight": 0.45,
-  "temperature": 0.75
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
  },
  {
-  "text": "What's the difference?",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_1_curious_take0.wav",
-  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
-  "exaggeration": 0.7,
-  "cfg_weight": 0.35,
-  "temperature": 0.8
+  "text": "A four oh one, Unauthorized, means the request lacks valid credentials.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_401_take0.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
  },
  {
-  "text": "What's the difference?",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_1_curious_take1.wav",
-  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
-  "exaggeration": 0.7,
-  "cfg_weight": 0.35,
-  "temperature": 0.8
+  "text": "A four oh one, Unauthorized, means the request lacks valid credentials.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_401_take1.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
  },
  {
-  "text": "What's the difference?",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_1_curious_take2.wav",
-  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
-  "exaggeration": 0.7,
-  "cfg_weight": 0.35,
-  "temperature": 0.8
+  "text": "A four oh one, Unauthorized, means the request lacks valid credentials.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_401_take2.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
  },
  {
-  "text": "Wait, what's a kernel?",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_2_curious_take0.wav",
-  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
-  "exaggeration": 0.7,
-  "cfg_weight": 0.35,
-  "temperature": 0.8
+  "text": "A four oh three, Forbidden, means the server understood you, and refuses.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_403_take0.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
  },
  {
-  "text": "Wait, what's a kernel?",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_2_curious_take1.wav",
-  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
-  "exaggeration": 0.7,
-  "cfg_weight": 0.35,
-  "temperature": 0.8
+  "text": "A four oh three, Forbidden, means the server understood you, and refuses.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_403_take1.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
  },
  {
-  "text": "Wait, what's a kernel?",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_2_curious_take2.wav",
-  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
-  "exaggeration": 0.7,
-  "cfg_weight": 0.35,
-  "temperature": 0.8
+  "text": "A four oh three, Forbidden, means the server understood you, and refuses.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_403_take2.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "You'll also hear two standards. Oh-auth two point oh grants limited access. OpenID Connect adds identity on top of it.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_oauth_take0.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "You'll also hear two standards. Oh-auth two point oh grants limited access. OpenID Connect adds identity on top of it.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_oauth_take1.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "You'll also hear two standards. Oh-auth two point oh grants limited access. OpenID Connect adds identity on top of it.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_oauth_take2.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "Averages hide slow requests. P ninety-nine means 99 out of 100 requests are faster than this.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_p99_take0.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "Averages hide slow requests. P ninety-nine means 99 out of 100 requests are faster than this.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_p99_take1.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "Averages hide slow requests. P ninety-nine means 99 out of 100 requests are faster than this.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_p99_take2.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "An eh P I gateway is more like a hotel front desk.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_api_take0.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "An eh P I gateway is more like a hotel front desk.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_api_take1.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "An eh P I gateway is more like a hotel front desk.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_api_take2.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
  },
  {
   "text": "My interviewer asked me the difference between a container and a virtual machine... and I froze.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_3_warm_take0.wav",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_sheepish_take0.wav",
   "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
-  "exaggeration": 0.55,
-  "cfg_weight": 0.45,
+  "exaggeration": 0.45,
+  "cfg_weight": 0.5,
   "temperature": 0.75
  },
  {
   "text": "My interviewer asked me the difference between a container and a virtual machine... and I froze.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_3_warm_take1.wav",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_sheepish_take1.wav",
   "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
-  "exaggeration": 0.55,
-  "cfg_weight": 0.45,
+  "exaggeration": 0.45,
+  "cfg_weight": 0.5,
   "temperature": 0.75
  },
  {
   "text": "My interviewer asked me the difference between a container and a virtual machine... and I froze.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_3_warm_take2.wav",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_sheepish_take2.wav",
   "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.5,
+  "temperature": 0.75
+ },
+ {
+  "text": "Wait, what's a kernel?",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_kernel_take0.wav",
+  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
+  "exaggeration": 0.7,
+  "cfg_weight": 0.3,
+  "temperature": 0.9
+ },
+ {
+  "text": "Wait, what's a kernel?",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_kernel_take1.wav",
+  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
+  "exaggeration": 0.7,
+  "cfg_weight": 0.3,
+  "temperature": 0.9
+ },
+ {
+  "text": "Wait, what's a kernel?",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_kernel_take2.wav",
+  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
+  "exaggeration": 0.7,
+  "cfg_weight": 0.3,
+  "temperature": 0.9
+ },
+ {
+  "text": "And what's P ninety-nine?",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_p99_take0.wav",
+  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
+  "exaggeration": 0.7,
+  "cfg_weight": 0.3,
+  "temperature": 0.9
+ },
+ {
+  "text": "And what's P ninety-nine?",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_p99_take1.wav",
+  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
+  "exaggeration": 0.7,
+  "cfg_weight": 0.3,
+  "temperature": 0.9
+ },
+ {
+  "text": "And what's P ninety-nine?",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_p99_take2.wav",
+  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
+  "exaggeration": 0.7,
+  "cfg_weight": 0.3,
+  "temperature": 0.9
+ },
+ {
+  "text": "Latency and throughput!",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_quiz_take0.wav",
+  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
+  "exaggeration": 0.6,
+  "cfg_weight": 0.4,
+  "temperature": 0.8
+ },
+ {
+  "text": "Latency and throughput!",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_quiz_take1.wav",
+  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
+  "exaggeration": 0.6,
+  "cfg_weight": 0.4,
+  "temperature": 0.8
+ },
+ {
+  "text": "Latency and throughput!",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_byte_quiz_take2.wav",
+  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
+  "exaggeration": 0.6,
+  "cfg_weight": 0.4,
+  "temperature": 0.8
+ },
+ {
+  "text": "If you want tech to make sense to you,",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_outro_part1_take0.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
   "exaggeration": 0.55,
   "cfg_weight": 0.45,
   "temperature": 0.75
  },
  {
-  "text": "Ohh! So Docker packs the box, and Kubernetes runs the port.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_4_warm_take0.wav",
-  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
+  "text": "If you want tech to make sense to you,",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_outro_part1_take1.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
   "exaggeration": 0.55,
   "cfg_weight": 0.45,
   "temperature": 0.75
  },
  {
-  "text": "Ohh! So Docker packs the box, and Kubernetes runs the port.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_4_warm_take1.wav",
-  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
+  "text": "If you want tech to make sense to you,",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_outro_part1_take2.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
   "exaggeration": 0.55,
   "cfg_weight": 0.45,
   "temperature": 0.75
  },
  {
-  "text": "Ohh! So Docker packs the box, and Kubernetes runs the port.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_4_warm_take2.wav",
-  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
+  "text": "Like.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_outro_part2_take0.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.75
+ },
+ {
+  "text": "Like.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_outro_part2_take1.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.75
+ },
+ {
+  "text": "Like.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_outro_part2_take2.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.75
+ },
+ {
+  "text": "Share.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_outro_part3_take0.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.75
+ },
+ {
+  "text": "Share.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_outro_part3_take1.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.75
+ },
+ {
+  "text": "Share.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_outro_part3_take2.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.75
+ },
+ {
+  "text": "And subscribe to Tech with Lye-bah.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_outro_part4_take0.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.75
+ },
+ {
+  "text": "And subscribe to Tech with Lye-bah.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_outro_part4_take1.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.75
+ },
+ {
+  "text": "And subscribe to Tech with Lye-bah.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_outro_part4_take2.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
   "exaggeration": 0.55,
   "cfg_weight": 0.45,
   "temperature": 0.75

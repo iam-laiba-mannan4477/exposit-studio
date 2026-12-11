@@ -1,0 +1,43 @@
+{
+ "text": "Kubernetes uses runtimes like containerd under the hood, but images built with Docker still work.",
+ "emotion": "mature",
+ "picked": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_containerd_take1.wav",
+ "takes": [
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_containerd_take1.wav",
+   "heard": "Kubernetes uses runtimes like containerd under the hood, but images built with Docker still work. work.",
+   "words": 0.067,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.007,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.681
+  },
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_containerd_take0.wav",
+   "heard": "Kubernetes uses runtimes like containerd under the hood, but images built with Docker still work. s",
+   "words": 0.067,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.039,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.745
+  },
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g2_stick_containerd_take2.wav",
+   "heard": "Kubernetes uses runtimes like containerd under the hood, but images built with Docker still work. t s It's been the perfect work.",
+   "words": 0.467,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.026,
+   "rise_st": null,
+   "range_st": null,
+   "score": 4.719
+  }
+ ]
+}

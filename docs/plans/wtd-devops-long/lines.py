@@ -11,7 +11,7 @@ Q = "What's the difference?"          # ONE best take by Byte, reused in every c
 CHAPTERS = [
  ("cold", "Cold open", 30, [
   ("B", "sheepish", "My interviewer asked me the difference between a container and a virtual machine... and I froze.", [], ""),
-  ("T", "warm", "Happens to everyone. Today we fix that. Six times.", [], ""),
+  ("T", "warm", "Happens to everyone. Today we fix that. Six times.", [], "on screen: SIX TIMES"),
   ("B", "curious", Q, [], "montage: the six pairs flash past",
    {"waive": {"hook": "owner accepted 2026-12-12: the story hook '...and I froze' (0-4 s) is the hook; the first question follows it"}}),
   ("T", "mature", "Containers and virtual machines. Docker and Kubernetes. Scaling up and scaling out.", [], "montage"),
@@ -36,7 +36,7 @@ CHAPTERS = [
   ("B", "curious", "Then why would anyone still use a virtual machine?", [], ""),
   ("T", "mature", "Two good reasons. A virtual machine can run just about any operating system, like Windows on a Linux server.", ["c16"], ""),
   ("T", "mature", "And it isolates your apps more strongly than a container.", ["c16"], ""),
-  ("T", "confident", "Here's your interview answer. A virtual machine fakes a whole computer. A container | shares the host's operating system.", ["c14"], "Interview answer card"),
+  ("T", "confident", "Here's your interview answer. A virtual machine fakes a whole computer. A container | shares the host's kernel.", ["c14"], "Interview answer card"),
   ("T", "warm", "Quick favour: if that clicked, subscribe. Five more pairs to go.", [], "soft subscribe chip (after the first payoff)"),
   ("T", "warm", "Containers are tiny and fast. But what about thousands of them?", [], "open loop"),
  ]),
@@ -50,9 +50,9 @@ CHAPTERS = [
   ("T", "mature", "You build an image with Docker, and Kubernetes runs it. Kubernetes uses runtimes like containerd under the hood, but images built with Docker still work.", ["c3", "c20"], "fact card: dockershim removed in v1.24"),
   ("T", "mature", "Say it's sale day at an online shop. You tell Kubernetes: I want five copies of the checkout service.", ["c18"], "desired: 5"),
   ("T", "confident", "That's the desired state. Kubernetes keeps comparing it with the actual state, | and closes the gap.", ["c17"], "desired vs actual counter"),
-  ("T", "mature", "A copy crashes? Kubernetes starts a new one. A whole machine goes down? The work moves to a healthy machine.", ["c4", "c5"], "3D: node fails, pod moves"),
+  ("T", "mature", "A copy crashes? Kubernetes restarts it. A whole machine goes down? The work moves to a healthy machine.", ["c4", "c5"], "3D: node fails, pod moves"),
   ("T", "warm", "Nobody wakes up at night to restart it. People call that self-healing.", ["c5"], ""),
-  ("T", "mature", "And when you ship a new version, a rolling update swaps the copies one by one, with zero downtime.", ["c19"], "3D: v1 to v2 one by one"),
+  ("T", "mature", "Ship a new version? A rolling update swaps the copies a few at a time, so the shop stays up.", ["c19"], "3D: v1 to v2, a few pods at a time"),
   ("B", "warm", "Ohh! So Docker packs the box, and Kubernetes runs the port.", [], "lightbulb"),
   ("T", "confident", "Exactly. Interview answer: Docker builds and runs containers. Kubernetes runs them | across many machines.", ["c3", "c4"], "Interview answer card"),
   ("T", "warm", "Five copies sounds great. But what if one bigger server would do? There's a catch.", [], "open loop"),
@@ -66,10 +66,9 @@ CHAPTERS = [
   ("T", "warm", "Then you've bought the biggest truck there is. Time to add more trucks.", [], "truck at the ceiling"),
   ("T", "mature", "More trucks is horizontal scaling. You add more servers, usually behind a load balancer.", ["c6", "c7"], "servers multiply"),
   ("B", "curious", "So I can just add servers forever?", [], "comment bubble (illustrative)"),
-  ("T", "mature", "Only if your servers are stateless. If a user's session lives on one server, the next request might land on another.", ["c21"], ""),
-  ("T", "warm", "You log in on server one, and server two has never heard of you.", [], "Byte shrugs"),
+  ("T", "mature", "It works best when your servers are stateless. If a user's session lives on one server, the next request might land on another. Server two has never heard of you.", ["c21"], "Byte shrugs"),
   ("T", "confident", "So you move state out, | into a shared store, like a cache.", ["c21"], "session icon moves to cache"),
-  ("T", "mature", "Databases are harder to clone. One path: a bigger server first, then read replicas for reads, then splitting the data into shards.", ["c22", "c23"], "replicas, shards"),
+  ("T", "mature", "Databases are harder to clone. One path: a bigger server first, then read replicas, then shards.", ["c22", "c23"], "replicas, shards"),
   ("T", "confident", "Here's your interview answer. Vertical means one bigger server. Horizontal | means more servers.", ["c6"], "Interview answer card"),
   ("T", "warm", "Now you've got lots of servers. Who decides which one gets the next request?", [], "open loop"),
  ]),
@@ -94,7 +93,7 @@ CHAPTERS = [
   ("T", "mature", "On the web, you'll see this in two status codes.", [], ""),
   ("T", "mature", "A 401, Unauthorized, means the request lacks valid credentials. The server doesn't know who you are.", ["c25"], "401 card"),
   ("T", "warm", "Yes, it's named Unauthorized, but it really means unauthenticated. Interviewers love that one.", ["c25"], "stamp: Unauthorized = unauthenticated"),
-  ("T", "mature", "A 403, Forbidden, means the server understood you, and refuses. It knows who you are, and you're not allowed.", ["c25"], "403 card"),
+  ("T", "mature", "A 403, Forbidden, means the server understood the request, and refuses it. Usually it knows who you are, and you're just not allowed.", ["c25"], "403 card"),
   ("B", "curious", "Wait. So once I'm logged in, I can do anything?", [], "myth card"),
   ("T", "mature", "Nope. Logging in proves who you are. It doesn't give you every permission.", ["c12"], "myth vs fact stamp"),
   ("B", "warm", "Ohh! 401 is the passport desk. 403 is the lounge door!", [], "lightbulb"),
@@ -122,7 +121,7 @@ CHAPTERS = [
   ("T", "mature", "Load balancers spread traffic; gateways guard the door. Who you are, then what you may do. Trip time and cars per hour.", ["c8", "c10", "c11", "c12", "c13"], "grid row 4-6"),
   ("T", "warm", "Quick quiz. Your app gets slow at peak hours. Which two ideas do you check first? Pause and think.", [], "pause and think card"),
   ("B", "confident", "Latency and throughput!", [], "Byte raises hand"),
-  ("T", "confident", "Right. If it's only slow at peak, you've hit a throughput limit. So scale | horizontally: more servers behind a load balancer.", ["c13", "c6"], "answer card"),
+  ("T", "confident", "Right. If it's only slow at peak, you've probably hit a throughput limit. Find the bottleneck. If it's your app servers, scale | horizontally: add more.", ["c13", "c6"], "answer card"),
   ("T", "warm", "But before we wrap up, Byte has one last thing to say.", [], "Byte steps in"),
  ]),
  ("outro", "Outro", 20, [
@@ -136,7 +135,14 @@ CHAPTERS = [
 # production pronunciation (added to tts.PRONUNCIATION, which already has API -> "eh P I", VM, Laiba -> "Lye-bah");
 # owner's list 2026-12-12. Applied with tts.spoken(text, PRON) before synthesis only; never shown.
 PRON = {"VMs": "V Ms", "p99": "P ninety-nine", "429": "four twenty-nine", "401": "four oh one", "403": "four oh three",
-        "OAuth": "Oh-auth", "2.0": "two point oh", "containerd": "container-dee"}
+        "OAuth": "Oh-auth", "2.0": "two point oh", "containerd": "container-dee",
+        "99": "ninety-nine", "100": "one hundred", "120": "one hundred twenty", "2,000": "two thousand"}
+def tts_spoken(text):
+    """What the voice is asked to say: tts.PRONUNCIATION plus this production's PRON."""
+    from exposit import tts
+    return tts.spoken(text, PRON)
+
+
 END_PAUSE = 0.55    # the outro's "|" pauses follow the YouTube end-slide rule (0.55 s), not the emphasis pause
 
 WPS = 2.6           # words per second, measured on the Chatterbox narration of wtd-devops-1 (2.94 incl. 0.12 s gaps),

@@ -51,9 +51,17 @@ if __name__ == "__main__":
         from exposit import tts
         script = {"scenes": [{"id": i, "title": t, "sentences": [{"text": x, "claims": cl} for x, cl in s], "terms": []} for i, t, s in LINES]}
         (H / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=1), encoding="utf-8")
+        # DEFAULT for all Chatterbox narration (2026-12-12): cut the junk words after the last scripted word of every line
+        # (exposit/voice_takes.trim_takes: whisper finds where it starts, CTC gives the last word's end; the raw wav is kept
+        # and the trimmed copy goes to audio/cb/trim/). One aligner load for all lines.
+        from exposit import voice_takes as VT
+        lines_cb = [(f"{sid}_{i}", x) for sid, _, sents in LINES for i, (x, _) in enumerate(sents) if x != "What's the difference?"]
+        for (name, x), r in zip(lines_cb, VT.trim_takes([{"wav": CB / f"{n}.wav", "text": x, "spoken": x} for n, x in lines_cb])):
+            if r["cut"] is not None and r["cut"] < r["duration"] - 0.05:
+                print(f"trim {name}: {r['duration']} -> {r['cut']} s ({r['raw_heard']!r})", flush=True)
         cur = {}
         def synth(text, voice, speed, lang="en-us", pron=None):       # the Chatterbox line instead of Kokoro
-            f = QUESTION if text == "What's the difference?" else CB / f"{cur['sid']}_{cur['texts'].index(text)}.wav"
+            f = QUESTION if text == "What's the difference?" else CB / "trim" / f"{cur['sid']}_{cur['texts'].index(text)}.wav"
             a, sr = sf.read(str(f), dtype="float32")
             assert sr == tts.SR, sr
             return tts._trim(a)

@@ -17,3 +17,5 @@ docs/plans/*/out/
 docs/plans/*/audio/*.wav
 
 .venv-tts/
+models/torch/
+*.otio

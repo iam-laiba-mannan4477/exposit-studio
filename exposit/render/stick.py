@@ -115,6 +115,7 @@ class Stick:
     seed: int = 3
     keys: list = field(default_factory=list)       # (t, pose dict)
     moves: list = field(default_factory=list)      # (t0, t1, x0, x1, kind)
+    talk: object = None                            # lipsync.Mouth: lip-flap while narrating (pro upgrade 3)
 
     def __post_init__(self):
         self.keys = [(-10.0, self._resolve("idle", None))]
@@ -384,8 +385,14 @@ class Stick:
         for ex in (-1, 1):                                        # temples to the edge of the head
             c.drawLine(hc[0] + ex * 34, hc[1] + gy - 2, hc[0] + ex * 47, hc[1] + gy - 6, _stroke(INK, 4.5))
         my = hc[1] + 24
+        mo = self.talk.open(t) if self.talk is not None else 0.0
         if o > 0.5:
             c.drawOval(skia.Rect.MakeXYWH(hc[0] - 6 + lx * 3, my - 7, 12, 14 * o), thin)
+        elif mo > 0:                                              # lip-flap: an open mouth, wider as it opens
+            mw, mh = 10 + 6 * mo, 3 + 15 * mo
+            r = skia.Rect.MakeXYWH(hc[0] - mw + lx * 3, my - 4, 2 * mw, mh)
+            c.drawOval(r, skia.Paint(AntiAlias=True, Color=_c(INK)))
+            c.drawOval(r, thin)
         else:
             m = st["mouth"]
             path = skia.Path()

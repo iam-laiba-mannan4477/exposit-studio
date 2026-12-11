@@ -148,3 +148,10 @@ class Review(BaseModel):
     accuracy_issues: list[str] = []
     engagement_notes: list[str] = []
     summary: str = ""
+    # pro upgrade 11 (optional, so older answers still validate): the 1-5 engagement rubric with one fix per score
+    # (review_tools.RUBRIC), the quotes checked against cached snapshots, and the source-tier result
+    rubric: dict[str, int] = {}
+    rubric_fixes: dict[str, str] = {}
+    quotes_checked: int = 0
+    quotes_not_found: list[str] = []
+    tier_issues: list[str] = []

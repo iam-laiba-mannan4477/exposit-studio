@@ -36,8 +36,9 @@ MAX_EXPORT_MB = 80.0
 
 
 def mux(video: str, audio: str, out: str, normalize: bool = True) -> None:
-    """normalize=False keeps an already mastered mix as it is (the generated-score path: -14 LUFS, -1.5 dBFS)."""
-    af = ["-af", "loudnorm=I=-16:TP=-1.5:LRA=11"] if normalize else []
+    """normalize=False keeps an already mastered mix as it is (sound.mix masters to -14 LUFS since pro upgrade 7).
+    normalize=True is a one-pass safety net at the YouTube target (-14 LUFS, -1 dBTP)."""
+    af = ["-af", "loudnorm=I=-14:TP=-1:LRA=11"] if normalize else []
     o = _run(["-y", "-i", video, "-i", audio, *EXPORT_VIDEO, *af, "-ar", "48000",
               "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", out])
     if not Path(out).exists():
@@ -132,3 +133,51 @@ def checks(path: str, expect: dict) -> list[dict]:
         res.append({"name": "End slide is narrated", "passed": level > -40.0,
                     "detail": f"mean {level:.1f} dB over {a:.1f}-{b:.1f} s" + ("" if level > -40.0 else ": no voice on the end slide")})
     return res
+
+
+# ------------------------------------------------------------------ chapters (pro upgrade 12)
+def check_chapters(chapters: list[tuple[float, str]], duration: float) -> list[str]:
+    """YouTube's rules for chapters from description timestamps: the first at 0:00, at least 3, each >= 10 s."""
+    errs = []
+    ch = sorted(chapters)
+    if not ch or ch[0][0] != 0:
+        errs.append("the first chapter must start at 0:00")
+    if len(ch) < 3:
+        errs.append("at least 3 chapters")
+    ends = [t for t, _ in ch[1:]] + [duration]
+    for (t, name), e in zip(ch, ends):
+        if e - t < 10:
+            errs.append(f"'{name}' is {e - t:.1f} s (minimum 10 s)")
+    return errs
+
+
+def youtube_timestamps(chapters: list[tuple[float, str]]) -> str:
+    """'0:00 Title' lines for the description (h:mm:ss past an hour)."""
+    def ts(t):
+        t = int(t)
+        return f"{t // 3600}:{t % 3600 // 60:02d}:{t % 60:02d}" if t >= 3600 else f"{t // 60}:{t % 60:02d}"
+    return "\n".join(f"{ts(t)} {name}" for t, name in sorted(chapters))
+
+
+def add_chapters(src: str, chapters: list[tuple[float, str]], out: str) -> None:
+    """Write MP4 chapter markers (FFMETADATA1 [CHAPTER] blocks) without re-encoding."""
+    dur = probe(src)["duration"]
+    ch = sorted(chapters)
+    ends = [t for t, _ in ch[1:]] + [dur]
+    esc = lambda s: re.sub(r"([=;#\\\n])", r"\\\1", s)
+    meta = [";FFMETADATA1"]
+    for (t, name), e in zip(ch, ends):
+        meta += ["[CHAPTER]", "TIMEBASE=1/1000", f"START={int(t * 1000)}", f"END={int(e * 1000)}", f"title={esc(name)}"]
+    mf = Path(out).with_suffix(".chapters.txt")
+    mf.write_text("\n".join(meta) + "\n", encoding="utf-8")
+    o = _run(["-y", "-i", src, "-i", str(mf), "-map_metadata", "1", "-map_chapters", "1", "-map", "0", "-c", "copy",
+              "-movflags", "+faststart", out])
+    mf.unlink(missing_ok=True)
+    if not Path(out).exists():
+        raise RuntimeError("Adding chapters failed: " + o[-400:])
+
+
+def read_chapters(path: str) -> list[tuple[float, str]]:
+    out = _run(["-i", path])
+    return [(float(m.group(1)), m.group(2).strip())
+            for m in re.finditer(r"Chapter #\d+:\d+: start ([\d.]+), end [\d.]+\s*\n\s*Metadata:\s*\n\s*title\s*:\s*([^\n]+)", out)]

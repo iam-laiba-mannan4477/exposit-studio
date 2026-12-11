@@ -113,3 +113,46 @@ everything you find:
 - List every problem found and how it was fixed in `docs/plans/<video>/qa-report.md`.
 - Commit and push after EVERY fix (small commits, clear messages, "pending review"), not just at the end.
 - Then show the owner the stills sheet, the preview and the QA report.
+
+## 6. Pro defaults (pro upgrade, 2026-12; docs/research/pro-upgrade-report.md, docs/research/progress.md)
+
+Every production uses these by default; do not turn them off without the owner's OK.
+- **Voice:** `tts.narrate_scene` polishes every scene (`exposit/voice.py`). It runs the broadcast chain (high-pass,
+  presence EQ, de-esser, compressor, limiter, -16 LUFS voice stem), adds room tone under the gaps, and uses breath gaps
+  by punctuation (`gap="auto"`). The chain does not move sound in time, so measured word times stay valid.
+  Chatterbox is pinned (retired upstream; every file carries the Perth watermark); Kokoro is the fallback.
+- **Takes:** generate several Chatterbox takes per line (`voice_takes.make_takes`, one model load) and keep the
+  best with `voice_takes.pick(takes, text, emotion, out=...)`. Never pick takes by ear alone; the scores are saved
+  next to the audio (`<line>.takes.json`). For Byte's single reused "What's the difference?" take, use emotion "curious".
+- **Lip-flap:** every talking character uses `render/lipsync.Mouth` (measured words + the audio loudness). Stick talks
+  by default in paper-explainer scenes; give any new character (Byte) a `talk` Mouth too, built from its own lines only.
+- **Motion:** new scene animation uses `render/motion2.py`. Entrances lag (`lagged`, about 0.2-0.4 lag ratio) with
+  `ease_out_back` or `ease_out_cubic`. Emphasis is `indicate_wrap` / `circumscribe` / `flash` on the spoken word, and
+  there is at least one camera move (`Camera`) per 20-30 s for long-form. Never use linear fades for key reveals.
+  The land-time sync rule still applies: map pointer targets through `Camera.to_screen`.
+- **Paths:** arrows and connectors draw on (`motion2.draw_on`); key titles are written on (`write_on` + `text_path`);
+  when one thing becomes another (server -> pod, one box -> many), morph it (`morph`) instead of a cut.
+- **Code on screen:** use `render/codeblock.py`, not screenshots or static text. Type it in (`cps` 30-50) timed to the
+  narration (`typing_done` gives the end time for cues), focus the line being talked about, and show changes with
+  `draw_morph`, never a hard cut.
+- **Mix:** `sound.mix` masters to -14 LUFS / -1 dBTP (two-pass) and ducks the bed with FFmpeg sidechain; take
+  intro / chapter sting / thinking / outro from `music_lib.cue` (cached), not new one-off synthesis; effects come
+  from the Kenney CC0 packs (`music_lib.KENNEY`). Music stays >= 28 dB under the voice, effects >= 18 dB under.
+- **Script gate:** run `script_lint.lint(lines, glossary)` before asking for script approval and put `report_md`
+  in the script document. Errors block the gate. A waiver needs a written reason on the line (`waive`), and the
+  independent reviewer must check every waiver.
+- **Word timings:** measured by known-script CTC alignment (`align_ctc`, the default in `narrate_scene`), which is
+  about 3x more accurate than faster-whisper on our narration (docs/research/aligner-bench.md). For a whole
+  production use `align_ctc.measure_many` (one model load). Check `timing["alignment"]["engine"]`; if it fell back to
+  whisper, say so at the gate.
+- **Final QC:** before the export gate, run `qc_final.run(mp4, expect, thumbnails=[...], long_form=...)` as well as
+  `compose.checks` and the e2e sync check, and put `report_md` in qa-report.md. Error-level failures block the gate;
+  explain any warning (for example CAMBI banding: add dither/grain to large gradients).
+- **Independent review:** the reviewer runs `review_tools.coverage` and `verify_quotes` (snapshots are cached in
+  `data/sources/`). Fail any claim backed only by tier 3-4 sources, any quote not found on its page, and any unknown
+  claim id; decide every "uncited factual line" (add a claim id, or mark the line `kind: story/opinion/joke`). Fill in
+  `rubric` (1-5 for hook, clarity, pacing, interrupts, payoff, cta) with one concrete fix each, plus
+  `quotes_checked` / `quotes_not_found`.
+- **Chapters and timeline:** long-form exports carry MP4 chapters (`compose.add_chapters`), pass
+  `compose.check_chapters`, and use the same times for the description (`compose.youtube_timestamps`). Every
+  production also writes `<production>.otio` (`otio_export.write`) next to the export so the owner can edit it.

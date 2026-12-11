@@ -1,0 +1,43 @@
+{
+ "text": "That's Kubernetes. It runs containers across many machines, and schedules, scales and restarts them.",
+ "emotion": "mature",
+ "picked": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_3_mature_take0.wav",
+ "takes": [
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_3_mature_take0.wav",
+   "heard": "That's Kubernetes. It runs containers across many machines, and schedules, scales, and restarts them.",
+   "words": 0.0,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.159,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.317
+  },
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_3_mature_take2.wav",
+   "heard": "That's Kubernetes. It runs containers across many machines, and schedules, scales, and restarts them.",
+   "words": 0.0,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.191,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.381
+  },
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_3_mature_take1.wav",
+   "heard": "It runs containers across many machines, and schedules, scales and restarts them. .",
+   "words": 0.143,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.02,
+   "length": 0.267,
+   "rise_st": null,
+   "range_st": null,
+   "score": 2.023
+  }
+ ]
+}

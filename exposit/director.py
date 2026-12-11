@@ -428,7 +428,7 @@ def run_produce(pid: str, ctx: Ctx) -> bool:
         hfile = d / "audio" / f"{s['id']}.hash"
         if not (wav.exists() and hfile.exists() and hfile.read_text() == s["audio_hash"]):
             ctx.say(f"Audio Producer: narrating scene {i + 1} of {n}", 0.40 + 0.15 * i / n)
-            tts.narrate_scene(s["sentences"], wav, rs["voice"], rs["speed"], gap=s.get("gap", 0.22))
+            tts.narrate_scene(s["sentences"], wav, rs["voice"], rs["speed"], gap=s.get("gap", "auto"))
             hfile.write_text(s["audio_hash"])
         s["timing"] = json.loads(wav.with_suffix(".timing.json").read_text(encoding="utf-8"))
         if s["spec"].get("treatment") == "footage":
@@ -570,7 +570,7 @@ def assemble(pid: str, man: dict, out: Path, silent: Path, mixwav: Path, ctx: Ct
     mixinfo = sound.mix(narr, events, man["duration"], str(mixwav), rs["music"], rs["sfx"], recorded, score=score)
     if ctx:
         ctx.say("Encoding the final MP4", 0.95)
-    compose.mux(str(silent), str(mixwav), str(out), normalize=score is None)
+    compose.mux(str(silent), str(mixwav), str(out), normalize=False)   # sound.mix masters every path to -14 LUFS (pro upgrade 7)
     for f in (silent, silent.with_suffix(".txt"), mixwav):   # intermediates (the join list too)
         f.unlink(missing_ok=True)
     return mixinfo

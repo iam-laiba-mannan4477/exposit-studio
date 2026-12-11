@@ -1,0 +1,206 @@
+[
+ {
+  "text": "The kernel is the core of an operating system. Think of it as the foundation: every program stands on it.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_1_mature_take0.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "The kernel is the core of an operating system. Think of it as the foundation: every program stands on it.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_1_mature_take1.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "The kernel is the core of an operating system. Think of it as the foundation: every program stands on it.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_1_mature_take2.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "By the end, you'll explain all six like a senior engineer.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_2_confident_take0.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.6,
+  "cfg_weight": 0.4,
+  "temperature": 0.8,
+  "pause_before": [
+   "like",
+   0.25
+  ]
+ },
+ {
+  "text": "By the end, you'll explain all six like a senior engineer.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_2_confident_take1.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.6,
+  "cfg_weight": 0.4,
+  "temperature": 0.8,
+  "pause_before": [
+   "like",
+   0.25
+  ]
+ },
+ {
+  "text": "By the end, you'll explain all six like a senior engineer.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_2_confident_take2.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.6,
+  "cfg_weight": 0.4,
+  "temperature": 0.8,
+  "pause_before": [
+   "like",
+   0.25
+  ]
+ },
+ {
+  "text": "That's Kubernetes. It runs containers across many machines, and schedules, scales and restarts them.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_3_mature_take0.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "That's Kubernetes. It runs containers across many machines, and schedules, scales and restarts them.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_3_mature_take1.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "That's Kubernetes. It runs containers across many machines, and schedules, scales and restarts them.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_3_mature_take2.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "Nobody gets paged at three in the morning to restart it by hand.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_4_warm_take0.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.75
+ },
+ {
+  "text": "Nobody gets paged at three in the morning to restart it by hand.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_4_warm_take1.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.75
+ },
+ {
+  "text": "Nobody gets paged at three in the morning to restart it by hand.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_stick_4_warm_take2.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.75
+ },
+ {
+  "text": "What's the difference?",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_1_curious_take0.wav",
+  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
+  "exaggeration": 0.7,
+  "cfg_weight": 0.35,
+  "temperature": 0.8
+ },
+ {
+  "text": "What's the difference?",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_1_curious_take1.wav",
+  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
+  "exaggeration": 0.7,
+  "cfg_weight": 0.35,
+  "temperature": 0.8
+ },
+ {
+  "text": "What's the difference?",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_1_curious_take2.wav",
+  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
+  "exaggeration": 0.7,
+  "cfg_weight": 0.35,
+  "temperature": 0.8
+ },
+ {
+  "text": "Wait, what's a kernel?",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_2_curious_take0.wav",
+  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
+  "exaggeration": 0.7,
+  "cfg_weight": 0.35,
+  "temperature": 0.8
+ },
+ {
+  "text": "Wait, what's a kernel?",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_2_curious_take1.wav",
+  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
+  "exaggeration": 0.7,
+  "cfg_weight": 0.35,
+  "temperature": 0.8
+ },
+ {
+  "text": "Wait, what's a kernel?",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_2_curious_take2.wav",
+  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
+  "exaggeration": 0.7,
+  "cfg_weight": 0.35,
+  "temperature": 0.8
+ },
+ {
+  "text": "My interviewer asked me the difference between a container and a virtual machine... and I froze.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_3_warm_take0.wav",
+  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.75
+ },
+ {
+  "text": "My interviewer asked me the difference between a container and a virtual machine... and I froze.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_3_warm_take1.wav",
+  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.75
+ },
+ {
+  "text": "My interviewer asked me the difference between a container and a virtual machine... and I froze.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_3_warm_take2.wav",
+  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.75
+ },
+ {
+  "text": "Ohh! So Docker packs the box, and Kubernetes runs the port.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_4_warm_take0.wav",
+  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.75
+ },
+ {
+  "text": "Ohh! So Docker packs the box, and Kubernetes runs the port.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_4_warm_take1.wav",
+  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.75
+ },
+ {
+  "text": "Ohh! So Docker packs the box, and Kubernetes runs the port.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_4_warm_take2.wav",
+  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.75
+ }
+]

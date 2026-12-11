@@ -1,0 +1,43 @@
+{
+ "text": "Ohh! So Docker packs the box, and Kubernetes runs the port.",
+ "emotion": "warm",
+ "picked": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_4_warm_take2.wav",
+ "takes": [
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_4_warm_take2.wav",
+   "heard": "Ohh! So Docker packs the box, and Kubernetes runs the port.",
+   "words": 0.0,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.06,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.12
+  },
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_4_warm_take0.wav",
+   "heard": "Ohh! So Docker packs the box, and Kubernetes runs the port.",
+   "words": 0.0,
+   "tail": 0.0,
+   "clip": 0.0004,
+   "gaps": 0.0,
+   "length": 0.079,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.166
+  },
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_4_warm_take1.wav",
+   "heard": "Ohh! So Docker packs the box, and Kubernetes runs the port.",
+   "words": 0.0,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.107,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.214
+  }
+ ]
+}

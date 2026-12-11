@@ -1,0 +1,78 @@
+[
+ {
+  "text": "That's a container. Containers share the host's kernel, so each one is lighter.",
+  "out": "docs/plans/wtd-devops-long/voice-tests/teacher_1_mature.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "By the end, you'll explain all six like a senior engineer.",
+  "out": "docs/plans/wtd-devops-long/voice-tests/teacher_2_confident.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "pause_before": [
+   "like",
+   0.25
+  ],
+  "exaggeration": 0.6,
+  "cfg_weight": 0.4,
+  "temperature": 0.8
+ },
+ {
+  "text": "Nobody gets paged at three in the morning to restart it by hand.",
+  "out": "docs/plans/wtd-devops-long/voice-tests/teacher_3_warm.wav",
+  "ref": "docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.75
+ },
+ {
+  "text": "So they're competitors?",
+  "out": "docs/plans/wtd-devops-long/voice-tests/byte_am_puck_1_curious.wav",
+  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
+  "exaggeration": 0.7,
+  "cfg_weight": 0.35,
+  "temperature": 0.8
+ },
+ {
+  "text": "What's the difference?",
+  "out": "docs/plans/wtd-devops-long/voice-tests/byte_am_puck_2_curious.wav",
+  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
+  "exaggeration": 0.7,
+  "cfg_weight": 0.35,
+  "temperature": 0.8
+ },
+ {
+  "text": "Ohh! 401 is the passport desk. 403 is the lounge door!",
+  "out": "docs/plans/wtd-devops-long/voice-tests/byte_am_puck_3_warm.wav",
+  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.75
+ },
+ {
+  "text": "So they're competitors?",
+  "out": "docs/plans/wtd-devops-long/voice-tests/byte_af_nova_1_curious.wav",
+  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_af_nova.wav",
+  "exaggeration": 0.7,
+  "cfg_weight": 0.35,
+  "temperature": 0.8
+ },
+ {
+  "text": "What's the difference?",
+  "out": "docs/plans/wtd-devops-long/voice-tests/byte_af_nova_2_curious.wav",
+  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_af_nova.wav",
+  "exaggeration": 0.7,
+  "cfg_weight": 0.35,
+  "temperature": 0.8
+ },
+ {
+  "text": "Ohh! 401 is the passport desk. 403 is the lounge door!",
+  "out": "docs/plans/wtd-devops-long/voice-tests/byte_af_nova_3_warm.wav",
+  "ref": "docs/plans/wtd-devops-long/voice-tests/ref_byte_af_nova.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.75
+ }
+]

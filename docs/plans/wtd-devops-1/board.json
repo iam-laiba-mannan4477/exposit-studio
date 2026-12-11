@@ -20,7 +20,7 @@
     },
     "rslam": {
      "word": "virtual",
-     "offset": 0,
+     "offset": -0.347,
      "occurrence": 1
     }
    },
@@ -28,7 +28,7 @@
     {
      "at": {
       "word": "container.",
-      "offset": 0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "A CONTAINER",
@@ -37,7 +37,7 @@
     {
      "at": {
       "word": "virtual",
-      "offset": 0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "A VIRTUAL MACHINE",
@@ -46,7 +46,7 @@
     {
      "at": {
       "word": "What's",
-      "offset": 0.0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "WHAT'S THE DIFFERENCE?",
@@ -60,7 +60,7 @@
      {
       "at": {
        "word": "container.",
-       "offset": -0.1,
+       "offset": -0.4,
        "occurrence": 1
       },
       "pose": "point-left",
@@ -69,7 +69,7 @@
      {
       "at": {
        "word": "This",
-       "offset": -0.1,
+       "offset": -0.385,
        "occurrence": 2
       },
       "hop": 860,
@@ -78,7 +78,7 @@
      {
       "at": {
        "word": "virtual",
-       "offset": -0.1,
+       "offset": -0.292,
        "occurrence": 1
       },
       "pose": "point-right",
@@ -87,7 +87,7 @@
      {
       "at": {
        "word": "What's",
-       "offset": -0.1,
+       "offset": -0.143,
        "occurrence": 1
       },
       "pose": "think"
@@ -108,7 +108,7 @@
     {
      "at": {
       "word": "virtual",
-      "offset": 0,
+      "offset": 0.0,
       "occurrence": 1
      },
      "action": "pen"
@@ -116,7 +116,7 @@
     {
      "at": {
       "word": "container.",
-      "offset": 0,
+      "offset": 0.0,
       "occurrence": 1
      },
      "action": "pop"
@@ -124,7 +124,7 @@
     {
      "at": {
       "word": "virtual",
-      "offset": 0,
+      "offset": 0.0,
       "occurrence": 1
      },
      "action": "pop"
@@ -162,32 +162,32 @@
    "ev": {
     "full": {
      "word": "full",
-     "offset": 0.0,
+     "offset": -0.208,
      "occurrence": 1
     },
     "virtual": {
      "word": "own",
-     "offset": 0.0,
+     "offset": -0.208,
      "occurrence": 1
     },
     "shares": {
      "word": "shares",
-     "offset": 0.0,
+     "offset": -0.275,
      "occurrence": 1
     },
     "seconds": {
      "word": "starts",
-     "offset": 0.0,
+     "offset": -0.242,
      "occurrence": 1
     },
     "note": {
      "word": "kernel.",
-     "offset": 0.0,
+     "offset": -0.158,
      "occurrence": 1
     },
     "note_end": {
      "word": "starts",
-     "offset": -0.1,
+     "offset": -0.025,
      "occurrence": 1
     }
    },
@@ -195,7 +195,7 @@
     {
      "at": {
       "word": "full",
-      "offset": 0.0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "FULL OPERATING SYSTEM",
@@ -204,7 +204,7 @@
     {
      "at": {
       "word": "own",
-      "offset": 0.0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "ITS OWN KERNEL",
@@ -213,7 +213,7 @@
     {
      "at": {
       "word": "shares",
-      "offset": 0.0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "SHARES THE HOST'S KERNEL",
@@ -222,7 +222,7 @@
     {
      "at": {
       "word": "lighter",
-      "offset": 0.0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "LIGHTER",
@@ -231,7 +231,7 @@
     {
      "at": {
       "word": "starts",
-      "offset": 0.0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "STARTS IN SECONDS",
@@ -245,7 +245,7 @@
      {
       "at": {
        "word": "full",
-       "offset": -0.1,
+       "offset": -0.275,
        "occurrence": 1
       },
       "pose": "explain-pointer",
@@ -254,7 +254,7 @@
      {
       "at": {
        "word": "own",
-       "offset": -0.1,
+       "offset": -0.275,
        "occurrence": 1
       },
       "pose": "explain-pointer",
@@ -263,7 +263,7 @@
      {
       "at": {
        "word": "container",
-       "offset": -0.1,
+       "offset": -0.385,
        "occurrence": 1
       },
       "hop": 730,
@@ -272,7 +272,7 @@
      {
       "at": {
        "word": "shares",
-       "offset": -0.1,
+       "offset": -0.143,
        "occurrence": 1
       },
       "pose": "aha"
@@ -280,8 +280,8 @@
      {
       "at": {
        "word": "kernel,",
-       "offset": -0.1,
-       "occurrence": 1
+       "offset": -0.275,
+       "occurrence": 2
       },
       "pose": "explain-pointer",
       "aim": "L:kernel"
@@ -289,7 +289,7 @@
      {
       "at": {
        "word": "starts",
-       "offset": -0.1,
+       "offset": -0.608,
        "occurrence": 1
       },
       "pose": "explain-pointer",
@@ -438,7 +438,7 @@
       {
        "at": {
         "word": "full",
-        "offset": 0.0,
+        "offset": -0.293,
         "occurrence": 1
        },
        "text": "FULL OPERATING SYSTEM",
@@ -447,7 +447,7 @@
       {
        "at": {
         "word": "own",
-        "offset": 0.0,
+        "offset": -0.293,
         "occurrence": 1
        },
        "text": "ITS OWN KERNEL",
@@ -456,7 +456,7 @@
       {
        "at": {
         "word": "shares",
-        "offset": 0.0,
+        "offset": -0.293,
         "occurrence": 1
        },
        "text": "SHARES THE HOST'S KERNEL",
@@ -465,7 +465,7 @@
       {
        "at": {
         "word": "lighter",
-        "offset": 0.0,
+        "offset": -0.293,
         "occurrence": 1
        },
        "text": "LIGHTER",
@@ -474,7 +474,7 @@
       {
        "at": {
         "word": "starts",
-        "offset": 0.0,
+        "offset": -0.293,
         "occurrence": 1
        },
        "text": "STARTS IN SECONDS",
@@ -488,7 +488,7 @@
        {
         "at": {
          "word": "full",
-         "offset": -0.1,
+         "offset": -0.275,
          "occurrence": 1
         },
         "pose": "explain-pointer",
@@ -497,7 +497,7 @@
        {
         "at": {
          "word": "own",
-         "offset": -0.1,
+         "offset": -0.275,
          "occurrence": 1
         },
         "pose": "explain-pointer",
@@ -506,7 +506,7 @@
        {
         "at": {
          "word": "container",
-         "offset": -0.1,
+         "offset": -0.385,
          "occurrence": 1
         },
         "hop": 730,
@@ -515,7 +515,7 @@
        {
         "at": {
          "word": "shares",
-         "offset": -0.1,
+         "offset": -0.143,
          "occurrence": 1
         },
         "pose": "aha"
@@ -523,8 +523,8 @@
        {
         "at": {
          "word": "kernel,",
-         "offset": -0.1,
-         "occurrence": 1
+         "offset": -0.275,
+         "occurrence": 2
         },
         "pose": "explain-pointer",
         "aim": "L:kernel"
@@ -532,7 +532,7 @@
        {
         "at": {
          "word": "starts",
-         "offset": -0.1,
+         "offset": -0.608,
          "occurrence": 1
         },
         "pose": "explain-pointer",
@@ -543,38 +543,38 @@
      "ev": {
       "full": {
        "word": "full",
-       "offset": 0.0,
+       "offset": -0.208,
        "occurrence": 1
       },
       "virtual": {
        "word": "own",
-       "offset": 0.0,
+       "offset": -0.208,
        "occurrence": 1
       },
       "shares": {
        "word": "shares",
-       "offset": 0.0,
+       "offset": -0.275,
        "occurrence": 1
       },
       "seconds": {
        "word": "starts",
-       "offset": 0.0,
+       "offset": -0.242,
        "occurrence": 1
       },
       "note": {
        "word": "kernel.",
-       "offset": 0.0,
+       "offset": -0.158,
        "occurrence": 1
       },
       "note_end": {
        "word": "starts",
-       "offset": -0.1,
+       "offset": -0.025,
        "occurrence": 1
       }
      }
     },
-    "dissolve_f": 128,
-    "glow_f": 97
+    "dissolve_f": 120,
+    "glow_f": 165
    },
    "camera": {
     "orbit": 40,
@@ -604,32 +604,32 @@
     "ev": {
      "full": {
       "word": "full",
-      "offset": 0.0,
+      "offset": -0.208,
       "occurrence": 1
      },
      "virtual": {
       "word": "own",
-      "offset": 0.0,
+      "offset": -0.208,
       "occurrence": 1
      },
      "shares": {
       "word": "shares",
-      "offset": 0.0,
+      "offset": -0.275,
       "occurrence": 1
      },
      "seconds": {
       "word": "starts",
-      "offset": 0.0,
+      "offset": -0.242,
       "occurrence": 1
      },
      "note": {
       "word": "kernel.",
-      "offset": 0.0,
+      "offset": -0.158,
       "occurrence": 1
      },
      "note_end": {
       "word": "starts",
-      "offset": -0.1,
+      "offset": -0.025,
       "occurrence": 1
      }
     },
@@ -637,7 +637,7 @@
      {
       "at": {
        "word": "full",
-       "offset": 0.0,
+       "offset": -0.293,
        "occurrence": 1
       },
       "text": "FULL OPERATING SYSTEM",
@@ -646,7 +646,7 @@
      {
       "at": {
        "word": "own",
-       "offset": 0.0,
+       "offset": -0.293,
        "occurrence": 1
       },
       "text": "ITS OWN KERNEL",
@@ -655,7 +655,7 @@
      {
       "at": {
        "word": "shares",
-       "offset": 0.0,
+       "offset": -0.293,
        "occurrence": 1
       },
       "text": "SHARES THE HOST'S KERNEL",
@@ -664,7 +664,7 @@
      {
       "at": {
        "word": "lighter",
-       "offset": 0.0,
+       "offset": -0.293,
        "occurrence": 1
       },
       "text": "LIGHTER",
@@ -673,7 +673,7 @@
      {
       "at": {
        "word": "starts",
-       "offset": 0.0,
+       "offset": -0.293,
        "occurrence": 1
       },
       "text": "STARTS IN SECONDS",
@@ -687,7 +687,7 @@
       {
        "at": {
         "word": "full",
-        "offset": -0.1,
+        "offset": -0.275,
         "occurrence": 1
        },
        "pose": "explain-pointer",
@@ -696,7 +696,7 @@
       {
        "at": {
         "word": "own",
-        "offset": -0.1,
+        "offset": -0.275,
         "occurrence": 1
        },
        "pose": "explain-pointer",
@@ -705,7 +705,7 @@
       {
        "at": {
         "word": "container",
-        "offset": -0.1,
+        "offset": -0.385,
         "occurrence": 1
        },
        "hop": 730,
@@ -714,7 +714,7 @@
       {
        "at": {
         "word": "shares",
-        "offset": -0.1,
+        "offset": -0.143,
         "occurrence": 1
        },
        "pose": "aha"
@@ -722,8 +722,8 @@
       {
        "at": {
         "word": "kernel,",
-        "offset": -0.1,
-        "occurrence": 1
+        "offset": -0.275,
+        "occurrence": 2
        },
        "pose": "explain-pointer",
        "aim": "L:kernel"
@@ -731,7 +731,7 @@
       {
        "at": {
         "word": "starts",
-        "offset": -0.1,
+        "offset": -0.608,
         "occurrence": 1
        },
        "pose": "explain-pointer",
@@ -816,15 +816,17 @@
    "sync3d": [
     {
      "what": "3D: guest OS dissolves",
-     "frame": 128,
+     "param": "dissolve_f",
+     "frame": 120,
      "word": "shares",
      "occ": 1
     },
     {
      "what": "3D: kernel glows",
-     "frame": 97,
+     "param": "glow_f",
+     "frame": 165,
      "word": "kernel,",
-     "occ": 1
+     "occ": 2
     }
    ],
    "no_fade": true
@@ -845,12 +847,12 @@
    "ev": {
     "lslam": {
      "word": "Docker.",
-     "offset": 0,
+     "offset": -0.347,
      "occurrence": 1
     },
     "rslam": {
      "word": "Kubernetes.",
-     "offset": 0,
+     "offset": -0.347,
      "occurrence": 1
     }
    },
@@ -858,7 +860,7 @@
     {
      "at": {
       "word": "Docker.",
-      "offset": 0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "DOCKER",
@@ -867,7 +869,7 @@
     {
      "at": {
       "word": "Kubernetes.",
-      "offset": 0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "KUBERNETES",
@@ -876,7 +878,7 @@
     {
      "at": {
       "word": "What's",
-      "offset": 0.0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "WHAT'S THE DIFFERENCE?",
@@ -890,7 +892,7 @@
      {
       "at": {
        "word": "Docker.",
-       "offset": -0.1,
+       "offset": -0.4,
        "occurrence": 1
       },
       "pose": "point-left",
@@ -899,7 +901,7 @@
      {
       "at": {
        "word": "This",
-       "offset": -0.1,
+       "offset": -0.385,
        "occurrence": 2
       },
       "hop": 800,
@@ -908,7 +910,7 @@
      {
       "at": {
        "word": "Kubernetes.",
-       "offset": -0.1,
+       "offset": -0.417,
        "occurrence": 1
       },
       "pose": "point-right",
@@ -917,7 +919,7 @@
      {
       "at": {
        "word": "What's",
-       "offset": -0.1,
+       "offset": -0.143,
        "occurrence": 1
       },
       "pose": "think"
@@ -931,7 +933,7 @@
     {
      "at": {
       "word": "Docker.",
-      "offset": 0,
+      "offset": 0.0,
       "occurrence": 1
      },
      "action": "pen"
@@ -939,7 +941,7 @@
     {
      "at": {
       "word": "Kubernetes.",
-      "offset": 0,
+      "offset": 0.0,
       "occurrence": 1
      },
      "action": "pen"
@@ -947,7 +949,7 @@
     {
      "at": {
       "word": "Docker.",
-      "offset": 0,
+      "offset": 0.0,
       "occurrence": 1
      },
      "action": "pop"
@@ -955,7 +957,7 @@
     {
      "at": {
       "word": "Kubernetes.",
-      "offset": 0,
+      "offset": 0.0,
       "occurrence": 1
      },
      "action": "pop"
@@ -994,27 +996,27 @@
    "ev": {
     "builds": {
      "word": "builds",
-     "offset": 0.0,
+     "offset": -0.142,
      "occurrence": 1
     },
     "runs": {
      "word": "runs",
-     "offset": 0.0,
+     "offset": -0.492,
      "occurrence": 1
     },
     "scheduling": {
      "word": "scheduling,",
-     "offset": 0.0,
+     "offset": -0.475,
      "occurrence": 1
     },
     "scaling": {
      "word": "scaling",
-     "offset": 0.0,
+     "offset": -0.608,
      "occurrence": 1
     },
     "restarting": {
      "word": "restarting",
-     "offset": 0.0,
+     "offset": -0.542,
      "occurrence": 1
     }
    },
@@ -1022,7 +1024,7 @@
     {
      "at": {
       "word": "builds",
-      "offset": 0.0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "BUILDS AND RUNS",
@@ -1031,7 +1033,7 @@
     {
      "at": {
       "word": "many",
-      "offset": 0.0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "MANY MACHINES",
@@ -1040,7 +1042,7 @@
     {
      "at": {
       "word": "scheduling,",
-      "offset": 0.0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "SCHEDULING",
@@ -1049,7 +1051,7 @@
     {
      "at": {
       "word": "scaling",
-      "offset": 0.0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "SCALING",
@@ -1058,7 +1060,7 @@
     {
      "at": {
       "word": "restarting",
-      "offset": 0.0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "RESTARTING",
@@ -1066,23 +1068,13 @@
     }
    ],
    "stick": {
-    "x": 800,
+    "x": 730,
     "start": "think",
     "acts": [
      {
       "at": {
-       "t": 0.15,
-       "struct": "first-frame clamp: Stick starts on the ground",
-       "w": "Docker",
-       "occ": 1
-      },
-      "hop": 730,
-      "dur": 0.34
-     },
-     {
-      "at": {
        "word": "builds",
-       "offset": -0.1,
+       "offset": -0.267,
        "occurrence": 1
       },
       "pose": "explain-pointer",
@@ -1091,7 +1083,7 @@
      {
       "at": {
        "word": "runs",
-       "offset": -0.1,
+       "offset": -0.267,
        "occurrence": 1
       },
       "pose": "explain-pointer",
@@ -1100,7 +1092,7 @@
      {
       "at": {
        "word": "Kubernetes",
-       "offset": -0.1,
+       "offset": -0.385,
        "occurrence": 1
       },
       "hop": 860,
@@ -1109,7 +1101,7 @@
      {
       "at": {
        "word": "many",
-       "offset": -0.1,
+       "offset": -0.143,
        "occurrence": 1
       },
       "pose": "aha"
@@ -1117,7 +1109,7 @@
      {
       "at": {
        "word": "scheduling,",
-       "offset": -0.1,
+       "offset": -0.267,
        "occurrence": 1
       },
       "pose": "explain-pointer",
@@ -1126,7 +1118,7 @@
      {
       "at": {
        "word": "scaling",
-       "offset": -0.1,
+       "offset": -0.025,
        "occurrence": 1
       },
       "pose": "explain-pointer",
@@ -1135,7 +1127,7 @@
      {
       "at": {
        "word": "restarting",
-       "offset": -0.1,
+       "offset": -0.575,
        "occurrence": 1
       },
       "pose": "explain-pointer",
@@ -1234,7 +1226,7 @@
        "text": "One machine",
        "at": {
         "word": "builds",
-        "offset": 0.0,
+        "offset": -0.273,
         "occurrence": 1
        },
        "until": {
@@ -1249,7 +1241,7 @@
        "text": "Five nodes",
        "at": {
         "word": "many",
-        "offset": 0.0,
+        "offset": -0.273,
         "occurrence": 1
        },
        "until": {
@@ -1264,7 +1256,7 @@
        "text": "Replicas: 3 to 5",
        "at": {
         "word": "scaling",
-        "offset": 0.0,
+        "offset": -0.273,
         "occurrence": 1
        },
        "until": {
@@ -1279,7 +1271,7 @@
        "text": "Node down: pod moved",
        "at": {
         "word": "restarting",
-        "offset": 0.0,
+        "offset": -0.273,
         "occurrence": 1
        },
        "color": "#E5484D"
@@ -1290,7 +1282,7 @@
       {
        "at": {
         "word": "builds",
-        "offset": 0.0,
+        "offset": -0.293,
         "occurrence": 1
        },
        "text": "BUILDS AND RUNS",
@@ -1299,7 +1291,7 @@
       {
        "at": {
         "word": "many",
-        "offset": 0.0,
+        "offset": -0.293,
         "occurrence": 1
        },
        "text": "MANY MACHINES",
@@ -1308,7 +1300,7 @@
       {
        "at": {
         "word": "scheduling,",
-        "offset": 0.0,
+        "offset": -0.293,
         "occurrence": 1
        },
        "text": "SCHEDULING",
@@ -1317,7 +1309,7 @@
       {
        "at": {
         "word": "scaling",
-        "offset": 0.0,
+        "offset": -0.293,
         "occurrence": 1
        },
        "text": "SCALING",
@@ -1326,7 +1318,7 @@
       {
        "at": {
         "word": "restarting",
-        "offset": 0.0,
+        "offset": -0.293,
         "occurrence": 1
        },
        "text": "RESTARTING",
@@ -1334,23 +1326,13 @@
       }
      ],
      "stick": {
-      "x": 800,
+      "x": 730,
       "start": "think",
       "acts": [
        {
         "at": {
-         "t": 0.15,
-         "struct": "first-frame clamp: Stick starts on the ground",
-         "w": "Docker",
-         "occ": 1
-        },
-        "hop": 730,
-        "dur": 0.34
-       },
-       {
-        "at": {
          "word": "builds",
-         "offset": -0.1,
+         "offset": -0.267,
          "occurrence": 1
         },
         "pose": "explain-pointer",
@@ -1359,7 +1341,7 @@
        {
         "at": {
          "word": "runs",
-         "offset": -0.1,
+         "offset": -0.267,
          "occurrence": 1
         },
         "pose": "explain-pointer",
@@ -1368,7 +1350,7 @@
        {
         "at": {
          "word": "Kubernetes",
-         "offset": -0.1,
+         "offset": -0.385,
          "occurrence": 1
         },
         "hop": 860,
@@ -1377,7 +1359,7 @@
        {
         "at": {
          "word": "many",
-         "offset": -0.1,
+         "offset": -0.143,
          "occurrence": 1
         },
         "pose": "aha"
@@ -1385,7 +1367,7 @@
        {
         "at": {
          "word": "scheduling,",
-         "offset": -0.1,
+         "offset": -0.267,
          "occurrence": 1
         },
         "pose": "explain-pointer",
@@ -1394,7 +1376,7 @@
        {
         "at": {
          "word": "scaling",
-         "offset": -0.1,
+         "offset": -0.025,
          "occurrence": 1
         },
         "pose": "explain-pointer",
@@ -1403,7 +1385,7 @@
        {
         "at": {
          "word": "restarting",
-         "offset": -0.1,
+         "offset": -0.575,
          "occurrence": 1
         },
         "pose": "explain-pointer",
@@ -1414,40 +1396,40 @@
      "ev": {
       "builds": {
        "word": "builds",
-       "offset": 0.0,
+       "offset": -0.142,
        "occurrence": 1
       },
       "runs": {
        "word": "runs",
-       "offset": 0.0,
+       "offset": -0.492,
        "occurrence": 1
       },
       "scheduling": {
        "word": "scheduling,",
-       "offset": 0.0,
+       "offset": -0.475,
        "occurrence": 1
       },
       "scaling": {
        "word": "scaling",
-       "offset": 0.0,
+       "offset": -0.608,
        "occurrence": 1
       },
       "restarting": {
        "word": "restarting",
-       "offset": 0.0,
+       "offset": -0.542,
        "occurrence": 1
       }
      }
     },
     "pop_f": [
-     16,
-     44,
-     50
+     12,
+     40,
+     46
     ],
-    "pull_f": 77,
-    "sched_f": 178,
-    "scale_f": 202,
-    "fail_f": 223
+    "pull_f": 64,
+    "sched_f": 175,
+    "scale_f": 195,
+    "fail_f": 219
    },
    "camera": {
     "orbit": 70,
@@ -1477,27 +1459,27 @@
     "ev": {
      "builds": {
       "word": "builds",
-      "offset": 0.0,
+      "offset": -0.142,
       "occurrence": 1
      },
      "runs": {
       "word": "runs",
-      "offset": 0.0,
+      "offset": -0.492,
       "occurrence": 1
      },
      "scheduling": {
       "word": "scheduling,",
-      "offset": 0.0,
+      "offset": -0.475,
       "occurrence": 1
      },
      "scaling": {
       "word": "scaling",
-      "offset": 0.0,
+      "offset": -0.608,
       "occurrence": 1
      },
      "restarting": {
       "word": "restarting",
-      "offset": 0.0,
+      "offset": -0.542,
       "occurrence": 1
      }
     },
@@ -1505,7 +1487,7 @@
      {
       "at": {
        "word": "builds",
-       "offset": 0.0,
+       "offset": -0.293,
        "occurrence": 1
       },
       "text": "BUILDS AND RUNS",
@@ -1514,7 +1496,7 @@
      {
       "at": {
        "word": "many",
-       "offset": 0.0,
+       "offset": -0.293,
        "occurrence": 1
       },
       "text": "MANY MACHINES",
@@ -1523,7 +1505,7 @@
      {
       "at": {
        "word": "scheduling,",
-       "offset": 0.0,
+       "offset": -0.293,
        "occurrence": 1
       },
       "text": "SCHEDULING",
@@ -1532,7 +1514,7 @@
      {
       "at": {
        "word": "scaling",
-       "offset": 0.0,
+       "offset": -0.293,
        "occurrence": 1
       },
       "text": "SCALING",
@@ -1541,7 +1523,7 @@
      {
       "at": {
        "word": "restarting",
-       "offset": 0.0,
+       "offset": -0.293,
        "occurrence": 1
       },
       "text": "RESTARTING",
@@ -1549,23 +1531,13 @@
      }
     ],
     "stick": {
-     "x": 800,
+     "x": 730,
      "start": "think",
      "acts": [
       {
        "at": {
-        "t": 0.15,
-        "struct": "first-frame clamp: Stick starts on the ground",
-        "w": "Docker",
-        "occ": 1
-       },
-       "hop": 730,
-       "dur": 0.34
-      },
-      {
-       "at": {
         "word": "builds",
-        "offset": -0.1,
+        "offset": -0.267,
         "occurrence": 1
        },
        "pose": "explain-pointer",
@@ -1574,7 +1546,7 @@
       {
        "at": {
         "word": "runs",
-        "offset": -0.1,
+        "offset": -0.267,
         "occurrence": 1
        },
        "pose": "explain-pointer",
@@ -1583,7 +1555,7 @@
       {
        "at": {
         "word": "Kubernetes",
-        "offset": -0.1,
+        "offset": -0.385,
         "occurrence": 1
        },
        "hop": 860,
@@ -1592,7 +1564,7 @@
       {
        "at": {
         "word": "many",
-        "offset": -0.1,
+        "offset": -0.143,
         "occurrence": 1
        },
        "pose": "aha"
@@ -1600,7 +1572,7 @@
       {
        "at": {
         "word": "scheduling,",
-        "offset": -0.1,
+        "offset": -0.267,
         "occurrence": 1
        },
        "pose": "explain-pointer",
@@ -1609,7 +1581,7 @@
       {
        "at": {
         "word": "scaling",
-        "offset": -0.1,
+        "offset": -0.025,
         "occurrence": 1
        },
        "pose": "explain-pointer",
@@ -1618,7 +1590,7 @@
       {
        "at": {
         "word": "restarting",
-        "offset": -0.1,
+        "offset": -0.575,
         "occurrence": 1
        },
        "pose": "explain-pointer",
@@ -1702,44 +1674,51 @@
    "sync3d": [
     {
      "what": "3D: container pops",
-     "frame": 16,
+     "param": "pop_f",
+     "frame": 12,
      "word": "builds",
      "occ": 1
     },
     {
      "what": "3D: container pops",
-     "frame": 44,
+     "param": "pop_f",
+     "frame": 40,
      "word": "runs",
      "occ": 1
     },
     {
      "what": "3D: container pops",
-     "frame": 50,
+     "param": "pop_f",
+     "frame": 46,
      "word": "containers.",
      "occ": 1
     },
     {
      "what": "3D: camera pulls back",
-     "frame": 77,
+     "param": "pull_f",
+     "frame": 64,
      "word": "Kubernetes",
      "occ": 1,
      "pose": true
     },
     {
      "what": "3D: pods scheduled",
-     "frame": 178,
+     "param": "sched_f",
+     "frame": 175,
      "word": "scheduling,",
      "occ": 1
     },
     {
      "what": "3D: replicas 3 to 5",
-     "frame": 202,
+     "param": "scale_f",
+     "frame": 195,
      "word": "scaling",
      "occ": 1
     },
     {
      "what": "3D: node fails",
-     "frame": 223,
+     "param": "fail_f",
+     "frame": 219,
      "word": "restarting",
      "occ": 1
     }
@@ -1762,12 +1741,12 @@
    "ev": {
     "lslam": {
      "word": "vertical",
-     "offset": 0,
+     "offset": -0.347,
      "occurrence": 1
     },
     "rslam": {
      "word": "horizontal",
-     "offset": 0,
+     "offset": -0.347,
      "occurrence": 1
     }
    },
@@ -1775,7 +1754,7 @@
     {
      "at": {
       "word": "vertical",
-      "offset": 0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "VERTICAL SCALING",
@@ -1784,7 +1763,7 @@
     {
      "at": {
       "word": "horizontal",
-      "offset": 0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "HORIZONTAL SCALING",
@@ -1793,7 +1772,7 @@
     {
      "at": {
       "word": "What's",
-      "offset": 0.0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "WHAT'S THE DIFFERENCE?",
@@ -1807,7 +1786,7 @@
      {
       "at": {
        "word": "vertical",
-       "offset": -0.1,
+       "offset": -0.392,
        "occurrence": 1
       },
       "pose": "point-left",
@@ -1816,7 +1795,7 @@
      {
       "at": {
        "word": "This",
-       "offset": -0.1,
+       "offset": -0.385,
        "occurrence": 2
       },
       "hop": 860,
@@ -1825,7 +1804,7 @@
      {
       "at": {
        "word": "horizontal",
-       "offset": -0.1,
+       "offset": -0.292,
        "occurrence": 1
       },
       "pose": "point-right",
@@ -1834,7 +1813,7 @@
      {
       "at": {
        "word": "What's",
-       "offset": -0.1,
+       "offset": -0.143,
        "occurrence": 1
       },
       "pose": "think"
@@ -1848,7 +1827,7 @@
     {
      "at": {
       "word": "vertical",
-      "offset": 0,
+      "offset": 0.0,
       "occurrence": 1
      },
      "action": "pen"
@@ -1856,7 +1835,7 @@
     {
      "at": {
       "word": "horizontal",
-      "offset": 0,
+      "offset": 0.0,
       "occurrence": 1
      },
      "action": "pen"
@@ -1864,7 +1843,7 @@
     {
      "at": {
       "word": "vertical",
-      "offset": 0,
+      "offset": 0.0,
       "occurrence": 1
      },
      "action": "pop"
@@ -1872,7 +1851,7 @@
     {
      "at": {
       "word": "horizontal",
-      "offset": 0,
+      "offset": 0.0,
       "occurrence": 1
      },
      "action": "pop"
@@ -1912,22 +1891,22 @@
    "ev": {
     "CPU": {
      "word": "CPU",
-     "offset": 0.0,
+     "offset": -0.608,
      "occurrence": 1
     },
     "adds": {
      "word": "adds",
-     "offset": 0.0,
+     "offset": -0.392,
      "occurrence": 1
     },
     "ceiling": {
      "word": "ceiling.",
-     "offset": 0.0,
+     "offset": -0.342,
      "occurrence": 1
     },
     "load": {
      "word": "load",
-     "offset": 0.0,
+     "offset": -0.158,
      "occurrence": 1
     }
    },
@@ -1935,7 +1914,7 @@
     {
      "at": {
       "word": "more",
-      "offset": 0.0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "MORE CPU AND MEMORY",
@@ -1944,7 +1923,7 @@
     {
      "at": {
       "word": "adds",
-      "offset": 0.0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "ADDS MORE SERVERS",
@@ -1953,7 +1932,7 @@
     {
      "at": {
       "word": "hits",
-      "offset": 0.0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "HITS A CEILING",
@@ -1962,7 +1941,7 @@
     {
      "at": {
       "word": "needs",
-      "offset": 0.0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "USUALLY A LOAD BALANCER",
@@ -1970,23 +1949,13 @@
     }
    ],
    "stick": {
-    "x": 860,
+    "x": 750,
     "start": "think",
     "acts": [
      {
       "at": {
-       "t": 0.15,
-       "struct": "first-frame clamp: Stick starts on the ground",
-       "w": "Vertical",
-       "occ": 1
-      },
-      "hop": 750,
-      "dur": 0.34
-     },
-     {
-      "at": {
        "word": "CPU",
-       "offset": -0.1,
+       "offset": -0.308,
        "occurrence": 1
       },
       "pose": "explain-pointer",
@@ -1995,7 +1964,7 @@
      {
       "at": {
        "word": "Horizontal",
-       "offset": -0.1,
+       "offset": -0.385,
        "occurrence": 1
       },
       "hop": 850,
@@ -2004,7 +1973,7 @@
      {
       "at": {
        "word": "adds",
-       "offset": -0.1,
+       "offset": -0.258,
        "occurrence": 1
       },
       "pose": "explain-pointer",
@@ -2013,7 +1982,7 @@
      {
       "at": {
        "word": "hits",
-       "offset": -0.1,
+       "offset": -0.143,
        "occurrence": 1
       },
       "pose": "aha"
@@ -2021,7 +1990,7 @@
      {
       "at": {
        "word": "load",
-       "offset": -0.1,
+       "offset": -0.258,
        "occurrence": 1
       },
       "pose": "explain-pointer",
@@ -2102,12 +2071,12 @@
    "ev": {
     "lslam": {
      "word": "load",
-     "offset": 0,
+     "offset": -0.347,
      "occurrence": 1
     },
     "rslam": {
      "word": "API",
-     "offset": 0,
+     "offset": -0.347,
      "occurrence": 1
     }
    },
@@ -2115,7 +2084,7 @@
     {
      "at": {
       "word": "load",
-      "offset": 0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "A LOAD BALANCER",
@@ -2124,7 +2093,7 @@
     {
      "at": {
       "word": "API",
-      "offset": 0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "AN API GATEWAY",
@@ -2133,7 +2102,7 @@
     {
      "at": {
       "word": "What's",
-      "offset": 0.0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "WHAT'S THE DIFFERENCE?",
@@ -2147,7 +2116,7 @@
      {
       "at": {
        "word": "load",
-       "offset": -0.1,
+       "offset": -0.408,
        "occurrence": 1
       },
       "pose": "point-left",
@@ -2156,7 +2125,7 @@
      {
       "at": {
        "word": "This",
-       "offset": -0.1,
+       "offset": -0.385,
        "occurrence": 2
       },
       "hop": 820,
@@ -2165,7 +2134,7 @@
      {
       "at": {
        "word": "API",
-       "offset": -0.1,
+       "offset": -0.417,
        "occurrence": 1
       },
       "pose": "point-right",
@@ -2174,7 +2143,7 @@
      {
       "at": {
        "word": "What's",
-       "offset": -0.1,
+       "offset": -0.143,
        "occurrence": 1
       },
       "pose": "think"
@@ -2188,7 +2157,7 @@
     {
      "at": {
       "word": "load",
-      "offset": 0,
+      "offset": 0.0,
       "occurrence": 1
      },
      "action": "pen"
@@ -2196,7 +2165,7 @@
     {
      "at": {
       "word": "API",
-      "offset": 0,
+      "offset": 0.0,
       "occurrence": 1
      },
      "action": "pen"
@@ -2204,7 +2173,7 @@
     {
      "at": {
       "word": "load",
-      "offset": 0,
+      "offset": 0.0,
       "occurrence": 1
      },
      "action": "pop"
@@ -2212,7 +2181,7 @@
     {
      "at": {
       "word": "API",
-      "offset": 0,
+      "offset": 0.0,
       "occurrence": 1
      },
      "action": "pop"
@@ -2252,22 +2221,22 @@
    "ev": {
     "front": {
      "word": "front",
-     "offset": 0.0,
+     "offset": -0.258,
      "occurrence": 1
     },
     "authentication": {
      "word": "authentication,",
-     "offset": 0.0,
+     "offset": -0.592,
      "occurrence": 1
     },
     "rate": {
      "word": "rate",
-     "offset": 0.0,
+     "offset": -0.558,
      "occurrence": 1
     },
     "routing": {
      "word": "routing",
-     "offset": 0.0,
+     "offset": -0.258,
      "occurrence": 1
     }
    },
@@ -2275,7 +2244,7 @@
     {
      "at": {
       "word": "spreads",
-      "offset": 0.0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "SPREADS TRAFFIC",
@@ -2284,7 +2253,7 @@
     {
      "at": {
       "word": "front",
-      "offset": 0.0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "THE FRONT DOOR",
@@ -2293,7 +2262,7 @@
     {
      "at": {
       "word": "authentication,",
-      "offset": 0.0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "AUTHENTICATION",
@@ -2302,7 +2271,7 @@
     {
      "at": {
       "word": "rate",
-      "offset": 0.0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "RATE LIMITS",
@@ -2311,7 +2280,7 @@
     {
      "at": {
       "word": "routing",
-      "offset": 0.0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "ROUTING",
@@ -2319,23 +2288,13 @@
     }
    ],
    "stick": {
-    "x": 820,
+    "x": 750,
     "start": "think",
     "acts": [
      {
       "at": {
-       "t": 0.15,
-       "struct": "first-frame clamp: Stick starts on the ground",
-       "w": "A",
-       "occ": 1
-      },
-      "hop": 750,
-      "dur": 0.34
-     },
-     {
-      "at": {
        "word": "spreads",
-       "offset": -0.1,
+       "offset": -0.267,
        "occurrence": 1
       },
       "pose": "explain-pointer",
@@ -2344,7 +2303,7 @@
      {
       "at": {
        "word": "gateway",
-       "offset": -0.1,
+       "offset": -0.385,
        "occurrence": 1
       },
       "hop": 850,
@@ -2353,7 +2312,7 @@
      {
       "at": {
        "word": "front",
-       "offset": -0.1,
+       "offset": -0.143,
        "occurrence": 1
       },
       "pose": "aha"
@@ -2361,7 +2320,7 @@
      {
       "at": {
        "word": "authentication,",
-       "offset": -0.1,
+       "offset": -0.267,
        "occurrence": 1
       },
       "pose": "explain-pointer",
@@ -2370,7 +2329,7 @@
      {
       "at": {
        "word": "rate",
-       "offset": -0.1,
+       "offset": -0.283,
        "occurrence": 1
       },
       "pose": "explain-pointer",
@@ -2379,7 +2338,7 @@
      {
       "at": {
        "word": "routing",
-       "offset": -0.1,
+       "offset": -0.267,
        "occurrence": 1
       },
       "pose": "explain-pointer",
@@ -2476,12 +2435,12 @@
    "ev": {
     "lslam": {
      "word": "authentication.",
-     "offset": 0,
+     "offset": -0.347,
      "occurrence": 1
     },
     "rslam": {
      "word": "authorization.",
-     "offset": 0,
+     "offset": -0.347,
      "occurrence": 1
     }
    },
@@ -2489,7 +2448,7 @@
     {
      "at": {
       "word": "authentication.",
-      "offset": 0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "AUTHENTICATION",
@@ -2498,7 +2457,7 @@
     {
      "at": {
       "word": "authorization.",
-      "offset": 0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "AUTHORIZATION",
@@ -2507,7 +2466,7 @@
     {
      "at": {
       "word": "What's",
-      "offset": 0.0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "WHAT'S THE DIFFERENCE?",
@@ -2521,7 +2480,7 @@
      {
       "at": {
        "word": "authentication.",
-       "offset": -0.1,
+       "offset": -0.417,
        "occurrence": 1
       },
       "pose": "point-left",
@@ -2530,7 +2489,7 @@
      {
       "at": {
        "word": "This",
-       "offset": -0.1,
+       "offset": -0.385,
        "occurrence": 2
       },
       "hop": 860,
@@ -2539,7 +2498,7 @@
      {
       "at": {
        "word": "authorization.",
-       "offset": -0.1,
+       "offset": -0.3,
        "occurrence": 1
       },
       "pose": "point-right",
@@ -2548,7 +2507,7 @@
      {
       "at": {
        "word": "What's",
-       "offset": -0.1,
+       "offset": -0.143,
        "occurrence": 1
       },
       "pose": "think"
@@ -2562,7 +2521,7 @@
     {
      "at": {
       "word": "authentication.",
-      "offset": 0,
+      "offset": 0.0,
       "occurrence": 1
      },
      "action": "pen"
@@ -2570,7 +2529,7 @@
     {
      "at": {
       "word": "authorization.",
-      "offset": 0,
+      "offset": 0.0,
       "occurrence": 1
      },
      "action": "pen"
@@ -2578,7 +2537,7 @@
     {
      "at": {
       "word": "authentication.",
-      "offset": 0,
+      "offset": 0.0,
       "occurrence": 1
      },
      "action": "pop"
@@ -2586,7 +2545,7 @@
     {
      "at": {
       "word": "authorization.",
-      "offset": 0,
+      "offset": 0.0,
       "occurrence": 1
      },
      "action": "pop"
@@ -2626,22 +2585,22 @@
    "ev": {
     "who": {
      "word": "who",
-     "offset": 0.0,
+     "offset": -0.442,
      "occurrence": 1
     },
     "allowed": {
      "word": "allowed",
-     "offset": 0.0,
+     "offset": -0.425,
      "occurrence": 1
     },
     "identity": {
      "word": "identity.",
-     "offset": 0.0,
+     "offset": -0.192,
      "occurrence": 1
     },
     "permissions": {
      "word": "permissions.",
-     "offset": 0.0,
+     "offset": -0.192,
      "occurrence": 1
     }
    },
@@ -2649,7 +2608,7 @@
     {
      "at": {
       "word": "who",
-      "offset": 0.0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "WHO YOU ARE",
@@ -2658,7 +2617,7 @@
     {
      "at": {
       "word": "what",
-      "offset": 0.0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "WHAT YOU'RE ALLOWED",
@@ -2667,7 +2626,7 @@
     {
      "at": {
       "word": "checks",
-      "offset": 0.0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "CHECKS IDENTITY",
@@ -2676,7 +2635,7 @@
     {
      "at": {
       "word": "checks",
-      "offset": 0,
+      "offset": -0.293,
       "occurrence": 2
      },
      "text": "CHECKS PERMISSIONS",
@@ -2684,23 +2643,13 @@
     }
    ],
    "stick": {
-    "x": 860,
+    "x": 740,
     "start": "think",
     "acts": [
      {
       "at": {
-       "t": 0.15,
-       "struct": "first-frame clamp: Stick starts on the ground",
-       "w": "Authentication",
-       "occ": 1
-      },
-      "hop": 740,
-      "dur": 0.34
-     },
-     {
-      "at": {
        "word": "asks",
-       "offset": -0.1,
+       "offset": -0.267,
        "occurrence": 1
       },
       "pose": "explain-pointer",
@@ -2709,7 +2658,7 @@
      {
       "at": {
        "word": "Authorization",
-       "offset": -0.1,
+       "offset": -0.385,
        "occurrence": 1
       },
       "hop": 850,
@@ -2718,7 +2667,7 @@
      {
       "at": {
        "word": "asks",
-       "offset": -0.1,
+       "offset": -0.267,
        "occurrence": 2
       },
       "pose": "explain-pointer",
@@ -2727,7 +2676,7 @@
      {
       "at": {
        "word": "One",
-       "offset": -0.1,
+       "offset": -0.143,
        "occurrence": 1
       },
       "pose": "aha"
@@ -2768,7 +2717,7 @@
     {
      "at": {
       "word": "checks",
-      "offset": 0,
+      "offset": 0.0,
       "occurrence": 2
      },
      "action": "pop"
@@ -2815,12 +2764,12 @@
    "ev": {
     "lslam": {
      "word": "latency.",
-     "offset": 0,
+     "offset": -0.347,
      "occurrence": 1
     },
     "rslam": {
      "word": "throughput.",
-     "offset": 0,
+     "offset": -0.347,
      "occurrence": 1
     }
    },
@@ -2828,7 +2777,7 @@
     {
      "at": {
       "word": "latency.",
-      "offset": 0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "LATENCY",
@@ -2837,7 +2786,7 @@
     {
      "at": {
       "word": "throughput.",
-      "offset": 0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "THROUGHPUT",
@@ -2846,7 +2795,7 @@
     {
      "at": {
       "word": "What's",
-      "offset": 0.0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "WHAT'S THE DIFFERENCE?",
@@ -2860,7 +2809,7 @@
      {
       "at": {
        "word": "latency.",
-       "offset": -0.1,
+       "offset": -0.4,
        "occurrence": 1
       },
       "pose": "point-left",
@@ -2869,7 +2818,7 @@
      {
       "at": {
        "word": "This",
-       "offset": -0.1,
+       "offset": -0.385,
        "occurrence": 2
       },
       "hop": 860,
@@ -2878,7 +2827,7 @@
      {
       "at": {
        "word": "throughput.",
-       "offset": -0.1,
+       "offset": -0.325,
        "occurrence": 1
       },
       "pose": "point-right",
@@ -2887,7 +2836,7 @@
      {
       "at": {
        "word": "What's",
-       "offset": -0.1,
+       "offset": -0.143,
        "occurrence": 1
       },
       "pose": "think"
@@ -2901,7 +2850,7 @@
     {
      "at": {
       "word": "latency.",
-      "offset": 0,
+      "offset": 0.0,
       "occurrence": 1
      },
      "action": "pen"
@@ -2909,7 +2858,7 @@
     {
      "at": {
       "word": "throughput.",
-      "offset": 0,
+      "offset": 0.0,
       "occurrence": 1
      },
      "action": "pen"
@@ -2917,7 +2866,7 @@
     {
      "at": {
       "word": "latency.",
-      "offset": 0,
+      "offset": 0.0,
       "occurrence": 1
      },
      "action": "pop"
@@ -2925,7 +2874,7 @@
     {
      "at": {
       "word": "throughput.",
-      "offset": 0,
+      "offset": 0.0,
       "occurrence": 1
      },
      "action": "pop"
@@ -2965,7 +2914,7 @@
    "ev": {
     "other": {
      "word": "other",
-     "offset": 0.0,
+     "offset": -0.525,
      "occurrence": 1
     }
    },
@@ -2973,7 +2922,7 @@
     {
      "at": {
       "word": "how",
-      "offset": 0.0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "HOW LONG IT TAKES",
@@ -2982,7 +2931,7 @@
     {
      "at": {
       "word": "how",
-      "offset": 0,
+      "offset": -0.293,
       "occurrence": 2
      },
      "text": "REQUESTS PER SECOND",
@@ -2991,7 +2940,7 @@
     {
      "at": {
       "word": "trip",
-      "offset": 0.0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "TRIP TIME",
@@ -3000,7 +2949,7 @@
     {
      "at": {
       "word": "cars",
-      "offset": 0.0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "CARS GET THROUGH",
@@ -3008,23 +2957,13 @@
     }
    ],
    "stick": {
-    "x": 860,
+    "x": 740,
     "start": "think",
     "acts": [
      {
       "at": {
-       "t": 0.15,
-       "struct": "first-frame clamp: Stick starts on the ground",
-       "w": "Latency",
-       "occ": 1
-      },
-      "hop": 740,
-      "dur": 0.34
-     },
-     {
-      "at": {
        "word": "how",
-       "offset": -0.1,
+       "offset": -0.267,
        "occurrence": 1
       },
       "pose": "explain-pointer",
@@ -3033,7 +2972,7 @@
      {
       "at": {
        "word": "Throughput",
-       "offset": -0.1,
+       "offset": -0.385,
        "occurrence": 1
       },
       "hop": 850,
@@ -3042,7 +2981,7 @@
      {
       "at": {
        "word": "many",
-       "offset": -0.1,
+       "offset": -0.25,
        "occurrence": 1
       },
       "pose": "explain-pointer",
@@ -3051,7 +2990,7 @@
      {
       "at": {
        "word": "trip",
-       "offset": -0.1,
+       "offset": -0.143,
        "occurrence": 1
       },
       "pose": "aha"
@@ -3059,7 +2998,7 @@
      {
       "at": {
        "word": "other",
-       "offset": -0.1,
+       "offset": -0.267,
        "occurrence": 1
       },
       "pose": "explain-pointer",
@@ -3085,7 +3024,7 @@
     {
      "at": {
       "word": "how",
-      "offset": 0,
+      "offset": 0.0,
       "occurrence": 2
      },
      "action": "pop"
@@ -3152,7 +3091,7 @@
     },
     "save": {
      "word": "Save",
-     "offset": 0.0,
+     "offset": -0.025,
      "occurrence": 1
     }
    },
@@ -3160,7 +3099,7 @@
     {
      "at": {
       "word": "Save",
-      "offset": 0.0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "SAVE THIS",
@@ -3169,7 +3108,7 @@
     {
      "at": {
       "word": "which",
-      "offset": 0.0,
+      "offset": -0.293,
       "occurrence": 1
      },
      "text": "WHICH PAIR NEXT?",
@@ -3183,7 +3122,7 @@
      {
       "at": {
        "word": "Six",
-       "offset": -0.1,
+       "offset": -0.483,
        "occurrence": 1
       },
       "pose": "explain",
@@ -3195,7 +3134,7 @@
      {
       "at": {
        "word": "Save",
-       "offset": -0.1,
+       "offset": -0.143,
        "occurrence": 1
       },
       "pose": "thumbs-up"

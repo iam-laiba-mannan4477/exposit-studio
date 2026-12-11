@@ -113,8 +113,12 @@ def _word_weights(words: list[str]) -> list[float]:
 
 
 def narrate_scene(sentences: list[str], out_wav: Path, voice: str = "am_michael", speed: float = 1.0,
-                  gap: float = 0.22, lang: str = "en-us", pron: dict | None = None, measure: bool = True) -> dict:
-    """Synthesise a scene. Returns the timing document and writes the wav."""
+                  gap: float | str = "auto", lang: str = "en-us", pron: dict | None = None, measure: bool = True,
+                  polish: bool = True) -> dict:
+    """Synthesise a scene. Returns the timing document and writes the wav.
+    gap: seconds between sentences, or "auto" (voice.breath_gap: by the sentence's end punctuation).
+    polish: the broadcast voice chain + room tone (voice.polish); it does not move any sound in time."""
+    from . import voice as V
     chunks, timing_s, words = [], [], []
     t = 0.0
     for si, s in enumerate(sentences):
@@ -134,18 +138,42 @@ def narrate_scene(sentences: list[str], out_wav: Path, voice: str = "am_michael"
         chunks.append(a)
         t += d
         if si < len(sentences) - 1:
-            chunks.append(np.zeros(int(gap * SR), dtype=np.float32))
-            t += gap
+            g = V.breath_gap(s) if gap == "auto" else float(gap)
+            chunks.append(np.zeros(int(g * SR), dtype=np.float32))
+            t += g
     audio = np.concatenate(chunks) if chunks else np.zeros(SR, dtype=np.float32)
+    if polish:
+        audio = V.polish(audio, SR)
     out_wav.parent.mkdir(parents=True, exist_ok=True)
     sf.write(str(out_wav), audio, SR)
     timing = {"duration": round(len(audio) / SR, 3), "sentences": timing_s, "words": words,
-              "alignment": "sentence-exact, word-estimated", "voice": voice, "speed": speed}
+              "alignment": "sentence-exact, word-estimated", "voice": voice, "speed": speed,
+              "gap": gap, "polish": bool(polish), "wav": str(out_wav)}
     if measure and os.environ.get("EXPOSIT_ALIGN", "1") != "0":   # default: measure every word's real start
-        try:
-            from . import align
-            timing = align.measure(str(out_wav), timing)
-        except Exception as e:                                       # keep the estimate, and say so in the file
-            timing["alignment"] = f"sentence-exact, word-estimated (measuring failed: {str(e)[:120]})"
+        timing = _measure(out_wav, timing)
     out_wav.with_suffix(".timing.json").write_text(json.dumps(timing, indent=1), encoding="utf-8")
     return timing
+
+
+def _measure(out_wav: Path, timing: dict) -> dict:
+    """Known-script CTC alignment (pro upgrade 8, docs/research/aligner-bench.md), else faster-whisper, else the
+    estimate (and the file says so). EXPOSIT_ALIGN_ENGINE=whisper forces the old engine."""
+    errs = []
+    if os.environ.get("EXPOSIT_ALIGN_ENGINE", "ctc") == "ctc":
+        try:
+            from . import align_ctc
+            if align_ctc.available():
+                return align_ctc.measure(str(out_wav), timing)
+            errs.append("CTC model not downloaded")
+        except Exception as e:
+            errs.append(f"CTC: {str(e)[:80]}")
+    try:
+        from . import align
+        t = align.measure(str(out_wav), timing)
+        if errs:
+            t["alignment"]["fallback_reason"] = errs[0]
+        return t
+    except Exception as e:
+        timing["alignment"] = f"sentence-exact, word-estimated (measuring failed: {'; '.join(errs + [str(e)[:120]])})"
+        return timing
+

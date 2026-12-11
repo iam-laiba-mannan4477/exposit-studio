@@ -15,3 +15,4 @@ onnxruntime==1.29.0
 kokoro-onnx==0.6.1
 espeakng-loader==0.2.4
 imageio-ffmpeg==0.6.0
+textstat>=0.7,<1   # script linter (MIT); pulls nltk (Apache-2.0) and pyphen (GPL/LGPL/MPL, used under MPL-1.1)

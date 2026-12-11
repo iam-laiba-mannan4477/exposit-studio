@@ -258,7 +258,11 @@ def mix(narration: list[tuple[float, str]], events: list[tuple[float, str]], dur
         for tm, name in events:
             if name not in SFX:
                 continue
-            s = cache.setdefault(name, SFX[name]())
+            if name not in cache:                                  # a recorded Kenney CC0 effect first (pro upgrade 7)
+                from . import music_lib
+                rec_ = music_lib.sfx(name) if SR == music_lib.SR else None
+                cache[name] = rec_ * 0.6 if rec_ is not None else SFX[name]()
+            s = cache[name]
             i = int(tm * SR)
             if 0 <= i < n:
                 fx[i:i + len(s)] += s[: n - i]
@@ -270,10 +274,13 @@ def mix(narration: list[tuple[float, str]], events: list[tuple[float, str]], dur
     bed = np.zeros(n, dtype=np.float32)
     if music:
         bed = music_bed(n / SR)[:n]
-        env = _lp(np.abs(voice), 6)                      # follow the voice level
-        duck = 1.0 - 0.6 * np.clip(env / 0.08, 0, 1)      # lower the bed while the voice speaks
         fade = np.clip(np.arange(n) / (1.5 * SR), 0, 1) * np.clip((n - np.arange(n)) / (2.0 * SR), 0, 1)
-        bed = bed * duck * fade * 0.20
+        try:                                              # FFmpeg sidechaincompress keyed by the voice (pro upgrade 7)
+            from . import music_lib
+            bed = music_lib.duck(voice, (bed * fade * 0.20).astype(np.float32), SR)
+        except Exception:                                 # fallback: the envelope duck
+            env = _lp(np.abs(voice), 6)
+            bed = bed * (1.0 - 0.6 * np.clip(env / 0.08, 0, 1)) * fade * 0.20
     if score is not None and music:
         return _master(voice, fx, score, n, out_wav, sfx)
     rec = np.zeros(n, dtype=np.float32)                   # recorded sound (footage effects), at its own level
@@ -287,9 +294,16 @@ def mix(narration: list[tuple[float, str]], events: list[tuple[float, str]], dur
         rec[i:i + len(a)] += a[: max(0, n - i)]
     out = voice + fx + bed + rec * 0.8
     out = np.tanh(out * 1.05) / np.tanh(1.05) * 0.94
-    stereo = np.stack([out, out], axis=1)
+    stereo = np.stack([out, out], axis=1).astype(np.float32)
+    meta = {}
+    try:                                                  # the YouTube master: -14 LUFS, -1 dBTP (pro upgrade 7)
+        from . import music_lib
+        stereo = music_lib.master(stereo, SR, TARGET_LUFS, -1.0)
+        meta = music_lib.measure(stereo, SR)
+    except Exception as e:
+        meta = {"master_error": str(e)[:120]}
     sf.write(out_wav, stereo, SR)
-    return {"duration": n / SR, "peak": float(np.max(np.abs(out))), "music": music, "sfx": sfx}
+    return {"duration": n / SR, "peak": float(np.max(np.abs(stereo))), "music": music, "sfx": sfx, **meta}
 
 
 SCORE_GAP_DB, SCORE_SPEECH_DB, TARGET_LUFS, PEAK_DB = 22.0, 30.0, -14.0, -1.5   # music: 30 dB under speech, 22 dB under in gaps

@@ -1,0 +1,11 @@
+0:00 1. Voice chain
+0:32 2. Best take
+0:37 3. Lip-flap
+0:58 4. Camera and emphasis
+1:14 5. Draw-on and morph
+1:29 6. Code blocks
+1:47 7. Mix and SFX
+2:34 8. Word aligner
+2:54 9. Script linter
+3:04 10. Final QC
+3:16 11. Reviewer tools

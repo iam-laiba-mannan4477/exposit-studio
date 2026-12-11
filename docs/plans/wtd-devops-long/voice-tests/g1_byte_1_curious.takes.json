@@ -1,0 +1,43 @@
+{
+ "text": "What's the difference?",
+ "emotion": "curious",
+ "picked": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_1_curious_take2.wav",
+ "takes": [
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_1_curious_take2.wav",
+   "heard": "What's the difference?",
+   "words": 0.0,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.411,
+   "rise_st": 1.26,
+   "range_st": 6.3,
+   "score": 1.694
+  },
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_1_curious_take1.wav",
+   "heard": "// What's the difference? difference. 8",
+   "words": 0.667,
+   "tail": 0.01,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.22,
+   "rise_st": 2.95,
+   "range_st": 5.83,
+   "score": 7.183
+  },
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\takes\\g1_byte_1_curious_take0.wav",
+   "heard": "What's the difference? difference.",
+   "words": 0.333,
+   "tail": 0.07,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.267,
+   "rise_st": -4.32,
+   "range_st": 7.56,
+   "score": 7.876
+  }
+ ]
+}

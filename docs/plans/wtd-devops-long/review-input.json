@@ -1,0 +1,1874 @@
+{
+ "production": "wtd-devops-long",
+ "gate": "G1",
+ "script": "docs/plans/wtd-devops-long/script.md",
+ "lines": [
+  {
+   "text": "My interviewer asked me the difference between a container and a virtual machine... and I froze.",
+   "claims": [],
+   "kind": null,
+   "n": 1,
+   "speaker": "B",
+   "chapter": "cold"
+  },
+  {
+   "text": "Happens to everyone. Today we fix that. Six times.",
+   "claims": [],
+   "kind": null,
+   "n": 2,
+   "speaker": "T",
+   "chapter": "cold"
+  },
+  {
+   "text": "What's the difference?",
+   "claims": [],
+   "kind": "q",
+   "n": 3,
+   "speaker": "B",
+   "chapter": "cold"
+  },
+  {
+   "text": "Containers and virtual machines. Docker and Kubernetes. Scaling up and scaling out.",
+   "claims": [],
+   "kind": null,
+   "n": 4,
+   "speaker": "T",
+   "chapter": "cold"
+  },
+  {
+   "text": "Load balancers and API gateways. Who you are, and what you can do. How fast, and how much.",
+   "claims": [],
+   "kind": null,
+   "n": 5,
+   "speaker": "T",
+   "chapter": "cold"
+  },
+  {
+   "text": "By the end, you'll explain all six like a senior engineer.",
+   "claims": [],
+   "kind": null,
+   "n": 6,
+   "speaker": "T",
+   "chapter": "cold"
+  },
+  {
+   "text": "Coming up first: containers and virtual machines.",
+   "claims": [],
+   "kind": null,
+   "n": 7,
+   "speaker": "T",
+   "chapter": "cold"
+  },
+  {
+   "text": "What's the difference?",
+   "claims": [],
+   "kind": "q",
+   "n": 8,
+   "speaker": "B",
+   "chapter": "ch1"
+  },
+  {
+   "text": "Picture a street of separate houses. Each has its own foundation, its own kernel, and its own plumbing.",
+   "claims": [],
+   "kind": null,
+   "n": 9,
+   "speaker": "T",
+   "chapter": "ch1"
+  },
+  {
+   "text": "Wait, what's a kernel?",
+   "claims": [],
+   "kind": null,
+   "n": 10,
+   "speaker": "B",
+   "chapter": "ch1"
+  },
+  {
+   "text": "The kernel is the core of an operating system. Think of it as the foundation: every program stands on it.",
+   "claims": [
+    "c29"
+   ],
+   "kind": null,
+   "n": 11,
+   "speaker": "T",
+   "chapter": "ch1"
+  },
+  {
+   "text": "That's a virtual machine. Each one runs a full operating system, with its own kernel.",
+   "claims": [
+    "c1"
+   ],
+   "kind": null,
+   "n": 12,
+   "speaker": "T",
+   "chapter": "ch1"
+  },
+  {
+   "text": "Now picture an apartment building. Every apartment shares one foundation.",
+   "claims": [],
+   "kind": null,
+   "n": 13,
+   "speaker": "T",
+   "chapter": "ch1"
+  },
+  {
+   "text": "That's a container. Containers share the host's kernel, so each one is lighter.",
+   "claims": [
+    "c1",
+    "c2"
+   ],
+   "kind": null,
+   "n": 14,
+   "speaker": "T",
+   "chapter": "ch1"
+  },
+  {
+   "text": "So a container is just a tiny virtual machine?",
+   "claims": [],
+   "kind": null,
+   "n": 15,
+   "speaker": "B",
+   "chapter": "ch1"
+  },
+  {
+   "text": "Not quite. A container doesn't carry its own kernel. It borrows the host's. That's why it's so small.",
+   "claims": [
+    "c1",
+    "c2"
+   ],
+   "kind": null,
+   "n": 16,
+   "speaker": "T",
+   "chapter": "ch1"
+  },
+  {
+   "text": "So how much faster is it, really?",
+   "claims": [],
+   "kind": null,
+   "n": 17,
+   "speaker": "B",
+   "chapter": "ch1"
+  },
+  {
+   "text": "Say you run three web apps. On virtual machines, each one boots a whole operating system first. That can be slow.",
+   "claims": [
+    "c15"
+   ],
+   "kind": null,
+   "n": 18,
+   "speaker": "T",
+   "chapter": "ch1"
+  },
+  {
+   "text": "A container has no operating system to boot. It starts in about a second.",
+   "claims": [
+    "c15"
+   ],
+   "kind": null,
+   "n": 19,
+   "speaker": "T",
+   "chapter": "ch1"
+  },
+  {
+   "text": "Then why would anyone still use a virtual machine?",
+   "claims": [],
+   "kind": null,
+   "n": 20,
+   "speaker": "B",
+   "chapter": "ch1"
+  },
+  {
+   "text": "Two good reasons. A virtual machine can run just about any operating system, like Windows on a Linux server.",
+   "claims": [
+    "c16"
+   ],
+   "kind": null,
+   "n": 21,
+   "speaker": "T",
+   "chapter": "ch1"
+  },
+  {
+   "text": "And it isolates your apps more strongly than a container.",
+   "claims": [
+    "c16"
+   ],
+   "kind": null,
+   "n": 22,
+   "speaker": "T",
+   "chapter": "ch1"
+  },
+  {
+   "text": "Here's your interview answer. A virtual machine fakes a whole computer. A container shares the host's operating system.",
+   "claims": [
+    "c14"
+   ],
+   "kind": null,
+   "n": 23,
+   "speaker": "T",
+   "chapter": "ch1"
+  },
+  {
+   "text": "Quick favour: if that clicked, subscribe. Five more pairs to go.",
+   "claims": [],
+   "kind": null,
+   "n": 24,
+   "speaker": "T",
+   "chapter": "ch1"
+  },
+  {
+   "text": "Containers are tiny and fast. But what about thousands of them?",
+   "claims": [],
+   "kind": null,
+   "n": 25,
+   "speaker": "T",
+   "chapter": "ch1"
+  },
+  {
+   "text": "What's the difference?",
+   "claims": [],
+   "kind": "q",
+   "n": 26,
+   "speaker": "B",
+   "chapter": "ch2"
+  },
+  {
+   "text": "Think of a shipping container and one crane. Docker builds the container and runs it.",
+   "claims": [
+    "c3"
+   ],
+   "kind": null,
+   "n": 27,
+   "speaker": "T",
+   "chapter": "ch2"
+  },
+  {
+   "text": "Now think of a whole port, with thousands of containers across many docks. The port authority decides where every container goes.",
+   "claims": [],
+   "kind": null,
+   "n": 28,
+   "speaker": "T",
+   "chapter": "ch2"
+  },
+  {
+   "text": "That's Kubernetes. It runs containers across many machines, and schedules, scales and restarts them.",
+   "claims": [
+    "c4"
+   ],
+   "kind": null,
+   "n": 29,
+   "speaker": "T",
+   "chapter": "ch2"
+  },
+  {
+   "text": "So they're competitors?",
+   "claims": [],
+   "kind": null,
+   "n": 30,
+   "speaker": "B",
+   "chapter": "ch2"
+  },
+  {
+   "text": "No. They work together.",
+   "claims": [],
+   "kind": null,
+   "n": 31,
+   "speaker": "T",
+   "chapter": "ch2"
+  },
+  {
+   "text": "You build an image with Docker, and Kubernetes runs it. Kubernetes uses runtimes like containerd under the hood, but images built with Docker still work.",
+   "claims": [
+    "c3",
+    "c20"
+   ],
+   "kind": null,
+   "n": 32,
+   "speaker": "T",
+   "chapter": "ch2"
+  },
+  {
+   "text": "Say it's sale day at an online shop. You tell Kubernetes: I want five copies of the checkout service.",
+   "claims": [
+    "c18"
+   ],
+   "kind": null,
+   "n": 33,
+   "speaker": "T",
+   "chapter": "ch2"
+  },
+  {
+   "text": "That's the desired state. Kubernetes keeps comparing it with the actual state, and closes the gap.",
+   "claims": [
+    "c17"
+   ],
+   "kind": null,
+   "n": 34,
+   "speaker": "T",
+   "chapter": "ch2"
+  },
+  {
+   "text": "A copy crashes? Kubernetes starts a new one. A whole machine goes down? The work moves to a healthy machine.",
+   "claims": [
+    "c4",
+    "c5"
+   ],
+   "kind": null,
+   "n": 35,
+   "speaker": "T",
+   "chapter": "ch2"
+  },
+  {
+   "text": "Nobody wakes up at night to restart it. People call that self-healing.",
+   "claims": [
+    "c5"
+   ],
+   "kind": null,
+   "n": 36,
+   "speaker": "T",
+   "chapter": "ch2"
+  },
+  {
+   "text": "And when you ship a new version, a rolling update swaps the copies one by one, with zero downtime.",
+   "claims": [
+    "c19"
+   ],
+   "kind": null,
+   "n": 37,
+   "speaker": "T",
+   "chapter": "ch2"
+  },
+  {
+   "text": "Ohh! So Docker packs the box, and Kubernetes runs the port.",
+   "claims": [],
+   "kind": null,
+   "n": 38,
+   "speaker": "B",
+   "chapter": "ch2"
+  },
+  {
+   "text": "Exactly. Interview answer: Docker builds and runs containers. Kubernetes runs them across many machines.",
+   "claims": [
+    "c3",
+    "c4"
+   ],
+   "kind": null,
+   "n": 39,
+   "speaker": "T",
+   "chapter": "ch2"
+  },
+  {
+   "text": "Five copies sounds great. But what if one bigger server would do? There's a catch.",
+   "claims": [],
+   "kind": null,
+   "n": 40,
+   "speaker": "T",
+   "chapter": "ch2"
+  },
+  {
+   "text": "What's the difference?",
+   "claims": [],
+   "kind": "q",
+   "n": 41,
+   "speaker": "B",
+   "chapter": "ch3"
+  },
+  {
+   "text": "Your delivery company is busy. You can buy a bigger truck, or you can add more trucks.",
+   "claims": [],
+   "kind": null,
+   "n": 42,
+   "speaker": "T",
+   "chapter": "ch3"
+  },
+  {
+   "text": "A bigger truck is vertical scaling. You give one server more CPU and more memory.",
+   "claims": [
+    "c6"
+   ],
+   "kind": null,
+   "n": 43,
+   "speaker": "T",
+   "chapter": "ch3"
+  },
+  {
+   "text": "It's simple. But every server has an upper limit. Sooner or later, you hit the ceiling.",
+   "claims": [
+    "c7"
+   ],
+   "kind": null,
+   "n": 44,
+   "speaker": "T",
+   "chapter": "ch3"
+  },
+  {
+   "text": "And when you hit it?",
+   "claims": [],
+   "kind": null,
+   "n": 45,
+   "speaker": "B",
+   "chapter": "ch3"
+  },
+  {
+   "text": "Then you've bought the biggest truck there is. Time to add more trucks.",
+   "claims": [],
+   "kind": null,
+   "n": 46,
+   "speaker": "T",
+   "chapter": "ch3"
+  },
+  {
+   "text": "More trucks is horizontal scaling. You add more servers, usually behind a load balancer.",
+   "claims": [
+    "c6",
+    "c7"
+   ],
+   "kind": null,
+   "n": 47,
+   "speaker": "T",
+   "chapter": "ch3"
+  },
+  {
+   "text": "So I can just add servers forever?",
+   "claims": [],
+   "kind": null,
+   "n": 48,
+   "speaker": "B",
+   "chapter": "ch3"
+  },
+  {
+   "text": "Only if your servers are stateless. If a user's session lives on one server, the next request might land on another.",
+   "claims": [
+    "c21"
+   ],
+   "kind": null,
+   "n": 49,
+   "speaker": "T",
+   "chapter": "ch3"
+  },
+  {
+   "text": "You log in on server one, and server two has never heard of you.",
+   "claims": [],
+   "kind": null,
+   "n": 50,
+   "speaker": "T",
+   "chapter": "ch3"
+  },
+  {
+   "text": "So you move state out, into a shared store, like a cache.",
+   "claims": [
+    "c21"
+   ],
+   "kind": null,
+   "n": 51,
+   "speaker": "T",
+   "chapter": "ch3"
+  },
+  {
+   "text": "Databases are harder to clone. One path: a bigger server first, then read replicas for reads, then splitting the data into shards.",
+   "claims": [
+    "c22",
+    "c23"
+   ],
+   "kind": null,
+   "n": 52,
+   "speaker": "T",
+   "chapter": "ch3"
+  },
+  {
+   "text": "Here's your interview answer. Vertical means one bigger server. Horizontal means more servers.",
+   "claims": [
+    "c6"
+   ],
+   "kind": null,
+   "n": 53,
+   "speaker": "T",
+   "chapter": "ch3"
+  },
+  {
+   "text": "Now you've got lots of servers. Who decides which one gets the next request?",
+   "claims": [],
+   "kind": null,
+   "n": 54,
+   "speaker": "T",
+   "chapter": "ch3"
+  },
+  {
+   "text": "What's the difference?",
+   "claims": [],
+   "kind": "q",
+   "n": 55,
+   "speaker": "B",
+   "chapter": "ch4"
+  },
+  {
+   "text": "A load balancer is like a restaurant host. Guests come in, and the host seats them evenly across the tables.",
+   "claims": [
+    "c8"
+   ],
+   "kind": null,
+   "n": 56,
+   "speaker": "T",
+   "chapter": "ch4"
+  },
+  {
+   "text": "An API gateway is more like a hotel front desk. It checks your ID, applies the rules, and sends you to the right department.",
+   "claims": [
+    "c9",
+    "c10"
+   ],
+   "kind": null,
+   "n": 57,
+   "speaker": "T",
+   "chapter": "ch4"
+  },
+  {
+   "text": "Isn't a gateway just a fancy load balancer?",
+   "claims": [],
+   "kind": null,
+   "n": 58,
+   "speaker": "B",
+   "chapter": "ch4"
+  },
+  {
+   "text": "A load balancer cares about spreading the load. A gateway cares about the rules: who's calling, how often, and where the request should go.",
+   "claims": [
+    "c8",
+    "c10"
+   ],
+   "kind": null,
+   "n": 59,
+   "speaker": "T",
+   "chapter": "ch4"
+  },
+  {
+   "text": "Say your app has two services: users and orders. Every request hits the gateway first.",
+   "claims": [],
+   "kind": null,
+   "n": 60,
+   "speaker": "T",
+   "chapter": "ch4"
+  },
+  {
+   "text": "The gateway checks who's calling, applies rate limits, and routes each request to the right service.",
+   "claims": [
+    "c10"
+   ],
+   "kind": null,
+   "n": 61,
+   "speaker": "T",
+   "chapter": "ch4"
+  },
+  {
+   "text": "Too many requests too fast? The gateway answers with a 429.",
+   "claims": [
+    "c10"
+   ],
+   "kind": null,
+   "n": 62,
+   "speaker": "T",
+   "chapter": "ch4"
+  },
+  {
+   "text": "So which one do I need?",
+   "claims": [],
+   "kind": null,
+   "n": 63,
+   "speaker": "B",
+   "chapter": "ch4"
+  },
+  {
+   "text": "Often, both. The gateway at the front door, and load balancers behind it, spreading traffic across each service's servers.",
+   "claims": [
+    "c24",
+    "c8"
+   ],
+   "kind": null,
+   "n": 64,
+   "speaker": "T",
+   "chapter": "ch4"
+  },
+  {
+   "text": "Interview answer: a load balancer spreads traffic. A gateway decides who gets in and where they go.",
+   "claims": [
+    "c8",
+    "c10"
+   ],
+   "kind": null,
+   "n": 65,
+   "speaker": "T",
+   "chapter": "ch4"
+  },
+  {
+   "text": "Speaking of who gets in, that's the next pair. And people mix these two up all the time.",
+   "claims": [],
+   "kind": null,
+   "n": 66,
+   "speaker": "T",
+   "chapter": "ch4"
+  },
+  {
+   "text": "What's the difference?",
+   "claims": [],
+   "kind": "q",
+   "n": 67,
+   "speaker": "B",
+   "chapter": "ch5"
+  },
+  {
+   "text": "Think of an airport. At passport control, they check who you are. That's authentication.",
+   "claims": [
+    "c11"
+   ],
+   "kind": null,
+   "n": 68,
+   "speaker": "T",
+   "chapter": "ch5"
+  },
+  {
+   "text": "Your boarding pass decides what you're allowed to do: which plane, which seat, whether the lounge door opens. That's authorization.",
+   "claims": [
+    "c12"
+   ],
+   "kind": null,
+   "n": 69,
+   "speaker": "T",
+   "chapter": "ch5"
+  },
+  {
+   "text": "On the web, you'll see this in two status codes.",
+   "claims": [],
+   "kind": null,
+   "n": 70,
+   "speaker": "T",
+   "chapter": "ch5"
+  },
+  {
+   "text": "A 401, Unauthorized, means the request lacks valid credentials. The server doesn't know who you are.",
+   "claims": [
+    "c25"
+   ],
+   "kind": null,
+   "n": 71,
+   "speaker": "T",
+   "chapter": "ch5"
+  },
+  {
+   "text": "Yes, it's named Unauthorized, but it really means unauthenticated. Interviewers love that one.",
+   "claims": [
+    "c25"
+   ],
+   "kind": null,
+   "n": 72,
+   "speaker": "T",
+   "chapter": "ch5"
+  },
+  {
+   "text": "A 403, Forbidden, means the server understood you, and refuses. It knows who you are, and you're not allowed.",
+   "claims": [
+    "c25"
+   ],
+   "kind": null,
+   "n": 73,
+   "speaker": "T",
+   "chapter": "ch5"
+  },
+  {
+   "text": "Wait. So once I'm logged in, I can do anything?",
+   "claims": [],
+   "kind": null,
+   "n": 74,
+   "speaker": "B",
+   "chapter": "ch5"
+  },
+  {
+   "text": "Nope. Logging in proves who you are. It doesn't give you every permission.",
+   "claims": [
+    "c12"
+   ],
+   "kind": null,
+   "n": 75,
+   "speaker": "T",
+   "chapter": "ch5"
+  },
+  {
+   "text": "Ohh! 401 is the passport desk. 403 is the lounge door!",
+   "claims": [],
+   "kind": null,
+   "n": 76,
+   "speaker": "B",
+   "chapter": "ch5"
+  },
+  {
+   "text": "You'll also hear two standards. OAuth 2.0 grants limited access. OpenID Connect adds identity on top of it.",
+   "claims": [
+    "c26"
+   ],
+   "kind": null,
+   "n": 77,
+   "speaker": "T",
+   "chapter": "ch5"
+  },
+  {
+   "text": "Interview answer: authentication checks who you are. Authorization checks what you're allowed to do.",
+   "claims": [
+    "c11",
+    "c12"
+   ],
+   "kind": null,
+   "n": 78,
+   "speaker": "T",
+   "chapter": "ch5"
+  },
+  {
+   "text": "Next up, the last pair: the one that decides whether your app feels fast.",
+   "claims": [],
+   "kind": null,
+   "n": 79,
+   "speaker": "T",
+   "chapter": "ch5"
+  },
+  {
+   "text": "What's the difference?",
+   "claims": [],
+   "kind": "q",
+   "n": 80,
+   "speaker": "B",
+   "chapter": "ch6"
+  },
+  {
+   "text": "Picture a highway. Latency is how long one car takes to make the trip.",
+   "claims": [
+    "c13"
+   ],
+   "kind": null,
+   "n": 81,
+   "speaker": "T",
+   "chapter": "ch6"
+  },
+  {
+   "text": "Throughput is how many cars get through per hour.",
+   "claims": [
+    "c13"
+   ],
+   "kind": null,
+   "n": 82,
+   "speaker": "T",
+   "chapter": "ch6"
+  },
+  {
+   "text": "Add more lanes, and more cars get through. But each trip isn't any shorter.",
+   "claims": [],
+   "kind": null,
+   "n": 83,
+   "speaker": "T",
+   "chapter": "ch6"
+  },
+  {
+   "text": "So more lanes won't make my app feel faster?",
+   "claims": [],
+   "kind": null,
+   "n": 84,
+   "speaker": "B",
+   "chapter": "ch6"
+  },
+  {
+   "text": "Not for one user. If every request is slow, fix the trip itself. So ask: slow for one request, or slow because too many arrive at once?",
+   "claims": [
+    "c13"
+   ],
+   "kind": null,
+   "n": 85,
+   "speaker": "T",
+   "chapter": "ch6"
+  },
+  {
+   "text": "Example numbers for an API: 120 milliseconds per request is latency. 2,000 requests per second is throughput.",
+   "claims": [
+    "c13"
+   ],
+   "kind": null,
+   "n": 86,
+   "speaker": "T",
+   "chapter": "ch6"
+  },
+  {
+   "text": "And what's p99?",
+   "claims": [],
+   "kind": null,
+   "n": 87,
+   "speaker": "B",
+   "chapter": "ch6"
+  },
+  {
+   "text": "Averages hide slow requests. p99 means 99 out of 100 requests are faster than this. It's the slow tail your users actually feel.",
+   "claims": [
+    "c27"
+   ],
+   "kind": null,
+   "n": 88,
+   "speaker": "T",
+   "chapter": "ch6"
+  },
+  {
+   "text": "One trade-off to remember: batching. Grouping work into fewer requests helps throughput, but each item may wait a little longer.",
+   "claims": [
+    "c28"
+   ],
+   "kind": null,
+   "n": 89,
+   "speaker": "T",
+   "chapter": "ch6"
+  },
+  {
+   "text": "Interview answer: latency is time per request. Throughput is requests per second.",
+   "claims": [
+    "c13"
+   ],
+   "kind": null,
+   "n": 90,
+   "speaker": "T",
+   "chapter": "ch6"
+  },
+  {
+   "text": "Next, let's put all six together, with a quick quiz.",
+   "claims": [],
+   "kind": null,
+   "n": 91,
+   "speaker": "T",
+   "chapter": "ch6"
+  },
+  {
+   "text": "Let's lock it in.",
+   "claims": [],
+   "kind": null,
+   "n": 92,
+   "speaker": "T",
+   "chapter": "recap"
+  },
+  {
+   "text": "VMs virtualize hardware; containers share the kernel. Docker builds; Kubernetes runs at scale. Bigger server or more servers.",
+   "claims": [
+    "c14",
+    "c3",
+    "c4",
+    "c6"
+   ],
+   "kind": null,
+   "n": 93,
+   "speaker": "T",
+   "chapter": "recap"
+  },
+  {
+   "text": "Load balancers spread traffic; gateways guard the door. Who you are, then what you may do. Trip time and cars per hour.",
+   "claims": [
+    "c8",
+    "c10",
+    "c11",
+    "c12",
+    "c13"
+   ],
+   "kind": null,
+   "n": 94,
+   "speaker": "T",
+   "chapter": "recap"
+  },
+  {
+   "text": "Quick quiz. Your app gets slow at peak hours. Which two ideas do you check first? Pause and think.",
+   "claims": [],
+   "kind": null,
+   "n": 95,
+   "speaker": "T",
+   "chapter": "recap"
+  },
+  {
+   "text": "Latency and throughput!",
+   "claims": [],
+   "kind": null,
+   "n": 96,
+   "speaker": "B",
+   "chapter": "recap"
+  },
+  {
+   "text": "Right. If it's only slow at peak, you've hit a throughput limit. So scale horizontally: more servers behind a load balancer.",
+   "claims": [
+    "c13",
+    "c6"
+   ],
+   "kind": null,
+   "n": 97,
+   "speaker": "T",
+   "chapter": "recap"
+  },
+  {
+   "text": "But before we wrap up, Byte has one last thing to say.",
+   "claims": [],
+   "kind": null,
+   "n": 98,
+   "speaker": "T",
+   "chapter": "recap"
+  },
+  {
+   "text": "Okay... I'm ready for that interview.",
+   "claims": [],
+   "kind": null,
+   "n": 99,
+   "speaker": "B",
+   "chapter": "outro"
+  },
+  {
+   "text": "Comment which pair confused you most, and I'll make the next video on it.",
+   "claims": [],
+   "kind": null,
+   "n": 100,
+   "speaker": "T",
+   "chapter": "outro"
+  },
+  {
+   "text": "If you want tech to make sense to you, Like. Share. And subscribe to Tech with Laiba.",
+   "claims": [],
+   "kind": null,
+   "n": 101,
+   "speaker": "T",
+   "chapter": "outro"
+  },
+  {
+   "text": "And wish me luck!",
+   "claims": [],
+   "kind": null,
+   "n": 102,
+   "speaker": "B",
+   "chapter": "outro"
+  }
+ ],
+ "lint": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "waived": [
+   {
+    "rule": "hook",
+    "line": 3,
+    "t": 10.2,
+    "msg": "no question or promise in the first 5 s (first at 10.2 s)",
+    "reason": "owner accepted 2026-12-12: the story hook '...and I froze' (0-4 s) is the hook; the first question follows it"
+   },
+   {
+    "rule": "jargon",
+    "line": 9,
+    "t": 32.8,
+    "msg": "'kernel' is used before it is defined",
+    "reason": "owner 2026-12-12: Stick names the word first so Byte can ask 'what's a kernel?'; defined two lines later"
+   }
+  ],
+  "stats": {
+   "lines": 102,
+   "words": 1360,
+   "seconds": 553.4,
+   "you_share": 0.35,
+   "mean_grade": 4.5
+  }
+ },
+ "waivers_to_check": [
+  {
+   "rule": "hook",
+   "line": 3,
+   "t": 10.2,
+   "msg": "no question or promise in the first 5 s (first at 10.2 s)",
+   "reason": "owner accepted 2026-12-12: the story hook '...and I froze' (0-4 s) is the hook; the first question follows it"
+  },
+  {
+   "rule": "jargon",
+   "line": 9,
+   "t": 32.8,
+   "msg": "'kernel' is used before it is defined",
+   "reason": "owner 2026-12-12: Stick names the word first so Byte can ask 'what's a kernel?'; defined two lines later"
+  }
+ ],
+ "coverage": {
+  "rows": [
+   {
+    "line": 1,
+    "text": "My interviewer asked me the difference between a container and a virtual machine... and I froze.",
+    "claims": [],
+    "factual": true,
+    "best_tier": null
+   },
+   {
+    "line": 2,
+    "text": "Happens to everyone. Today we fix that. Six times.",
+    "claims": [],
+    "factual": true,
+    "best_tier": null
+   },
+   {
+    "line": 3,
+    "text": "What's the difference?",
+    "claims": [],
+    "factual": false,
+    "best_tier": null
+   },
+   {
+    "line": 4,
+    "text": "Containers and virtual machines. Docker and Kubernetes. Scaling up and scaling out.",
+    "claims": [],
+    "factual": true,
+    "best_tier": null
+   },
+   {
+    "line": 5,
+    "text": "Load balancers and API gateways. Who you are, and what you can do. How fast, and how much.",
+    "claims": [],
+    "factual": true,
+    "best_tier": null
+   },
+   {
+    "line": 6,
+    "text": "By the end, you'll explain all six like a senior engineer.",
+    "claims": [],
+    "factual": true,
+    "best_tier": null
+   },
+   {
+    "line": 7,
+    "text": "Coming up first: containers and virtual machines.",
+    "claims": [],
+    "factual": true,
+    "best_tier": null
+   },
+   {
+    "line": 8,
+    "text": "What's the difference?",
+    "claims": [],
+    "factual": false,
+    "best_tier": null
+   },
+   {
+    "line": 9,
+    "text": "Picture a street of separate houses. Each has its own foundation, its own kernel, and its own plumbing.",
+    "claims": [],
+    "factual": true,
+    "best_tier": null
+   },
+   {
+    "line": 10,
+    "text": "Wait, what's a kernel?",
+    "claims": [],
+    "factual": false,
+    "best_tier": null
+   },
+   {
+    "line": 11,
+    "text": "The kernel is the core of an operating system. Think of it as the foundation: every program stands on it.",
+    "claims": [
+     "c29"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 12,
+    "text": "That's a virtual machine. Each one runs a full operating system, with its own kernel.",
+    "claims": [
+     "c1"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 13,
+    "text": "Now picture an apartment building. Every apartment shares one foundation.",
+    "claims": [],
+    "factual": true,
+    "best_tier": null
+   },
+   {
+    "line": 14,
+    "text": "That's a container. Containers share the host's kernel, so each one is lighter.",
+    "claims": [
+     "c1",
+     "c2"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 15,
+    "text": "So a container is just a tiny virtual machine?",
+    "claims": [],
+    "factual": false,
+    "best_tier": null
+   },
+   {
+    "line": 16,
+    "text": "Not quite. A container doesn't carry its own kernel. It borrows the host's. That's why it's so small.",
+    "claims": [
+     "c1",
+     "c2"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 17,
+    "text": "So how much faster is it, really?",
+    "claims": [],
+    "factual": false,
+    "best_tier": null
+   },
+   {
+    "line": 18,
+    "text": "Say you run three web apps. On virtual machines, each one boots a whole operating system first. That can be slow.",
+    "claims": [
+     "c15"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 19,
+    "text": "A container has no operating system to boot. It starts in about a second.",
+    "claims": [
+     "c15"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 20,
+    "text": "Then why would anyone still use a virtual machine?",
+    "claims": [],
+    "factual": false,
+    "best_tier": null
+   },
+   {
+    "line": 21,
+    "text": "Two good reasons. A virtual machine can run just about any operating system, like Windows on a Linux server.",
+    "claims": [
+     "c16"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 22,
+    "text": "And it isolates your apps more strongly than a container.",
+    "claims": [
+     "c16"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 23,
+    "text": "Here's your interview answer. A virtual machine fakes a whole computer. A container shares the host's operating system.",
+    "claims": [
+     "c14"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 24,
+    "text": "Quick favour: if that clicked, subscribe. Five more pairs to go.",
+    "claims": [],
+    "factual": true,
+    "best_tier": null
+   },
+   {
+    "line": 25,
+    "text": "Containers are tiny and fast. But what about thousands of them?",
+    "claims": [],
+    "factual": false,
+    "best_tier": null
+   },
+   {
+    "line": 26,
+    "text": "What's the difference?",
+    "claims": [],
+    "factual": false,
+    "best_tier": null
+   },
+   {
+    "line": 27,
+    "text": "Think of a shipping container and one crane. Docker builds the container and runs it.",
+    "claims": [
+     "c3"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 28,
+    "text": "Now think of a whole port, with thousands of containers across many docks. The port authority decides where every container goes.",
+    "claims": [],
+    "factual": true,
+    "best_tier": null
+   },
+   {
+    "line": 29,
+    "text": "That's Kubernetes. It runs containers across many machines, and schedules, scales and restarts them.",
+    "claims": [
+     "c4"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 30,
+    "text": "So they're competitors?",
+    "claims": [],
+    "factual": false,
+    "best_tier": null
+   },
+   {
+    "line": 31,
+    "text": "No. They work together.",
+    "claims": [],
+    "factual": true,
+    "best_tier": null
+   },
+   {
+    "line": 32,
+    "text": "You build an image with Docker, and Kubernetes runs it. Kubernetes uses runtimes like containerd under the hood, but images built with Docker still work.",
+    "claims": [
+     "c3",
+     "c20"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 33,
+    "text": "Say it's sale day at an online shop. You tell Kubernetes: I want five copies of the checkout service.",
+    "claims": [
+     "c18"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 34,
+    "text": "That's the desired state. Kubernetes keeps comparing it with the actual state, and closes the gap.",
+    "claims": [
+     "c17"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 35,
+    "text": "A copy crashes? Kubernetes starts a new one. A whole machine goes down? The work moves to a healthy machine.",
+    "claims": [
+     "c4",
+     "c5"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 36,
+    "text": "Nobody wakes up at night to restart it. People call that self-healing.",
+    "claims": [
+     "c5"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 37,
+    "text": "And when you ship a new version, a rolling update swaps the copies one by one, with zero downtime.",
+    "claims": [
+     "c19"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 38,
+    "text": "Ohh! So Docker packs the box, and Kubernetes runs the port.",
+    "claims": [],
+    "factual": true,
+    "best_tier": null
+   },
+   {
+    "line": 39,
+    "text": "Exactly. Interview answer: Docker builds and runs containers. Kubernetes runs them across many machines.",
+    "claims": [
+     "c3",
+     "c4"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 40,
+    "text": "Five copies sounds great. But what if one bigger server would do? There's a catch.",
+    "claims": [],
+    "factual": true,
+    "best_tier": null
+   },
+   {
+    "line": 41,
+    "text": "What's the difference?",
+    "claims": [],
+    "factual": false,
+    "best_tier": null
+   },
+   {
+    "line": 42,
+    "text": "Your delivery company is busy. You can buy a bigger truck, or you can add more trucks.",
+    "claims": [],
+    "factual": true,
+    "best_tier": null
+   },
+   {
+    "line": 43,
+    "text": "A bigger truck is vertical scaling. You give one server more CPU and more memory.",
+    "claims": [
+     "c6"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 44,
+    "text": "It's simple. But every server has an upper limit. Sooner or later, you hit the ceiling.",
+    "claims": [
+     "c7"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 45,
+    "text": "And when you hit it?",
+    "claims": [],
+    "factual": false,
+    "best_tier": null
+   },
+   {
+    "line": 46,
+    "text": "Then you've bought the biggest truck there is. Time to add more trucks.",
+    "claims": [],
+    "factual": true,
+    "best_tier": null
+   },
+   {
+    "line": 47,
+    "text": "More trucks is horizontal scaling. You add more servers, usually behind a load balancer.",
+    "claims": [
+     "c6",
+     "c7"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 48,
+    "text": "So I can just add servers forever?",
+    "claims": [],
+    "factual": false,
+    "best_tier": null
+   },
+   {
+    "line": 49,
+    "text": "Only if your servers are stateless. If a user's session lives on one server, the next request might land on another.",
+    "claims": [
+     "c21"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 50,
+    "text": "You log in on server one, and server two has never heard of you.",
+    "claims": [],
+    "factual": true,
+    "best_tier": null
+   },
+   {
+    "line": 51,
+    "text": "So you move state out, into a shared store, like a cache.",
+    "claims": [
+     "c21"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 52,
+    "text": "Databases are harder to clone. One path: a bigger server first, then read replicas for reads, then splitting the data into shards.",
+    "claims": [
+     "c22",
+     "c23"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 53,
+    "text": "Here's your interview answer. Vertical means one bigger server. Horizontal means more servers.",
+    "claims": [
+     "c6"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 54,
+    "text": "Now you've got lots of servers. Who decides which one gets the next request?",
+    "claims": [],
+    "factual": false,
+    "best_tier": null
+   },
+   {
+    "line": 55,
+    "text": "What's the difference?",
+    "claims": [],
+    "factual": false,
+    "best_tier": null
+   },
+   {
+    "line": 56,
+    "text": "A load balancer is like a restaurant host. Guests come in, and the host seats them evenly across the tables.",
+    "claims": [
+     "c8"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 57,
+    "text": "An API gateway is more like a hotel front desk. It checks your ID, applies the rules, and sends you to the right department.",
+    "claims": [
+     "c9",
+     "c10"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 58,
+    "text": "Isn't a gateway just a fancy load balancer?",
+    "claims": [],
+    "factual": false,
+    "best_tier": null
+   },
+   {
+    "line": 59,
+    "text": "A load balancer cares about spreading the load. A gateway cares about the rules: who's calling, how often, and where the request should go.",
+    "claims": [
+     "c8",
+     "c10"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 60,
+    "text": "Say your app has two services: users and orders. Every request hits the gateway first.",
+    "claims": [],
+    "factual": true,
+    "best_tier": null
+   },
+   {
+    "line": 61,
+    "text": "The gateway checks who's calling, applies rate limits, and routes each request to the right service.",
+    "claims": [
+     "c10"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 62,
+    "text": "Too many requests too fast? The gateway answers with a 429.",
+    "claims": [
+     "c10"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 63,
+    "text": "So which one do I need?",
+    "claims": [],
+    "factual": false,
+    "best_tier": null
+   },
+   {
+    "line": 64,
+    "text": "Often, both. The gateway at the front door, and load balancers behind it, spreading traffic across each service's servers.",
+    "claims": [
+     "c24",
+     "c8"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 65,
+    "text": "Interview answer: a load balancer spreads traffic. A gateway decides who gets in and where they go.",
+    "claims": [
+     "c8",
+     "c10"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 66,
+    "text": "Speaking of who gets in, that's the next pair. And people mix these two up all the time.",
+    "claims": [],
+    "factual": true,
+    "best_tier": null
+   },
+   {
+    "line": 67,
+    "text": "What's the difference?",
+    "claims": [],
+    "factual": false,
+    "best_tier": null
+   },
+   {
+    "line": 68,
+    "text": "Think of an airport. At passport control, they check who you are. That's authentication.",
+    "claims": [
+     "c11"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 69,
+    "text": "Your boarding pass decides what you're allowed to do: which plane, which seat, whether the lounge door opens. That's authorization.",
+    "claims": [
+     "c12"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 70,
+    "text": "On the web, you'll see this in two status codes.",
+    "claims": [],
+    "factual": true,
+    "best_tier": null
+   },
+   {
+    "line": 71,
+    "text": "A 401, Unauthorized, means the request lacks valid credentials. The server doesn't know who you are.",
+    "claims": [
+     "c25"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 72,
+    "text": "Yes, it's named Unauthorized, but it really means unauthenticated. Interviewers love that one.",
+    "claims": [
+     "c25"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 73,
+    "text": "A 403, Forbidden, means the server understood you, and refuses. It knows who you are, and you're not allowed.",
+    "claims": [
+     "c25"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 74,
+    "text": "Wait. So once I'm logged in, I can do anything?",
+    "claims": [],
+    "factual": false,
+    "best_tier": null
+   },
+   {
+    "line": 75,
+    "text": "Nope. Logging in proves who you are. It doesn't give you every permission.",
+    "claims": [
+     "c12"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 76,
+    "text": "Ohh! 401 is the passport desk. 403 is the lounge door!",
+    "claims": [],
+    "factual": true,
+    "best_tier": null
+   },
+   {
+    "line": 77,
+    "text": "You'll also hear two standards. OAuth 2.0 grants limited access. OpenID Connect adds identity on top of it.",
+    "claims": [
+     "c26"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 78,
+    "text": "Interview answer: authentication checks who you are. Authorization checks what you're allowed to do.",
+    "claims": [
+     "c11",
+     "c12"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 79,
+    "text": "Next up, the last pair: the one that decides whether your app feels fast.",
+    "claims": [],
+    "factual": true,
+    "best_tier": null
+   },
+   {
+    "line": 80,
+    "text": "What's the difference?",
+    "claims": [],
+    "factual": false,
+    "best_tier": null
+   },
+   {
+    "line": 81,
+    "text": "Picture a highway. Latency is how long one car takes to make the trip.",
+    "claims": [
+     "c13"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 82,
+    "text": "Throughput is how many cars get through per hour.",
+    "claims": [
+     "c13"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 83,
+    "text": "Add more lanes, and more cars get through. But each trip isn't any shorter.",
+    "claims": [],
+    "factual": true,
+    "best_tier": null
+   },
+   {
+    "line": 84,
+    "text": "So more lanes won't make my app feel faster?",
+    "claims": [],
+    "factual": false,
+    "best_tier": null
+   },
+   {
+    "line": 85,
+    "text": "Not for one user. If every request is slow, fix the trip itself. So ask: slow for one request, or slow because too many arrive at once?",
+    "claims": [
+     "c13"
+    ],
+    "factual": false,
+    "best_tier": 1
+   },
+   {
+    "line": 86,
+    "text": "Example numbers for an API: 120 milliseconds per request is latency. 2,000 requests per second is throughput.",
+    "claims": [
+     "c13"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 87,
+    "text": "And what's p99?",
+    "claims": [],
+    "factual": false,
+    "best_tier": null
+   },
+   {
+    "line": 88,
+    "text": "Averages hide slow requests. p99 means 99 out of 100 requests are faster than this. It's the slow tail your users actually feel.",
+    "claims": [
+     "c27"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 89,
+    "text": "One trade-off to remember: batching. Grouping work into fewer requests helps throughput, but each item may wait a little longer.",
+    "claims": [
+     "c28"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 90,
+    "text": "Interview answer: latency is time per request. Throughput is requests per second.",
+    "claims": [
+     "c13"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 91,
+    "text": "Next, let's put all six together, with a quick quiz.",
+    "claims": [],
+    "factual": true,
+    "best_tier": null
+   },
+   {
+    "line": 92,
+    "text": "Let's lock it in.",
+    "claims": [],
+    "factual": true,
+    "best_tier": null
+   },
+   {
+    "line": 93,
+    "text": "VMs virtualize hardware; containers share the kernel. Docker builds; Kubernetes runs at scale. Bigger server or more servers.",
+    "claims": [
+     "c14",
+     "c3",
+     "c4",
+     "c6"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 94,
+    "text": "Load balancers spread traffic; gateways guard the door. Who you are, then what you may do. Trip time and cars per hour.",
+    "claims": [
+     "c8",
+     "c10",
+     "c11",
+     "c12",
+     "c13"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 95,
+    "text": "Quick quiz. Your app gets slow at peak hours. Which two ideas do you check first? Pause and think.",
+    "claims": [],
+    "factual": true,
+    "best_tier": null
+   },
+   {
+    "line": 96,
+    "text": "Latency and throughput!",
+    "claims": [],
+    "factual": false,
+    "best_tier": null
+   },
+   {
+    "line": 97,
+    "text": "Right. If it's only slow at peak, you've hit a throughput limit. So scale horizontally: more servers behind a load balancer.",
+    "claims": [
+     "c13",
+     "c6"
+    ],
+    "factual": true,
+    "best_tier": 1
+   },
+   {
+    "line": 98,
+    "text": "But before we wrap up, Byte has one last thing to say.",
+    "claims": [],
+    "factual": true,
+    "best_tier": null
+   },
+   {
+    "line": 99,
+    "text": "Okay... I'm ready for that interview.",
+    "claims": [],
+    "factual": true,
+    "best_tier": null
+   },
+   {
+    "line": 100,
+    "text": "Comment which pair confused you most, and I'll make the next video on it.",
+    "claims": [],
+    "factual": true,
+    "best_tier": null
+   },
+   {
+    "line": 101,
+    "text": "If you want tech to make sense to you, Like. Share. And subscribe to Tech with Laiba.",
+    "claims": [],
+    "factual": true,
+    "best_tier": null
+   },
+   {
+    "line": 102,
+    "text": "And wish me luck!",
+    "claims": [],
+    "factual": true,
+    "best_tier": null
+   }
+  ],
+  "uncited_factual_lines": [
+   1,
+   2,
+   4,
+   5,
+   6,
+   7,
+   9,
+   13,
+   24,
+   28,
+   31,
+   38,
+   40,
+   42,
+   46,
+   50,
+   60,
+   66,
+   70,
+   76,
+   79,
+   83,
+   91,
+   92,
+   95,
+   98,
+   99,
+   100,
+   101,
+   102
+  ],
+  "unknown_ids": [],
+  "no_quote": [],
+  "no_url": [],
+  "tier3plus_only": [],
+  "claims_used": 29,
+  "ok": true
+ },
+ "quotes": {
+  "found": 59,
+  "not_found": [],
+  "errors": []
+ },
+ "asks": [
+  "check every waiver",
+  "fail claims backed only by tier 3-4, quotes not found, unknown claim ids",
+  "decide every uncited factual line",
+  "fill rubric 1-5 (hook, clarity, pacing, interrupts, payoff, cta) with one concrete fix each, plus quotes_checked / quotes_not_found"
+ ]
+}

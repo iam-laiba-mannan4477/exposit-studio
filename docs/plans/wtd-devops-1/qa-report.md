@@ -634,3 +634,65 @@ Short 21.0 MB (105.9 s). Sync check: 230 timed cues, 0 failures. Frames from the
 the identity/permission checks, the P6 tagline and both end slides. Cover and thumbnail: cover.py (hook frame,
 Stick thinking, "DevOps edition #1", TechHub / Tech with Laiba). Texts proofread: no emojis, wording follows the
 narration, YouTube title 52 characters, 5 hashtags with #Shorts.
+
+<!-- e2e-sync:start -->
+## End-to-end sync (rendered MP4)
+
+End-to-end sync check on `preview_s1_s2_s3_s4.mp4` (s1, s2, s3, s4): 51 visual cues, 5 failures.
+Audio offset introduced by the export (decoded track vs the narration placed by the scenes, cross-correlation): +0.0 ms. Words timed in the decoded track: 65/65 measured (* = interpolated).
+Rule: the moment the viewer sees the action land (found in the decoded frames) minus the spoken word's start (found in the decoded audio) is within -0.10..+0.05 s (+-half a frame at 30 fps).
+
+| scene | cue | word | word at (s) | starts (s) | lands, planned (s) | lands, in the video (s) | land - word | measured by | result |
+|---|---|---|---|---|---|---|---|---|---|
+| s1 | diagram: rslam | virtual | 2.45 | 2.11 | 2.43 | 2.43 | -0.02 | video frame matches the landed image (min diff 6.1) | ok |
+| s1 | text: A CONTAINER | container. | 1.05 | 0.75 | 1.02 | 1.00 | -0.05 | video frame matches the landed image (min diff 11.3) | ok |
+| s1 | text: A VIRTUAL MACHINE | virtual | 2.45 | 2.16 | 2.43 | 2.43 | -0.02 | video frame matches the landed image (min diff 8.4) | ok |
+| s1 | text: WHAT'S THE DIFFERENCE? | What's | 3.58 | 3.44 | 3.71 | 3.70 | +0.12 | video frame matches the landed image (min diff 10.2) | FAIL (allowed -0.10..+0.05) |
+| s1 | Stick: point-left -> L:label | container. | 1.05 | 0.64 | 1.01 | 1.00 | -0.05 | video frame matches the landed image (min diff 11.7) | ok |
+| s1 | Stick: hop | This #2 | 1.81 | 1.43 | 1.79 | 1.80 | -0.01 | video frame matches the landed image (min diff 23.8) | ok |
+| s1 | Stick: point-right -> R:label | virtual | 2.45 | 2.16 | 2.43 | 2.43 | -0.02 | video frame matches the landed image (min diff 8.7) | ok |
+| s1 | Stick: think | What's | 3.58 | 3.60 | 3.71 | 3.70 | +0.12 | video frame matches the landed image (min diff 11.7) | FAIL (allowed -0.10..+0.05) |
+| s2 | diagram: full | full | 6.16 | 5.97 | 6.15 | 6.13 | -0.03 | video frame matches the landed image (min diff 18.5) | ok |
+| s2 | diagram: virtual | own | 7.96 | 7.75 | 7.93 | 7.93 | -0.03 | video frame matches the landed image (min diff 7.3) | ok |
+| s2 | diagram: shares | shares | 9.09 | 8.84 | 9.09 | 9.10 | +0.01 | video frame matches the landed image (min diff 7.8) | ok |
+| s2 | diagram: seconds | starts | 12.39 | 12.13 | 12.35 | 12.33 | -0.06 | video frame matches the landed image (min diff 15.0) | ok |
+| s2 | diagram: note | kernel. | 8.10 | 7.92 | 8.05 | 8.03 | -0.07 | video frame matches the landed image (min diff 5.4) | ok |
+| s2 | diagram: note_end | starts | 12.39 | 12.35 | 12.35 | 12.33 | -0.06 | video frame matches the landed image (min diff 18.6) | ok |
+| s2 | text: FULL OPERATING SYSTEM | full | 6.16 | 5.88 | 6.15 | 6.13 | -0.03 | video frame matches the landed image (min diff 15.7) | ok |
+| s2 | text: ITS OWN KERNEL | own | 7.96 | 7.66 | 7.93 | 7.93 | -0.03 | video frame matches the landed image (min diff 7.2) | ok |
+| s2 | text: SHARES THE HOST'S KERNEL | shares | 9.09 | 8.82 | 9.09 | 9.10 | +0.01 | video frame matches the landed image (min diff 7.8) | ok |
+| s2 | text: LIGHTER | lighter | 11.55 | 11.26 | 11.53 | 11.53 | -0.02 | video frame matches the landed image (min diff 5.6) | ok |
+| s2 | text: STARTS IN SECONDS | starts | 12.39 | 12.08 | 12.35 | 12.33 | -0.06 | video frame matches the landed image (min diff 14.9) | ok |
+| s2 | Stick: explain-pointer -> R:guestos | full | 6.16 | 5.90 | 6.15 | 6.13 | -0.03 | video frame matches the landed image (min diff 16.2) | ok |
+| s2 | Stick: explain-pointer -> R:guestos | own | 7.96 | 7.68 | 7.93 | 7.93 | -0.03 | video frame matches the landed image (min diff 7.3) | ok |
+| s2 | Stick: hop | container | 8.81 | 8.43 | 8.79 | 8.80 | -0.01 | video frame matches the landed image (min diff 15.3) | ok |
+| s2 | Stick: aha | shares | 9.09 | 8.97 | 9.09 | 9.10 | +0.01 | video frame matches the landed image (min diff 8.7) | ok |
+| s2 | Stick: explain-pointer -> L:kernel | kernel, #2 | 10.25 | 9.98 | 10.23 | 10.23 | -0.02 | video frame matches the landed image (min diff 16.0) | ok |
+| s2 | Stick: explain-pointer -> L:watch | starts | 12.39 | 11.76 | 12.34 | 12.33 | -0.06 | video frame matches the landed image (min diff 8.5) | ok |
+| s3 | diagram: lslam | Docker. | 14.84 | 14.49 | 14.81 | 14.80 | -0.04 | video frame matches the landed image (min diff 4.3) | ok |
+| s3 | diagram: rslam | Kubernetes. | 16.27 | 15.92 | 16.24 | 16.23 | -0.03 | video frame matches the landed image (min diff 6.2) | ok |
+| s3 | text: DOCKER | Docker. | 14.84 | 14.54 | 14.81 | 14.80 | -0.04 | video frame matches the landed image (min diff 6.6) | ok |
+| s3 | text: KUBERNETES | Kubernetes. | 16.27 | 15.97 | 16.24 | 16.23 | -0.03 | video frame matches the landed image (min diff 8.8) | ok |
+| s3 | text: WHAT'S THE DIFFERENCE? | What's | 17.18 | 16.89 | 17.16 | 17.17 | -0.02 | video frame matches the landed image (min diff 9.4) | ok |
+| s3 | Stick: point-left -> L:label | Docker. | 14.84 | 14.43 | 14.81 | 14.80 | -0.04 | video frame matches the landed image (min diff 4.4) | ok |
+| s3 | Stick: hop | This #2 | 15.63 | 15.24 | 15.60 | 15.63 | +0.01 | video frame matches the landed image (min diff 32.8) | ok |
+| s3 | Stick: point-right -> R:label | Kubernetes. | 16.27 | 15.85 | 16.24 | 16.23 | -0.03 | video frame matches the landed image (min diff 6.2) | ok |
+| s3 | Stick: think | What's | 17.18 | 17.04 | 17.16 | 17.17 | -0.02 | video frame matches the landed image (min diff 10.5) | ok |
+| s4 | diagram: builds | builds | 19.32 | 19.14 | 19.26 | 19.27 | -0.05 | video frame matches the landed image (min diff 7.2) | ok |
+| s4 | diagram: runs | runs | 20.22 | 19.73 | 20.20 | 20.20 | -0.02 | video frame matches the landed image (min diff 5.4) | ok |
+| s4 | diagram: scheduling | scheduling, | 24.51 | 24.22 | 24.67 | 24.67 | +0.16 | video frame matches the landed image (min diff 4.9) | FAIL (allowed -0.10..+0.05) |
+| s4 | diagram: scaling | scaling | 25.49 | 24.88 | 25.47 | 25.47 | -0.02 | video frame matches the landed image (min diff 5.2) | ok |
+| s4 | diagram: restarting | restarting | 26.19 | 25.65 | 26.17 | 26.17 | -0.02 | video frame matches the landed image (min diff 5.2) | ok |
+| s4 | text: BUILDS AND RUNS | builds | 19.32 | 18.99 | 19.26 | 19.27 | -0.05 | video frame matches the landed image (min diff 6.6) | ok |
+| s4 | text: MANY MACHINES | many | 23.07 | 22.72 | 22.99 | 22.97 | -0.10 | video frame matches the landed image (min diff 15.3) | ok |
+| s4 | text: SCHEDULING | scheduling, | 24.51 | 24.40 | 24.67 | 24.67 | +0.16 | video frame matches the landed image (min diff 5.0) | FAIL (allowed -0.10..+0.05) |
+| s4 | text: SCALING | scaling | 25.49 | 25.20 | 25.47 | 25.47 | -0.02 | video frame matches the landed image (min diff 5.5) | ok |
+| s4 | text: RESTARTING | restarting | 26.19 | 25.90 | 26.17 | 26.17 | -0.02 | video frame matches the landed image (min diff 5.2) | ok |
+| s4 | Stick: explain-pointer -> L:image | builds | 19.32 | 19.02 | 19.26 | 19.27 | -0.05 | video frame matches the landed image (min diff 6.7) | ok |
+| s4 | Stick: explain-pointer -> L:machine | runs | 20.22 | 19.96 | 20.21 | 20.20 | -0.02 | video frame matches the landed image (min diff 9.5) | ok |
+| s4 | Stick: hop | Kubernetes | 21.43 | 21.05 | 21.41 | 21.43 | +0.00 | video frame matches the landed image (min diff 20.3) | ok |
+| s4 | Stick: aha | many | 23.07 | 22.87 | 22.99 | 23.00 | -0.07 | video frame matches the landed image (min diff 17.2) | ok |
+| s4 | Stick: explain-pointer -> R:nodes | scheduling, | 24.51 | 24.42 | 24.67 | 24.67 | +0.16 | video frame matches the landed image (min diff 5.1) | FAIL (allowed -0.10..+0.05) |
+| s4 | Stick: explain-pointer -> R:counter | scaling | 25.49 | 25.47 | 25.47 | 25.47 | -0.02 | video frame matches the landed image (min diff 7.8) | ok |
+| s4 | Stick: explain-pointer -> R:fail | restarting | 26.19 | 25.62 | 26.18 | 26.17 | -0.02 | video frame matches the landed image (min diff 6.8) | ok |
+<!-- e2e-sync:end -->

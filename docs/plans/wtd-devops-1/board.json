@@ -172,12 +172,12 @@
     },
     "shares": {
      "word": "shares",
-     "offset": -0.258,
+     "offset": -0.275,
      "occurrence": 1
     },
     "seconds": {
      "word": "starts",
-     "offset": -0.025,
+     "offset": -0.242,
      "occurrence": 1
     },
     "note": {
@@ -553,12 +553,12 @@
       },
       "shares": {
        "word": "shares",
-       "offset": -0.258,
+       "offset": -0.275,
        "occurrence": 1
       },
       "seconds": {
        "word": "starts",
-       "offset": -0.025,
+       "offset": -0.242,
        "occurrence": 1
       },
       "note": {
@@ -614,12 +614,12 @@
      },
      "shares": {
       "word": "shares",
-      "offset": -0.258,
+      "offset": -0.275,
       "occurrence": 1
      },
      "seconds": {
       "word": "starts",
-      "offset": -0.025,
+      "offset": -0.242,
       "occurrence": 1
      },
      "note": {
@@ -996,27 +996,27 @@
    "ev": {
     "builds": {
      "word": "builds",
-     "offset": -0.125,
+     "offset": -0.142,
      "occurrence": 1
     },
     "runs": {
      "word": "runs",
-     "offset": -0.225,
+     "offset": -0.492,
      "occurrence": 1
     },
     "scheduling": {
      "word": "scheduling,",
-     "offset": -0.225,
+     "offset": -0.475,
      "occurrence": 1
     },
     "scaling": {
      "word": "scaling",
-     "offset": -0.425,
+     "offset": -0.608,
      "occurrence": 1
     },
     "restarting": {
      "word": "restarting",
-     "offset": -0.208,
+     "offset": -0.542,
      "occurrence": 1
     }
    },
@@ -1396,27 +1396,27 @@
      "ev": {
       "builds": {
        "word": "builds",
-       "offset": -0.125,
+       "offset": -0.142,
        "occurrence": 1
       },
       "runs": {
        "word": "runs",
-       "offset": -0.225,
+       "offset": -0.492,
        "occurrence": 1
       },
       "scheduling": {
        "word": "scheduling,",
-       "offset": -0.225,
+       "offset": -0.475,
        "occurrence": 1
       },
       "scaling": {
        "word": "scaling",
-       "offset": -0.425,
+       "offset": -0.608,
        "occurrence": 1
       },
       "restarting": {
        "word": "restarting",
-       "offset": -0.208,
+       "offset": -0.542,
        "occurrence": 1
       }
      }
@@ -1459,27 +1459,27 @@
     "ev": {
      "builds": {
       "word": "builds",
-      "offset": -0.125,
+      "offset": -0.142,
       "occurrence": 1
      },
      "runs": {
       "word": "runs",
-      "offset": -0.225,
+      "offset": -0.492,
       "occurrence": 1
      },
      "scheduling": {
       "word": "scheduling,",
-      "offset": -0.225,
+      "offset": -0.475,
       "occurrence": 1
      },
      "scaling": {
       "word": "scaling",
-      "offset": -0.425,
+      "offset": -0.608,
       "occurrence": 1
      },
      "restarting": {
       "word": "restarting",
-      "offset": -0.208,
+      "offset": -0.542,
       "occurrence": 1
      }
     },
@@ -1891,22 +1891,22 @@
    "ev": {
     "CPU": {
      "word": "CPU",
-     "offset": -0.342,
+     "offset": -0.608,
      "occurrence": 1
     },
     "adds": {
      "word": "adds",
-     "offset": -0.175,
+     "offset": -0.392,
      "occurrence": 1
     },
     "ceiling": {
      "word": "ceiling.",
-     "offset": -0.042,
+     "offset": -0.342,
      "occurrence": 1
     },
     "load": {
      "word": "load",
-     "offset": -0.125,
+     "offset": -0.158,
      "occurrence": 1
     }
    },
@@ -2221,22 +2221,22 @@
    "ev": {
     "front": {
      "word": "front",
-     "offset": -0.242,
+     "offset": -0.258,
      "occurrence": 1
     },
     "authentication": {
      "word": "authentication,",
-     "offset": -0.208,
+     "offset": -0.592,
      "occurrence": 1
     },
     "rate": {
      "word": "rate",
-     "offset": -0.208,
+     "offset": -0.558,
      "occurrence": 1
     },
     "routing": {
      "word": "routing",
-     "offset": -0.242,
+     "offset": -0.258,
      "occurrence": 1
     }
    },
@@ -2585,22 +2585,22 @@
    "ev": {
     "who": {
      "word": "who",
-     "offset": -0.025,
+     "offset": -0.442,
      "occurrence": 1
     },
     "allowed": {
      "word": "allowed",
-     "offset": -0.325,
+     "offset": -0.425,
      "occurrence": 1
     },
     "identity": {
      "word": "identity.",
-     "offset": -0.175,
+     "offset": -0.192,
      "occurrence": 1
     },
     "permissions": {
      "word": "permissions.",
-     "offset": -0.175,
+     "offset": -0.192,
      "occurrence": 1
     }
    },
@@ -2914,7 +2914,7 @@
    "ev": {
     "other": {
      "word": "other",
-     "offset": -0.242,
+     "offset": -0.525,
      "occurrence": 1
     }
    },

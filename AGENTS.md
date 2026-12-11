@@ -132,3 +132,6 @@ Every production uses these by default; do not turn them off without the owner's
   The land-time sync rule still applies: map pointer targets through `Camera.to_screen`.
 - **Paths:** arrows and connectors draw on (`motion2.draw_on`); key titles are written on (`write_on` + `text_path`);
   when one thing becomes another (server -> pod, one box -> many), morph it (`morph`) instead of a cut.
+- **Code on screen:** use `render/codeblock.py`, not screenshots or static text. Type it in (`cps` 30-50) timed to the
+  narration (`typing_done` gives the end time for cues), focus the line being talked about, and show changes with
+  `draw_morph`, never a hard cut.

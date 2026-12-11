@@ -145,3 +145,6 @@ Every production uses these by default; do not turn them off without the owner's
   about 3x more accurate than faster-whisper on our narration (docs/research/aligner-bench.md). For a whole
   production use `align_ctc.measure_many` (one model load). Check `timing["alignment"]["engine"]`; if it fell back to
   whisper, say so at the gate.
+- **Final QC:** before the export gate, run `qc_final.run(mp4, expect, thumbnails=[...], long_form=...)` as well as
+  `compose.checks` and the e2e sync check, and put `report_md` in qa-report.md. Error-level failures block the gate;
+  explain any warning (for example CAMBI banding: add dither/grain to large gradients).

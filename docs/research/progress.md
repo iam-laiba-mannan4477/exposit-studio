@@ -14,10 +14,15 @@ not committed: `*.mp4` is gitignored; each demo has a script `demo_NN_*.py` that
 | 7 | Music -14 LUFS + sidechain + cached library + Kenney SFX | done | demos/07_music.mp4 |
 | 8 | Known-script word aligner (only if it beats faster-whisper) | done: kept (36 vs 108 ms mean error) | demos/08_aligner.mp4, aligner-bench.md |
 | 9 | Script linter gate | done | demos/09_lint.mp4, demos/09_lint_report.md |
-| 10 | Final QC suite | next | |
-| 11 | Reviewer upgrade | | |
+| 10 | Final QC suite | done | demos/10_qc.mp4, demos/10_qc_report.md |
+| 11 | Reviewer upgrade | next | |
 | 12 | Chapter markers + OpenTimelineIO export | | |
 
 ## Next step
-Upgrade 10: `exposit/qc_final.py` is written and tested (tests/test_qc_final.py); make its demo (run it on a real
-export) and commit. Then 11 (reviewer) and 12 (chapters + OTIO).
+Upgrade 11: exposit/review_tools.py: source tiers in sources.md, claim coverage report (lines -> claim ids -> quote +
+URL), cached source snapshots (data/sources/<sha>.txt), and a 1-5 engagement rubric added to the reviewer task schema.
+
+## Findings to look at (not fixed here: production work)
+- pbefe34368b (a pre-upgrade Short): -15.8 LUFS (the old -16 target) and CAMBI banding 16.9 in its dark gradients
+  (`docs/research/demos/10_qc_report.md`). New renders: add dither/grain to large gradients.
+- wtd-devops-long G1 script: the linter reports 4 errors and 8 warnings (`docs/research/demos/09_lint_report.md`).

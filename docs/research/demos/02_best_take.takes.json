@@ -1,20 +1,8 @@
 {
  "text": "What's the difference?",
  "emotion": "curious",
- "picked": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s1_2_take1.wav",
+ "picked": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\orig\\s7_2.wav",
  "takes": [
-  {
-   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s1_2_take1.wav",
-   "heard": "What's the difference?",
-   "words": 0.0,
-   "tail": 0.04,
-   "clip": 0.0,
-   "gaps": 0.0,
-   "length": 0.22,
-   "rise_st": 6.39,
-   "range_st": 8.82,
-   "score": 0.64
-  },
   {
    "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\orig\\s7_2.wav",
    "heard": "What's the difference?",
@@ -40,18 +28,6 @@
    "score": 0.74
   },
   {
-   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\q_take5.wav",
-   "heard": "What's the difference?",
-   "words": 0.0,
-   "tail": 0.0,
-   "clip": 0.0,
-   "gaps": 0.0,
-   "length": 0.469,
-   "rise_st": 2.52,
-   "range_st": 4.84,
-   "score": 0.939
-  },
-  {
    "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\orig\\s11_2.wav",
    "heard": "What's the difference?",
    "words": 0.0,
@@ -64,6 +40,30 @@
    "score": 0.963
   },
   {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\q_take5.wav",
+   "heard": "What's the difference?",
+   "words": 0.0,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.469,
+   "rise_st": 2.52,
+   "range_st": 4.84,
+   "score": 1.179
+  },
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s1_2_take1.wav",
+   "heard": "What's the difference?",
+   "words": 0.0,
+   "tail": 0.04,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.22,
+   "rise_st": 6.39,
+   "range_st": 8.82,
+   "score": 1.432
+  },
+  {
    "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\q_take4.wav",
    "heard": "What's the difference?",
    "words": 0.0,
@@ -73,7 +73,7 @@
    "length": 0.411,
    "rise_st": 1.17,
    "range_st": 2.94,
-   "score": 0.973
+   "score": 1.886
   },
   {
    "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s1_2_take2.wav",
@@ -85,7 +85,7 @@
    "length": 0.384,
    "rise_st": 0.44,
    "range_st": 2.55,
-   "score": 1.098
+   "score": 2.098
   },
   {
    "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\q_take3.wav",
@@ -97,19 +97,7 @@
    "length": 0.163,
    "rise_st": -0.53,
    "range_st": 5.29,
-   "score": 1.139
-  },
-  {
-   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\q_take0.wav",
-   "heard": "What's the difference?",
-   "words": 0.0,
-   "tail": 0.02,
-   "clip": 0.0,
-   "gaps": 0.0,
-   "length": 0.292,
-   "rise_st": 9.39,
-   "range_st": 12.71,
-   "score": 1.496
+   "score": 2.139
   },
   {
    "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\orig\\s5_2.wav",
@@ -121,7 +109,31 @@
    "length": 0.455,
    "rise_st": 0.16,
    "range_st": 11.47,
-   "score": 1.774
+   "score": 2.774
+  },
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\q_take0.wav",
+   "heard": "What's the difference?",
+   "words": 0.0,
+   "tail": 0.02,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.292,
+   "rise_st": 9.39,
+   "range_st": 12.71,
+   "score": 5.285
+  },
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\q_take2.wav",
+   "heard": "// What's the difference? difference.",
+   "words": 0.333,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.28,
+   "rise_st": -0.93,
+   "range_st": 2.66,
+   "score": 5.858
   },
   {
    "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s1_2_take0.wav",
@@ -133,7 +145,7 @@
    "length": 0.343,
    "rise_st": -9.64,
    "range_st": 4.87,
-   "score": 6.056
+   "score": 7.056
   },
   {
    "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\orig\\s1_2.wav",
@@ -145,19 +157,7 @@
    "length": 0.343,
    "rise_st": -9.64,
    "range_st": 4.87,
-   "score": 6.056
-  },
-  {
-   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\q_take2.wav",
-   "heard": "// What's the difference? difference. 7",
-   "words": 0.667,
-   "tail": 0.0,
-   "clip": 0.0,
-   "gaps": 0.0,
-   "length": 0.28,
-   "rise_st": -0.93,
-   "range_st": 2.66,
-   "score": 8.191
+   "score": 7.056
   },
   {
    "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\orig\\s3_2.wav",
@@ -169,19 +169,19 @@
    "length": 0.197,
    "rise_st": -14.24,
    "range_st": 16.21,
-   "score": 16.995
+   "score": 17.995
   },
   {
    "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\orig\\s9_2.wav",
-   "heard": "// What's the difference? not so many people who are looking to have a more You.",
-   "words": 4.0,
+   "heard": "// What's the difference? in a different way. The",
+   "words": 1.667,
    "tail": 0.0,
    "clip": 0.0,
    "gaps": 0.0,
    "length": 0.37,
    "rise_st": -0.45,
    "range_st": 3.36,
-   "score": 41.467
+   "score": 19.134
   }
  ]
 }

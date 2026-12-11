@@ -10,7 +10,7 @@ scored (lower is better):
   - gaps:    the longest silence inside the line beyond 0.6 s
   - length:  |log(duration / expected)|, expected = words / 2.8 words per second
   - pitch:   curious lines only: the rise over the line in semitones (median F0 of the last fifth minus the first half)
-             should be at least +1; a range over 10 semitones is "exaggerated"
+             should be a natural 3-5 st (penalised below 3, above 5, more above 6); a range over 10 st is "exaggerated"
 score = 10*words + 5*tail + 20*clip + 3*gaps + 2*length + pitch penalty.
 pick() keeps the best take and writes every take's scores to <line>.takes.json.
 make_takes() runs the Chatterbox worker (.venv-tts) once for all takes: one model load."""
@@ -140,7 +140,8 @@ def score(wav, text: str, emotion: str = "", recognise=None) -> dict:
     rise, rng = pitch_stats(a, sr) if emotion == "curious" else (None, None)
     pen = 0.0
     if emotion == "curious":
-        pen = 1.5 if rise is None else max(0.0, 1.0 - rise) * 0.5 + max(0.0, (rng or 0) - 10.0) * 0.3
+        pen = 1.5 if rise is None else (max(0.0, 3.0 - rise) * 0.5 + max(0.0, rise - 5.0) * 0.4
+               + max(0.0, rise - 6.0) * 0.6 + max(0.0, (rng or 0) - 10.0) * 0.3)   # natural rise 3-5 st; >6 too dramatic
     total = 10 * words + 5 * tail + 20 * clip + 3 * gaps + 2 * length + pen
     return {"wav": str(wav), "heard": " ".join(r["w"] for r in rec), "words": round(words, 3), "tail": round(tail, 3),
             "clip": round(clip, 5), "gaps": round(gaps, 3), "length": round(length, 3),

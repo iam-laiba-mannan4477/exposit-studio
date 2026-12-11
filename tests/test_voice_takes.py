@@ -68,3 +68,12 @@ def test_misread_word_loses(tmp_path):
     ok = VT.score(a, text, recognise=fake([("Kubernetes", 0, .5), ("runs", .5, .7), ("them", .7, .95)]))
     misread = VT.score(b, text, recognise=fake([("Cooper", 0, .25), ("Netties", .25, .5), ("runs", .5, .7), ("them", .7, .95)]))
     assert misread["score"] > ok["score"]
+
+
+def test_curious_prefers_natural_rise_over_dramatic(tmp_path):
+    text = "So they're competitors?"
+    rec = fake([("So", 0, .2), ("they're", .2, .45), ("competitors?", .45, 1.1)])
+    natural = write(tmp_path / "n.wav", tone(1.1, 120, 160))      # ~+3.5 st by the tracker's measure
+    dramatic = write(tmp_path / "d.wav", tone(1.1, 110, 230))     # ~+9 st
+    best = VT.pick([dramatic, natural], text, "curious", recognise=rec)
+    assert best["wav"] == str(natural)

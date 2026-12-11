@@ -62,7 +62,7 @@ def frames_ab(draw_before, draw_after, seconds, out_mp4, title, notes_before=(),
     """draw_x(canvas, t) draws one 960x540 frame. Writes BEFORE then AFTER (each preceded by a 1.2 s card)."""
     with tempfile.TemporaryDirectory() as d:
         d = Path(d)
-        p = subprocess.Popen([FF, "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(FPS),
+        p = subprocess.Popen([FF, "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgra" if skia.kN32_ColorType == skia.kBGRA_8888_ColorType else "rgba", "-s", f"{W}x{H}", "-r", str(FPS),
                               "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", str(d / "v.mp4")], stdin=subprocess.PIPE)
         for tag, draw, notes, col in (("BEFORE", draw_before, notes_before, 0xFF8A8A8A), ("AFTER", draw_after, notes_after, 0xFF2FA84F)):
             cimg = skia.Image.MakeFromEncoded(skia.Data.MakeWithCopy(card(title, notes, tag, col)))

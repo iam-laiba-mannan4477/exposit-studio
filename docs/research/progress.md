@@ -8,8 +8,8 @@ not committed: `*.mp4` is gitignored; each demo has a script `demo_NN_*.py` that
 | 1 | Broadcast voice chain + room tone + breath gaps | done | demos/01_voice_chain.mp4 |
 | 2 | Automatic best-take selection | done | demos/02_best_take.mp4 |
 | 3 | Lip-flap for Stick and Byte | done | demos/03_lipflap.mp4 |
-| 4 | Camera rig + easing set + indicate / circumscribe / flash / lagged-start | next | |
-| 5 | Path draw-on + shape morphs | | |
+| 4 | Camera rig + easing set + indicate / circumscribe / flash / lagged-start | done | demos/04_motion.mp4 |
+| 5 | Path draw-on + shape morphs | next | |
 | 6 | Code block: typing, line focus, diff morph | | |
 | 7 | Music -14 LUFS + sidechain + cached library + Kenney SFX | | |
 | 8 | Known-script word aligner (only if it beats faster-whisper) | | |
@@ -19,5 +19,5 @@ not committed: `*.mp4` is gitignored; each demo has a script `demo_NN_*.py` that
 | 12 | Chapter markers + OpenTimelineIO export | | |
 
 ## Next step
-Upgrade 4: `exposit/render/motion2.py`: Manim's rate functions, indicate / circumscribe / flash / focus_on /
-passing_flash / wiggle, lagged(), and a Camera(keys) applied to the stage layer.
+Upgrade 5: `motion2.draw_on(path, k)` (PathMeasure segments, Manim Create/Write) and `motion2.morph(a, b, k)`
+(resample both outlines to N points, align the start point, lerp).

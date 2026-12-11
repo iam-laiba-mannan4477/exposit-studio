@@ -126,3 +126,7 @@ Every production uses these by default; do not turn them off without the owner's
   next to the audio (`<line>.takes.json`). For Byte's single reused "What's the difference?" take, use emotion "curious".
 - **Lip-flap:** every talking character uses `render/lipsync.Mouth` (measured words + the audio loudness). Stick talks
   by default in paper-explainer scenes; give any new character (Byte) a `talk` Mouth too, built from its own lines only.
+- **Motion:** new scene animation uses `render/motion2.py`. Entrances lag (`lagged`, about 0.2-0.4 lag ratio) with
+  `ease_out_back` or `ease_out_cubic`. Emphasis is `indicate_wrap` / `circumscribe` / `flash` on the spoken word, and
+  there is at least one camera move (`Camera`) per 20-30 s for long-form. Never use linear fades for key reveals.
+  The land-time sync rule still applies: map pointer targets through `Camera.to_screen`.

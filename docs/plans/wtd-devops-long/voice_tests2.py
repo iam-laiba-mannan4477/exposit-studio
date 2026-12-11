@@ -44,9 +44,11 @@ for k, t in enumerate(OUTRO):
 
 N = 3                                       # takes per line
 WHO = sys.argv[sys.argv.index("--who") + 1] if "--who" in sys.argv else "all"
+RETAKE = "--retake" in sys.argv              # 3 NEW takes (take3..take5) for the lines where every take failed
 if WHO not in ("stick", "byte", "all"):
-    sys.exit("usage: voice_tests2.py [--who stick|byte]")
+    sys.exit("usage: voice_tests2.py [--who stick|byte] [--retake]")
 BATCH = [ln for ln in LINES if WHO == "all" or (ln[1] == ST) == (WHO == "stick")]   # outro parts are Stick's
+TK = D / "takes"; TK.mkdir(parents=True, exist_ok=True)
 
 
 def ok(path: Path) -> bool:
@@ -57,29 +59,56 @@ def ok(path: Path) -> bool:
         return False
 
 
-TK = D / "takes"; TK.mkdir(parents=True, exist_ok=True)
-todo, takes = [], {}
-for name, ref, emo, text in BATCH:
-    ps = [TK / f"g2_{name}_take{k}.wav" for k in range(N)]
-    takes[name] = ps
-    todo += [dict(text=tts.spoken(text, LL.PRON), out=str(t), ref=str(R / ref), **PRESET[emo]) for t in ps if not ok(t)]
-print(f"--who {WHO}: {len(BATCH)} lines, {len(BATCH) * N - len(todo)} takes on disk, {len(todo)} to make", flush=True)
-if todo:                                     # one worker process = one model load for the whole batch
-    jf = TK / f"takes_jobs_{WHO}.json"
-    jf.write_text(json.dumps(todo, indent=1), encoding="utf-8")
-    py = R / ".venv-tts" / "Scripts" / "python.exe"
-    r = subprocess.run([str(py), str(R / "exposit" / "tts_chatterbox_worker.py"), str(jf)])
-    if r.returncode:
-        print(f"worker stopped (exit {r.returncode}); picking from the takes that exist; re-run to finish", flush=True)
+def generate(wanted):
+    """wanted: [(name, take index)]. Skips takes on disk; one worker process (one model load) makes the rest."""
+    by = {n: (ref, emo, text) for n, ref, emo, text in LINES}
+    todo = [dict(text=tts.spoken(by[n][2], LL.PRON), out=str(TK / f"g2_{n}_take{k}.wav"), ref=str(R / by[n][0]), **PRESET[by[n][1]])
+            for n, k in wanted if not ok(TK / f"g2_{n}_take{k}.wav")]
+    print(f"{len(wanted)} takes wanted, {len(wanted) - len(todo)} on disk, {len(todo)} to make", flush=True)
+    if todo:
+        jf = TK / f"takes_jobs_{WHO}{'_retake' if RETAKE else ''}.json"
+        jf.write_text(json.dumps(todo, indent=1), encoding="utf-8")
+        py = R / ".venv-tts" / "Scripts" / "python.exe"
+        r = subprocess.run([str(py), str(R / "exposit" / "tts_chatterbox_worker.py"), str(jf)])
+        if r.returncode:
+            print(f"worker stopped (exit {r.returncode}); the picker uses the takes that exist; re-run to finish", flush=True)
 
-# the picker, on whatever takes exist
-for name, _ref, emo, text in BATCH:
-    have = [str(t) for t in takes[name] if ok(t)]
-    if not have:
-        print(f"g2_{name}: no takes yet"); continue
-    out = D / f"g2_{name}.wav"
-    b = VT.pick(have, text, emo, out=out)
-    print(f"{out.relative_to(R).as_posix()}  score {b['score']:.2f}  ({len(have)}/{N} takes)  heard: {b.get('heard')!r}")
+
+def pick_lines(names):
+    """Trim the tail of every take (one aligner load for all), score, and pick. Returns {name: best}."""
+    by = {n: (ref, emo, text) for n, ref, emo, text in LINES}
+    lines, keep = [], []
+    for n in names:
+        have = sorted(str(t) for t in TK.glob(f"g2_{n}_take?.wav") if ok(t))
+        if not have:
+            print(f"g2_{n}: no takes yet"); continue
+        lines.append({"takes": have, "text": by[n][2], "emotion": by[n][1], "out": D / f"g2_{n}.wav",
+                      "spoken": tts.spoken(by[n][2], LL.PRON)})
+        keep.append(n)
+    return dict(zip(keep, VT.pick_many(lines))) if lines else {}
+
+
+def report(picks):
+    print("\nline | path | score | what the aligner heard AFTER trimming")
+    for n, b in picks.items():
+        path = f"docs/plans/wtd-devops-long/voice-tests/g2_{n}.wav" if b["ok"] else "(none: all takes failed)"
+        print(f"{n} | {path} | {b['score']:.2f} | {b['heard']!r}  [cut {b.get('cut')}s of {b.get('duration_raw')}s; was {b.get('raw_heard')!r}]")
+
+
+names = [ln[0] for ln in BATCH]
+generate([(n, k) for n in names for k in range(N)])
+picks = pick_lines(names)
+failed = [n for n, b in picks.items() if not b["ok"]]
+if failed and RETAKE:
+    print("every take failed for:", failed, "-> 3 new takes each (take3..take5), then picking from all six", flush=True)
+    generate([(n, k) for n in failed for k in range(N, 2 * N)])
+    picks.update(pick_lines(failed))
+    failed = [n for n in failed if not picks[n]["ok"]]
+report(picks)
+if failed:
+    print(f"\nSTILL FAILING (no pick): {failed}")
+    if not RETAKE:
+        print(f"3 new takes each: .\\.venv\\Scripts\\python.exe docs\\plans\\wtd-devops-long\\voice_tests2.py --who {WHO} --retake")
 
 # the outro, joined on the end-slide rule, once all 4 parts are picked
 if WHO in ("stick", "all"):

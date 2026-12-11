@@ -138,3 +138,6 @@ Every production uses these by default; do not turn them off without the owner's
 - **Mix:** `sound.mix` masters to -14 LUFS / -1 dBTP (two-pass) and ducks the bed with FFmpeg sidechain; take
   intro / chapter sting / thinking / outro from `music_lib.cue` (cached), not new one-off synthesis; effects come
   from the Kenney CC0 packs (`music_lib.KENNEY`). Music stays >= 28 dB under the voice, effects >= 18 dB under.
+- **Script gate:** run `script_lint.lint(lines, glossary)` before asking for script approval and put `report_md`
+  in the script document. Errors block the gate. A waiver needs a written reason on the line (`waive`), and the
+  independent reviewer must check every waiver.

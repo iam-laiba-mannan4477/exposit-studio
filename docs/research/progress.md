@@ -13,7 +13,7 @@ not committed: `*.mp4` is gitignored; each demo has a script `demo_NN_*.py` that
 | 6 | Code block: typing, line focus, diff morph | done | demos/06_code.mp4 |
 | 7 | Music -14 LUFS + sidechain + cached library + Kenney SFX | done | demos/07_music.mp4 |
 | 8 | Known-script word aligner (only if it beats faster-whisper) | next | |
-| 9 | Script linter gate | | |
+| 9 | Script linter gate | done | demos/09_lint.mp4, demos/09_lint_report.md |
 | 10 | Final QC suite | | |
 | 11 | Reviewer upgrade | | |
 | 12 | Chapter markers + OpenTimelineIO export | | |

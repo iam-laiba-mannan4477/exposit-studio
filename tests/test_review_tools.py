@@ -85,7 +85,7 @@ def test_same_page_and_elided_quotes(tmp_path):
 
 **c2. B.**
 - Docker (same page): "alpha ... gamma".
-- Same page: "delta epsilon".
+- Microsoft (same page): "delta epsilon".
 ''', encoding="utf-8")
     src = RT.parse_sources(p)
     assert set(src) == {"c1", "c2"}

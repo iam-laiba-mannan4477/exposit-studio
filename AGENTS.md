@@ -130,3 +130,5 @@ Every production uses these by default; do not turn them off without the owner's
   `ease_out_back` or `ease_out_cubic`. Emphasis is `indicate_wrap` / `circumscribe` / `flash` on the spoken word, and
   there is at least one camera move (`Camera`) per 20-30 s for long-form. Never use linear fades for key reveals.
   The land-time sync rule still applies: map pointer targets through `Camera.to_screen`.
+- **Paths:** arrows and connectors draw on (`motion2.draw_on`); key titles are written on (`write_on` + `text_path`);
+  when one thing becomes another (server -> pod, one box -> many), morph it (`morph`) instead of a cut.

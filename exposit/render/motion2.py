@@ -16,6 +16,11 @@ Upgrade 4:
   wiggle(k)                             (scale, angle) for a wiggle; apply round the item's centre (Wiggle).
   Camera(keys)                          keys [(t, x, y, zoom, rot_deg, ease)]: apply(c, t, W, H) moves the stage
                                         layer; to_screen(p, t) maps a stage point (for pointers and checks).
+Upgrade 5:
+  draw_on(path, k)                      the first k of the path's length (Manim Create).
+  write_on(c, path, k, stroke, fill)    outline drawn on, then the fill fades in (Write / DrawBorderThenFill).
+  text_path(text, font, x, y)           glyph outlines as one path.
+  morph(a, b, k, pts=morph_points(a,b)) outline a -> b: resampled to N points, same winding, start aligned.
 """
 from __future__ import annotations
 import math
@@ -214,7 +219,9 @@ def _segment(path: skia.Path, a: float, b: float):
     for L in lens:
         s0, s1 = max(a * total, acc) - acc, min(b * total, acc + L) - acc
         if s1 > s0:
-            meas.getSegment(s0, s1, out, True)
+            part = skia.Path()                        # skia-python's getSegment replaces dst, so add each part
+            meas.getSegment(s0, s1, part, True)
+            out.addPath(part)
         acc += L
         meas.nextContour()
     return out
@@ -252,3 +259,82 @@ class Camera:
 
     def to_screen(self, p, t: float, W: float, H: float):
         return tuple(self.matrix(t, W, H).mapXY(p[0], p[1]))
+
+
+# ------------------------------------------------------------------ upgrade 5: draw-on and morph
+def draw_on(path: skia.Path, k: float) -> skia.Path:
+    """Manim Create: the first fraction k of the path's total length (all contours, in order)."""
+    k = _clamp(k)
+    return _segment(path, 0.0, k) if k > 0 else skia.Path()
+
+
+def write_on(c, path: skia.Path, k: float, stroke: skia.Paint, fill: skia.Paint | None = None):
+    """Manim Write/DrawBorderThenFill: the outline is drawn on in the first 60%, the fill fades in after."""
+    k = _clamp(k)
+    seg = draw_on(path, k / 0.6)
+    c.drawPath(seg, stroke)
+    if fill is not None and k > 0.6:
+        f = skia.Paint(fill)
+        f.setAlphaf(fill.getAlphaf() * smooth((k - 0.6) / 0.4))
+        c.drawPath(path, f)
+
+
+def text_path(text: str, font: skia.Font, x: float, y: float) -> skia.Path:
+    """Glyph outlines of a string as one path (for write_on and morph)."""
+    out = skia.Path()
+    glyphs = font.textToGlyphs(text)
+    xs = font.getXPos(glyphs)
+    for g, gx in zip(glyphs, xs):
+        p = font.getPath(g)
+        if p is not None:
+            p.offset(x + gx, y)
+            out.addPath(p)
+    return out
+
+
+def resample(path: skia.Path, n: int = 120) -> list[tuple[float, float]]:
+    """n points evenly spaced along the LONGEST contour (a single outline is what morphs cleanly)."""
+    meas = skia.PathMeasure(path, False)
+    best, best_len, idx = 0, -1.0, 0
+    while True:
+        L = meas.getLength()
+        if L > best_len:
+            best, best_len = idx, L
+        idx += 1
+        if not meas.nextContour():
+            break
+    meas = skia.PathMeasure(path, False)
+    for _ in range(best):
+        meas.nextContour()
+    pts = []
+    for i in range(n):
+        pos, _tan = meas.getPosTan(best_len * i / n)
+        pts.append((pos.x(), pos.y()))
+    return pts
+
+
+def _orient(pts):
+    a = sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]))
+    return pts if a >= 0 else pts[::-1]
+
+
+def morph_points(a: skia.Path, b: skia.Path, n: int = 120):
+    """Both outlines resampled to n points, the same winding, and b rotated so its start best matches a's
+    (least total squared distance), so the morph does not twist."""
+    pa, pb = _orient(resample(a, n)), _orient(resample(b, n))
+    best = min(range(n), key=lambda s: sum((pa[i][0] - pb[(i + s) % n][0]) ** 2 + (pa[i][1] - pb[(i + s) % n][1]) ** 2
+                                           for i in range(0, n, 4)))
+    return pa, pb[best:] + pb[:best]
+
+
+def morph(a: skia.Path, b: skia.Path, k: float, n: int = 120, pts=None) -> skia.Path:
+    """Manim Transform for closed shapes: a closed polygon between outline a (k=0) and b (k=1).
+    Pass pts=morph_points(a, b, n) to avoid recomputing the matching every frame."""
+    pa, pb = pts or morph_points(a, b, n)
+    k = _clamp(k)
+    out = skia.Path()
+    for i, ((x0, y0), (x1, y1)) in enumerate(zip(pa, pb)):
+        x, y = x0 + (x1 - x0) * k, y0 + (y1 - y0) * k
+        out.moveTo(x, y) if i == 0 else out.lineTo(x, y)
+    out.close()
+    return out

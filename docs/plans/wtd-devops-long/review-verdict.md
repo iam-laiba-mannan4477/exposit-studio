@@ -73,3 +73,22 @@ The hook waiver for line 3 is accepted. "...and I froze" (0-4 s) works as a stor
 
 quotes_checked: 59 by the tools, plus 12 re-fetched by the reviewer (c14, c15/c2, c16, c19, c20, c25, c27).
 quotes_not_found: 0. The c20 "v1.24" quote has link markup on the page, and the wording matches.
+
+---
+
+## Re-check, 2026-12-12 (regenerated review-input.json, 101 lines)
+
+Line numbers have shifted by one: the old lines 36, 48, 71 and 95 are now 37, 49, 72 and 96. Lint: PASS with 0 warnings. Quotes: 59 found, 0 not found.
+
+| Fix | Now line | New text | Result |
+|---|---|---|---|
+| 1 (403) | 72 (+70, 71) | "A 403, Forbidden, means the server understood the request, and refuses it. Usually it knows who you are, and you're just not allowed." | FIXED. "Understood ... refuses" matches RFC 9110 15.5.4, and "Usually" covers its "reasons unrelated to the credentials". The new line 71 ("named Unauthorized, but it really means unauthenticated") is consistent with 15.5.2: "lacks valid authentication credentials". |
+| 2 (rolling update) | 37 | "A rolling update swaps the copies a few at a time, so the shop stays up." | FIXED. Matches "incrementally replacing" and the 25% default. |
+| 3 (stateless) | 49 | "It works best when your servers are stateless. ... Server two has never heard of you." | FIXED. Matches c21, and the old line 49 is merged in. Byte's new question in line 48 sets it up well. |
+| 4 (quiz) | 96 | "you've probably hit a throughput limit. Find the bottleneck. If it's your app servers, scale horizontally" | FIXED. It is hedged and cites c13 and c6. |
+
+All three optional fixes from the first pass are also done. Line 35 says "Kubernetes restarts it", line 36 drops the passive voice, and line 23 now says "kernel".
+
+### Re-check verdict: PASS
+
+No new problems found in the lines that changed.

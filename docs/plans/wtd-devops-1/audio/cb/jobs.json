@@ -1,0 +1,360 @@
+[
+ {
+  "text": "This is a container.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s1_0.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "explain",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "This is a virtual machine.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s1_1.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "explain",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "What's the difference?",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s1_2.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "question",
+  "exaggeration": 0.7,
+  "cfg_weight": 0.35,
+  "temperature": 0.8
+ },
+ {
+  "text": "A virtual machine runs a full operating system, with its own kernel.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s2_0.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "explain",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "A container shares the host's kernel, so it's lighter and starts in seconds.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s2_1.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "aha",
+  "exaggeration": 0.6,
+  "cfg_weight": 0.4,
+  "temperature": 0.8,
+  "pause_before": [
+   "so",
+   0.25
+  ]
+ },
+ {
+  "text": "This is Docker.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s3_0.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "explain",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "This is Kubernetes.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s3_1.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "explain",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "What's the difference?",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s3_2.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "question",
+  "exaggeration": 0.7,
+  "cfg_weight": 0.35,
+  "temperature": 0.8
+ },
+ {
+  "text": "Docker builds and runs containers.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s4_0.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "explain",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "Kubernetes runs them across many machines: scheduling, scaling and restarting them when they fail.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s4_1.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "aha",
+  "exaggeration": 0.6,
+  "cfg_weight": 0.4,
+  "temperature": 0.8,
+  "pause_before": [
+   "scheduling,",
+   0.25
+  ]
+ },
+ {
+  "text": "This is vertical scaling.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s5_0.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "explain",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "This is horizontal scaling.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s5_1.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "explain",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "What's the difference?",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s5_2.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "question",
+  "exaggeration": 0.7,
+  "cfg_weight": 0.35,
+  "temperature": 0.8
+ },
+ {
+  "text": "Vertical gives one server more CPU and memory.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s6_0.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "explain",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "Horizontal adds more servers.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s6_1.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "explain",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "Vertical hits a ceiling.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s6_2.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "aha",
+  "exaggeration": 0.6,
+  "cfg_weight": 0.4,
+  "temperature": 0.8
+ },
+ {
+  "text": "Horizontal usually needs a load balancer.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s6_3.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "explain",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "This is a load balancer.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s7_0.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "explain",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "This is an API gateway.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s7_1.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "explain",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "What's the difference?",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s7_2.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "question",
+  "exaggeration": 0.7,
+  "cfg_weight": 0.35,
+  "temperature": 0.8
+ },
+ {
+  "text": "A load balancer spreads traffic across servers.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s8_0.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "explain",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "A gateway is the front door for your APIs: authentication, rate limits, and routing to the right service.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s8_1.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "aha",
+  "exaggeration": 0.6,
+  "cfg_weight": 0.4,
+  "temperature": 0.8,
+  "pause_before": [
+   "authentication,",
+   0.25
+  ]
+ },
+ {
+  "text": "This is authentication.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s9_0.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "explain",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "This is authorization.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s9_1.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "explain",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "What's the difference?",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s9_2.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "question",
+  "exaggeration": 0.7,
+  "cfg_weight": 0.35,
+  "temperature": 0.8
+ },
+ {
+  "text": "Authentication asks who you are.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s10_0.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "explain",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "Authorization asks what you're allowed to do.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s10_1.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "explain",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "One checks identity.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s10_2.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "aha",
+  "exaggeration": 0.6,
+  "cfg_weight": 0.4,
+  "temperature": 0.8
+ },
+ {
+  "text": "The other checks permissions.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s10_3.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "aha",
+  "exaggeration": 0.6,
+  "cfg_weight": 0.4,
+  "temperature": 0.8
+ },
+ {
+  "text": "This is latency.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s11_0.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "explain",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "This is throughput.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s11_1.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "explain",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "What's the difference?",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s11_2.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "question",
+  "exaggeration": 0.7,
+  "cfg_weight": 0.35,
+  "temperature": 0.8
+ },
+ {
+  "text": "Latency is how long one request takes.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s12_0.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "explain",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "Throughput is how many requests you handle per second.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s12_1.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "explain",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "One is trip time.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s12_2.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "aha",
+  "exaggeration": 0.6,
+  "cfg_weight": 0.4,
+  "temperature": 0.8
+ },
+ {
+  "text": "The other is how many cars get through.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s12_3.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "aha",
+  "exaggeration": 0.6,
+  "cfg_weight": 0.4,
+  "temperature": 0.8
+ },
+ {
+  "text": "From containers to latency: six differences worth knowing for your next interview.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s13_0.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "aha",
+  "exaggeration": 0.6,
+  "cfg_weight": 0.4,
+  "temperature": 0.8,
+  "pause_before": [
+   "six",
+   0.25
+  ]
+ },
+ {
+  "text": "Save this, and tell me which pair to explain next.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s13_1.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "explain",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ }
+]

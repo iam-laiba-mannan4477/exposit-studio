@@ -269,12 +269,35 @@ for s in script["scenes"]:
     scenes.append(sp)
 
 land.apply(scenes, {i: TM[i] for i in TM})            # every cue LANDS on its word (land.py)
-# land.apply does not converge for this one pointer (the next act bounds the measured lead): offset set by hand, from the
-# lead the sync check measures (0.27 s start -> land), so it lands 0.05 s before "CPU"
+# land.apply does not converge for the s6 "CPU" pointer: the measured lead depends on the start (the next act bounds the
+# measurement), so lead(start) jumps. SOLVED directly instead of tuned by hand: scan the act's offset, measure where the
+# pointer really lands (land.stick_lands on the spec with that offset), keep the offset whose land is closest to
+# land.TARGET from the word's start, then refine at 0.005 s. The result is printed so it can be checked once.
+def solve_pointer(sp, aim):
+    import numpy as np
+    from exposit.render.engine import Scene
+    tm = TM[sp["id"]]
+    acts = sp["stick"]["acts"]
+    i = next(k for k, x in enumerate(acts) if x.get("aim") == aim)
+    word = acts[i]["at"]
+
+    def err(off):
+        acts[i]["at"] = dict(word, offset=round(float(off), 4))
+        sc = Scene(land.flat(sp), tm, land.TH)
+        start = sc.cue_time(acts[i]["at"])
+        word_t = sc.cue_time(dict(word, offset=0.0))
+        return start + land.stick_lands(sp, tm)[i] - word_t - land.TARGET
+    coarse = [(abs(err(o)), o) for o in np.arange(-0.80, -0.10, 0.03)]
+    c = min(coarse)[1]
+    fine = [(abs(err(o)), o) for o in np.arange(c - 0.03, c + 0.0301, 0.005)]
+    e, o = min(fine)
+    acts[i]["at"] = dict(word, offset=round(float(o), 4))
+    print(f"  {sp['id']} {aim}: offset {o:+.3f} s lands {err(o) + land.TARGET:+.3f} s from the word (target {land.TARGET:+.3f})")
+
+
 for _sp in scenes:
     if _sp["id"] == "s6":
-        _a = next(x for x in _sp["stick"]["acts"] if x.get("aim") == "L:bars")
-        _a["at"] = dict(_a["at"], offset=-0.45)
+        solve_pointer(_sp, "L:bars")
 total = sum(dur(s["id"]) for s in script["scenes"])
 (H / "board.json").write_text(json.dumps({"scenes": scenes}, ensure_ascii=False, indent=1), encoding="utf-8")
 print(len(scenes), "scenes;", round(total, 2), "s of content before the end slide")

@@ -1,7 +1,8 @@
 r"""END-TO-END sync check on a rendered MP4 (owner, 2026-12-11): measures what the viewer gets, not what the board says.
   audio: the MP4's audio track is decoded; the offset the export introduced (AAC priming, edit lists, J-cuts) is
          measured by cross-correlating it with the narration placed where the scenes put it; then every word is timed
-         in the DECODED track with exposit/align.py (faster-whisper), one sentence at a time;
+         in the DECODED track with the CTC forced aligner (exposit/align_ctc.py; faster-whisper only if CTC is missing: its
+         word starts are off by up to 0.4 s), one sentence at a time;
   video: for every cue, the renderer draws its LANDED state (land.py: the pointer/finger tip within 10 px of its
          target, a pose 90% complete, a label slam settled, a diagram element half visible, a Blender keyframe change
          half done, a 3D label 90% in), and the check searches the MP4's decoded frames for when that state appears,
@@ -19,7 +20,7 @@ from scipy.signal import correlate, resample_poly
 H = Path(__file__).parent
 R = H.parents[2]
 sys.path.insert(0, str(R)); sys.path.insert(0, str(H))
-from exposit import config, align
+from exposit import config, align, align_ctc
 from exposit.render import engine, blender3d
 from exposit.render.engine import norm_word
 import land
@@ -116,7 +117,7 @@ def run(mp4, sids):
         tm = tm_[s]
         sh = dict(tm, sentences=[dict(q, s=q["s"] + off, e=q["e"] + off) for q in tm["sentences"]],
                   words=[dict(w, s=w["s"] + off, e=w["e"] + off) for w in tm["words"]])
-        words[s] = align.measure(str(wav), sh)["words"]
+        words[s] = (align_ctc if align_ctc.available() else align).measure(str(wav), sh)["words"]
         unmeasured += sum(1 for w in words[s] if w.get("src") != "measured")
 
     def word_at(s, word, occ):

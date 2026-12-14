@@ -12,15 +12,13 @@ sid = sys.argv[1] if len(sys.argv) > 1 else ""
 assert sid in ("s2", "s4"), "usage: render_shot.py s2|s4"
 pid = (H / "pid.txt").read_text().strip()        # written when the production is created
 P = R / "data" / "productions" / pid
-bf = P / "storyboard" / "board.json"
-if not bf.exists():                                  # before the storyboard stage: the plan's board (the same specs)
-    bf = H / "board.json"
+# The plan's files are the source of truth (board.json is rebuilt by board.py from the CTC-measured audio/*.timing.json): the
+# production's own storyboard/audio copies can be older, and a shot rendered from them gets a hash the gate/e2e never use.
+bf = H / "board.json"
 board = json.loads(bf.read_text(encoding="utf-8"))
 spec = next(s for s in board["scenes"] if s["id"] == sid)
 assert spec.get("treatment") == "blender3d", f"the production's {sid} is not a Blender shot"
-tf = P / "audio" / f"{sid}.timing.json"
-if not tf.exists():                                  # not narrated by the studio yet: the plan's narration is identical
-    tf = H / "audio" / f"{sid}.timing.json"
+tf = H / "audio" / f"{sid}.timing.json"
 tm = json.loads(tf.read_text(encoding="utf-8"))
 spec2 = dict(spec, seconds=round(engine.Scene(spec, tm, "paper-explainer").dur, 2))
 print("Blender:", blender3d.info().get("path"), "| estimate", round(blender3d.estimate_seconds(spec2, 1920) / 60, 1), "min", flush=True)

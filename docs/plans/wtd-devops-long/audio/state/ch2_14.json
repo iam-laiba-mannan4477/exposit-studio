@@ -1,0 +1,13 @@
+{
+ "fp": "003afe8fd764",
+ "takes": 1,
+ "score": 1.979,
+ "heard": "Exactly. Interview answer. Docker builds and runs containers. Kubernetes runs them across many machines.",
+ "raw_heard": "Exactly. Interview answer. Docker builds and runs containers. Kubernetes runs them across many machines.",
+ "rise_st": null,
+ "cut": 7.25,
+ "duration_raw": 7.45,
+ "why": "",
+ "text": "Exactly. Interview answer: Docker builds and runs containers. Kubernetes runs them across many machines.",
+ "status": "done"
+}

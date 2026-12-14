@@ -1,0 +1,13 @@
+{
+ "fp": "5856548628f1",
+ "takes": 1,
+ "score": 0.092,
+ "heard": "A copy crashes? Kubernetes restarts it. A whole machine goes down? The work moves to a healthy machine.",
+ "raw_heard": "A copy crashes? Kubernetes restarts it. A whole machine goes down? The work moves to a healthy machine.",
+ "rise_st": null,
+ "cut": 7.099,
+ "duration_raw": 7.3,
+ "why": "",
+ "text": "A copy crashes? Kubernetes restarts it. A whole machine goes down? The work moves to a healthy machine.",
+ "status": "done"
+}

@@ -1,0 +1,31 @@
+{
+ "text": "Think of a shipping container and one crane. Docker builds the container and runs it.",
+ "emotion": "mature",
+ "picked": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\trim\\ch2_02_t0.wav",
+ "ok": true,
+ "takes": [
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\trim\\ch2_02_t0.wav",
+   "heard": "Think of a shipping container and one crane. Docker builds the container and runs it.",
+   "words": 0.0,
+   "missing": 0,
+   "extra": 0,
+   "trail_extra": 0,
+   "rejected": false,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.206,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.412,
+   "raw": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch2_02_t0.wav",
+   "cut": 4.93,
+   "duration_raw": 5.18,
+   "junk_start": 4.86,
+   "end_source": "ctc",
+   "widened": 0,
+   "raw_heard": "Think of a shipping container and one crane. Docker builds the container and runs it. and"
+  }
+ ]
+}

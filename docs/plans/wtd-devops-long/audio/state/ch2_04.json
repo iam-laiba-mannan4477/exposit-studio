@@ -1,0 +1,13 @@
+{
+ "fp": "03bf35b03de9",
+ "takes": 1,
+ "score": 0.371,
+ "heard": "That's Kubernetes. It runs containers across many machines and schedules, scales, and restarts them.",
+ "raw_heard": "That's Kubernetes. It runs containers across many machines, and schedules, scales and restarts them. them. 3",
+ "rise_st": null,
+ "cut": 6.29,
+ "duration_raw": 6.5,
+ "why": "",
+ "text": "That's Kubernetes. It runs containers across many machines, and schedules, scales and restarts them.",
+ "status": "done"
+}

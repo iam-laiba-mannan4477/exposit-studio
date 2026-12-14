@@ -1,0 +1,13 @@
+{
+ "fp": "b991ac889537",
+ "takes": 1,
+ "score": 0.359,
+ "heard": "That's a container. Containers share the host's kernel, so each one is lighter.",
+ "raw_heard": "That's a container. Containers share the host's kernel, so each one is lighter.",
+ "rise_st": null,
+ "cut": 4.819,
+ "duration_raw": 4.94,
+ "why": "",
+ "text": "That's a container. Containers share the host's kernel, so each one is lighter.",
+ "status": "done"
+}

@@ -1,0 +1,31 @@
+{
+ "text": "Databases are harder to clone. One path: a bigger server first, then read replicas, then shards.",
+ "emotion": "mature",
+ "picked": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\trim\\ch3_11_t0.wav",
+ "ok": true,
+ "takes": [
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\trim\\ch3_11_t0.wav",
+   "heard": "Databases are harder to clone. One path, a bigger server first, then read replicas, then shards.",
+   "words": 0.0,
+   "missing": 0,
+   "extra": 0,
+   "trail_extra": 0,
+   "rejected": false,
+   "tail": 0.14,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.13,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.961,
+   "raw": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch3_11_t0.wav",
+   "cut": 6.739,
+   "duration_raw": 6.86,
+   "junk_start": null,
+   "end_source": "ctc",
+   "widened": 0,
+   "raw_heard": "Databases are harder to clone. One path, a bigger server first, then read replicas, then shards."
+  }
+ ]
+}

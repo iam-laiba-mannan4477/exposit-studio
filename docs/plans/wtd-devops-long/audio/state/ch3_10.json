@@ -1,0 +1,13 @@
+{
+ "fp": "087274fa1f91",
+ "takes": 3,
+ "score": 26.326,
+ "heard": "So you move state out, into a shared store, like a cache. Yeah.",
+ "raw_heard": "So you move state out, into a shared store, like a cache. Nash.",
+ "rise_st": null,
+ "cut": 3.63,
+ "duration_raw": 4.05,
+ "why": "1 extra word(s) after the cut (heard 'So you move state out, into a shared store, like a cache. Yeah.')",
+ "text": "So you move state out, into a shared store, like a cache.",
+ "status": "open"
+}

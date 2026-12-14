@@ -1,0 +1,31 @@
+{
+ "text": "Exactly. Interview answer: Docker builds and runs containers. Kubernetes runs them across many machines.",
+ "emotion": "confident",
+ "picked": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\trim\\ch2_14_t0.wav",
+ "ok": true,
+ "takes": [
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\trim\\ch2_14_t0.wav",
+   "heard": "Exactly. Interview answer. Docker builds and runs containers. Kubernetes runs them across many machines.",
+   "words": 0.0,
+   "missing": 0,
+   "extra": 0,
+   "trail_extra": 0,
+   "rejected": false,
+   "tail": 0.23,
+   "clip": 0.0,
+   "gaps": 0.05,
+   "length": 0.339,
+   "rise_st": null,
+   "range_st": null,
+   "score": 1.979,
+   "raw": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch2_14_t0.wav",
+   "cut": 7.25,
+   "duration_raw": 7.45,
+   "junk_start": null,
+   "end_source": "ctc",
+   "widened": 0,
+   "raw_heard": "Exactly. Interview answer. Docker builds and runs containers. Kubernetes runs them across many machines."
+  }
+ ]
+}

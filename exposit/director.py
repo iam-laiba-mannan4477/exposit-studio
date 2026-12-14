@@ -577,6 +577,12 @@ def assemble(pid: str, man: dict, out: Path, silent: Path, mixwav: Path, ctx: Ct
 
 
 def run_export(pid: str, ctx: Ctx) -> bool:
+    from .heavy import heavy
+    with heavy("final export"):                           # one heavy job at a time (EXPOSIT_HEAVY_LOCK=1 in Docker)
+        return _run_export(pid, ctx)
+
+
+def _run_export(pid: str, ctx: Ctx) -> bool:
     d = store.pdir(pid)
     p = store.get_production(pid)
     man = store.read_json(pid, "export/manifest.json")

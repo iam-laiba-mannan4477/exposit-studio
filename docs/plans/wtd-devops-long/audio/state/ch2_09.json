@@ -1,0 +1,13 @@
+{
+ "fp": "8fb8eff04c94",
+ "takes": 1,
+ "score": 0.076,
+ "heard": "That's the desired state. Kubernetes keeps comparing it with the actual state, and closes the gap.",
+ "raw_heard": "That's the desired state. Kubernetes keeps comparing it with the actual state, and closes the gap.",
+ "rise_st": null,
+ "cut": 5.75,
+ "duration_raw": 5.81,
+ "why": "",
+ "text": "That's the desired state. Kubernetes keeps comparing it with the actual state, and closes the gap.",
+ "status": "done"
+}

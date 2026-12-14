@@ -1,0 +1,31 @@
+{
+ "text": "Interview answer: a load balancer spreads traffic. A gateway decides who gets in and where they go.",
+ "emotion": "confident",
+ "picked": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\trim\\ch4_11_t0.wav",
+ "ok": true,
+ "takes": [
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\trim\\ch4_11_t0.wav",
+   "heard": "Interview answer, a load balancer spreads traffic. A gateway decides who gets in and where they go.",
+   "words": 0.0,
+   "missing": 0,
+   "extra": 0,
+   "trail_extra": 0,
+   "rejected": false,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.05,
+   "length": 0.053,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.255,
+   "raw": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch4_11_t0.wav",
+   "cut": 6.13,
+   "duration_raw": 6.17,
+   "junk_start": null,
+   "end_source": "ctc",
+   "widened": 0,
+   "raw_heard": "Interview answer, a load balancer spreads traffic. A gateway decides who gets in and where they go."
+  }
+ ]
+}

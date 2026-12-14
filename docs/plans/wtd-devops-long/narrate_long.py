@@ -3,15 +3,17 @@ tail trim (voice_takes.trim_takes: cut 0.15 s after the last expected word, 30 m
 re-taken (max 2 retakes, then the best take is kept and flagged). A line fails when, after trimming:
   - a scripted word is wrong or missing, or
   - it is a curious YES/NO question (ends with "?", not what/why/how/which/who...) whose pitch does not rise (< 2 semitones).
-Junk words after the last scripted word are NOT a reason to retake: the take is hard-cut at the aligner's end of the last
-scripted word + CUT_MARGIN (0.12 s) with a 30 ms fade. Max 1 retake per line, at temperature RETAKE_TEMP (0.6).
+The cut point is the end of the FIRST complete in-order match of the script in the transcript (voice_takes.first_full_match);
+anything after it is junk even if it repeats a script word. The take is hard-cut at the aligner's end of that word +
+CUT_MARGIN (0.12 s) with a 30 ms fade, then the cut file is transcribed again: a line is done only if that transcript
+matches the script with zero extra and zero missing words; otherwise it stays open (one retake). Max 1 retake per line, at temperature RETAKE_TEMP (0.6).
 Resumable: a line whose state file says done (and whose text/emotion/speaker are unchanged) is skipped, so after a script
 fix only the changed lines are re-recorded. Split by chapter; chapters run in order. "What's the difference?" is ONE take
 (id Q), reused in every chapter. The outro's "Like. | Share. | And subscribe..." is recorded in parts and joined with 0.55 s.
 
 Run all chapters (one PowerShell window, from the studio folder):
   .\\.venv\\Scripts\\python.exe docs\\plans\\wtd-devops-long\\narrate_long.py
-Options: --reapply (re-trim recorded 'kept' lines with the current rules, no recording)   --chapters cold,ch1   --redo ch2_07,Q   (force re-record)   --status (what is done, no model load)
+Options: --reapply (re-cut and re-check every recorded line with the current rules, no recording)   --chapters cold,ch1   --redo ch2_07,Q   (force re-record)   --status (what is done, no model load)
 
 Out (docs/plans/wtd-devops-long/audio/, not committed: *.wav is ignored): lines/<id>.wav (the kept take, trimmed),
 takes/ (raw) and takes/trim/, state/<id>.json, report.md (committed: every line, its attempts, what the aligner heard
@@ -94,6 +96,8 @@ def needs_retake(b: dict, u: dict) -> str:
     if b["rejected"]:
         return f"scripted word wrong or missing (heard {b['heard']!r})"
     from exposit import voice_takes as VT
+    if b["extra"]:                                       # after the cut, the transcript must match the script exactly
+        return f"{b['extra']} extra word(s) after the cut (heard {b['heard']!r})"
     if u["emotion"] == "curious" and u["text"].rstrip().endswith("?") and not VT.is_wh_question(u["text"]) and (b["rise_st"] is None or b["rise_st"] < MIN_RISE):
         return f"question does not rise (rise {b['rise_st']} st)"
     return ""
@@ -114,8 +118,10 @@ def generate(todo):
     (A / "takes").mkdir(parents=True, exist_ok=True)
     jf = A / "takes" / "jobs_current.json"
     jf.write_text(json.dumps(jobs, indent=1), encoding="utf-8")
-    py = R / ".venv-tts" / "Scripts" / "python.exe"
-    r = subprocess.run([str(py), str(R / "exposit" / "tts_chatterbox_worker.py"), str(jf)])
+    from exposit import config as C
+    from exposit.heavy import heavy
+    with heavy("chatterbox narration"):
+        r = subprocess.run([str(C.tts_python()), str(R / "exposit" / "tts_chatterbox_worker.py"), str(jf)])
     if r.returncode:
         print(f"!! Chatterbox stopped (exit {r.returncode}); run the same command again to continue", flush=True)
         sys.exit(r.returncode)
@@ -177,7 +183,7 @@ def reapply(us):
     """Apply the current rules to lines already recorded, WITHOUT recording: re-trim and re-pick their existing takes
     (hard cut at CUT_MARGIN) and mark them done when no scripted word is wrong or missing. Chatterbox is not loaded."""
     from exposit import voice_takes as VT
-    todo = [u for u in us if load_state(u).get("status") in ("kept", "open") and load_state(u).get("fp") == fingerprint(u) and take_files(u)]
+    todo = [u for u in us if load_state(u).get("status") in ("done", "kept", "open") and load_state(u).get("fp") == fingerprint(u) and take_files(u)]
     print(f"reapply: {len(todo)} line(s): {', '.join(u['uid'] for u in todo)}", flush=True)
     if not todo:
         return
@@ -186,7 +192,7 @@ def reapply(us):
     for u, b in zip(todo, res):
         why = needs_retake(b, u) if b["ok"] else f"scripted word wrong or missing (heard {b['heard']!r})"
         st = dict(load_state(u), takes=b["n"], score=b["score"], heard=b["heard"], raw_heard=b.get("raw_heard"), rise_st=b["rise_st"],
-                  cut=b.get("cut"), duration_raw=b.get("duration_raw"), why=why, status="done" if not why else "kept")
+                  cut=b.get("cut"), duration_raw=b.get("duration_raw"), why=why, status="done" if not why else "open")
         state_path(u).write_text(json.dumps(st, indent=1), encoding="utf-8")
         print(f"   {u['uid']:8} {st['status']:5} heard {b['heard']!r}" + (f"  <- {why}" if why else ""), flush=True)
 

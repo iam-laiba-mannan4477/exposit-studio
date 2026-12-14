@@ -32,9 +32,10 @@ CAMERA_DEFAULTS = {"layers3d": {"distance": 9.5, "elevation": 28, "target": (0, 
                    "cluster3d": {"distance": 7.0, "elevation": 26, "target": (0, 0, -1.4)}}
 SCRIPT_VERSION = "1"
 SAMPLES = 8
-THREADS = 2
+THREADS = int(config.env("EXPOSIT_THREADS", "2") or 2)
 MAX_3D_SIDE = 1280                             # the 3D layer renders at most 720x1280 (9:16) and is upscaled when composited
-MAX_RSS_MB = int(config.env("BLENDER_MAX_MB", "2500"))   # the watchdog: above this, the render is aborted (2D fallback)
+MAX_RSS_MB = (int(float(config.env("EXPOSIT_BLENDER_MEM_GB")) * 1000) if config.env("EXPOSIT_BLENDER_MEM_GB")
+              else int(config.env("BLENDER_MAX_MB", "2500")))   # the watchdog: above this, the render is aborted (2D fallback)
 SEC_PER_FRAME = {540: 1.0, 1080: 2.2}          # EEVEE on this laptop: ~1 s/frame at 540x960 measured; 720x1280 estimated
 MAX_SHOTS_PER_MINUTE = 3
 _lock = threading.Lock()                       # one Blender process at a time
@@ -47,8 +48,8 @@ def _version_key(p: str) -> tuple:
 
 
 def find_blender() -> str | None:
-    """BLENDER_PATH in .env, else the newest C:\\Program Files\\Blender Foundation\\Blender*\\blender.exe, else PATH."""
-    explicit = config.env("BLENDER_PATH").strip()
+    """EXPOSIT_BLENDER, else BLENDER_PATH in .env, else the newest C:\\Program Files\\Blender Foundation\\Blender*\\blender.exe, else PATH."""
+    explicit = (config.env("EXPOSIT_BLENDER") or config.env("BLENDER_PATH")).strip()
     if explicit:
         return explicit if Path(explicit).is_file() else None
     found = glob.glob(r"C:\Program Files\Blender Foundation\Blender*\blender.exe")
@@ -100,6 +101,15 @@ for o in list(bpy.data.objects):
     bpy.data.objects.remove(o, do_unlink=True)
 engines = {i.identifier for i in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items}
 scn.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in engines else "BLENDER_EEVEE"
+CYCLES = A.get("engine") == "cycles"                  # CPU fallback (Docker, when EEVEE cannot start): low samples, denoiser on
+if CYCLES:
+    scn.render.engine = "CYCLES"
+    _c = scn.cycles
+    for _k, _v in (("device", "CPU"), ("samples", 24), ("use_denoising", True), ("use_adaptive_sampling", True)):
+        try:
+            setattr(_c, _k, _v)
+        except Exception:
+            pass
 def _set(obj, **kw):                                  # set what this Blender version has; ignore the rest
     for k, v in kw.items():
         try:
@@ -994,7 +1004,18 @@ def _frames_ok(d: Path, n: int) -> tuple[bool, str]:
 
 
 def render_shot(spec: dict, base_dir: Path, w: int, h: int, fps: int = 30, log=print) -> Path | None:
-    """Renders (or reuses) a shot. Returns its folder, or None when Blender is missing or the render failed."""
+    """Renders (or reuses) a shot. Returns its folder, or None when Blender is missing or the render failed.
+    EEVEE first (EXPOSIT_BLENDER_ENGINE=cycles skips it). With EXPOSIT_BLENDER_CYCLES_FALLBACK=1 (the Docker image) a failed
+    EEVEE render is retried once with Cycles on the CPU, and the engine that worked is logged and written to done.json."""
+    first = "cycles" if config.env("EXPOSIT_BLENDER_ENGINE").lower() == "cycles" else "eevee"
+    d = _render_shot_once(spec, base_dir, w, h, fps, log, first)
+    if d is None and first == "eevee" and config.env("EXPOSIT_BLENDER_CYCLES_FALLBACK") == "1" and info().get("path"):
+        log("3D: EEVEE failed; retrying with Cycles on the CPU.")
+        d = _render_shot_once(spec, base_dir, w, h, fps, log, "cycles")
+    return d
+
+
+def _render_shot_once(spec: dict, base_dir: Path, w: int, h: int, fps: int, log, engine: str) -> Path | None:
     path = info().get("path")
     if not path:
         log("3D: Blender not found; using the 2D fallback.")
@@ -1007,7 +1028,10 @@ def render_shot(spec: dict, base_dir: Path, w: int, h: int, fps: int = 30, log=p
         return d                                         # cache hit
     d.mkdir(parents=True, exist_ok=True)
     (d / "scene.py").write_text(script_for(spec), encoding="utf-8")
-    (d / "args.json").write_text(json.dumps(render_args(spec, w, h, d, fps)), encoding="utf-8")
+    args = render_args(spec, w, h, d, fps)
+    if engine == "cycles":
+        args["engine"] = "cycles"
+    (d / "args.json").write_text(json.dumps(args), encoding="utf-8")
     # OpenGL backend: Blender 5.3's Vulkan backend crashed on this machine's Intel GPU (igvk64.dll access violation,
     # vk_texture_pool assertion) on 2026-12-09; EXPOSIT_BLENDER_GPU=vulkan switches back
     gpu = os.environ.get("EXPOSIT_BLENDER_GPU", "opengl")
@@ -1016,7 +1040,8 @@ def render_shot(spec: dict, base_dir: Path, w: int, h: int, fps: int = 30, log=p
     t0 = time.time()
     limit = timeout_for(spec, h, fps)
     peak = 0
-    with _lock, open(d / "blender.log", "w", encoding="utf-8", errors="replace") as lf:
+    from ..heavy import heavy
+    with _lock, heavy("blender " + str(spec.get("shot"))), open(d / "blender.log", "w", encoding="utf-8", errors="replace") as lf:
         proc = subprocess.Popen(cmd, stdout=lf, stderr=subprocess.STDOUT)
         rc = None
         while rc is None:                                 # poll: the timeout, and the peak memory for the report
@@ -1040,7 +1065,8 @@ def render_shot(spec: dict, base_dir: Path, w: int, h: int, fps: int = 30, log=p
         log(f"3D: {spec.get('shot')} failed ({why or 'no anchors'}); using the 2D fallback. Log: {d / 'blender.log'}")
         return None
     (d / "done.json").write_text(json.dumps({"seconds": round(time.time() - t0, 1), "frames": n, "w": w, "h": h,
-                                             "peak_rss_mb": round(peak / 1e6)}), encoding="utf-8")
+                                             "peak_rss_mb": round(peak / 1e6), "engine": engine}), encoding="utf-8")
+    log(f"3D: {spec.get('shot')} rendered with {'Cycles (CPU)' if engine == 'cycles' else 'EEVEE'} in {time.time() - t0:.0f} s.")
     return d
 
 

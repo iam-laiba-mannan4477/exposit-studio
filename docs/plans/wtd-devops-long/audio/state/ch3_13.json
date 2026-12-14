@@ -1,0 +1,13 @@
+{
+ "fp": "31e6c07f19ec",
+ "takes": 3,
+ "score": 26.327,
+ "heard": "Now you've got lots of servers. Who decides which one gets the next request? request.",
+ "raw_heard": "Now you've got lots of servers. Who decides which one gets the next request? Yes, yes, yes.",
+ "rise_st": null,
+ "cut": 4.05,
+ "duration_raw": 4.42,
+ "why": "1 extra word(s) after the cut (heard \"Now you've got lots of servers. Who decides which one gets the next request? request.\")",
+ "text": "Now you've got lots of servers. Who decides which one gets the next request?",
+ "status": "open"
+}

@@ -1,0 +1,13 @@
+{
+ "fp": "7909d9a3e5ef",
+ "takes": 3,
+ "score": 25.806,
+ "heard": "Say it's sale day at an online shop. You tell Kubernetes I want five copies of the checkout service. service.",
+ "raw_heard": "You tell Kubernetes I want five copies of the checkout service. We'll see you in the next I'm Chris.",
+ "rise_st": null,
+ "cut": 6.13,
+ "duration_raw": 6.46,
+ "why": "1 extra word(s) after the cut (heard \"Say it's sale day at an online shop. You tell Kubernetes I want five copies of the checkout service. service.\")",
+ "text": "Say it's sale day at an online shop. You tell Kubernetes: I want five copies of the checkout service.",
+ "status": "open"
+}

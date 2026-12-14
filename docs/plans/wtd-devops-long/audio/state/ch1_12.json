@@ -1,0 +1,13 @@
+{
+ "fp": "7354066edb6b",
+ "takes": 1,
+ "score": 0.397,
+ "heard": "A container has no operating system to boot. It starts in about a second.",
+ "raw_heard": "It starts in about a second. We'll see you in a second. 7",
+ "rise_st": null,
+ "cut": 4.77,
+ "duration_raw": 4.94,
+ "why": "",
+ "text": "A container has no operating system to boot. It starts in about a second.",
+ "status": "done"
+}

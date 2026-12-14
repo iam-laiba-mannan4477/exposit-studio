@@ -1,0 +1,13 @@
+{
+ "fp": "aec7288cc1cf",
+ "takes": 1,
+ "score": 0.412,
+ "heard": "Think of a shipping container and one crane. Docker builds the container and runs it.",
+ "raw_heard": "Think of a shipping container and one crane. Docker builds the container and runs it. and",
+ "rise_st": null,
+ "cut": 4.93,
+ "duration_raw": 5.18,
+ "why": "",
+ "text": "Think of a shipping container and one crane. Docker builds the container and runs it.",
+ "status": "done"
+}

@@ -1,71 +1,50 @@
 [
  {
-  "text": "Say you run three web apps. On virtual machines, each one boots a whole operating system first. That can be slow.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch1_11_t0.wav",
-  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.5,
-  "temperature": 0.7
- },
- {
-  "text": "A container has no operating system to boot. It starts in about a second.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch1_12_t0.wav",
-  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.5,
-  "temperature": 0.7
- },
- {
-  "text": "Then why would anyone still use a virtual machine?",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch1_13_t0.wav",
+  "text": "Isn't a gateway just a fancy load balancer?",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch4_04_t1.wav",
   "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\ref_byte_am_puck.wav",
   "exaggeration": 0.7,
-  "cfg_weight": 0.35,
-  "temperature": 0.8
+  "cfg_weight": 0.3,
+  "temperature": 0.9
  },
  {
-  "text": "Two good reasons. A virtual machine can run just about any operating system, like Windows on a Linux server.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch1_14_t0.wav",
+  "text": "A load balancer cares about spreading the load. A gateway cares about the rules: who's calling, how often, and where the request should go.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch4_05_t1.wav",
   "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
   "exaggeration": 0.4,
   "cfg_weight": 0.5,
   "temperature": 0.7
  },
  {
-  "text": "And it isolates your apps more strongly than a container.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch1_15_t0.wav",
+  "text": "Say your app has two services: users and orders. Every request hits the gateway first.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch4_06_t1.wav",
   "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
   "exaggeration": 0.4,
   "cfg_weight": 0.5,
   "temperature": 0.7
  },
  {
-  "text": "Here's your interview answer. A virtual machine fakes a whole computer. A container shares the host's kernel.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch1_16_t0.wav",
+  "text": "The gateway checks who's calling, applies rate limits, and routes each request to the right service.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch4_07_t1.wav",
   "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
-  "exaggeration": 0.6,
-  "cfg_weight": 0.4,
-  "temperature": 0.8,
-  "pause_before": [
-   "",
-   0.25
-  ],
-  "pause_at": 83
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
  },
  {
-  "text": "Quick favour: if that clicked, subscribe. Five more pairs to go.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch1_17_t0.wav",
+  "text": "Too many requests too fast? The gateway answers with a four twenty-nine.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch4_08_t1.wav",
   "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
-  "exaggeration": 0.55,
-  "cfg_weight": 0.45,
-  "temperature": 0.75
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
  },
  {
-  "text": "Containers are tiny and fast. But what about thousands of them?",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch1_18_t0.wav",
-  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
-  "exaggeration": 0.55,
-  "cfg_weight": 0.45,
-  "temperature": 0.75
+  "text": "So which one do I need?",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch4_09_t1.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\ref_byte_am_puck.wav",
+  "exaggeration": 0.7,
+  "cfg_weight": 0.3,
+  "temperature": 0.9
  }
 ]

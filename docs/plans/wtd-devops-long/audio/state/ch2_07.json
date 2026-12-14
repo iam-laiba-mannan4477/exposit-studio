@@ -1,0 +1,13 @@
+{
+ "fp": "3af5f6898cde",
+ "takes": 1,
+ "score": 0.419,
+ "heard": "You build an image with Docker, and Kubernetes runs it. Kubernetes uses runtimes like containerd under the hood, but images built with Docker still work.",
+ "raw_heard": "You build an image with Docker, and Kubernetes runs it. Kubernetes uses runtimes like containerd under the hood, but images built with Docker still work.",
+ "rise_st": null,
+ "cut": 9.299,
+ "duration_raw": 9.54,
+ "why": "",
+ "text": "You build an image with Docker, and Kubernetes runs it. Kubernetes uses runtimes like containerd under the hood, but images built with Docker still work.",
+ "status": "done"
+}

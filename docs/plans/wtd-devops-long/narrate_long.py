@@ -179,11 +179,12 @@ def record_chapter(cid, us, force):
         open_ = nxt
 
 
-def reapply(us):
+def reapply(us, only_open=False):
     """Apply the current rules to lines already recorded, WITHOUT recording: re-trim and re-pick their existing takes
     (hard cut at CUT_MARGIN) and mark them done when no scripted word is wrong or missing. Chatterbox is not loaded."""
     from exposit import voice_takes as VT
-    todo = [u for u in us if load_state(u).get("status") in ("done", "kept", "open") and load_state(u).get("fp") == fingerprint(u) and take_files(u)]
+    statuses = ("open",) if only_open else ("done", "kept", "open")
+    todo = [u for u in us if load_state(u).get("status") in statuses and load_state(u).get("fp") == fingerprint(u) and take_files(u)]
     print(f"reapply: {len(todo)} line(s): {', '.join(u['uid'] for u in todo)}", flush=True)
     if not todo:
         return
@@ -192,7 +193,9 @@ def reapply(us):
     for u, b in zip(todo, res):
         why = needs_retake(b, u) if b["ok"] else f"scripted word wrong or missing (heard {b['heard']!r})"
         st = dict(load_state(u), takes=b["n"], score=b["score"], heard=b["heard"], raw_heard=b.get("raw_heard"), rise_st=b["rise_st"],
-                  cut=b.get("cut"), duration_raw=b.get("duration_raw"), why=why, status="done" if not why else "open")
+                  cut=b.get("cut"), duration_raw=b.get("duration_raw"), why=why, status="done" if not why else ("kept" if why.startswith("question does not rise") else "open"))
+        if not b["ok"] and b.get("raw"):                     # a scripted word is missing in every cut: keep the UNCUT take, retake it
+            a_, sr_ = sf.read(b["raw"], dtype="float32"); sf.write(str(A / "lines" / f"{u['uid']}.wav"), a_, sr_)
         state_path(u).write_text(json.dumps(st, indent=1), encoding="utf-8")
         print(f"   {u['uid']:8} {st['status']:5} heard {b['heard']!r}" + (f"  <- {why}" if why else ""), flush=True)
 
@@ -242,7 +245,7 @@ if __name__ == "__main__":
             print(f"{u['uid']:12} {'done' if is_done(u) else 'TO RECORD'}")
         sys.exit()
     if "--reapply" in sys.argv:
-        reapply(us); join_parts(); report(); sys.exit()
+        reapply(us, only_open="open" in sys.argv[sys.argv.index("--reapply") + 1:][:1]); join_parts(); report(); sys.exit()
     force = {u["uid"]: True for u in us if u["uid"] in redo or u["line"] in redo}
     for cid, _t, _g, _l in LL.CHAPTERS:
         if only and cid not in only:

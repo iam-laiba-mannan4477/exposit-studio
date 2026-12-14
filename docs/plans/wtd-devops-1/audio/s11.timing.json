@@ -20,70 +20,88 @@
  "words": [
   {
    "w": "This",
-   "s": 0.0,
-   "e": 0.3,
+   "s": 0.06,
+   "e": 0.261,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.66,
+   "s_est": 0.0
   },
   {
    "w": "is",
-   "s": 0.3,
-   "e": 0.68,
+   "s": 0.703,
+   "e": 0.763,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.985,
+   "s_est": 0.3
   },
   {
    "w": "latency.",
-   "s": 0.68,
-   "e": 0.94,
+   "s": 0.843,
+   "e": 1.285,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.971,
+   "s_est": 0.68
   },
   {
    "w": "This",
-   "s": 1.546,
-   "e": 1.866,
+   "s": 1.687,
+   "e": 1.869,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.919,
+   "s_est": 1.546
   },
   {
    "w": "is",
-   "s": 1.866,
-   "e": 2.106,
+   "s": 2.111,
+   "e": 2.171,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.991,
+   "s_est": 1.866
   },
   {
    "w": "throughput.",
-   "s": 2.106,
-   "e": 2.466,
+   "s": 2.232,
+   "e": 2.695,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.887,
+   "s_est": 2.106
   },
   {
    "w": "What's",
-   "s": 2.917,
-   "e": 3.157,
+   "s": 2.998,
+   "e": 3.179,
    "si": 2,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.96,
+   "s_est": 2.917
   },
   {
    "w": "the",
-   "s": 3.157,
-   "e": 3.257,
+   "s": 3.24,
+   "e": 3.3,
    "si": 2,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.998,
+   "s_est": 3.157
   },
   {
    "w": "difference?",
-   "s": 3.257,
-   "e": 3.497,
+   "s": 3.361,
+   "e": 3.684,
    "si": 2,
-   "src": "measured"
+   "src": "measured",
+   "conf": 1.0,
+   "s_est": 3.257
   }
  ],
  "alignment": {
-  "engine": "faster-whisper base.en, per sentence",
+  "engine": "wav2vec2 CTC forced alignment (known script)",
   "measured": 9,
   "words": 9
  },

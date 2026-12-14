@@ -20,91 +20,115 @@
  "words": [
   {
    "w": "This",
-   "s": 0.0,
-   "e": 0.3,
+   "s": 0.06,
+   "e": 0.282,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.962,
+   "s_est": 0.0
   },
   {
    "w": "is",
-   "s": 0.3,
-   "e": 0.72,
+   "s": 0.706,
+   "e": 0.766,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.899,
+   "s_est": 0.3
   },
   {
    "w": "a",
-   "s": 0.72,
-   "e": 0.84,
+   "s": 0.847,
+   "e": 0.867,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.998,
+   "s_est": 0.72
   },
   {
    "w": "container.",
-   "s": 0.84,
-   "e": 1.08,
+   "s": 0.907,
+   "e": 1.432,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.79,
+   "s_est": 0.84
   },
   {
    "w": "This",
-   "s": 1.613,
-   "e": 1.933,
+   "s": 1.735,
+   "e": 1.917,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.955,
+   "s_est": 1.613
   },
   {
    "w": "is",
-   "s": 1.933,
-   "e": 2.113,
+   "s": 2.12,
+   "e": 2.181,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 1.0,
+   "s_est": 1.933
   },
   {
    "w": "a",
-   "s": 2.113,
-   "e": 2.253,
+   "s": 2.262,
+   "e": 2.283,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.999,
+   "s_est": 2.113
   },
   {
    "w": "virtual",
-   "s": 2.253,
-   "e": 2.493,
+   "s": 2.343,
+   "e": 2.709,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.999,
+   "s_est": 2.253
   },
   {
    "w": "machine.",
-   "s": 2.493,
-   "e": 2.973,
+   "s": 2.79,
+   "e": 3.196,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.743,
+   "s_est": 2.493
   },
   {
    "w": "What's",
-   "s": 3.538,
-   "e": 3.618,
+   "s": 3.459,
+   "e": 3.64,
    "si": 2,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.946,
+   "s_est": 3.538
   },
   {
    "w": "the",
-   "s": 3.618,
-   "e": 3.718,
+   "s": 3.701,
+   "e": 3.761,
    "si": 2,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.999,
+   "s_est": 3.618
   },
   {
    "w": "difference?",
-   "s": 3.718,
-   "e": 3.978,
+   "s": 3.822,
+   "e": 4.144,
    "si": 2,
-   "src": "measured"
+   "src": "measured",
+   "conf": 1.0,
+   "s_est": 3.718
   }
  ],
  "alignment": {
-  "engine": "faster-whisper base.en, per sentence",
+  "engine": "wav2vec2 CTC forced alignment (known script)",
   "measured": 12,
   "words": 12
  },

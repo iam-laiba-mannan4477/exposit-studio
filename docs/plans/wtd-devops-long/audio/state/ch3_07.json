@@ -1,13 +1,13 @@
 {
  "fp": "11d34cb4aefe",
  "takes": 3,
- "score": 25.834,
- "heard": "More trucks is horizontal scaling. You add more servers, usually behind a load balancer. Sir.",
- "raw_heard": "More trucks is horizontal scaling. You add more servers, usually behind a load balancer. Sire.",
+ "score": 0.12,
+ "heard": "More trucks is horizontal scaling. You add more servers, usually behind a load balancer.",
+ "raw_heard": "More trucks is horizontal scaling. You add more servers, usually behind a load balancer.",
  "rise_st": null,
- "cut": 5.17,
+ "cut": 5.299,
  "duration_raw": 5.54,
- "why": "1 extra word(s) after the cut (heard 'More trucks is horizontal scaling. You add more servers, usually behind a load balancer. Sir.')",
+ "why": "",
  "text": "More trucks is horizontal scaling. You add more servers, usually behind a load balancer.",
- "status": "open"
+ "status": "done"
 }

@@ -40,7 +40,38 @@ def _norm(w: str) -> str:
 NUM = {"0": "zero", "1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine"}
 
 
+NUMWORDS = set(NUM.values()) | {"ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen",
+                                 "nineteen", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety",
+                                 "hundred", "thousand"}
+
+
+def _is_num(t: str) -> bool:
+    return t.isdigit() or t in NUMWORDS
+
+
+def _group_nums(tokens: list[str], owners: list | None = None):
+    """A number said in pieces ("429", "four twenty nine", "4 29", "3 5 9") is ONE token "#num": a cut never lands inside it,
+    and the pieces never count as extra or missing words. With `owners` (one per token) returns the merged first/last owners."""
+    out, first, last, i = [], [], [], 0
+    while i < len(tokens):
+        j = i
+        if _is_num(tokens[i]):
+            while j + 1 < len(tokens) and _is_num(tokens[j + 1]):
+                j += 1
+            out.append("#num")
+        else:
+            out.append(tokens[i])
+        if owners is not None:
+            first.append(owners[i]); last.append(owners[j])
+        i = j + 1
+    return (out, first, last) if owners is not None else out
+
+
 def _words(text: str) -> list[str]:
+    return _group_nums(_words_flat(text))
+
+
+def _words_flat(text: str) -> list[str]:
     text = re.sub(r"(?<=\d)\.(?=\d)", " ", text.replace("\u2019", "'"))            # 2.0 -> 2 0
     text = re.sub(r"(?<=[A-Za-z])(?=\d)|(?<=\d)(?=[A-Za-z])", " ", text)           # p99 -> p 99
     out = []
@@ -95,13 +126,15 @@ def first_full_match(ref: list[str], hyp: list[str]) -> int | None:
     return None
 
 
-def _heard(rec: list[dict]):
-    """(heard tokens, the rec index each token came from) for a recogniser result."""
-    hyp, owner = [], []
+def _heard(rec: list[dict], last: bool = False):
+    """(heard tokens, the rec index each token came from) for a recogniser result. A token made of several pieces (a
+    number) comes from its FIRST piece, or from its LAST piece with last=True (use that for where the token ends)."""
+    toks, own = [], []
     for k, r in enumerate(rec):
-        for t in _words(r["w"]):
-            hyp.append(t); owner.append(k)
-    return hyp, owner
+        for t in _words_flat(r["w"]):
+            toks.append(t); own.append(k)
+    g, first, lastp = _group_nums(toks, own)
+    return (g, lastp) if last else (g, first)
 
 
 def f0_track(a: np.ndarray, sr: int, fmin: float = 70.0, fmax: float = 400.0, hop: float = 0.01, win: float = 0.04,
@@ -173,6 +206,16 @@ def _active(a, sr, thr_db=-40.0, hop=0.01):
     return np.nonzero(db > thr_db)[0] * hop
 
 
+def quiet_after(a: np.ndarray, sr: int, t: float, thr_db: float = -40.0, hop: float = 0.01) -> bool:
+    """True when the audio after time t never rises above thr_db (10 ms RMS frames): silence or breath, not speech."""
+    seg = a[max(0, int(t * sr)):]
+    h = int(hop * sr)
+    if len(seg) < h:
+        return True
+    fr = seg[: len(seg) // h * h].reshape(-1, h)
+    return bool((20 * np.log10(np.sqrt((fr ** 2).mean(axis=1)) + 1e-9) < thr_db).all())
+
+
 FILLER_WORDS = {"so", "okay", "ok", "well", "and", "but", "now", "hmm", "hm", "oh", "ah", "right", "wait", "hey", "then", "alright",
                 "like", "um", "uh", "yeah", "yes", "no", "wow", "see"}
 WH_WORDS = {"what", "whats", "why", "how", "which", "who", "whom", "whose", "where", "when"}
@@ -192,7 +235,7 @@ def is_wh_question(text: str) -> bool:
 def score(wav, text: str, emotion: str = "", recognise=None) -> dict:
     """Score one take. `recognise(audio16k) -> [{w, s, e}]` defaults to exposit.align.recognise."""
     from . import align
-    rec_fn = recognise or (lambda x: align.recognise(x, text))
+    rec_fn = recognise or (lambda x: align.recognise_checked(x, text))
     a, sr = sf.read(str(wav), dtype="float32", always_2d=True)
     a = a.mean(axis=1)
     from scipy.signal import resample_poly
@@ -200,15 +243,19 @@ def score(wav, text: str, emotion: str = "", recognise=None) -> dict:
     rec = rec_fn(resample_poly(a, 16000 // g, sr // g).astype(np.float32))
     ref = _words(text)
     hyp, owner = _heard(rec)
+    _, owner_end = _heard(rec, last=True)
     cmp = compare(ref, hyp)
     missing, extra = len(cmp["missing"]), len(cmp["extra"])
     last_j = max((j for _, j in cmp["pairs"]), default=None)
     trail = sum(1 for j in cmp["extra"] if last_j is None or j > last_j)
+    halluc = 0
+    if trail and last_j is not None and quiet_after(a, sr, float(rec[owner_end[last_j]]["e"]) + 0.05):
+        halluc, extra, trail = trail, extra - trail, 0           # words "heard" over silence: Whisper hallucinating, not junk
     words = (missing + extra) / max(1, len(ref))
     act = _active(a, sr)
     dur = float(act[-1] - act[0] + 0.01) if len(act) else 0.0
     # the end of the last SCRIPTED word that was heard
-    last_end = float(rec[owner[last_j]]["e"]) if last_j is not None else None
+    last_end = float(rec[owner_end[last_j]]["e"]) if last_j is not None else None
     tail = max(0.0, float(act[-1]) - (last_end + 0.25)) if (len(act) and last_end is not None) else 0.0
     clip = float(np.mean(np.abs(a) >= 0.99))
     gaps = 0.0
@@ -225,7 +272,7 @@ def score(wav, text: str, emotion: str = "", recognise=None) -> dict:
     rejected = missing > 0                     # a scripted word is wrong or missing: this take cannot be used
     total = 10 * words + 25 * extra + (100 if rejected else 0) + 5 * tail + 20 * clip + 3 * gaps + 2 * length + pen
     return {"wav": str(wav), "heard": " ".join(r["w"] for r in rec), "words": round(words, 3), "missing": missing,
-            "extra": extra, "trail_extra": trail, "rejected": rejected, "tail": round(tail, 3),
+            "extra": extra, "trail_extra": trail, "hallucinated": halluc, "rejected": rejected, "tail": round(tail, 3),
             "clip": round(clip, 5), "gaps": round(gaps, 3), "length": round(length, 3),
             "rise_st": None if rise is None else round(rise, 2), "range_st": None if rng is None else round(rng, 2),
             "score": round(total, 3)}
@@ -254,12 +301,12 @@ def trim_takes(jobs: list[dict], recognise=None, aligner=None, outdir=None, marg
     Returns one dict per job: {"raw", "wav" (the trimmed file), "cut", "duration", "junk_start", "ctc_end", "end_source",
     "widened", "raw_heard"}. One whisper pass per take, ONE aligner process for all takes."""
     from . import align, tts
-    rec_fn = recognise or (lambda x, text: align.recognise(x, text))
+    rec_fn = recognise or (lambda x, text: align.recognise_checked(x, text))
     info = []
     for j in jobs:                                              # 1. where does the junk start?
         a, sr, a16 = _mono16(j["wav"])
         rec = rec_fn(a16, j["text"])
-        ref, (hyp, owner) = _words(j["text"]), _heard(rec)
+        ref, (hyp, owner), (_h2, owner_end) = _words(j["text"]), _heard(rec), _heard(rec, last=True)
         cmp = compare(ref, hyp)
         full = first_full_match(ref, hyp)                       # the first complete in-order match of the script
         if full is not None:
@@ -268,9 +315,12 @@ def trim_takes(jobs: list[dict], recognise=None, aligner=None, outdir=None, marg
         else:
             last_j = max((y for _, y in cmp["pairs"]), default=None)
             trailing = [y for y in cmp["extra"] if last_j is not None and y > last_j]
-        info.append({"job": j, "a": a, "sr": sr, "dur": len(a) / sr, "rec": rec, "last_j": last_j, "owner": owner,
+        wend = float(rec[owner_end[last_j]]["e"]) if last_j is not None else None
+        if trailing and wend is not None and quiet_after(a, sr, wend + 0.05):
+            trailing = []                                       # the "junk" is over silence: Whisper hallucinating, nothing to cut
+        info.append({"job": j, "a": a, "sr": sr, "last_is_num": bool(ref and ref[-1] == "#num"), "dur": len(a) / sr, "rec": rec, "last_j": last_j, "owner": owner,
                      "junk": float(rec[owner[min(trailing)]]["s"]) if trailing else None,
-                     "whisper_end": float(rec[owner[last_j]]["e"]) if last_j is not None else None})
+                     "whisper_end": float(rec[owner_end[last_j]]["e"]) if last_j is not None else None})
     spoken = lambda j: j.get("spoken") or tts.spoken(j["text"])
     todo = [(k, (x["job"]["wav"], spoken(x["job"]), (x["junk"] + 0.10) if x["junk"] is not None else None))
             for k, x in enumerate(info) if x["last_j"] is not None]
@@ -290,9 +340,15 @@ def trim_takes(jobs: list[dict], recognise=None, aligner=None, outdir=None, marg
              "raw_heard": " ".join(w["w"] for w in x["rec"])}
         if end is None:                                         # nothing of the script was heard: keep it whole (it will be rejected)
             sf.write(str(out), x["a"], x["sr"]); res.append(r); continue
-        cut = end + margin
+        if x["last_is_num"] and x["whisper_end"] is not None:
+            end = max(end, x["whisper_end"])                    # a number said in pieces: never cut inside it
+        cut = end + margin                                      # no junk word: the last scripted word's end + margin
         if x["junk"] is not None:
-            cut = max(end + 0.03, min(cut, x["junk"] + 0.05))   # never keep more than a sliver of the junk
+            gap = x["junk"] - end                               # silence between the last scripted word and the first junk word
+            if gap < 0.05:
+                cut = end + max(gap, 0.0) / 2                   # nearly touching: cut at the middle of the gap
+            else:
+                cut = min(end + margin, x["junk"] - 0.03)       # never closer than 30 ms to the junk
         for widen in range(3):
             c = min(x["dur"], cut + 0.15 * widen)
             n = int(c * x["sr"])
@@ -321,7 +377,7 @@ def pick_many(lines: list[dict], recognise=None, aligner=None, trim: bool = True
     from . import align
     flat = [(i, {"wav": t, "text": ln["text"], "spoken": ln.get("spoken")}) for i, ln in enumerate(lines) for t in ln["takes"]]
     trimmed = trim_takes([j for _, j in flat], recognise, aligner, margin=margin) if trim else None
-    rec_for = (lambda text: (lambda x: recognise(x, text))) if recognise else (lambda text: (lambda x: align.recognise(x, text)))
+    rec_for = (lambda text: (lambda x: recognise(x, text))) if recognise else (lambda text: (lambda x: align.recognise_checked(x, text)))
     per = [[] for _ in lines]
     for k, (i, j) in enumerate(flat):
         ln = lines[i]

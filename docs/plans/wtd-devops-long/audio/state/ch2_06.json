@@ -1,13 +1,13 @@
 {
  "fp": "525c5f8fe5c9",
  "takes": 3,
- "score": 27.704,
- "heard": "No. They work together. again.",
+ "score": 0.251,
+ "heard": "No. They work together.",
  "raw_heard": "No. They work together. Together.",
  "rise_st": null,
- "cut": 1.409,
+ "cut": 1.379,
  "duration_raw": 1.86,
- "why": "1 extra word(s) after the cut (heard 'No. They work together. again.')",
+ "why": "",
  "text": "No. They work together.",
- "status": "open"
+ "status": "done"
 }

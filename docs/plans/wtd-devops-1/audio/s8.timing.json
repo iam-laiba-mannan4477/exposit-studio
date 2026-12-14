@@ -15,182 +15,232 @@
  "words": [
   {
    "w": "A",
-   "s": 0.0,
-   "e": 0.08,
+   "s": 0.081,
+   "e": 0.101,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.999,
+   "s_est": 0.0
   },
   {
    "w": "load",
-   "s": 0.08,
-   "e": 0.26,
+   "s": 0.182,
+   "e": 0.363,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.959,
+   "s_est": 0.08
   },
   {
    "w": "balancer",
-   "s": 0.26,
-   "e": 0.68,
+   "s": 0.424,
+   "e": 0.807,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.986,
+   "s_est": 0.26
   },
   {
    "w": "spreads",
-   "s": 0.68,
-   "e": 1.02,
+   "s": 0.908,
+   "e": 1.211,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.971,
+   "s_est": 0.68
   },
   {
    "w": "traffic",
-   "s": 1.02,
-   "e": 1.38,
+   "s": 1.292,
+   "e": 1.635,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.998,
+   "s_est": 1.02
   },
   {
    "w": "across",
-   "s": 1.38,
-   "e": 1.88,
+   "s": 1.715,
+   "e": 2.018,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.996,
+   "s_est": 1.38
   },
   {
    "w": "servers.",
-   "s": 1.88,
-   "e": 2.26,
+   "s": 2.058,
+   "e": 2.462,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.867,
+   "s_est": 1.88
   },
   {
    "w": "A",
-   "s": 2.684,
-   "e": 3.044,
+   "s": 3.045,
+   "e": 3.065,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.999,
+   "s_est": 2.684
   },
   {
    "w": "gateway",
-   "s": 3.044,
-   "e": 3.244,
+   "s": 3.125,
+   "e": 3.486,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.983,
+   "s_est": 3.044
   },
   {
    "w": "is",
-   "s": 3.244,
-   "e": 3.564,
+   "s": 3.547,
+   "e": 3.607,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.991,
+   "s_est": 3.244
   },
   {
    "w": "the",
-   "s": 3.564,
-   "e": 3.684,
+   "s": 3.667,
+   "e": 3.727,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.999,
+   "s_est": 3.564
   },
   {
    "w": "front",
-   "s": 3.684,
-   "e": 3.924,
+   "s": 3.807,
+   "e": 4.008,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.952,
+   "s_est": 3.684
   },
   {
    "w": "door",
-   "s": 3.924,
-   "e": 4.164,
+   "s": 4.068,
+   "e": 4.249,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.907,
+   "s_est": 3.924
   },
   {
    "w": "for",
-   "s": 4.164,
-   "e": 4.364,
+   "s": 4.309,
+   "e": 4.389,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 1.0,
+   "s_est": 4.164
   },
   {
    "w": "your",
-   "s": 4.364,
-   "e": 4.504,
+   "s": 4.429,
+   "e": 4.55,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.99,
+   "s_est": 4.364
   },
   {
    "w": "APIs:",
-   "s": 4.504,
-   "e": 4.824,
+   "s": 4.63,
+   "e": 5.131,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.77,
+   "s_est": 4.504
   },
   {
    "w": "authentication,",
-   "s": 5.644,
-   "e": 5.984,
+   "s": 5.753,
+   "e": 6.435,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.996,
+   "s_est": 5.644
   },
   {
    "w": "rate",
-   "s": 6.824,
-   "e": 6.884,
+   "s": 6.836,
+   "e": 7.017,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.998,
+   "s_est": 6.824
   },
   {
    "w": "limits,",
-   "s": 6.884,
-   "e": 7.184,
+   "s": 7.077,
+   "e": 7.338,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.946,
+   "s_est": 6.884
   },
   {
    "w": "and",
-   "s": 7.604,
-   "e": 7.644,
+   "s": 7.619,
+   "e": 7.699,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.995,
+   "s_est": 7.604
   },
   {
    "w": "routing",
-   "s": 7.644,
-   "e": 7.904,
+   "s": 7.799,
+   "e": 8.08,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.999,
+   "s_est": 7.644
   },
   {
    "w": "to",
-   "s": 7.904,
-   "e": 8.164,
+   "s": 8.14,
+   "e": 8.2,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.999,
+   "s_est": 7.904
   },
   {
    "w": "the",
-   "s": 8.164,
-   "e": 8.264,
+   "s": 8.241,
+   "e": 8.301,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.998,
+   "s_est": 8.164
   },
   {
    "w": "right",
-   "s": 8.264,
-   "e": 8.404,
+   "s": 8.361,
+   "e": 8.521,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.978,
+   "s_est": 8.264
   },
   {
    "w": "service.",
-   "s": 8.404,
-   "e": 8.704,
+   "s": 8.582,
+   "e": 8.903,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.977,
+   "s_est": 8.404
   }
  ],
  "alignment": {
-  "engine": "faster-whisper base.en, per sentence",
+  "engine": "wav2vec2 CTC forced alignment (known script)",
   "measured": 25,
   "words": 25
  },

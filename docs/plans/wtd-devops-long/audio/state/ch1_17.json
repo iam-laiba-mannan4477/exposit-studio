@@ -1,13 +1,13 @@
 {
  "fp": "15009ad81a8c",
  "takes": 3,
- "score": 26.228,
- "heard": "Quick favour, if that clicked, subscribe. Five more pairs to go. So,",
- "raw_heard": "Quick favor, if that clicked, subscribe. Five more pairs to go. I will be ready to go.",
+ "score": 0.337,
+ "heard": "Quick favour. If that clicked, subscribe. Five more pairs to go. . .",
+ "raw_heard": "Quick favor, if that clicked, subscribe. Five more pairs to go. you know. WE 'LL",
  "rise_st": null,
- "cut": 3.53,
+ "cut": 3.5,
  "duration_raw": 3.74,
- "why": "1 extra word(s) after the cut (heard 'Quick favour, if that clicked, subscribe. Five more pairs to go. So,')",
+ "why": "",
  "text": "Quick favour: if that clicked, subscribe. Five more pairs to go.",
- "status": "open"
+ "status": "done"
 }

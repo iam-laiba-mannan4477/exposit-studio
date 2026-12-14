@@ -269,6 +269,12 @@ for s in script["scenes"]:
     scenes.append(sp)
 
 land.apply(scenes, {i: TM[i] for i in TM})            # every cue LANDS on its word (land.py)
+# land.apply does not converge for this one pointer (the next act bounds the measured lead): offset set by hand, from the
+# lead the sync check measures (0.27 s start -> land), so it lands 0.05 s before "CPU"
+for _sp in scenes:
+    if _sp["id"] == "s6":
+        _a = next(x for x in _sp["stick"]["acts"] if x.get("aim") == "L:bars")
+        _a["at"] = dict(_a["at"], offset=-0.45)
 total = sum(dur(s["id"]) for s in script["scenes"])
 (H / "board.json").write_text(json.dumps({"scenes": scenes}, ensure_ascii=False, indent=1), encoding="utf-8")
 print(len(scenes), "scenes;", round(total, 2), "s of content before the end slide")

@@ -52,6 +52,7 @@ class _Sh:
     def __init__(self, spec, timing):
         self.sc = engine.Scene(spec, timing, TH)
         self.sp, self.dur = spec, self.sc.dur
+        self.timing, self.pad0 = dict(timing, wav=None), self.sc.pad0     # paperexp.Ctx lip-flap needs these (tip positions do not)
 
     def at(self, cue, default=0.0):
         v = self.sc.cue_time(cue)

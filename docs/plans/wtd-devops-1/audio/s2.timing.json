@@ -15,182 +15,232 @@
  "words": [
   {
    "w": "A",
-   "s": 0.0,
+   "s": 0.08,
    "e": 0.1,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.999,
+   "s_est": 0.0
   },
   {
    "w": "virtual",
-   "s": 0.1,
-   "e": 0.3,
+   "s": 0.161,
+   "e": 0.502,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.986,
+   "s_est": 0.1
   },
   {
    "w": "machine",
-   "s": 0.3,
-   "e": 0.78,
+   "s": 0.583,
+   "e": 0.904,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.996,
+   "s_est": 0.3
   },
   {
    "w": "runs",
-   "s": 0.78,
-   "e": 1.08,
+   "s": 1.005,
+   "e": 1.186,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.951,
+   "s_est": 0.78
   },
   {
    "w": "a",
-   "s": 1.08,
-   "e": 1.24,
+   "s": 1.246,
+   "e": 1.266,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 1.0,
+   "s_est": 1.08
   },
   {
    "w": "full",
-   "s": 1.24,
-   "e": 1.48,
+   "s": 1.367,
+   "e": 1.588,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.963,
+   "s_est": 1.24
   },
   {
    "w": "operating",
-   "s": 1.48,
-   "e": 1.72,
+   "s": 1.728,
+   "e": 2.07,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.978,
+   "s_est": 1.48
   },
   {
    "w": "system,",
-   "s": 1.72,
-   "e": 2.26,
+   "s": 2.15,
+   "e": 2.432,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 1.0,
+   "s_est": 1.72
   },
   {
    "w": "with",
-   "s": 2.72,
-   "e": 2.82,
+   "s": 2.773,
+   "e": 2.894,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.924,
+   "s_est": 2.72
   },
   {
    "w": "its",
-   "s": 2.82,
-   "e": 3.02,
+   "s": 2.954,
+   "e": 3.055,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.962,
+   "s_est": 2.82
   },
   {
    "w": "own",
-   "s": 3.02,
-   "e": 3.14,
+   "s": 3.115,
+   "e": 3.215,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.928,
+   "s_est": 3.02
   },
   {
    "w": "kernel.",
-   "s": 3.14,
-   "e": 3.34,
+   "s": 3.296,
+   "e": 3.557,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.831,
+   "s_est": 3.14
   },
   {
    "w": "A",
-   "s": 3.758,
-   "e": 3.878,
+   "s": 3.878,
+   "e": 3.898,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.999,
+   "s_est": 3.758
   },
   {
    "w": "container",
-   "s": 3.878,
-   "e": 4.178,
+   "s": 3.938,
+   "e": 4.36,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.999,
+   "s_est": 3.878
   },
   {
    "w": "shares",
-   "s": 4.178,
-   "e": 4.718,
+   "s": 4.6,
+   "e": 4.841,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.925,
+   "s_est": 4.178
   },
   {
    "w": "the",
-   "s": 4.718,
-   "e": 4.958,
+   "s": 4.921,
+   "e": 4.981,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.997,
+   "s_est": 4.718
   },
   {
    "w": "host's",
-   "s": 4.958,
-   "e": 5.318,
+   "s": 5.041,
+   "e": 5.322,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.977,
+   "s_est": 4.958
   },
   {
    "w": "kernel,",
-   "s": 5.318,
-   "e": 5.518,
+   "s": 5.402,
+   "e": 5.683,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.701,
+   "s_est": 5.318
   },
   {
    "w": "so",
-   "s": 6.338,
-   "e": 6.418,
+   "s": 6.365,
+   "e": 6.445,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 1.0,
+   "s_est": 6.338
   },
   {
    "w": "it's",
-   "s": 6.418,
-   "e": 6.618,
+   "s": 6.525,
+   "e": 6.625,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.865,
+   "s_est": 6.418
   },
   {
    "w": "lighter",
-   "s": 6.618,
-   "e": 6.898,
+   "s": 6.766,
+   "e": 7.067,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.968,
+   "s_est": 6.618
   },
   {
    "w": "and",
-   "s": 6.898,
-   "e": 7.438,
+   "s": 7.427,
+   "e": 7.508,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.91,
+   "s_est": 6.898
   },
   {
    "w": "starts",
-   "s": 7.438,
-   "e": 7.678,
+   "s": 7.588,
+   "e": 7.849,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.925,
+   "s_est": 7.438
   },
   {
    "w": "in",
-   "s": 7.678,
-   "e": 7.938,
+   "s": 7.929,
+   "e": 7.969,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.996,
+   "s_est": 7.678
   },
   {
    "w": "seconds.",
-   "s": 7.938,
-   "e": 8.178,
+   "s": 8.069,
+   "e": 8.41,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.948,
+   "s_est": 7.938
   }
  ],
  "alignment": {
-  "engine": "faster-whisper base.en, per sentence",
+  "engine": "wav2vec2 CTC forced alignment (known script)",
   "measured": 25,
   "words": 25
  },

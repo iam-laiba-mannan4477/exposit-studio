@@ -41,6 +41,23 @@ def recognise(a, prompt: str = "", t0: float = 0.0) -> list[dict]:
     return [{"w": x.word.strip(), "s": round(t0 + x.start, 3), "e": round(t0 + x.end, 3)} for s in segs for x in (s.words or [])]
 
 
+def recognise_checked(a, prompt: str = "", t0: float = 0.0) -> list[dict]:
+    """Like recognise(), tuned against Whisper hallucinating on silence (used by the narration checker): the VAD drops
+    non-speech, no text carry-over between segments, no_speech_threshold 0.6, and a segment with avg_logprob < -1.0 is dropped (unless at least half its words are the script's own)."""
+    segs, _ = model().transcribe(a, language="en", word_timestamps=True, beam_size=5, initial_prompt=None,   # no prompt: with the script as the prompt Whisper treats
+                                 vad_filter=True, condition_on_previous_text=False, no_speech_threshold=0.6)   # the opening words as already said
+    script = {_norm(w) for w in (prompt or "").split() if _norm(w)}
+    out = []
+    for s in segs:
+        ws = s.words or []
+        if getattr(s, "avg_logprob", 0.0) < -1.0:        # a doubtful segment is dropped, unless it is mostly the script's own words
+            hit = sum(1 for x in ws if _norm(x.word) in script)
+            if not ws or hit < 0.5 * len(ws):
+                continue
+        out += [{"w": x.word.strip(), "s": round(t0 + x.start, 3), "e": round(t0 + x.end, 3)} for x in ws]
+    return out
+
+
 def measure(wav: str, timing: dict) -> dict:
     """One sentence at a time (sentence starts and ends are exact): whisper cannot skip a repeated sentence, and every
     measured word must fall inside its sentence and after the previous word, or it is interpolated instead."""

@@ -1,31 +1,31 @@
 {
  "text": "Too many requests too fast? The gateway answers with a 429.",
  "emotion": "mature",
- "picked": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\trim\\ch4_08_t0.wav",
- "ok": true,
+ "picked": null,
+ "ok": false,
  "takes": [
   {
    "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\trim\\ch4_08_t0.wav",
-   "heard": "Too many requests too fast? The gateway answers with a 429. 3 5 9",
-   "words": 0.273,
-   "missing": 0,
-   "extra": 3,
-   "trail_extra": 3,
-   "rejected": false,
-   "tail": 0.04,
+   "heard": "The gateway answers with a 429. in 29.",
+   "words": 0.636,
+   "missing": 5,
+   "extra": 2,
+   "trail_extra": 2,
+   "rejected": true,
+   "tail": 0.13,
    "clip": 0.0,
    "gaps": 0.22,
-   "length": 0.062,
+   "length": 0.055,
    "rise_st": null,
    "range_st": null,
-   "score": 78.711,
+   "score": 157.783,
    "raw": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch4_08_t0.wav",
-   "cut": 4.66,
+   "cut": 4.63,
    "duration_raw": 4.98,
    "junk_start": 4.38,
    "end_source": "ctc",
    "widened": 1,
-   "raw_heard": "Too many requests too fast? The gateway answers with a 429. 29. 8"
+   "raw_heard": "Too many requests too fast? The gateway answers with a 429. 79. 8"
   }
  ]
 }

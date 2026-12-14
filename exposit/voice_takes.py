@@ -290,9 +290,13 @@ def trim_takes(jobs: list[dict], recognise=None, aligner=None, outdir=None, marg
              "raw_heard": " ".join(w["w"] for w in x["rec"])}
         if end is None:                                         # nothing of the script was heard: keep it whole (it will be rejected)
             sf.write(str(out), x["a"], x["sr"]); res.append(r); continue
-        cut = end + margin
+        cut = end + margin                                      # no junk word: the last scripted word's end + margin
         if x["junk"] is not None:
-            cut = max(end + 0.03, min(cut, x["junk"] + 0.05))   # never keep more than a sliver of the junk
+            gap = x["junk"] - end                               # silence between the last scripted word and the first junk word
+            if gap < 0.05:
+                cut = end + max(gap, 0.0) / 2                   # nearly touching: cut at the middle of the gap
+            else:
+                cut = min(end + margin, x["junk"] - 0.03)       # never closer than 30 ms to the junk
         for widen in range(3):
             c = min(x["dur"], cut + 0.15 * widen)
             n = int(c * x["sr"])

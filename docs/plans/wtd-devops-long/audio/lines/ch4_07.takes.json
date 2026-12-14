@@ -6,7 +6,7 @@
  "takes": [
   {
    "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\trim\\ch4_07_t0.wav",
-   "heard": "The gateway checks who's calling, applies rate limits, and routes each request to the right service. Service 8",
+   "heard": "The gateway checks whose calling, applies rate limits, and routes each request to the right service. serve it.",
    "words": 0.125,
    "missing": 0,
    "extra": 2,
@@ -15,21 +15,21 @@
    "tail": 0.0,
    "clip": 0.0,
    "gaps": 0.0,
-   "length": 0.11,
+   "length": 0.112,
    "rise_st": null,
    "range_st": null,
-   "score": 51.47,
+   "score": 51.474,
    "raw": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch4_07_t0.wav",
-   "cut": 5.57,
+   "cut": 5.54,
    "duration_raw": 5.94,
    "junk_start": 5.44,
    "end_source": "ctc",
    "widened": 0,
-   "raw_heard": "The gateway checks who's calling, applies rate limits, and routes each request to the right service. service. 7"
+   "raw_heard": "The gateway checks who's calling, applies rate limits, and routes each request to the right service. service."
   },
   {
    "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\trim\\ch4_07_t1.wav",
-   "heard": "The gateway checks who's calling, applies rate limits, and routes each request to the right service. service. 8",
+   "heard": "The gateway checks who's calling, applies rate limits, and routes each request to the right service. of it.",
    "words": 0.125,
    "missing": 0,
    "extra": 2,
@@ -38,17 +38,17 @@
    "tail": 0.0,
    "clip": 0.0,
    "gaps": 0.0,
-   "length": 0.148,
+   "length": 0.156,
    "rise_st": null,
    "range_st": null,
-   "score": 51.545,
+   "score": 51.562,
    "raw": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch4_07_t1.wav",
-   "cut": 5.37,
+   "cut": 5.34,
    "duration_raw": 5.82,
    "junk_start": 5.24,
    "end_source": "ctc",
    "widened": 0,
-   "raw_heard": "The gateway checks who's calling, applies rate limits, and routes each request to the right service. this. 7"
+   "raw_heard": "The gateway checks who's calling, applies rate limits, and routes each request to the right service. We have a whole lot of"
   }
  ]
 }

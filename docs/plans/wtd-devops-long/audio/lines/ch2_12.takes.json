@@ -6,11 +6,12 @@
  "takes": [
   {
    "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\trim\\ch2_12_t0.wav",
-   "heard": "ship a new version? A rolling update swaps the copies a few at a time, so the shop stays up. Thank you very much.",
-   "words": 0.2,
+   "heard": "Ship a new version. A rolling update swaps the copies a few at a time, so the shop stays up.",
+   "words": 0.0,
    "missing": 0,
-   "extra": 4,
-   "trail_extra": 4,
+   "extra": 0,
+   "trail_extra": 0,
+   "hallucinated": 0,
    "rejected": false,
    "tail": 0.0,
    "clip": 0.0,
@@ -18,14 +19,14 @@
    "length": 0.31,
    "rise_st": null,
    "range_st": null,
-   "score": 102.62,
+   "score": 0.62,
    "raw": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch2_12_t0.wav",
-   "cut": 5.42,
+   "cut": 5.559,
    "duration_raw": 5.66,
-   "junk_start": 5.38,
+   "junk_start": null,
    "end_source": "ctc",
    "widened": 0,
-   "raw_heard": "ship a new version? A rolling update swaps the copies a few at a time, so the shop stays up. All right. We'll have some more time. Alright, we'll have a couple"
+   "raw_heard": "Ship a new version, a rolling update swaps the copies a few at a time, so the shop stays up."
   }
  ]
 }

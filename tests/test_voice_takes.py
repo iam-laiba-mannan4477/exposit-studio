@@ -154,6 +154,8 @@ def test_compare_ignores_spacing_and_number_formatting():
     assert not VT.compare(VT._words("uses containerd"), VT._words("uses container d"))["missing"]
     assert not VT.compare(VT._words("P99 latency"), VT._words("p 99 latency"))["missing"]
     c = VT.compare(VT._words("answers with a 429"), VT._words("answers with a 429 29"))
+    assert not c["extra"] and not c["missing"]            # a number said in pieces is ONE token
+    c = VT.compare(VT._words("answers with a 429"), VT._words("answers with a 429 and"))
     assert c["extra"] == [4] and not c["missing"]
     assert VT.compare(VT._words("Too many requests too fast"), VT._words("requests too fast"))["missing"]
 

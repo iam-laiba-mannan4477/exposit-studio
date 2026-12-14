@@ -34,11 +34,11 @@ One take per line, tail-trimmed; retakes only for failures (max 1). `kept` = out
 | ch2_05 | done | 1 | 1.393 | 6.49 | So they're competitors? |  |
 | ch2_06 | done | 3 | 0.251 | None | No. They work together. |  |
 | ch2_07 | done | 1 | 0.419 | None | You build an image with Docker, and Kubernetes runs it. Kubernetes uses runtimes like containerd under the hood, but images built with Docker still work. |  |
-| ch2_08 | open | 3 | 25.646 | None | Say it's sale day at an online shop. You tell Kubernetes I want five copies of the checkout service. service. | 1 extra word(s) after the cut (heard "Say it's sale day at an online shop. You tell Kubernetes I want five copies of the checkout service. service.") |
+| ch2_08 | done | 3 | 0.083 | None | Say it's sale day at an online shop. You tell Kubernetes I want five copies of the checkout service. |  |
 | ch2_09 | done | 1 | 0.076 | None | That's the desired state. Kubernetes keeps comparing it with the actual state, and closes the gap. |  |
 | ch2_10 | done | 1 | 0.092 | None | A copy crashes? Kubernetes restarts it. A whole machine goes down? The work moves to a healthy machine. |  |
 | ch2_11 | done | 1 | 0.294 | None | Nobody wakes up at night to restart it. People call that self -healing. |  |
-| ch2_12 | open | 1 | 102.62 | None | ship a new version? A rolling update swaps the copies a few at a time, so the shop stays up. Thank you very much. | 4 extra word(s) after the cut (heard 'ship a new version? A rolling update swaps the copies a few at a time, so the shop stays up. Thank you very much.') |
+| ch2_12 | done | 1 | 0.62 | None | Ship a new version. A rolling update swaps the copies a few at a time, so the shop stays up. |  |
 | ch2_13 | done | 1 | 0.125 | None | Ohh! So Docker packs the box, and Kubernetes runs the port. |  |
 | ch2_14 | done | 1 | 1.979 | None | Exactly. Interview answer. Docker builds and runs containers. Kubernetes runs them across many machines. |  |
 | ch2_15 | done | 3 | 0.468 | None | // five copies sounds great, but what if one bigger server would do? There's a catch. |  |
@@ -47,20 +47,20 @@ One take per line, tail-trimmed; retakes only for failures (max 1). `kept` = out
 | ch3_04 | done | 1 | 0.404 | None | It's simple. But every server has an upper limit. Sooner or later, you hit the ceiling. |  |
 | ch3_05 | done | 1 | 1.931 | None | // And when you hit it? |  |
 | ch3_06 | done | 1 | 0.654 | None | // Then you've bought the biggest truck there is. Time to add more trucks. |  |
-| ch3_07 | open | 3 | 25.847 | None | More trucks is horizontal scaling. You add more servers, usually behind a load balancer. So... | 1 extra word(s) after the cut (heard 'More trucks is horizontal scaling. You add more servers, usually behind a load balancer. So...') |
+| ch3_07 | done | 3 | 0.12 | None | More trucks is horizontal scaling. You add more servers, usually behind a load balancer. |  |
 | ch3_08 | done | 2 | 0.88 | 5.09 | So I can just add servers forever? |  |
 | ch3_09 | done | 1 | 0.491 | None | It works best when your servers are stateless. If a user's session lives on one server, the next request might land on another. Server two has never heard of you. |  |
-| ch3_10 | open | 3 | 26.344 | None | So you move state out, into a shared store, like a cache. Yeah. | 1 extra word(s) after the cut (heard 'So you move state out, into a shared store, like a cache. Yeah.') |
+| ch3_10 | done | 3 | 0.535 | None | So you move state out, into a shared store, like a cache. |  |
 | ch3_11 | done | 1 | 0.961 | None | Databases are harder to clone. One path, a bigger server first, then read replicas, then shards. |  |
 | ch3_12 | done | 2 | 0.496 | None | Here's your interview answer. Vertical means one bigger server. Horizontal means more servers. . . . |  |
 | ch3_13 | done | 3 | 0.795 | None | Now you've got lots of servers. Who decides which one gets the next request? |  |
 | ch4_02 | done | 1 | 0.306 | None | A load balancer is like a restaurant host. Guests come in, and the host seats them evenly across the tables. |  |
 | ch4_03 | done | 1 | 0.385 | None | An API gateway is more like a hotel front desk. It checks your ID, applies the rules, and sends you to the right department. |  |
 | ch4_04 | kept | 2 | 2.028 | 0.03 | Isn't a gateway just a fancy load balancer? | question does not rise (rise 0.03 st) |
-| ch4_05 | open | 2 | 153.262 | None | A load balancer cares about spreading the load. A gateway cares about the rules, who's calling, how often, and where the request should go. Remember, we'll see you next week. | 6 extra word(s) after the cut (heard "A load balancer cares about spreading the load. A gateway cares about the rules, who's calling, how often, and where the request should go. Remember, we'll see you next week.") |
+| ch4_05 | done | 2 | 0.233 | None | A load balancer cares about spreading the load. A gateway cares about the rules, who's calling, how often, and where the request should go. |  |
 | ch4_06 | done | 2 | 0.056 | None | Say your app has two services, users and orders. Every request hits the gateway first. . . . |  |
-| ch4_07 | open | 2 | 51.474 | None | The gateway checks whose calling, applies rate limits, and routes each request to the right service. serve it. | 2 extra word(s) after the cut (heard 'The gateway checks whose calling, applies rate limits, and routes each request to the right service. serve it.') |
-| ch4_08 | open | 1 | 157.783 | None | The gateway answers with a 429. in 29. | scripted word wrong or missing (heard 'The gateway answers with a 429. in 29.') |
+| ch4_07 | done | 2 | 0.247 | None | The gateway checks who's calling, applies rate limits, and routes each request to the right service. |  |
+| ch4_08 | done | 1 | 1.153 | None | Too many requests, too fast? The gateway answers with a 429. |  |
 | ch4_09 | done | 1 | 1.504 | None | So which one do I need? |  |
 | ch4_10 | done | 1 | 0.743 | None | Often, both. The gateway at the front door, and load balancers behind it, spreading traffic across each service's servers. |  |
 | ch4_11 | done | 1 | 0.255 | None | Interview answer, a load balancer spreads traffic. A gateway decides who gets in and where they go. |  |
@@ -103,4 +103,4 @@ One take per line, tail-trimmed; retakes only for failures (max 1). `kept` = out
 | outro_03_p4 | not recorded | | | | | |
 | outro_04 | not recorded | | | | | |
 
-61 units recorded, 22 needed a retake, 8 flagged: ch2_08, ch2_12, ch3_07, ch3_10, ch4_04, ch4_05, ch4_07, ch4_08.
+61 units recorded, 22 needed a retake, 1 flagged: ch4_04.

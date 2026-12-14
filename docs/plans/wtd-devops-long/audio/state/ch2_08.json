@@ -1,13 +1,13 @@
 {
  "fp": "7909d9a3e5ef",
  "takes": 3,
- "score": 25.646,
- "heard": "Say it's sale day at an online shop. You tell Kubernetes I want five copies of the checkout service. service.",
- "raw_heard": "Say it's sale day at an online shop. You tell Kubernetes, I want five copies of the checkout service. to the That's the weather's But the water's connected with the building is increase during Air",
+ "score": 0.083,
+ "heard": "Say it's sale day at an online shop. You tell Kubernetes I want five copies of the checkout service.",
+ "raw_heard": "Say it's sale day at an online shop. You tell Kubernetes, I want five copies of the checkout service.",
  "rise_st": null,
- "cut": 6.62,
+ "cut": 6.759,
  "duration_raw": 7.06,
- "why": "1 extra word(s) after the cut (heard \"Say it's sale day at an online shop. You tell Kubernetes I want five copies of the checkout service. service.\")",
+ "why": "",
  "text": "Say it's sale day at an online shop. You tell Kubernetes: I want five copies of the checkout service.",
- "status": "open"
+ "status": "done"
 }

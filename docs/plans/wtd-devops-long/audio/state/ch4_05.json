@@ -1,13 +1,13 @@
 {
  "fp": "2829f49369c9",
  "takes": 2,
- "score": 153.262,
- "heard": "A load balancer cares about spreading the load. A gateway cares about the rules, who's calling, how often, and where the request should go. Remember, we'll see you next week.",
- "raw_heard": "A load balancer cares about spreading the load. A gateway cares about the rules, who's calling, how often, and where the request should go. So, . .",
+ "score": 0.233,
+ "heard": "A load balancer cares about spreading the load. A gateway cares about the rules, who's calling, how often, and where the request should go.",
+ "raw_heard": "A load balancer cares about spreading the load. A gateway cares about the rules, who's calling, how often, and where the request should go.",
  "rise_st": null,
- "cut": 8.16,
- "duration_raw": 8.66,
- "why": "6 extra word(s) after the cut (heard \"A load balancer cares about spreading the load. A gateway cares about the rules, who's calling, how often, and where the request should go. Remember, we'll see you next week.\")",
+ "cut": 8.239,
+ "duration_raw": 8.54,
+ "why": "",
  "text": "A load balancer cares about spreading the load. A gateway cares about the rules: who's calling, how often, and where the request should go.",
- "status": "open"
+ "status": "done"
 }

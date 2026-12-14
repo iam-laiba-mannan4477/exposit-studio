@@ -194,6 +194,8 @@ def reapply(us, only_open=False):
         why = needs_retake(b, u) if b["ok"] else f"scripted word wrong or missing (heard {b['heard']!r})"
         st = dict(load_state(u), takes=b["n"], score=b["score"], heard=b["heard"], raw_heard=b.get("raw_heard"), rise_st=b["rise_st"],
                   cut=b.get("cut"), duration_raw=b.get("duration_raw"), why=why, status="done" if not why else ("kept" if why.startswith("question does not rise") else "open"))
+        if not b["ok"] and b.get("raw"):                     # a scripted word is missing in every cut: keep the UNCUT take, retake it
+            a_, sr_ = sf.read(b["raw"], dtype="float32"); sf.write(str(A / "lines" / f"{u['uid']}.wav"), a_, sr_)
         state_path(u).write_text(json.dumps(st, indent=1), encoding="utf-8")
         print(f"   {u['uid']:8} {st['status']:5} heard {b['heard']!r}" + (f"  <- {why}" if why else ""), flush=True)
 

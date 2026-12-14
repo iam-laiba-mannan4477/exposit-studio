@@ -1,13 +1,13 @@
 {
  "fp": "1aa53f5f2c73",
  "takes": 2,
- "score": 51.474,
- "heard": "The gateway checks whose calling, applies rate limits, and routes each request to the right service. serve it.",
- "raw_heard": "The gateway checks who's calling, applies rate limits, and routes each request to the right service. service.",
+ "score": 0.247,
+ "heard": "The gateway checks who's calling, applies rate limits, and routes each request to the right service.",
+ "raw_heard": "The gateway checks whose calling, applies rate limits, and routes each request to the right service.",
  "rise_st": null,
- "cut": 5.54,
- "duration_raw": 5.94,
- "why": "2 extra word(s) after the cut (heard 'The gateway checks whose calling, applies rate limits, and routes each request to the right service. serve it.')",
+ "cut": 5.519,
+ "duration_raw": 5.82,
+ "why": "",
  "text": "The gateway checks who's calling, applies rate limits, and routes each request to the right service.",
- "status": "open"
+ "status": "done"
 }

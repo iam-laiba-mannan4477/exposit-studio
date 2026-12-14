@@ -1,13 +1,13 @@
 {
  "fp": "c8750c0b2395",
  "takes": 1,
- "score": 102.62,
- "heard": "ship a new version? A rolling update swaps the copies a few at a time, so the shop stays up. Thank you very much.",
- "raw_heard": "ship a new version? A rolling update swaps the copies a few at a time, so the shop stays up. All right. We'll have some more time. Alright, we'll have a couple",
+ "score": 0.62,
+ "heard": "Ship a new version. A rolling update swaps the copies a few at a time, so the shop stays up.",
+ "raw_heard": "Ship a new version, a rolling update swaps the copies a few at a time, so the shop stays up.",
  "rise_st": null,
- "cut": 5.42,
+ "cut": 5.559,
  "duration_raw": 5.66,
- "why": "4 extra word(s) after the cut (heard 'ship a new version? A rolling update swaps the copies a few at a time, so the shop stays up. Thank you very much.')",
+ "why": "",
  "text": "Ship a new version? A rolling update swaps the copies a few at a time, so the shop stays up.",
- "status": "open"
+ "status": "done"
 }

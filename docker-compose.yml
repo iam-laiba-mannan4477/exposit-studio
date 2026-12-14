@@ -1,0 +1,18 @@
+# Exposit Studio on one EC2 box (reached through an SSH tunnel; port 8600 is bound to localhost only).
+# Works two ways:
+#   build here:     docker compose up -d --build
+#   pull a pushed image (private Docker Hub repo):  EXPOSIT_IMAGE=<user>/exposit-studio:<tag> docker compose pull && docker compose up -d
+services:
+  studio:
+    build: .
+    image: ${EXPOSIT_IMAGE:-exposit-studio:latest}
+    env_file: .env
+    ports:
+      - "127.0.0.1:8600:8600"
+    volumes:
+      - /mnt/exposit/data:/data
+      - /mnt/exposit/models:/models
+      - ./docs:/app/docs
+    shm_size: 1gb
+    mem_limit: 7g
+    restart: unless-stopped

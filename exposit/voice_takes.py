@@ -161,14 +161,20 @@ def _active(a, sr, thr_db=-40.0, hop=0.01):
     return np.nonzero(db > thr_db)[0] * hop
 
 
+FILLER_WORDS = {"so", "okay", "ok", "well", "and", "but", "now", "hmm", "hm", "oh", "ah", "right", "wait", "hey", "then", "alright",
+                "like", "um", "uh", "yeah", "yes", "no", "wow", "see"}
 WH_WORDS = {"what", "whats", "why", "how", "which", "who", "whom", "whose", "where", "when"}
 
 
 def is_wh_question(text: str) -> bool:
     """A wh-question ("What's the difference?"): a falling end is natural, so no pitch rule applies to it."""
     t = text.strip()
-    m = re.match(r"[\W_]*([A-Za-z]+)", t)
-    return bool(t.endswith("?") and m and m.group(1).lower() in WH_WORDS)
+    if not t.endswith("?"):
+        return False
+    words = re.findall(r"[A-Za-z']+", t.lower())
+    while words and words[0] in FILLER_WORDS:             # "So how...?", "Okay, but why...?"
+        words.pop(0)
+    return bool(words and words[0].replace("'", "") in WH_WORDS)
 
 
 def score(wav, text: str, emotion: str = "", recognise=None) -> dict:
@@ -346,7 +352,8 @@ def make_takes(jobs: list[dict], n: int, workdir: Path) -> dict:
         all_jobs += [dict(j, out=p) for p in ps]
     jf = workdir / "takes_jobs.json"
     jf.write_text(json.dumps(all_jobs, indent=1), encoding="utf-8")
-    py = config.ROOT / ".venv-tts" / "Scripts" / "python.exe"
-    subprocess.run([str(py), str(config.ROOT / "exposit" / "tts_chatterbox_worker.py"), str(jf)], check=True,
-                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    from .heavy import heavy
+    with heavy("chatterbox"):
+        subprocess.run([str(config.tts_python()), str(config.ROOT / "exposit" / "tts_chatterbox_worker.py"), str(jf)], check=True,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     return takes

@@ -14,7 +14,7 @@ TORCH_HOME = config.MODELS / "torch"
 
 
 def available() -> bool:
-    return (config.ROOT / ".venv-tts" / "Scripts" / "python.exe").exists() and any(TORCH_HOME.rglob("*.pth"))
+    return config.tts_python().exists() and any(TORCH_HOME.rglob("*.pth"))
 
 
 def _run(jobs: list[dict]) -> list[dict]:
@@ -22,9 +22,10 @@ def _run(jobs: list[dict]) -> list[dict]:
         jf = Path(d) / "jobs.json"
         jf.write_text(json.dumps(jobs), encoding="utf-8")
         env = dict(os.environ, TORCH_HOME=str(TORCH_HOME))
-        p = subprocess.run([str(config.ROOT / ".venv-tts" / "Scripts" / "python.exe"),
-                            str(config.ROOT / "exposit" / "align_ctc_worker.py"), str(jf)],
-                           capture_output=True, text=True, env=env, timeout=3600)
+        from .heavy import heavy
+        with heavy("alignment"):
+            p = subprocess.run([str(config.tts_python()), str(config.ROOT / "exposit" / "align_ctc_worker.py"), str(jf)],
+                               capture_output=True, text=True, env=env, timeout=3600)
         if p.returncode:
             raise RuntimeError(p.stderr[-600:])
         return json.loads(p.stdout)

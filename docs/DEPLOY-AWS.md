@@ -2,6 +2,8 @@
 
 Nothing here is needed to use the studio on your laptop. The files are in `deploy/` and `Dockerfile`.
 
+> For the CPU-only EC2 setup (m7i-flex.large, whole studio in one image, push/pull via a private Docker Hub repo) see **docs/DOCKER.md**. This page describes the older Caddy setup.
+
 **Status: written and reviewed, but not yet built or run.** The development sandbox could not reach Docker Hub. Expect to fix small issues on the first build.
 
 ## Security first

@@ -156,3 +156,9 @@ def test_compare_ignores_spacing_and_number_formatting():
     c = VT.compare(VT._words("answers with a 429"), VT._words("answers with a 429 29"))
     assert c["extra"] == [4] and not c["missing"]
     assert VT.compare(VT._words("Too many requests too fast"), VT._words("requests too fast"))["missing"]
+
+
+def test_wh_question_detection_skips_filler_words():
+    from exposit.voice_takes import is_wh_question as w
+    assert w("What's the difference?") and w("Why?") and w("So how does it work?") and w("Okay, but which one?")
+    assert not w("Is it fast?") and not w("So is it fast?") and not w("How it works.")

@@ -1,0 +1,17 @@
+# Chatterbox env (Python 3.11, CPU only). Versions as tested on the laptop (.venv-tts). Install with the CPU index:
+#   uv pip install --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple \
+#       --index-strategy unsafe-best-match -r requirements-tts.txt
+torch==2.6.0
+torchaudio==2.6.0
+chatterbox-tts==0.1.7
+numpy==1.26.4
+transformers==5.2.0
+diffusers==0.29.0
+safetensors==0.5.3
+librosa==0.11.0
+soundfile==0.14.0
+scipy==1.17.1
+resemble-perth==1.0.1
+s3tokenizer==0.3.0
+conformer==0.3.2
+pykakasi==2.3.0

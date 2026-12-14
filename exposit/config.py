@@ -47,6 +47,21 @@ for d in (DATA, DATA / "productions", DATA / "bridge" / "tasks", DATA / "bridge"
     d.mkdir(parents=True, exist_ok=True)
 
 
+def _venv_py(folder: str) -> Path:
+    sub = ("Scripts", "python.exe") if os.name == "nt" else ("bin", "python")
+    return ROOT.joinpath(folder, *sub)
+
+
+def py_exe() -> str:
+    """The studio interpreter: EXPOSIT_PY, else .venv (Windows: Scripts\\python.exe, Linux: bin/python)."""
+    return env("EXPOSIT_PY") or str(_venv_py(".venv"))
+
+
+def tts_python() -> Path:
+    """The Chatterbox interpreter (torch 2.6 CPU): EXPOSIT_TTS_PY, else .venv-tts."""
+    return Path(env("EXPOSIT_TTS_PY") or _venv_py(".venv-tts"))
+
+
 def ffmpeg_exe() -> str:
     """Path to ffmpeg: EXPOSIT_FFMPEG, else the binary bundled with imageio-ffmpeg, else 'ffmpeg' on PATH."""
     explicit = env("EXPOSIT_FFMPEG")

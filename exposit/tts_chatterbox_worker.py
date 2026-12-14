@@ -6,7 +6,8 @@ import json, sys, time
 import numpy as np, soundfile as sf, torch
 from chatterbox.tts import ChatterboxTTS
 
-torch.set_num_threads(max(1, (torch.get_num_threads() or 4)))
+import os
+torch.set_num_threads(max(1, int(os.environ.get("EXPOSIT_THREADS") or (torch.get_num_threads() or 4))))
 jobs = json.loads(open(sys.argv[1], encoding="utf-8").read())
 m = ChatterboxTTS.from_pretrained(device="cpu")
 for j in jobs:

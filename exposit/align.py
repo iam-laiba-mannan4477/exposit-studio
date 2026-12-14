@@ -19,7 +19,7 @@ def model():
     global _model
     if _model is None:
         from faster_whisper import WhisperModel
-        _model = WhisperModel(MODEL, device="cpu", compute_type="int8", cpu_threads=max(1, (os.cpu_count() or 4) - 2))
+        _model = WhisperModel(MODEL, device="cpu", compute_type="int8", cpu_threads=int(os.environ.get("EXPOSIT_THREADS") or max(1, (os.cpu_count() or 4) - 2)))
     return _model
 
 

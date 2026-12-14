@@ -60,11 +60,11 @@
      {
       "at": {
        "word": "container.",
-       "offset": -0.392,
+       "offset": -0.267,
        "occurrence": 1
       },
-      "pose": "point-left",
-      "aim": "L:label"
+      "pose": "explain-pointer",
+      "aim": "L:panel"
      },
      {
       "at": {
@@ -78,19 +78,20 @@
      {
       "at": {
        "word": "virtual",
-       "offset": -0.275,
+       "offset": -0.292,
        "occurrence": 1
       },
-      "pose": "point-right",
-      "aim": "R:label"
+      "pose": "explain-pointer",
+      "aim": "R:panel"
      },
      {
       "at": {
        "word": "What's",
-       "offset": -0.143,
+       "offset": -0.267,
        "occurrence": 1
       },
-      "pose": "think"
+      "pose": "explain-pointer",
+      "aim": "M:panel"
      }
     ]
    },
@@ -892,11 +893,11 @@
      {
       "at": {
        "word": "Docker.",
-       "offset": -0.383,
+       "offset": -0.267,
        "occurrence": 1
       },
-      "pose": "point-left",
-      "aim": "L:label"
+      "pose": "explain-pointer",
+      "aim": "L:panel"
      },
      {
       "at": {
@@ -910,19 +911,20 @@
      {
       "at": {
        "word": "Kubernetes.",
-       "offset": -0.4,
+       "offset": -0.292,
        "occurrence": 1
       },
-      "pose": "point-right",
-      "aim": "R:label"
+      "pose": "explain-pointer",
+      "aim": "R:panel"
      },
      {
       "at": {
        "word": "What's",
-       "offset": -0.143,
+       "offset": -0.258,
        "occurrence": 1
       },
-      "pose": "think"
+      "pose": "explain-pointer",
+      "aim": "M:panel"
      }
     ]
    },
@@ -1786,11 +1788,11 @@
      {
       "at": {
        "word": "vertical",
-       "offset": -0.383,
+       "offset": -0.267,
        "occurrence": 1
       },
-      "pose": "point-left",
-      "aim": "L:label"
+      "pose": "explain-pointer",
+      "aim": "L:panel"
      },
      {
       "at": {
@@ -1804,19 +1806,20 @@
      {
       "at": {
        "word": "horizontal",
-       "offset": -0.283,
+       "offset": -0.3,
        "occurrence": 1
       },
-      "pose": "point-right",
-      "aim": "R:label"
+      "pose": "explain-pointer",
+      "aim": "R:panel"
      },
      {
       "at": {
        "word": "What's",
-       "offset": -0.143,
+       "offset": -0.267,
        "occurrence": 1
       },
-      "pose": "think"
+      "pose": "explain-pointer",
+      "aim": "M:panel"
      }
     ]
    },
@@ -2116,11 +2119,11 @@
      {
       "at": {
        "word": "load",
-       "offset": -0.392,
+       "offset": -0.267,
        "occurrence": 1
       },
-      "pose": "point-left",
-      "aim": "L:label"
+      "pose": "explain-pointer",
+      "aim": "L:panel"
      },
      {
       "at": {
@@ -2134,19 +2137,20 @@
      {
       "at": {
        "word": "API",
-       "offset": -0.392,
+       "offset": -0.283,
        "occurrence": 1
       },
-      "pose": "point-right",
-      "aim": "R:label"
+      "pose": "explain-pointer",
+      "aim": "R:panel"
      },
      {
       "at": {
        "word": "What's",
-       "offset": -0.143,
+       "offset": -0.267,
        "occurrence": 1
       },
-      "pose": "think"
+      "pose": "explain-pointer",
+      "aim": "M:panel"
      }
     ]
    },
@@ -2480,11 +2484,11 @@
      {
       "at": {
        "word": "authentication.",
-       "offset": -0.4,
+       "offset": -0.267,
        "occurrence": 1
       },
-      "pose": "point-left",
-      "aim": "L:label"
+      "pose": "explain-pointer",
+      "aim": "L:panel"
      },
      {
       "at": {
@@ -2498,19 +2502,20 @@
      {
       "at": {
        "word": "authorization.",
-       "offset": -0.267,
+       "offset": -0.275,
        "occurrence": 1
       },
-      "pose": "point-right",
-      "aim": "R:label"
+      "pose": "explain-pointer",
+      "aim": "R:panel"
      },
      {
       "at": {
        "word": "What's",
-       "offset": -0.143,
+       "offset": -0.267,
        "occurrence": 1
       },
-      "pose": "think"
+      "pose": "explain-pointer",
+      "aim": "M:panel"
      }
     ]
    },
@@ -2809,11 +2814,11 @@
      {
       "at": {
        "word": "latency.",
-       "offset": -0.392,
+       "offset": -0.267,
        "occurrence": 1
       },
-      "pose": "point-left",
-      "aim": "L:label"
+      "pose": "explain-pointer",
+      "aim": "L:panel"
      },
      {
       "at": {
@@ -2830,16 +2835,17 @@
        "offset": -0.292,
        "occurrence": 1
       },
-      "pose": "point-right",
-      "aim": "R:label"
+      "pose": "explain-pointer",
+      "aim": "R:panel"
      },
      {
       "at": {
        "word": "What's",
-       "offset": -0.143,
+       "offset": -0.267,
        "occurrence": 1
       },
-      "pose": "think"
+      "pose": "explain-pointer",
+      "aim": "M:panel"
      }
     ]
    },

@@ -2,15 +2,16 @@
 tail trim (voice_takes.trim_takes: cut 0.15 s after the last expected word, 30 ms fade); only a line that FAILS is
 re-taken (max 2 retakes, then the best take is kept and flagged). A line fails when, after trimming:
   - a scripted word is wrong or missing, or
-  - there are extra words, or
   - it is a curious YES/NO question (ends with "?", not what/why/how/which/who...) whose pitch does not rise (< 2 semitones).
+Junk words after the last scripted word are NOT a reason to retake: the take is hard-cut at the aligner's end of the last
+scripted word + CUT_MARGIN (0.12 s) with a 30 ms fade. Max 1 retake per line, at temperature RETAKE_TEMP (0.6).
 Resumable: a line whose state file says done (and whose text/emotion/speaker are unchanged) is skipped, so after a script
 fix only the changed lines are re-recorded. Split by chapter; chapters run in order. "What's the difference?" is ONE take
 (id Q), reused in every chapter. The outro's "Like. | Share. | And subscribe..." is recorded in parts and joined with 0.55 s.
 
 Run all chapters (one PowerShell window, from the studio folder):
   .\\.venv\\Scripts\\python.exe docs\\plans\\wtd-devops-long\\narrate_long.py
-Options: --chapters cold,ch1   --redo ch2_07,Q   (force re-record)   --status (what is done, no model load)
+Options: --reapply (re-trim recorded 'kept' lines with the current rules, no recording)   --chapters cold,ch1   --redo ch2_07,Q   (force re-record)   --status (what is done, no model load)
 
 Out (docs/plans/wtd-devops-long/audio/, not committed: *.wav is ignored): lines/<id>.wav (the kept take, trimmed),
 takes/ (raw) and takes/trim/, state/<id>.json, report.md (committed: every line, its attempts, what the aligner heard
@@ -36,10 +37,12 @@ PRESET = {"mature": dict(exaggeration=0.4, cfg_weight=0.5, temperature=0.7),
           "warm": dict(exaggeration=0.55, cfg_weight=0.45, temperature=0.75),
           "sheepish": dict(exaggeration=0.45, cfg_weight=0.5, temperature=0.75),
           "curious": dict(exaggeration=0.7, cfg_weight=0.35, temperature=0.8)}
-RETAKE_Q = dict(exaggeration=0.7, cfg_weight=0.3, temperature=0.9)
+RETAKE_TEMP = 0.6           # every retake runs cooler
+RETAKE_Q = dict(exaggeration=0.7, cfg_weight=0.3, temperature=RETAKE_TEMP)
+CUT_MARGIN = 0.12          # hard cut after the aligner's end of the last scripted word (s); 30 ms fade
 EMPHASIS = 0.25            # the "|" pause inside a line (s)
 MIN_RISE = 2.0             # a curious question must rise at least this much (semitones)
-MAX_RETAKES = 2
+MAX_RETAKES = 1
 
 
 def units():
@@ -90,8 +93,6 @@ def needs_retake(b: dict, u: dict) -> str:
     """Why this (trimmed, scored) take fails, or '' when it is good."""
     if b["rejected"]:
         return f"scripted word wrong or missing (heard {b['heard']!r})"
-    if b["extra"]:
-        return f"{b['extra']} extra word(s) after trimming (heard {b['heard']!r})"
     from exposit import voice_takes as VT
     if u["emotion"] == "curious" and u["text"].rstrip().endswith("?") and not VT.is_wh_question(u["text"]) and (b["rise_st"] is None or b["rise_st"] < MIN_RISE):
         return f"question does not rise (rise {b['rise_st']} st)"
@@ -104,6 +105,8 @@ def generate(todo):
     for u, path, retake in todo:
         ref = STICK_REF if u["speaker"] == "T" else BYTE_REF
         pr = dict(RETAKE_Q if (retake and u["emotion"] == "curious") else PRESET[u["emotion"]])
+        if retake:
+            pr["temperature"] = RETAKE_TEMP
         j = dict(text=u["spoken"], out=str(path), ref=str(ref), **pr)
         if u["pause_at"]:
             j.update(pause_before=["", EMPHASIS], pause_at=u["pause_at"])
@@ -148,7 +151,7 @@ def record_chapter(cid, us, force):
             generate(todo)
         (A / "lines").mkdir(parents=True, exist_ok=True)
         res = VT.pick_many([{"takes": [str(t) for t in take_files(u)], "text": u["text"], "spoken": u["spoken"],
-                             "emotion": u["emotion"], "out": A / "lines" / f"{u['uid']}.wav"} for u in open_])
+                             "emotion": u["emotion"], "out": A / "lines" / f"{u['uid']}.wav"} for u in open_], margin=CUT_MARGIN)
         from exposit import align                          # free whisper before the next Chatterbox round (memory)
         import gc; align._model = None; gc.collect()
         nxt = []
@@ -170,6 +173,24 @@ def record_chapter(cid, us, force):
         open_ = nxt
 
 
+def reapply(us):
+    """Apply the current rules to lines already recorded, WITHOUT recording: re-trim and re-pick their existing takes
+    (hard cut at CUT_MARGIN) and mark them done when no scripted word is wrong or missing. Chatterbox is not loaded."""
+    from exposit import voice_takes as VT
+    todo = [u for u in us if load_state(u).get("status") in ("kept", "open") and load_state(u).get("fp") == fingerprint(u) and take_files(u)]
+    print(f"reapply: {len(todo)} line(s): {', '.join(u['uid'] for u in todo)}", flush=True)
+    if not todo:
+        return
+    res = VT.pick_many([{"takes": [str(t) for t in take_files(u)], "text": u["text"], "spoken": u["spoken"], "emotion": u["emotion"],
+                         "out": A / "lines" / f"{u['uid']}.wav"} for u in todo], margin=CUT_MARGIN)
+    for u, b in zip(todo, res):
+        why = needs_retake(b, u) if b["ok"] else f"scripted word wrong or missing (heard {b['heard']!r})"
+        st = dict(load_state(u), takes=b["n"], score=b["score"], heard=b["heard"], raw_heard=b.get("raw_heard"), rise_st=b["rise_st"],
+                  cut=b.get("cut"), duration_raw=b.get("duration_raw"), why=why, status="done" if not why else "kept")
+        state_path(u).write_text(json.dumps(st, indent=1), encoding="utf-8")
+        print(f"   {u['uid']:8} {st['status']:5} heard {b['heard']!r}" + (f"  <- {why}" if why else ""), flush=True)
+
+
 def join_parts():
     """Lines recorded in parts (the outro's end-slide rule): join with 0.55 s pauses into lines/<line>.wav."""
     by = {}
@@ -189,7 +210,7 @@ def join_parts():
 
 def report():
     rows = ["# wtd-devops-long: narration report (D)", "",
-            "One take per line, tail-trimmed; retakes only for failures (max 2). `kept` = out of retakes, best take kept (check it).", "",
+            "One take per line, tail-trimmed; retakes only for failures (max 1). `kept` = out of retakes, best take kept (check it).", "",
             "| unit | status | takes | score | rise st | heard after trimming | why it was retaken / flagged |", "|---|---|---|---|---|---|---|"]
     flagged, total, retaken = [], 0, 0
     for u in units():
@@ -214,6 +235,8 @@ if __name__ == "__main__":
         for u in us:
             print(f"{u['uid']:12} {'done' if is_done(u) else 'TO RECORD'}")
         sys.exit()
+    if "--reapply" in sys.argv:
+        reapply(us); join_parts(); report(); sys.exit()
     force = {u["uid"]: True for u in us if u["uid"] in redo or u["line"] in redo}
     for cid, _t, _g, _l in LL.CHAPTERS:
         if only and cid not in only:

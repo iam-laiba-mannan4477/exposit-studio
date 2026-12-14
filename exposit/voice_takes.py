@@ -290,14 +290,14 @@ def trim_takes(jobs: list[dict], recognise=None, aligner=None, outdir=None, marg
     return res
 
 
-def pick_many(lines: list[dict], recognise=None, aligner=None, trim: bool = True) -> list[dict]:
+def pick_many(lines: list[dict], recognise=None, aligner=None, trim: bool = True, margin: float = MARGIN) -> list[dict]:
     """Trim (one aligner load for ALL takes), score and pick for several lines.
     lines: [{"takes": [wav], "text", "emotion"?, "out"?, "spoken"?}]. Returns, per line, the best take's score dict plus
     "ok" (False when every take is rejected: then no `out` file is written and the line needs new takes) and "n".
     <out>.takes.json lists every take with its scores, what was heard after trimming, and how it was cut."""
     from . import align
     flat = [(i, {"wav": t, "text": ln["text"], "spoken": ln.get("spoken")}) for i, ln in enumerate(lines) for t in ln["takes"]]
-    trimmed = trim_takes([j for _, j in flat], recognise, aligner) if trim else None
+    trimmed = trim_takes([j for _, j in flat], recognise, aligner, margin=margin) if trim else None
     rec_for = (lambda text: (lambda x: recognise(x, text))) if recognise else (lambda text: (lambda x: align.recognise(x, text)))
     per = [[] for _ in lines]
     for k, (i, j) in enumerate(flat):

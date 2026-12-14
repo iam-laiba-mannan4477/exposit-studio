@@ -1154,6 +1154,7 @@ class _Shim:
         self.ms = ms
         self.sp = ms.sc.spec
         self.dur = ms.sc.dur
+        self.timing, self.pad0 = ms.sc.timing, ms.sc.pad0       # Ctx's lip-flap needs the measured words
         self._pe = None
 
     # 2D aim names -> the 3D anchors that show the same element

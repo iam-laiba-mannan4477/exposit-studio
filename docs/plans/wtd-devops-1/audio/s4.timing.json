@@ -15,140 +15,178 @@
  "words": [
   {
    "w": "Docker",
-   "s": 0.0,
-   "e": 0.42,
+   "s": 0.303,
+   "e": 0.626,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.977,
+   "s_est": 0.0
   },
   {
    "w": "builds",
-   "s": 0.42,
-   "e": 0.86,
+   "s": 0.707,
+   "e": 1.03,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.889,
+   "s_est": 0.42
   },
   {
    "w": "and",
-   "s": 0.86,
-   "e": 1.36,
+   "s": 1.312,
+   "e": 1.393,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.965,
+   "s_est": 0.86
   },
   {
    "w": "runs",
-   "s": 1.36,
-   "e": 1.56,
+   "s": 1.474,
+   "e": 1.696,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.974,
+   "s_est": 1.36
   },
   {
    "w": "containers.",
-   "s": 1.56,
-   "e": 1.88,
+   "s": 1.736,
+   "e": 2.282,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.926,
+   "s_est": 1.56
   },
   {
    "w": "Kubernetes",
-   "s": 2.564,
-   "e": 3.344,
+   "s": 2.884,
+   "e": 3.425,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.859,
+   "s_est": 2.564
   },
   {
    "w": "runs",
-   "s": 3.344,
-   "e": 3.624,
+   "s": 3.525,
+   "e": 3.745,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.972,
+   "s_est": 3.344
   },
   {
    "w": "them",
-   "s": 3.624,
-   "e": 3.864,
+   "s": 3.805,
+   "e": 3.905,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 1.0,
+   "s_est": 3.624
   },
   {
    "w": "across",
-   "s": 3.864,
-   "e": 4.144,
+   "s": 3.985,
+   "e": 4.346,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.947,
+   "s_est": 3.864
   },
   {
    "w": "many",
-   "s": 4.144,
-   "e": 4.564,
+   "s": 4.526,
+   "e": 4.726,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.941,
+   "s_est": 4.144
   },
   {
    "w": "machines:",
-   "s": 4.564,
-   "e": 5.324,
+   "s": 4.786,
+   "e": 5.247,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.978,
+   "s_est": 4.564
   },
   {
    "w": "scheduling,",
-   "s": 5.824,
-   "e": 6.204,
+   "s": 5.967,
+   "e": 6.448,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.927,
+   "s_est": 5.824
   },
   {
    "w": "scaling",
-   "s": 6.624,
-   "e": 6.884,
+   "s": 6.748,
+   "e": 7.149,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.996,
+   "s_est": 6.624
   },
   {
    "w": "and",
-   "s": 6.884,
-   "e": 7.324,
+   "s": 7.289,
+   "e": 7.369,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.998,
+   "s_est": 6.884
   },
   {
    "w": "restarting",
-   "s": 7.324,
-   "e": 7.884,
+   "s": 7.429,
+   "e": 7.909,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.951,
+   "s_est": 7.324
   },
   {
    "w": "them",
-   "s": 7.884,
-   "e": 8.024,
+   "s": 7.949,
+   "e": 8.049,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.944,
+   "s_est": 7.884
   },
   {
    "w": "when",
-   "s": 8.024,
-   "e": 8.244,
+   "s": 8.19,
+   "e": 8.29,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 1.0,
+   "s_est": 8.024
   },
   {
    "w": "they",
-   "s": 8.244,
-   "e": 8.384,
+   "s": 8.33,
+   "e": 8.43,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 1.0,
+   "s_est": 8.244
   },
   {
    "w": "fail.",
-   "s": 8.384,
-   "e": 8.624,
+   "s": 8.49,
+   "e": 8.69,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.999,
+   "s_est": 8.384
   }
  ],
  "alignment": {
-  "engine": "faster-whisper base.en, per sentence",
+  "engine": "wav2vec2 CTC forced alignment (known script)",
   "measured": 19,
   "words": 19
  },

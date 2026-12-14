@@ -20,70 +20,88 @@
  "words": [
   {
    "w": "This",
-   "s": 0.0,
-   "e": 0.3,
+   "s": 0.06,
+   "e": 0.282,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.995,
+   "s_est": 0.0
   },
   {
    "w": "is",
-   "s": 0.3,
-   "e": 0.66,
+   "s": 0.665,
+   "e": 0.726,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.978,
+   "s_est": 0.3
   },
   {
    "w": "authentication.",
-   "s": 0.66,
-   "e": 1.06,
+   "s": 0.806,
+   "e": 1.532,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.979,
+   "s_est": 0.66
   },
   {
    "w": "This",
-   "s": 1.794,
-   "e": 2.134,
+   "s": 1.936,
+   "e": 2.118,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 1.0,
+   "s_est": 1.794
   },
   {
    "w": "is",
-   "s": 2.134,
-   "e": 2.414,
+   "s": 2.422,
+   "e": 2.483,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.995,
+   "s_est": 2.134
   },
   {
    "w": "authorization.",
-   "s": 2.414,
-   "e": 2.854,
+   "s": 2.625,
+   "e": 3.294,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.99,
+   "s_est": 2.414
   },
   {
    "w": "What's",
-   "s": 3.697,
-   "e": 3.757,
+   "s": 3.618,
+   "e": 3.799,
    "si": 2,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.936,
+   "s_est": 3.697
   },
   {
    "w": "the",
-   "s": 3.757,
-   "e": 3.877,
+   "s": 3.86,
+   "e": 3.92,
    "si": 2,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.998,
+   "s_est": 3.757
   },
   {
    "w": "difference?",
-   "s": 3.877,
-   "e": 4.117,
+   "s": 3.981,
+   "e": 4.304,
    "si": 2,
-   "src": "measured"
+   "src": "measured",
+   "conf": 1.0,
+   "s_est": 3.877
   }
  ],
  "alignment": {
-  "engine": "faster-whisper base.en, per sentence",
+  "engine": "wav2vec2 CTC forced alignment (known script)",
   "measured": 9,
   "words": 9
  },

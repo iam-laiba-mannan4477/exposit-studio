@@ -20,70 +20,88 @@
  "words": [
   {
    "w": "This",
-   "s": 0.0,
-   "e": 0.32,
+   "s": 0.081,
+   "e": 0.323,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.49,
+   "s_est": 0.0
   },
   {
    "w": "is",
-   "s": 0.32,
-   "e": 0.8,
+   "s": 0.827,
+   "e": 0.887,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 1.0,
+   "s_est": 0.32
   },
   {
    "w": "Docker.",
-   "s": 0.8,
-   "e": 1.08,
+   "s": 0.968,
+   "e": 1.331,
    "si": 0,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.849,
+   "s_est": 0.8
   },
   {
    "w": "This",
-   "s": 1.593,
-   "e": 1.913,
+   "s": 1.714,
+   "e": 1.896,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.933,
+   "s_est": 1.593
   },
   {
    "w": "is",
-   "s": 1.913,
-   "e": 2.233,
+   "s": 2.26,
+   "e": 2.301,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.999,
+   "s_est": 1.913
   },
   {
    "w": "Kubernetes.",
-   "s": 2.233,
-   "e": 2.813,
+   "s": 2.382,
+   "e": 2.908,
    "si": 1,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.661,
+   "s_est": 2.233
   },
   {
    "w": "What's",
-   "s": 3.15,
-   "e": 3.39,
+   "s": 3.231,
+   "e": 3.412,
    "si": 2,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.933,
+   "s_est": 3.15
   },
   {
    "w": "the",
-   "s": 3.39,
-   "e": 3.49,
+   "s": 3.473,
+   "e": 3.533,
    "si": 2,
-   "src": "measured"
+   "src": "measured",
+   "conf": 0.998,
+   "s_est": 3.39
   },
   {
    "w": "difference?",
-   "s": 3.49,
-   "e": 3.73,
+   "s": 3.594,
+   "e": 3.916,
    "si": 2,
-   "src": "measured"
+   "src": "measured",
+   "conf": 1.0,
+   "s_est": 3.49
   }
  ],
  "alignment": {
-  "engine": "faster-whisper base.en, per sentence",
+  "engine": "wav2vec2 CTC forced alignment (known script)",
   "measured": 9,
   "words": 9
  },

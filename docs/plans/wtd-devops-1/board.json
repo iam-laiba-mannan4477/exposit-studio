@@ -60,7 +60,7 @@
      {
       "at": {
        "word": "container.",
-       "offset": -0.4,
+       "offset": -0.408,
        "occurrence": 1
       },
       "pose": "point-left",
@@ -78,7 +78,7 @@
      {
       "at": {
        "word": "virtual",
-       "offset": -0.292,
+       "offset": -0.283,
        "occurrence": 1
       },
       "pose": "point-right",
@@ -245,7 +245,7 @@
      {
       "at": {
        "word": "full",
-       "offset": -0.275,
+       "offset": -0.283,
        "occurrence": 1
       },
       "pose": "explain-pointer",
@@ -280,7 +280,7 @@
      {
       "at": {
        "word": "kernel,",
-       "offset": -0.275,
+       "offset": -0.267,
        "occurrence": 2
       },
       "pose": "explain-pointer",
@@ -289,7 +289,7 @@
      {
       "at": {
        "word": "starts",
-       "offset": -0.608,
+       "offset": -0.308,
        "occurrence": 1
       },
       "pose": "explain-pointer",
@@ -488,7 +488,7 @@
        {
         "at": {
          "word": "full",
-         "offset": -0.275,
+         "offset": -0.283,
          "occurrence": 1
         },
         "pose": "explain-pointer",
@@ -523,7 +523,7 @@
        {
         "at": {
          "word": "kernel,",
-         "offset": -0.275,
+         "offset": -0.267,
          "occurrence": 2
         },
         "pose": "explain-pointer",
@@ -532,7 +532,7 @@
        {
         "at": {
          "word": "starts",
-         "offset": -0.608,
+         "offset": -0.308,
          "occurrence": 1
         },
         "pose": "explain-pointer",
@@ -573,8 +573,8 @@
       }
      }
     },
-    "dissolve_f": 120,
-    "glow_f": 165
+    "dissolve_f": 132,
+    "glow_f": 167
    },
    "camera": {
     "orbit": 40,
@@ -687,7 +687,7 @@
       {
        "at": {
         "word": "full",
-        "offset": -0.275,
+        "offset": -0.283,
         "occurrence": 1
        },
        "pose": "explain-pointer",
@@ -722,7 +722,7 @@
       {
        "at": {
         "word": "kernel,",
-        "offset": -0.275,
+        "offset": -0.267,
         "occurrence": 2
        },
        "pose": "explain-pointer",
@@ -731,7 +731,7 @@
       {
        "at": {
         "word": "starts",
-        "offset": -0.608,
+        "offset": -0.308,
         "occurrence": 1
        },
        "pose": "explain-pointer",
@@ -817,14 +817,14 @@
     {
      "what": "3D: guest OS dissolves",
      "param": "dissolve_f",
-     "frame": 120,
+     "frame": 132,
      "word": "shares",
      "occ": 1
     },
     {
      "what": "3D: kernel glows",
      "param": "glow_f",
-     "frame": 165,
+     "frame": 167,
      "word": "kernel,",
      "occ": 2
     }
@@ -910,7 +910,7 @@
      {
       "at": {
        "word": "Kubernetes.",
-       "offset": -0.417,
+       "offset": -0.408,
        "occurrence": 1
       },
       "pose": "point-right",
@@ -1083,7 +1083,7 @@
      {
       "at": {
        "word": "runs",
-       "offset": -0.267,
+       "offset": -0.283,
        "occurrence": 1
       },
       "pose": "explain-pointer",
@@ -1118,7 +1118,7 @@
      {
       "at": {
        "word": "scaling",
-       "offset": -0.025,
+       "offset": -0.275,
        "occurrence": 1
       },
       "pose": "explain-pointer",
@@ -1127,7 +1127,7 @@
      {
       "at": {
        "word": "restarting",
-       "offset": -0.575,
+       "offset": -0.592,
        "occurrence": 1
       },
       "pose": "explain-pointer",
@@ -1341,7 +1341,7 @@
        {
         "at": {
          "word": "runs",
-         "offset": -0.267,
+         "offset": -0.283,
          "occurrence": 1
         },
         "pose": "explain-pointer",
@@ -1376,7 +1376,7 @@
        {
         "at": {
          "word": "scaling",
-         "offset": -0.025,
+         "offset": -0.275,
          "occurrence": 1
         },
         "pose": "explain-pointer",
@@ -1385,7 +1385,7 @@
        {
         "at": {
          "word": "restarting",
-         "offset": -0.575,
+         "offset": -0.592,
          "occurrence": 1
         },
         "pose": "explain-pointer",
@@ -1422,14 +1422,14 @@
      }
     },
     "pop_f": [
-     12,
-     40,
-     46
+     20,
+     43,
+     51
     ],
-    "pull_f": 64,
-    "sched_f": 175,
-    "scale_f": 195,
-    "fail_f": 219
+    "pull_f": 74,
+    "sched_f": 179,
+    "scale_f": 199,
+    "fail_f": 222
    },
    "camera": {
     "orbit": 70,
@@ -1546,7 +1546,7 @@
       {
        "at": {
         "word": "runs",
-        "offset": -0.267,
+        "offset": -0.283,
         "occurrence": 1
        },
        "pose": "explain-pointer",
@@ -1581,7 +1581,7 @@
       {
        "at": {
         "word": "scaling",
-        "offset": -0.025,
+        "offset": -0.275,
         "occurrence": 1
        },
        "pose": "explain-pointer",
@@ -1590,7 +1590,7 @@
       {
        "at": {
         "word": "restarting",
-        "offset": -0.575,
+        "offset": -0.592,
         "occurrence": 1
        },
        "pose": "explain-pointer",
@@ -1675,28 +1675,28 @@
     {
      "what": "3D: container pops",
      "param": "pop_f",
-     "frame": 12,
+     "frame": 20,
      "word": "builds",
      "occ": 1
     },
     {
      "what": "3D: container pops",
      "param": "pop_f",
-     "frame": 40,
+     "frame": 43,
      "word": "runs",
      "occ": 1
     },
     {
      "what": "3D: container pops",
      "param": "pop_f",
-     "frame": 46,
+     "frame": 51,
      "word": "containers.",
      "occ": 1
     },
     {
      "what": "3D: camera pulls back",
      "param": "pull_f",
-     "frame": 64,
+     "frame": 74,
      "word": "Kubernetes",
      "occ": 1,
      "pose": true
@@ -1704,21 +1704,21 @@
     {
      "what": "3D: pods scheduled",
      "param": "sched_f",
-     "frame": 175,
+     "frame": 179,
      "word": "scheduling,",
      "occ": 1
     },
     {
      "what": "3D: replicas 3 to 5",
      "param": "scale_f",
-     "frame": 195,
+     "frame": 199,
      "word": "scaling",
      "occ": 1
     },
     {
      "what": "3D: node fails",
      "param": "fail_f",
-     "frame": 219,
+     "frame": 222,
      "word": "restarting",
      "occ": 1
     }
@@ -1786,7 +1786,7 @@
      {
       "at": {
        "word": "vertical",
-       "offset": -0.392,
+       "offset": -0.4,
        "occurrence": 1
       },
       "pose": "point-left",
@@ -1804,7 +1804,7 @@
      {
       "at": {
        "word": "horizontal",
-       "offset": -0.292,
+       "offset": -0.3,
        "occurrence": 1
       },
       "pose": "point-right",
@@ -1955,7 +1955,7 @@
      {
       "at": {
        "word": "CPU",
-       "offset": -0.308,
+       "offset": -0.43,
        "occurrence": 1
       },
       "pose": "explain-pointer",
@@ -1973,7 +1973,7 @@
      {
       "at": {
        "word": "adds",
-       "offset": -0.258,
+       "offset": -0.3,
        "occurrence": 1
       },
       "pose": "explain-pointer",
@@ -2134,7 +2134,7 @@
      {
       "at": {
        "word": "API",
-       "offset": -0.417,
+       "offset": -0.4,
        "occurrence": 1
       },
       "pose": "point-right",
@@ -2329,7 +2329,7 @@
      {
       "at": {
        "word": "rate",
-       "offset": -0.283,
+       "offset": -0.292,
        "occurrence": 1
       },
       "pose": "explain-pointer",
@@ -2498,7 +2498,7 @@
      {
       "at": {
        "word": "authorization.",
-       "offset": -0.3,
+       "offset": -0.275,
        "occurrence": 1
       },
       "pose": "point-right",
@@ -2667,7 +2667,7 @@
      {
       "at": {
        "word": "asks",
-       "offset": -0.267,
+       "offset": -0.25,
        "occurrence": 2
       },
       "pose": "explain-pointer",
@@ -2809,7 +2809,7 @@
      {
       "at": {
        "word": "latency.",
-       "offset": -0.4,
+       "offset": -0.408,
        "occurrence": 1
       },
       "pose": "point-left",
@@ -2827,7 +2827,7 @@
      {
       "at": {
        "word": "throughput.",
-       "offset": -0.325,
+       "offset": -0.308,
        "occurrence": 1
       },
       "pose": "point-right",
@@ -2981,7 +2981,7 @@
      {
       "at": {
        "word": "many",
-       "offset": -0.25,
+       "offset": -0.258,
        "occurrence": 1
       },
       "pose": "explain-pointer",
@@ -3122,7 +3122,7 @@
      {
       "at": {
        "word": "Six",
-       "offset": -0.483,
+       "offset": -0.525,
        "occurrence": 1
       },
       "pose": "explain",

@@ -1,0 +1,95 @@
+[
+ {
+  "text": "What's the difference?",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s1_2_take0.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "question",
+  "exaggeration": 0.7,
+  "cfg_weight": 0.35,
+  "temperature": 0.8
+ },
+ {
+  "text": "What's the difference?",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s1_2_take1.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "question",
+  "exaggeration": 0.7,
+  "cfg_weight": 0.35,
+  "temperature": 0.8
+ },
+ {
+  "text": "What's the difference?",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s1_2_take2.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "question",
+  "exaggeration": 0.7,
+  "cfg_weight": 0.35,
+  "temperature": 0.8
+ },
+ {
+  "text": "Kubernetes runs them across many machines: scheduling, scaling and restarting them when they fail.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s4_1_take0.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "aha",
+  "exaggeration": 0.6,
+  "cfg_weight": 0.4,
+  "temperature": 0.8,
+  "pause_before": [
+   "scheduling,",
+   0.25
+  ]
+ },
+ {
+  "text": "Kubernetes runs them across many machines: scheduling, scaling and restarting them when they fail.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s4_1_take1.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "aha",
+  "exaggeration": 0.6,
+  "cfg_weight": 0.4,
+  "temperature": 0.8,
+  "pause_before": [
+   "scheduling,",
+   0.25
+  ]
+ },
+ {
+  "text": "Kubernetes runs them across many machines: scheduling, scaling and restarting them when they fail.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s4_1_take2.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "aha",
+  "exaggeration": 0.6,
+  "cfg_weight": 0.4,
+  "temperature": 0.8,
+  "pause_before": [
+   "scheduling,",
+   0.25
+  ]
+ },
+ {
+  "text": "This is latency.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s11_0_take0.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "explain",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "This is latency.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s11_0_take1.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "explain",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "This is latency.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-1\\audio\\cb\\s11_0_take2.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "emotion": "explain",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ }
+]

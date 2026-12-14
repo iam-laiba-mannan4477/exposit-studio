@@ -24,7 +24,7 @@ from exposit.render.design import spring, ease_in_out
 
 TH = "paper-explainer"
 TARGET = -0.025                       # land 25 ms before the word starts: the middle of -0.10..+0.05
-TOL_PX = 10.0
+TOL_PX = 14.0                         # pointer tip counts as landed within this many px (10 px made the s6 "CPU" pointer bimodal: the idle sway moved the tip in and out of the circle, so its land jumped 0.2 s)
 FRAME3D = {"dissolve_f": 8, "glow_f": -3, "pop_f": 3, "sched_f": 2, "scale_f": 6, "fail_f": 3, "pull_f": 15}
 CACHE = H / "out" / "land_cache.json"
 

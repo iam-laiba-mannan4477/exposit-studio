@@ -1,0 +1,13 @@
+{
+ "fp": "7ba1ca609a68",
+ "takes": 1,
+ "score": 0.563,
+ "heard": "Containers and virtual machines. Docker and Kubernetes. Scaling up and scaling out.",
+ "raw_heard": "Sighing up and scaling out. Sighing up and scaling out. Sighing up and scaling out.",
+ "rise_st": null,
+ "cut": 5.9,
+ "duration_raw": 6.38,
+ "why": "",
+ "text": "Containers and virtual machines. Docker and Kubernetes. Scaling up and scaling out.",
+ "status": "done"
+}

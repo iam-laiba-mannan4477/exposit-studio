@@ -1,0 +1,13 @@
+{
+ "fp": "9c1cef2ecb8d",
+ "takes": 3,
+ "score": 25.939,
+ "heard": "by the end, you'll explain all six like a senior engineer. near.",
+ "raw_heard": "by the end, you'll explain all six like a senior engineer. in the near.",
+ "rise_st": null,
+ "cut": 4.03,
+ "duration_raw": 4.25,
+ "why": "1 extra word(s) after trimming (heard \"by the end, you'll explain all six like a senior engineer. near.\")",
+ "text": "By the end, you'll explain all six like a senior engineer.",
+ "status": "kept"
+}

@@ -1,0 +1,71 @@
+[
+ {
+  "text": "Say you run three web apps. On virtual machines, each one boots a whole operating system first. That can be slow.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch1_11_t0.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "A container has no operating system to boot. It starts in about a second.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch1_12_t0.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "Then why would anyone still use a virtual machine?",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch1_13_t0.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\ref_byte_am_puck.wav",
+  "exaggeration": 0.7,
+  "cfg_weight": 0.35,
+  "temperature": 0.8
+ },
+ {
+  "text": "Two good reasons. A virtual machine can run just about any operating system, like Windows on a Linux server.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch1_14_t0.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "And it isolates your apps more strongly than a container.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch1_15_t0.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "Here's your interview answer. A virtual machine fakes a whole computer. A container shares the host's kernel.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch1_16_t0.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "exaggeration": 0.6,
+  "cfg_weight": 0.4,
+  "temperature": 0.8,
+  "pause_before": [
+   "",
+   0.25
+  ],
+  "pause_at": 83
+ },
+ {
+  "text": "Quick favour: if that clicked, subscribe. Five more pairs to go.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch1_17_t0.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.75
+ },
+ {
+  "text": "Containers are tiny and fast. But what about thousands of them?",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch1_18_t0.wav",
+  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.75
+ }
+]

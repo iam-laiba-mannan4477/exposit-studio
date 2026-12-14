@@ -9,7 +9,7 @@ scored (lower is better):
   - clip:    the share of samples at or above 0.99 full scale
   - gaps:    the longest silence inside the line beyond 0.6 s
   - length:  |log(duration / expected)|, expected = words / 2.8 words per second
-  - pitch:   curious lines only: the rise over the line in semitones (median F0 of the last fifth minus the first half)
+  - pitch:   curious lines only (not wh-questions: what/why/how/which/who may fall): the rise over the line in semitones (median F0 of the last fifth minus the first half)
              should be a natural 3-5 st (penalised below 3, above 5, more above 6); a range over 10 st is "exaggerated"
 score = 10*words + 5*tail + 20*clip + 3*gaps + 2*length + pitch penalty.
 pick() keeps the best take and writes every take's scores to <line>.takes.json.
@@ -161,6 +161,16 @@ def _active(a, sr, thr_db=-40.0, hop=0.01):
     return np.nonzero(db > thr_db)[0] * hop
 
 
+WH_WORDS = {"what", "whats", "why", "how", "which", "who", "whom", "whose", "where", "when"}
+
+
+def is_wh_question(text: str) -> bool:
+    """A wh-question ("What's the difference?"): a falling end is natural, so no pitch rule applies to it."""
+    t = text.strip()
+    m = re.match(r"[\W_]*([A-Za-z]+)", t)
+    return bool(t.endswith("?") and m and m.group(1).lower() in WH_WORDS)
+
+
 def score(wav, text: str, emotion: str = "", recognise=None) -> dict:
     """Score one take. `recognise(audio16k) -> [{w, s, e}]` defaults to exposit.align.recognise."""
     from . import align
@@ -188,9 +198,10 @@ def score(wav, text: str, emotion: str = "", recognise=None) -> dict:
         gaps = max(0.0, float(np.max(np.diff(act))) - 0.6)
     expected = max(0.4, len(ref) / WPS)
     length = abs(math.log(max(0.05, dur) / expected))
-    rise, rng = pitch_stats(a, sr) if emotion == "curious" else (None, None)
+    pitch_rule = emotion == "curious" and not is_wh_question(text)   # only yes/no questions must rise
+    rise, rng = pitch_stats(a, sr) if pitch_rule else (None, None)
     pen = 0.0
-    if emotion == "curious":
+    if pitch_rule:
         pen = 1.5 if rise is None else (max(0.0, 3.0 - rise) * 0.5 + max(0.0, rise - 5.0) * 0.4
                + max(0.0, rise - 6.0) * 0.6 + max(0.0, (rng or 0) - 10.0) * 0.3)   # natural rise 3-5 st; >6 too dramatic
     rejected = missing > 0                     # a scripted word is wrong or missing: this take cannot be used

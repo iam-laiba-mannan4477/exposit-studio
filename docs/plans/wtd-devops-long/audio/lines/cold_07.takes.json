@@ -1,0 +1,31 @@
+{
+ "text": "Coming up first: containers and virtual machines.",
+ "emotion": "warm",
+ "picked": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\trim\\cold_07_t0.wav",
+ "ok": true,
+ "takes": [
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\trim\\cold_07_t0.wav",
+   "heard": "Coming up first, containers and virtual machines.",
+   "words": 0.0,
+   "missing": 0,
+   "extra": 0,
+   "trail_extra": 0,
+   "rejected": false,
+   "tail": 0.12,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.095,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.791,
+   "raw": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\cold_07_t0.wav",
+   "cut": 3.069,
+   "duration_raw": 3.1,
+   "junk_start": null,
+   "end_source": "ctc",
+   "widened": 0,
+   "raw_heard": "Coming up first, containers and virtual machines."
+  }
+ ]
+}

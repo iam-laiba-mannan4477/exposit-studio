@@ -1,0 +1,13 @@
+{
+ "fp": "6cd79821b9b7",
+ "takes": 3,
+ "score": 26.134,
+ "heard": "My interviewer asked me the difference between a container and a virtual machine... and I froze. of",
+ "raw_heard": "My interviewer asked me the difference between a container... and a virtual machine... and I froze. Rose.",
+ "rise_st": null,
+ "cut": 4.63,
+ "duration_raw": 5.02,
+ "why": "1 extra word(s) after trimming (heard 'My interviewer asked me the difference between a container and a virtual machine... and I froze. of')",
+ "text": "My interviewer asked me the difference between a container and a virtual machine... and I froze.",
+ "status": "kept"
+}

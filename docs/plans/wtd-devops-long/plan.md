@@ -61,7 +61,7 @@ Commands are given at G3, after narration, with the frame cues anchored to measu
 | Gate | Contents | Status |
 |---|---|---|
 | G1 | full script (emotions, characters, claim ids, length per chapter), lint, voice test clips | in progress (2026-12-12) |
-| G2 | independent reviewer verdict (`review-verdict.md`, written by the reviewer session) | reviewer running |
+| G2 | independent reviewer verdict (`review-verdict.md`, written by the reviewer session) | PASS (re-check 2026-12-12: lines 37, 49, 72, 96 fixed; lint 0 warnings; 59/59 quotes) |
 | G3 | narration, measured timings, board, stills of every chapter, Blender commands | - |
 | G4 | 960x540 preview of the cold open + ch1 with the e2e sync table | - |
 | G5 | final export and deliverables | - |
@@ -75,7 +75,8 @@ Commands are given at G3, after narration, with the frame cues anchored to measu
 ## Build status (2026-12-12, "go straight to the finished video")
 | Step | State |
 |---|---|
-| A script, B review (FAIL minor), fixes 1-7 applied | done; lint PASS; 59/59 quotes (reviewer to re-check lines 36, 48, 71, 95) |
+| A script, B review (FAIL minor), fixes 1-7 applied | done; lint PASS; 59/59 quotes; reviewer re-check of old lines 36, 48, 71, 95 (now 37, 49, 72, 96): PASS |
+| Pitch rule: only YES/NO questions must rise; wh-questions (what/why/how/which/who) may fall, no retake for pitch (`voice_takes.is_wh_question`) | done |
 | D narration (`narrate_long.py`: one take per line, tail trim, retakes only on failure, resumable) | written; **owner runs it** (`audio/report.md` afterwards) |
 | Byte (student costume in `render/stick.py`: hoodie, backpack, laptop, big eyes; poses raise-hand, scratch, think, aha + lightbulb, nod, typing, thumbs-up) | done, see `characters.png` |
 | 16:9 scene toolkit (HUD with progress line, kinetic text, stamp and comment cards, chapter cards, transitions, diagram scenes per chapter) | next; no audio needed |

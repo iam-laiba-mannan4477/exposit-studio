@@ -1,0 +1,13 @@
+{
+ "fp": "97dcdcdf9a16",
+ "takes": 3,
+ "score": 2.83,
+ "heard": "What's the difference?",
+ "raw_heard": "What's the difference?",
+ "rise_st": -0.74,
+ "cut": 1.004,
+ "duration_raw": 1.18,
+ "why": "question does not rise (rise -0.74 st)",
+ "text": "What's the difference?",
+ "status": "kept"
+}

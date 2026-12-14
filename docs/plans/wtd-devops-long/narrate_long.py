@@ -3,7 +3,7 @@ tail trim (voice_takes.trim_takes: cut 0.15 s after the last expected word, 30 m
 re-taken (max 2 retakes, then the best take is kept and flagged). A line fails when, after trimming:
   - a scripted word is wrong or missing, or
   - there are extra words, or
-  - it is a curious question (ends with "?") whose pitch does not rise (< 2 semitones).
+  - it is a curious YES/NO question (ends with "?", not what/why/how/which/who...) whose pitch does not rise (< 2 semitones).
 Resumable: a line whose state file says done (and whose text/emotion/speaker are unchanged) is skipped, so after a script
 fix only the changed lines are re-recorded. Split by chapter; chapters run in order. "What's the difference?" is ONE take
 (id Q), reused in every chapter. The outro's "Like. | Share. | And subscribe..." is recorded in parts and joined with 0.55 s.
@@ -92,7 +92,8 @@ def needs_retake(b: dict, u: dict) -> str:
         return f"scripted word wrong or missing (heard {b['heard']!r})"
     if b["extra"]:
         return f"{b['extra']} extra word(s) after trimming (heard {b['heard']!r})"
-    if u["emotion"] == "curious" and u["text"].rstrip().endswith("?") and (b["rise_st"] is None or b["rise_st"] < MIN_RISE):
+    from exposit import voice_takes as VT
+    if u["emotion"] == "curious" and u["text"].rstrip().endswith("?") and not VT.is_wh_question(u["text"]) and (b["rise_st"] is None or b["rise_st"] < MIN_RISE):
         return f"question does not rise (rise {b['rise_st']} st)"
     return ""
 

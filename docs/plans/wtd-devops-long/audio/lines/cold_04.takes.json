@@ -1,0 +1,31 @@
+{
+ "text": "Containers and virtual machines. Docker and Kubernetes. Scaling up and scaling out.",
+ "emotion": "mature",
+ "picked": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\trim\\cold_04_t0.wav",
+ "ok": true,
+ "takes": [
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\trim\\cold_04_t0.wav",
+   "heard": "Containers and virtual machines. Docker and Kubernetes. Scaling up and scaling out.",
+   "words": 0.0,
+   "missing": 0,
+   "extra": 0,
+   "trail_extra": 0,
+   "rejected": false,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.282,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.563,
+   "raw": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\cold_04_t0.wav",
+   "cut": 5.9,
+   "duration_raw": 6.38,
+   "junk_start": 5.64,
+   "end_source": "ctc",
+   "widened": 1,
+   "raw_heard": "Sighing up and scaling out. Sighing up and scaling out. Sighing up and scaling out."
+  }
+ ]
+}

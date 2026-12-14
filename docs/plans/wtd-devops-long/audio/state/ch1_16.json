@@ -1,0 +1,13 @@
+{
+ "fp": "ab8bb266d1d6",
+ "takes": 3,
+ "score": 0.329,
+ "heard": "Here's your interview answer. A virtual machine fakes a whole computer. A container shares the host's kernel.",
+ "raw_heard": "Here's your interview answer. A virtual machine fakes a whole computer. A container shares the host's kernel.",
+ "rise_st": null,
+ "cut": 7.15,
+ "duration_raw": 7.29,
+ "why": "",
+ "text": "Here's your interview answer. A virtual machine fakes a whole computer. A container shares the host's kernel.",
+ "status": "done"
+}

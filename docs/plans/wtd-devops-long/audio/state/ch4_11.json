@@ -1,0 +1,13 @@
+{
+ "fp": "b364a5f8fe9d",
+ "takes": 1,
+ "score": 0.255,
+ "heard": "Interview answer, a load balancer spreads traffic. A gateway decides who gets in and where they go.",
+ "raw_heard": "Interview answer, a load balancer spreads traffic. A gateway decides who gets in and where they go.",
+ "rise_st": null,
+ "cut": 6.13,
+ "duration_raw": 6.17,
+ "why": "",
+ "text": "Interview answer: a load balancer spreads traffic. A gateway decides who gets in and where they go.",
+ "status": "done"
+}

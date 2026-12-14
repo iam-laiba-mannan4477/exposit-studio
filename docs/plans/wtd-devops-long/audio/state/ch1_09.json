@@ -1,0 +1,13 @@
+{
+ "fp": "9535072692eb",
+ "takes": 1,
+ "score": 0.165,
+ "heard": "Not quite. A container doesn't carry its own kernel. It borrows the host's. That's why it's so small.",
+ "raw_heard": "Not quite. A container doesn't carry its own kernel. It borrows the hosts. That's why it's so small.",
+ "rise_st": null,
+ "cut": 6.359,
+ "duration_raw": 6.54,
+ "why": "",
+ "text": "Not quite. A container doesn't carry its own kernel. It borrows the host's. That's why it's so small.",
+ "status": "done"
+}

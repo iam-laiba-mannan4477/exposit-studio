@@ -1,0 +1,13 @@
+{
+ "fp": "d3bec0f5c5c5",
+ "takes": 1,
+ "score": 0.491,
+ "heard": "It works best when your servers are stateless. If a user's session lives on one server, the next request might land on another. Server two has never heard of you.",
+ "raw_heard": "It works best when your servers are stateless. If a user's session lives on one server, the next request might land on another. Server two has never heard of you.",
+ "rise_st": null,
+ "cut": 9.839,
+ "duration_raw": 10.06,
+ "why": "",
+ "text": "It works best when your servers are stateless. If a user's session lives on one server, the next request might land on another. Server two has never heard of you.",
+ "status": "done"
+}

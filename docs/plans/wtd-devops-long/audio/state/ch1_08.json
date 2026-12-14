@@ -1,0 +1,13 @@
+{
+ "fp": "79a2b8d7081d",
+ "takes": 1,
+ "score": 0.661,
+ "heard": "So a container is just a tiny virtual machine?",
+ "raw_heard": "So a container is just a tiny virtual machine?",
+ "rise_st": 3.57,
+ "cut": 2.539,
+ "duration_raw": 2.54,
+ "why": "",
+ "text": "So a container is just a tiny virtual machine?",
+ "status": "done"
+}

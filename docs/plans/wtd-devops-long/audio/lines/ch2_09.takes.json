@@ -1,0 +1,31 @@
+{
+ "text": "That's the desired state. Kubernetes keeps comparing it with the actual state, and closes the gap.",
+ "emotion": "confident",
+ "picked": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\trim\\ch2_09_t0.wav",
+ "ok": true,
+ "takes": [
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\trim\\ch2_09_t0.wav",
+   "heard": "That's the desired state. Kubernetes keeps comparing it with the actual state, and closes the gap.",
+   "words": 0.0,
+   "missing": 0,
+   "extra": 0,
+   "trail_extra": 0,
+   "rejected": false,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.038,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.076,
+   "raw": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch2_09_t0.wav",
+   "cut": 5.75,
+   "duration_raw": 5.81,
+   "junk_start": null,
+   "end_source": "ctc",
+   "widened": 0,
+   "raw_heard": "That's the desired state. Kubernetes keeps comparing it with the actual state, and closes the gap."
+  }
+ ]
+}

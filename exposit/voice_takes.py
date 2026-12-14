@@ -83,6 +83,18 @@ def compare(ref: list[str], hyp: list[str]) -> dict:
     return {"pairs": pairs, "missing": sorted(missing), "extra": sorted(extra)}
 
 
+def first_full_match(ref: list[str], hyp: list[str]) -> int | None:
+    """The length L of the SHORTEST heard prefix that matches the whole script in order (no missing, no extra word), or
+    None. The script ends at heard token L-1; everything after it is junk, even if it repeats a script word."""
+    if not ref:
+        return None
+    for n in range(1, len(hyp) + 1):
+        c = compare(ref, hyp[:n])
+        if not c["missing"] and not c["extra"]:
+            return n
+    return None
+
+
 def _heard(rec: list[dict]):
     """(heard tokens, the rec index each token came from) for a recogniser result."""
     hyp, owner = [], []
@@ -249,8 +261,13 @@ def trim_takes(jobs: list[dict], recognise=None, aligner=None, outdir=None, marg
         rec = rec_fn(a16, j["text"])
         ref, (hyp, owner) = _words(j["text"]), _heard(rec)
         cmp = compare(ref, hyp)
-        last_j = max((y for _, y in cmp["pairs"]), default=None)
-        trailing = [y for y in cmp["extra"] if last_j is not None and y > last_j]
+        full = first_full_match(ref, hyp)                       # the first complete in-order match of the script
+        if full is not None:
+            last_j = full - 1
+            trailing = list(range(full, len(hyp)))              # everything after it is junk, repeats included
+        else:
+            last_j = max((y for _, y in cmp["pairs"]), default=None)
+            trailing = [y for y in cmp["extra"] if last_j is not None and y > last_j]
         info.append({"job": j, "a": a, "sr": sr, "dur": len(a) / sr, "rec": rec, "last_j": last_j, "owner": owner,
                      "junk": float(rec[owner[min(trailing)]]["s"]) if trailing else None,
                      "whisper_end": float(rec[owner[last_j]]["e"]) if last_j is not None else None})

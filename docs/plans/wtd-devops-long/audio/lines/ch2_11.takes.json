@@ -1,0 +1,31 @@
+{
+ "text": "Nobody wakes up at night to restart it. People call that self-healing.",
+ "emotion": "warm",
+ "picked": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\trim\\ch2_11_t0.wav",
+ "ok": true,
+ "takes": [
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\trim\\ch2_11_t0.wav",
+   "heard": "Nobody wakes up at night to restart it. People call that self -healing.",
+   "words": 0.0,
+   "missing": 0,
+   "extra": 0,
+   "trail_extra": 0,
+   "rejected": false,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.147,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.294,
+   "raw": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch2_11_t0.wav",
+   "cut": 4.07,
+   "duration_raw": 4.46,
+   "junk_start": 3.94,
+   "end_source": "ctc",
+   "widened": 0,
+   "raw_heard": "Nobody wakes up at night to restart it. People call that self healing. feeling. you. you"
+  }
+ ]
+}

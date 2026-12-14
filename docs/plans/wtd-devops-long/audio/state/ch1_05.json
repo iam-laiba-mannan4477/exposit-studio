@@ -1,0 +1,13 @@
+{
+ "fp": "8277253d02bf",
+ "takes": 1,
+ "score": 0.22,
+ "heard": "That's a virtual machine. Each one runs a full operating system, with its own kernel.",
+ "raw_heard": "That's a virtual machine. Each one runs a full operating system, with its own kernel.",
+ "rise_st": null,
+ "cut": 5.159,
+ "duration_raw": 5.3,
+ "why": "",
+ "text": "That's a virtual machine. Each one runs a full operating system, with its own kernel.",
+ "status": "done"
+}

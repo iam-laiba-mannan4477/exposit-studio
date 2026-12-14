@@ -1,0 +1,31 @@
+{
+ "text": "The kernel is the core of an operating system. Think of it as the foundation: every program stands on it.",
+ "emotion": "mature",
+ "picked": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\trim\\ch1_04_t0.wav",
+ "ok": true,
+ "takes": [
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\trim\\ch1_04_t0.wav",
+   "heard": "The kernel is the core of an operating system. Think of it as the foundation. Every program stands on it.",
+   "words": 0.0,
+   "missing": 0,
+   "extra": 0,
+   "trail_extra": 0,
+   "rejected": false,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.09,
+   "length": 0.146,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.563,
+   "raw": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch1_04_t0.wav",
+   "cut": 6.699,
+   "duration_raw": 6.98,
+   "junk_start": null,
+   "end_source": "ctc",
+   "widened": 0,
+   "raw_heard": "The kernel is the core of an operating system. Think of it as the foundation. Every program stands on it."
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "fp": "c27aa0940917",
+ "takes": 1,
+ "score": 78.711,
+ "heard": "Too many requests too fast? The gateway answers with a 429. 3 5 9",
+ "raw_heard": "Too many requests too fast? The gateway answers with a 429. 29. 8",
+ "rise_st": null,
+ "cut": 4.66,
+ "duration_raw": 4.98,
+ "why": "3 extra word(s) after the cut (heard 'Too many requests too fast? The gateway answers with a 429. 3 5 9')",
+ "text": "Too many requests too fast? The gateway answers with a 429.",
+ "status": "open"
+}

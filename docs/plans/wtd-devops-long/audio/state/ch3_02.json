@@ -1,0 +1,13 @@
+{
+ "fp": "f4170b89360d",
+ "takes": 1,
+ "score": 0.511,
+ "heard": "Your delivery company is busy. You can buy a bigger truck, or you can add more trucks.",
+ "raw_heard": "Your delivery company is busy. You can buy a bigger truck, or you can add more trucks.",
+ "rise_st": null,
+ "cut": 5.339,
+ "duration_raw": 5.62,
+ "why": "",
+ "text": "Your delivery company is busy. You can buy a bigger truck, or you can add more trucks.",
+ "status": "done"
+}

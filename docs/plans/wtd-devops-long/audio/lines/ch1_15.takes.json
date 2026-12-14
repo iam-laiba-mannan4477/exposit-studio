@@ -1,0 +1,31 @@
+{
+ "text": "And it isolates your apps more strongly than a container.",
+ "emotion": "mature",
+ "picked": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\trim\\ch1_15_t0.wav",
+ "ok": true,
+ "takes": [
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\trim\\ch1_15_t0.wav",
+   "heard": "And it isolates your apps more strongly than a container.",
+   "words": 0.0,
+   "missing": 0,
+   "extra": 0,
+   "trail_extra": 0,
+   "rejected": false,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.317,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.635,
+   "raw": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch1_15_t0.wav",
+   "cut": 2.73,
+   "duration_raw": 3.06,
+   "junk_start": 2.6,
+   "end_source": "ctc",
+   "widened": 0,
+   "raw_heard": "And it isolates your apps more strongly than a container. Paytoner 8"
+  }
+ ]
+}

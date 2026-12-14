@@ -25,7 +25,7 @@
    "junk_start": 3.9,
    "end_source": "ctc",
    "widened": 0,
-   "raw_heard": "by the end, you'll explain all six like a senior engineer. in the near."
+   "raw_heard": "by the end, you'll explain all six like a senior engineer. here."
   },
   {
    "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\trim\\cold_06_t0.wav",
@@ -48,11 +48,11 @@
    "junk_start": 3.7,
    "end_source": "ctc",
    "widened": 0,
-   "raw_heard": "Like a senior engineer. in the air."
+   "raw_heard": "Like a senior engineer. at the air."
   },
   {
    "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\trim\\cold_06_t1.wav",
-   "heard": "by the end, you'll explain all six like a senior engineer. and here.",
+   "heard": "by the end, you'll explain all six like a senior engineer. e e",
    "words": 0.182,
    "missing": 0,
    "extra": 2,
@@ -71,7 +71,7 @@
    "junk_start": 3.78,
    "end_source": "ctc",
    "widened": 0,
-   "raw_heard": "by the end, you'll explain all six like a senior engineer. here."
+   "raw_heard": "by the end, you'll explain all six like a senior engineer. year. 7"
   }
  ]
 }

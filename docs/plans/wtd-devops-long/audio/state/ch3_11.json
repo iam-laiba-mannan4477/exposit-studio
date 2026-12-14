@@ -1,0 +1,13 @@
+{
+ "fp": "4de9b37a59de",
+ "takes": 1,
+ "score": 0.961,
+ "heard": "Databases are harder to clone. One path, a bigger server first, then read replicas, then shards.",
+ "raw_heard": "Databases are harder to clone. One path, a bigger server first, then read replicas, then shards.",
+ "rise_st": null,
+ "cut": 6.739,
+ "duration_raw": 6.86,
+ "why": "",
+ "text": "Databases are harder to clone. One path: a bigger server first, then read replicas, then shards.",
+ "status": "done"
+}

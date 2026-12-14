@@ -1,0 +1,31 @@
+{
+ "text": "That's a container. Containers share the host's kernel, so each one is lighter.",
+ "emotion": "mature",
+ "picked": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\trim\\ch1_07_t0.wav",
+ "ok": true,
+ "takes": [
+  {
+   "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\trim\\ch1_07_t0.wav",
+   "heard": "That's a container. Containers share the host's kernel, so each one is lighter.",
+   "words": 0.0,
+   "missing": 0,
+   "extra": 0,
+   "trail_extra": 0,
+   "rejected": false,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.09,
+   "length": 0.045,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.359,
+   "raw": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch1_07_t0.wav",
+   "cut": 4.819,
+   "duration_raw": 4.94,
+   "junk_start": null,
+   "end_source": "ctc",
+   "widened": 0,
+   "raw_heard": "That's a container. Containers share the host's kernel, so each one is lighter."
+  }
+ ]
+}

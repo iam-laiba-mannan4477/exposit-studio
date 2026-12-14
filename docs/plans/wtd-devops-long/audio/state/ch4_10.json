@@ -1,0 +1,13 @@
+{
+ "fp": "f5edeb08b246",
+ "takes": 1,
+ "score": 0.743,
+ "heard": "Often, both. The gateway at the front door, and load balancers behind it, spreading traffic across each service's servers.",
+ "raw_heard": "Often. Both. The gateway at the front door, and load balancers behind it, spreading traffic across each service's servers. members. Well,",
+ "rise_st": null,
+ "cut": 7.65,
+ "duration_raw": 8.05,
+ "why": "",
+ "text": "Often, both. The gateway at the front door, and load balancers behind it, spreading traffic across each service's servers.",
+ "status": "done"
+}

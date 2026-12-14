@@ -3,11 +3,11 @@
  "takes": 3,
  "score": 25.939,
  "heard": "by the end, you'll explain all six like a senior engineer. near.",
- "raw_heard": "by the end, you'll explain all six like a senior engineer. in the near.",
+ "raw_heard": "by the end, you'll explain all six like a senior engineer. here.",
  "rise_st": null,
  "cut": 4.03,
  "duration_raw": 4.25,
- "why": "1 extra word(s) after trimming (heard \"by the end, you'll explain all six like a senior engineer. near.\")",
+ "why": "1 extra word(s) after the cut (heard \"by the end, you'll explain all six like a senior engineer. near.\")",
  "text": "By the end, you'll explain all six like a senior engineer.",
- "status": "kept"
+ "status": "open"
 }

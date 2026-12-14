@@ -1,0 +1,13 @@
+{
+ "fp": "aa0e784c7c45",
+ "takes": 2,
+ "score": 2.028,
+ "heard": "Isn't a gateway just a fancy load balancer?",
+ "raw_heard": "Is it a gateway just a fancy load balancer?",
+ "rise_st": 0.03,
+ "cut": 2.499,
+ "duration_raw": 2.5,
+ "why": "question does not rise (rise 0.03 st)",
+ "text": "Isn't a gateway just a fancy load balancer?",
+ "status": "open"
+}

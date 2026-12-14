@@ -7,7 +7,7 @@
  "rise_st": null,
  "cut": 4.63,
  "duration_raw": 5.02,
- "why": "1 extra word(s) after trimming (heard 'My interviewer asked me the difference between a container and a virtual machine... and I froze. of')",
+ "why": "1 extra word(s) after the cut (heard 'My interviewer asked me the difference between a container and a virtual machine... and I froze. of')",
  "text": "My interviewer asked me the difference between a container and a virtual machine... and I froze.",
- "status": "kept"
+ "status": "open"
 }

@@ -1,0 +1,13 @@
+{
+ "fp": "1db4ef0dadc1",
+ "takes": 3,
+ "score": 0.244,
+ "heard": "Say you run three web apps. On virtual machines, each one boots a whole operating system first. That can be slow.",
+ "raw_heard": "Say you run three web apps. On virtual machines, each one boots a whole operating system first. That can be slow.",
+ "rise_st": null,
+ "cut": 7.139,
+ "duration_raw": 7.34,
+ "why": "",
+ "text": "Say you run three web apps. On virtual machines, each one boots a whole operating system first. That can be slow.",
+ "status": "done"
+}

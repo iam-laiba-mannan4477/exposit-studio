@@ -159,8 +159,9 @@ def run(mp4, sids):
             d = dist[i]
             fs = sorted(d)
             f_start = next((f for f in fs if f / FPS >= q["t_start"] - 1e-6), fs[0])
-            dmin, d0 = min(d.values()), d[max(fs[0], f_start - 1)]
-            lf = next(f for f in fs if f >= f_start - 1 and d[f] <= dmin + 0.05 * max(1e-6, d0 - dmin))
+            cand = [f for f in fs if f >= f_start - 1] or fs     # only frames from the cue's start on (an earlier, closer match is not its landing)
+            dmin, d0 = min(d[f] for f in cand), d[cand[0]]
+            lf = next(f for f in cand if d[f] <= dmin + 0.05 * max(1e-6, d0 - dmin))
             lt, how = lf / FPS, f"video frame matches the landed image (min diff {dmin:.1f})"
         if wt is None:
             fails += 1

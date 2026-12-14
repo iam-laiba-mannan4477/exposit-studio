@@ -339,6 +339,7 @@ class Scene:
         self.ms = ms
         self.sp = ms.sc.spec
         self.dur = ms.sc.dur
+        self.timing, self.pad0 = ms.sc.timing, ms.sc.pad0       # paperexp.Ctx's lip-flap needs the measured words
         self.kind = self.sp.get("kind", "hook")
         from . import mascot as M
         self.M = M

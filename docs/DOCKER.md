@@ -60,6 +60,38 @@ then `docker compose pull` and `docker compose up -d`. No build. To update: push
 `docker compose exec studio bash scripts/docker-smoke.sh` runs: health route, Kokoro line, Chatterbox line on CPU (timed),
 faster-whisper on that line, Blender 1 frame 320x180 (says EEVEE or Cycles), FFmpeg 2 s export. Prints peak RAM of each step.
 
+## Fixes from the first EC2 smoke test (now permanent)
+- `requirements-tts.txt` pins `setuptools<81` (resemble-perth imports `pkg_resources`).
+- The image sets `EXPOSIT_HOST=0.0.0.0` (container only; compose publishes the port on 127.0.0.1; Windows default stays 127.0.0.1).
+- `/models/cache/pip` is created and owned by the `exposit` user (Dockerfile, `start-exposit.sh`, `ec2-setup.sh`). If it is
+  still not writable on an existing box: `sudo mkdir -p /mnt/exposit/models/cache/pip && sudo chown -R 1000:1000 /mnt/exposit/models`.
+- `docs/plans/voice-samples/*.wav` are not in git. Copy them from the laptop before the smoke test:
+  `scp -i key.pem docs/plans/voice-samples/*.wav ubuntu@<ip>:~/exposit-studio/docs/plans/voice-samples/`.
+  `docker-smoke.sh` says so if they are missing, and skips the faster-whisper step when Chatterbox failed.
+
+## Copying the database (WAL checkpoint first)
+The studio's SQLite database runs in WAL mode; copying only the `.db` file can lose recent writes. On the laptop, stop the studio,
+then fold the WAL into the main file before copying:
+```bash
+sqlite3 data/exposit.db "PRAGMA wal_checkpoint(TRUNCATE);"
+scp -i key.pem data/exposit.db ubuntu@<ip>:/mnt/exposit/data/
+```
+(Adjust the file name to the actual database under `data/`.) On EC2 do this while the container is stopped, then
+`sudo chown 1000:1000 /mnt/exposit/data/*.db` and start the studio.
+
+## VS Code Remote-SSH (edit and run on EC2, Claude Code included)
+1. Install the "Remote - SSH" extension. Add to `~/.ssh/config` on the laptop:
+   ```
+   Host exposit-ec2
+     HostName <ip>
+     User ubuntu
+     IdentityFile C:\keys\exposit.pem
+     LocalForward 8600 localhost:8600
+   ```
+2. Command palette: "Remote-SSH: Connect to Host..." > `exposit-ec2`, then open `~/exposit-studio`.
+3. The `LocalForward` makes http://localhost:8600 work in the laptop browser; run `docker compose` commands in the VS Code terminal.
+4. The public IP changes after a stop/start unless you attach an Elastic IP: update `HostName`.
+
 ## Audit: what was Windows-only, and what changed
 | Found | Change |
 |---|---|

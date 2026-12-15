@@ -45,12 +45,13 @@ COPY scripts/ scripts/
 COPY start-exposit.sh ./
 COPY --from=web /web/dist web/dist
 RUN fc-cache -f \
-    && useradd --create-home --uid 1000 exposit && mkdir -p /data /models && chown -R exposit:exposit /app /data /models \
+    && useradd --create-home --uid 1000 exposit && mkdir -p /data /models/cache/pip && chown -R exposit:exposit /app /data /models \
     && chmod +x start-exposit.sh scripts/*.sh
 USER exposit
+# EXPOSIT_HOST=0.0.0.0 is for the container only (the port is published on 127.0.0.1 by compose); the Windows default stays 127.0.0.1.
 ENV EXPOSIT_PY=/opt/venv/bin/python EXPOSIT_TTS_PY=/opt/venv-tts/bin/python EXPOSIT_BLENDER=/opt/blender/blender \
     EXPOSIT_FFMPEG=/usr/bin/ffmpeg EXPOSIT_DATA=/data EXPOSIT_MODELS=/models HF_HOME=/models/hf XDG_CACHE_HOME=/models/cache \
-    EXPOSIT_HOST=0.0.0.0 EXPOSIT_PORT=8600 EXPOSIT_THREADS=2 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 PYTHONUNBUFFERED=1 \
+    EXPOSIT_HOST=0.0.0.0 PIP_CACHE_DIR=/models/cache/pip EXPOSIT_PORT=8600 EXPOSIT_THREADS=2 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 PYTHONUNBUFFERED=1 \
     EXPOSIT_HEAVY_LOCK=1 EXPOSIT_BLENDER_MEM_GB=4 EXPOSIT_BLENDER_CYCLES_FALLBACK=1 EXPOSIT_X264_PRESET=veryfast \
     EGL_PLATFORM=surfaceless LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe PATH=/opt/venv/bin:$PATH
 VOLUME ["/data", "/models"]

@@ -67,6 +67,7 @@ faster-whisper on that line, Blender 1 frame 320x180 (says EEVEE or Cycles), FFm
   still not writable on an existing box: `sudo mkdir -p /mnt/exposit/models/cache/pip && sudo chown -R 1000:1000 /mnt/exposit/models`.
 - `docs/plans/voice-samples/*.wav` are not in git. Copy them from the laptop before the smoke test:
   `scp -i key.pem docs/plans/voice-samples/*.wav ubuntu@<ip>:~/exposit-studio/docs/plans/voice-samples/`.
+  `narrate_long.py` also needs `docs/plans/wtd-devops-long/voice-tests/ref_byte_am_puck.wav` (Byte's reference) and stops with a clear message if either reference is missing.
   `docker-smoke.sh` says so if they are missing, and skips the faster-whisper step when Chatterbox failed.
 
 ## Copying the database (WAL checkpoint first)

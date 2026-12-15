@@ -246,6 +246,10 @@ if __name__ == "__main__":
         sys.exit()
     if "--reapply" in sys.argv:
         reapply(us, only_open="open" in sys.argv[sys.argv.index("--reapply") + 1:][:1]); join_parts(); report(); sys.exit()
+    if "--status" not in sys.argv and "--reapply" not in sys.argv:       # recording needs both reference voices (git-ignored *.wav)
+        miss = [str(r.relative_to(R)) for r in (STICK_REF, BYTE_REF) if not r.exists()]
+        if miss:
+            sys.exit("Missing reference voice(s): " + ", ".join(miss) + ". Copy from the laptop with scp (see docs/DOCKER.md).")
     force = {u["uid"]: True for u in us if u["uid"] in redo or u["line"] in redo}
     for cid, _t, _g, _l in LL.CHAPTERS:
         if only and cid not in only:

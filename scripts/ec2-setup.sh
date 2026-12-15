@@ -18,7 +18,7 @@ if ! mountpoint -q "$MNT"; then
   grep -q "$UUID" /etc/fstab || echo "UUID=$UUID $MNT ext4 defaults,nofail 0 2" >> /etc/fstab
   mount "$MNT"
 fi
-mkdir -p "$MNT"/{data,models,docker}
+mkdir -p "$MNT"/{data,models,docker} "$MNT"/models/cache/pip
 chown -R 1000:1000 "$MNT"/data "$MNT"/models           # the container user (uid 1000)
 
 if ! command -v docker >/dev/null; then

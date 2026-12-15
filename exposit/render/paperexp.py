@@ -274,6 +274,10 @@ class Ctx:
                 return p
             if a.endswith(":watch"):                                  # the skia stopwatches under the stacks
                 return (RECT[a[0]][0] + RECT[a[0]][2] / 2 - 80, WATCH_Y + 40)
+        if isinstance(a, str) and a.endswith(":panel"):      # a whole panel (L, R) or the gap between both (M): the pointer
+            r = RECT["L" if a[0] == "M" else a[0]]            # stops at the card's bottom edge under its centre
+            px = 540.0 if a[0] == "M" else r[0] + r[2] / 2
+            return 540 + (px - 540) * PANEL_K, 342 + (r[1] + r[3] - 342) * PANEL_K + 16
         if isinstance(a, str):
             x, y = anchor_xy(self.pair, a)
             if a.endswith(":label"):
@@ -985,6 +989,24 @@ def paper_transition(c, kind, k, entering):
 
 
 # ------------------------------------------------------------------ the scene kinds
+def _focus(cx, c, t):
+    """Intro: the panel being named glows while its word is spoken, the other one dims; both are normal again on "What's
+    the difference?" (the last kinetic line). Glow from the term's word, dim from the other term's word."""
+    tl, tr = cx.e("lslam", 1e9), cx.e("rslam", 1e9)
+    tq = cx.kin[-1]["t"] if cx.kin and cx.kin[-1]["text"].startswith("WHAT'S") else 1e9
+    r = lambda t0: io((t - t0) / 0.18)
+    glow = {"L": r(tl) - r(tr), "R": r(tr) - r(tq)}
+    dim = {"L": r(tr) - r(tq), "R": 0.0}
+    for side in ("L", "R"):
+        x, y, w, h = RECT[side]
+        if dim[side] > 0.01:
+            c.drawRoundRect(skia.Rect.MakeXYWH(x - 4, y - 4, w + 8, h + 8), 16, 16, fill(K["paper"], 0.55 * dim[side]))
+        if glow[side] > 0.01:
+            p = stroke(K["red"] if side == "L" else K["blue"], 12, 0.55 * glow[side])
+            p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 9))
+            c.drawRoundRect(skia.Rect.MakeXYWH(x - 2, y - 2, w + 4, h + 4), 14, 14, p)
+
+
 def frame(s, c, t, explain: bool):
     cx = ctx(s)
     sp = s.sp
@@ -1019,6 +1041,8 @@ def frame(s, c, t, explain: bool):
         fL(cx, c, t, not explain)
     if explain or t >= cx.e("rslam", 1e9):
         fR(cx, c, t, not explain)
+    if not explain:
+        _focus(cx, c, t)
     if pair == 5 and explain:
         p5_timeline(cx, c, t)
     if sp.get("match_in") and t < 0.6:                 # the match cut: P3's load balancer flies into P4's left panel

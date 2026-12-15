@@ -67,10 +67,10 @@ def intro(sid, pair, termL, termR, x0, hotL, hotR, spoken_q=False, start="idle",
               kin=[kin(w(wl, 0, ol), termL, hotL), kin(w(wr, 0, orr), termR, hotR),
                    kin(q, "WHAT'S THE DIFFERENCE?", "DIFFERENCE?")],
               stick={"x": x0, "start": start, "acts": [
-                  {"at": w(wl, -0.1, ol), "pose": "point-left", "aim": "L:label"},
+                  {"at": w(wl, -0.1, ol), "pose": "explain-pointer", "aim": "L:panel"},      # "This is <X>": the pointer lands on panel X
                   {"at": w("This", -0.1, 2), "hop": x0 + 70, "dur": 0.36},
-                  {"at": w(wr, -0.1, orr), "pose": "point-right", "aim": "R:label"},
-                  {"at": qa_(-0.1), "pose": "think"}]},
+                  {"at": w(wr, -0.1, orr), "pose": "explain-pointer", "aim": "R:panel"},     # "This is <Y>": it moves to panel Y
+                  {"at": qa_(-0.1), "pose": "explain-pointer", "aim": "M:panel"}]},          # "What's the difference?": back to the middle
               pe_hud={"done_at": None},
               cues=[{"at": w(wl, 0, ol), "action": "pen"}, {"at": w(wr, 0, orr), "action": "pen"},
                     {"at": w(wl, 0, ol), "action": "pop"}, {"at": w(wr, 0, orr), "action": "pop"}, {"at": q, "action": "hmm"},

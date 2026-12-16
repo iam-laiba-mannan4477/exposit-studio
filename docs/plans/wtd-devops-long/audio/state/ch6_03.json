@@ -1,0 +1,13 @@
+{
+ "fp": "1ed0f9052e29",
+ "takes": 1,
+ "score": 0.929,
+ "heard": "Throughput is how many cars get through per hour.",
+ "raw_heard": "Throughput is how many cars get through per hour.",
+ "rise_st": null,
+ "cut": 2.5,
+ "duration_raw": 2.74,
+ "why": "",
+ "text": "Throughput is how many cars get through per hour.",
+ "status": "done"
+}

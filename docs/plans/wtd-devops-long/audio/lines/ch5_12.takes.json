@@ -1,0 +1,32 @@
+{
+ "text": "Interview answer: authentication checks who you are. Authorization checks what you're allowed to do.",
+ "emotion": "confident",
+ "picked": "/app/docs/plans/wtd-devops-long/audio/takes/trim/ch5_12_t0.wav",
+ "ok": true,
+ "takes": [
+  {
+   "wav": "/app/docs/plans/wtd-devops-long/audio/takes/trim/ch5_12_t0.wav",
+   "heard": "interview answer, authentication checks, who you are, authorization checks, what you're allowed to do.",
+   "words": 0.0,
+   "missing": 0,
+   "extra": 0,
+   "trail_extra": 0,
+   "hallucinated": 0,
+   "rejected": false,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.23,
+   "length": 0.213,
+   "rise_st": null,
+   "range_st": null,
+   "score": 1.117,
+   "raw": "/app/docs/plans/wtd-devops-long/audio/takes/ch5_12_t0.wav",
+   "cut": 6.68,
+   "duration_raw": 6.85,
+   "junk_start": null,
+   "end_source": "whisper",
+   "widened": 0,
+   "raw_heard": "interview answer, authentication checks, who you are, authorization checks, what you're allowed to do."
+  }
+ ]
+}

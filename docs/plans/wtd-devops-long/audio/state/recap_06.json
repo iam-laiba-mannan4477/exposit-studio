@@ -1,0 +1,13 @@
+{
+ "fp": "fe19481a2bc5",
+ "takes": 1,
+ "score": 0.275,
+ "heard": "Right? If it's only slow at peak, you've probably hit a throughput limit. Find the bottleneck. If it's your app servers, scale. Horizontally, add more.",
+ "raw_heard": "Right? If it's only slow at peak, you've probably hit a throughput limit. Find the bottleneck. If it's your app servers, scale. Horizontally, add more.",
+ "rise_st": null,
+ "cut": 9.18,
+ "duration_raw": 9.45,
+ "why": "",
+ "text": "Right. If it's only slow at peak, you've probably hit a throughput limit. Find the bottleneck. If it's your app servers, scale horizontally: add more.",
+ "status": "done"
+}

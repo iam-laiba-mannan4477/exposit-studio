@@ -1,0 +1,13 @@
+{
+ "fp": "d500c10f887f",
+ "takes": 2,
+ "score": 0.829,
+ "heard": "One trade -off to remember, batching. Grouping work into fewer requests helps throughput, but each item may wait a little longer.",
+ "raw_heard": "One trade -off to remember, batching. Grouping work into fewer requests helps throughput, but each item may wait a little longer.",
+ "rise_st": null,
+ "cut": 8.54,
+ "duration_raw": 8.98,
+ "why": "",
+ "text": "One trade-off to remember: batching. Grouping work into fewer requests helps throughput, but each item may wait a little longer.",
+ "status": "done"
+}

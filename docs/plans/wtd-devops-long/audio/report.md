@@ -65,42 +65,42 @@ One take per line, tail-trimmed; retakes only for failures (max 1). `kept` = out
 | ch4_10 | done | 1 | 0.743 | None | Often, both. The gateway at the front door, and load balancers behind it, spreading traffic across each service's servers. |  |
 | ch4_11 | done | 1 | 0.255 | None | Interview answer, a load balancer spreads traffic. A gateway decides who gets in and where they go. |  |
 | ch4_12 | done | 1 | 0.678 | None | Speaking of who gets in, that's the next pair. And people mix these two up all the time. |  |
-| ch5_02 | not recorded | | | | | |
-| ch5_03 | not recorded | | | | | |
-| ch5_04 | not recorded | | | | | |
-| ch5_05 | not recorded | | | | | |
-| ch5_06 | not recorded | | | | | |
-| ch5_07 | not recorded | | | | | |
-| ch5_08 | not recorded | | | | | |
-| ch5_09 | not recorded | | | | | |
-| ch5_10 | not recorded | | | | | |
-| ch5_11 | not recorded | | | | | |
-| ch5_12 | not recorded | | | | | |
-| ch5_13 | not recorded | | | | | |
-| ch6_02 | not recorded | | | | | |
-| ch6_03 | not recorded | | | | | |
-| ch6_04 | not recorded | | | | | |
-| ch6_05 | not recorded | | | | | |
-| ch6_06 | not recorded | | | | | |
-| ch6_07 | not recorded | | | | | |
-| ch6_08 | not recorded | | | | | |
-| ch6_09 | not recorded | | | | | |
-| ch6_10 | not recorded | | | | | |
-| ch6_11 | not recorded | | | | | |
-| ch6_12 | not recorded | | | | | |
-| recap_01 | not recorded | | | | | |
-| recap_02 | not recorded | | | | | |
-| recap_03 | not recorded | | | | | |
-| recap_04 | not recorded | | | | | |
-| recap_05 | not recorded | | | | | |
-| recap_06 | not recorded | | | | | |
-| recap_07 | not recorded | | | | | |
-| outro_01 | not recorded | | | | | |
-| outro_02 | not recorded | | | | | |
-| outro_03_p1 | not recorded | | | | | |
-| outro_03_p2 | not recorded | | | | | |
-| outro_03_p3 | not recorded | | | | | |
-| outro_03_p4 | not recorded | | | | | |
-| outro_04 | not recorded | | | | | |
+| ch5_02 | done | 1 | 0.464 | None | Think of an airport. At Passport Control, they check who you are. That's authentication. |  |
+| ch5_03 | done | 1 | 1.414 | None | Your boarding pass decides what you're allowed to do. Which plane, which seat, whether the lounge door opens. That's authorization. |  |
+| ch5_04 | done | 1 | 0.729 | None | On the web, you'll see this in two status codes. |  |
+| ch5_05 | done | 1 | 0.22 | None | A 401 unauthorized means the request lacks valid credentials. The server doesn't know who you are. |  |
+| ch5_06 | done | 1 | 0.227 | None | Yes, it's named unauthorized, but it really means unauthenticated. Interviewers love that one. |  |
+| ch5_07 | done | 1 | 0.247 | None | A 403 forbidden means the server understood the request and refuses it. Usually it knows who you are and you're just not allowed. |  |
+| ch5_08 | kept | 2 | 1.819 | 1.41 | Wait, so once I'm logged in, I can do anything? | question does not rise (rise 1.41 st) |
+| ch5_09 | done | 1 | 0.149 | None | Nope. Logging in proves who you are. It doesn't give you every permission. |  |
+| ch5_10 | done | 1 | 0.067 | None | Oh, 401 is the passport desk, 403 is the lounge door. |  |
+| ch5_11 | done | 1 | 0.741 | None | You'll also hear two standards. OAuth 2 .0 grants limited access. OpenID, Connect adds identity on top of it. |  |
+| ch5_12 | done | 1 | 1.117 | None | interview answer, authentication checks, who you are, authorization checks, what you're allowed to do. |  |
+| ch5_13 | done | 1 | 0.742 | None | Next up, the last pair, the one that decides whether your app feels fast. |  |
+| ch6_02 | done | 1 | 0.481 | None | Picture a highway. Latency is how long one car takes to make the trip. |  |
+| ch6_03 | done | 1 | 0.929 | None | Throughput is how many cars get through per hour. |  |
+| ch6_04 | done | 1 | 0.48 | None | Add more lanes and more cars get through, but each trip isn't any shorter. |  |
+| ch6_05 | kept | 2 | 3.528 | -2.18 | So more lanes won't make my app feel faster. | question does not rise (rise -2.18 st) |
+| ch6_06 | done | 1 | 0.455 | None | Not for one user. If every request is slow, fix the trip itself. So ask, slow for one request, or slow because too many arrive at once. |  |
+| ch6_07 | done | 1 | 0.545 | None | Example numbers for an API, 120 milliseconds per request is latency, 2 ,000 requests per second is through |  |
+| ch6_08 | done | 1 | 0.992 | None | And what's P99? |  |
+| ch6_09 | kept | 2 | 125.923 | None | Averages hide slow requests. P99 means 99 out of 100 requests are faster than this. It's the slow tale your users actually feel. | scripted word wrong or missing (heard "Averages hide slow requests. P99 means 99 out of 100 requests are faster than this. It's the slow tale your users actually feel.") |
+| ch6_10 | done | 2 | 0.829 | None | One trade -off to remember, batching. Grouping work into fewer requests helps throughput, but each item may wait a little longer. |  |
+| ch6_11 | done | 2 | 0.588 | None | Interview answer, latency is time per request, throughput is, requests per second. |  |
+| ch6_12 | done | 1 | 0.417 | None | Next, let's put all six together with a quick quiz. |  |
+| recap_01 | done | 1 | 1.343 | None | Let's lock it in. |  |
+| recap_02 | done | 2 | 0.82 | None | VIMI's virtualized hardware, containers share the kernel, Docker builds, Kubernetes runs at scale, bigger server or more server. |  |
+| recap_03 | done | 1 | 0.365 | None | Load balancers spread traffic gateways guard the door who you are then what you may do trip time and cars per hour |  |
+| recap_04 | done | 2 | 0.413 | None | Quick quiz. Your app gets slow at peak hours. Which two ideas do you check first? Pause and think. |  |
+| recap_05 | done | 1 | 0.003 | None | latency and throughput. |  |
+| recap_06 | done | 1 | 0.275 | None | Right? If it's only slow at peak, you've probably hit a throughput limit. Find the bottleneck. If it's your app servers, scale. Horizontally, add more. |  |
+| recap_07 | kept | 2 | 127.245 | None | But before we wrap up, bite has one last thing to say. | scripted word wrong or missing (heard 'But before we wrap up, bite has one last thing to say.') |
+| outro_01 | done | 1 | 0.866 | None | Okay, I'm ready for that interview. |  |
+| outro_02 | done | 1 | 0.849 | None | Comment which pair confused you most, and I'll make the next video on it. |  |
+| outro_03_p1 | done | 1 | 1.193 | None | If you want tech to make sense to you. |  |
+| outro_03_p2 | kept | 2 | 110.051 | None |  | scripted word wrong or missing (heard '') |
+| outro_03_p3 | kept | 2 | 110.103 | None |  | scripted word wrong or missing (heard '') |
+| outro_03_p4 | done | 1 | 0.572 | None | and subscribe to Tech with Libah. |  |
+| outro_04 | done | 1 | 1.606 | None | and wish me luck. |  |
 
-61 units recorded, 22 needed a retake, 1 flagged: ch4_04.
+98 units recorded, 32 needed a retake, 7 flagged: ch4_04, ch5_08, ch6_05, ch6_09, recap_07, outro_03_p2, outro_03_p3.

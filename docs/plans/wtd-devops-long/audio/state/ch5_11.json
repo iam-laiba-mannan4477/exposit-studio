@@ -1,0 +1,13 @@
+{
+ "fp": "079aa5e43b3d",
+ "takes": 1,
+ "score": 0.741,
+ "heard": "You'll also hear two standards. OAuth 2 .0 grants limited access. OpenID, Connect adds identity on top of it.",
+ "raw_heard": "You'll also hear two standards. OAuth 2 .0 grants limited access. OpenID, Connect adds identity on top of it.",
+ "rise_st": null,
+ "cut": 8.72,
+ "duration_raw": 8.86,
+ "why": "",
+ "text": "You'll also hear two standards. OAuth 2.0 grants limited access. OpenID Connect adds identity on top of it.",
+ "status": "done"
+}

@@ -1,0 +1,13 @@
+{
+ "fp": "b9c0ffaa08d6",
+ "takes": 2,
+ "score": 125.923,
+ "heard": "Averages hide slow requests. P99 means 99 out of 100 requests are faster than this. It's the slow tale your users actually feel.",
+ "raw_heard": "Averages hide slow requests. P99 means 99 out of 100 requests are faster than this. It's the slow tale your users actually feel.",
+ "rise_st": null,
+ "cut": 9.22,
+ "duration_raw": 9.66,
+ "why": "scripted word wrong or missing (heard \"Averages hide slow requests. P99 means 99 out of 100 requests are faster than this. It's the slow tale your users actually feel.\")",
+ "text": "Averages hide slow requests. p99 means 99 out of 100 requests are faster than this. It's the slow tail your users actually feel.",
+ "status": "kept"
+}

@@ -1,0 +1,32 @@
+{
+ "text": "Latency and throughput!",
+ "emotion": "confident",
+ "picked": "/app/docs/plans/wtd-devops-long/audio/takes/trim/recap_05_t0.wav",
+ "ok": true,
+ "takes": [
+  {
+   "wav": "/app/docs/plans/wtd-devops-long/audio/takes/trim/recap_05_t0.wav",
+   "heard": "latency and throughput.",
+   "words": 0.0,
+   "missing": 0,
+   "extra": 0,
+   "trail_extra": 0,
+   "hallucinated": 0,
+   "rejected": false,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.001,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.003,
+   "raw": "/app/docs/plans/wtd-devops-long/audio/takes/recap_05_t0.wav",
+   "cut": 1.24,
+   "duration_raw": 1.5,
+   "junk_start": null,
+   "end_source": "whisper",
+   "widened": 0,
+   "raw_heard": "latency and throughput."
+  }
+ ]
+}

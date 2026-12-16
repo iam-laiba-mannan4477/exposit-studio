@@ -1,50 +1,18 @@
 [
  {
-  "text": "Isn't a gateway just a fancy load balancer?",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch4_04_t1.wav",
-  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\ref_byte_am_puck.wav",
-  "exaggeration": 0.7,
-  "cfg_weight": 0.3,
-  "temperature": 0.9
+  "text": "Like.",
+  "out": "/app/docs/plans/wtd-devops-long/audio/takes/outro_03_p2_t1.wav",
+  "ref": "/app/docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.6
  },
  {
-  "text": "A load balancer cares about spreading the load. A gateway cares about the rules: who's calling, how often, and where the request should go.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch4_05_t1.wav",
-  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.5,
-  "temperature": 0.7
- },
- {
-  "text": "Say your app has two services: users and orders. Every request hits the gateway first.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch4_06_t1.wav",
-  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.5,
-  "temperature": 0.7
- },
- {
-  "text": "The gateway checks who's calling, applies rate limits, and routes each request to the right service.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch4_07_t1.wav",
-  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.5,
-  "temperature": 0.7
- },
- {
-  "text": "Too many requests too fast? The gateway answers with a four twenty-nine.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch4_08_t1.wav",
-  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.5,
-  "temperature": 0.7
- },
- {
-  "text": "So which one do I need?",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\audio\\takes\\ch4_09_t1.wav",
-  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\wtd-devops-long\\voice-tests\\ref_byte_am_puck.wav",
-  "exaggeration": 0.7,
-  "cfg_weight": 0.3,
-  "temperature": 0.9
+  "text": "Share.",
+  "out": "/app/docs/plans/wtd-devops-long/audio/takes/outro_03_p3_t1.wav",
+  "ref": "/app/docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.45,
+  "temperature": 0.6
  }
 ]

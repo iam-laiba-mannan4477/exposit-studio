@@ -1,0 +1,13 @@
+{
+ "fp": "30afbec445b9",
+ "takes": 2,
+ "score": 3.528,
+ "heard": "So more lanes won't make my app feel faster.",
+ "raw_heard": "So more lanes won't make my app feel faster.",
+ "rise_st": -2.18,
+ "cut": 2.16,
+ "duration_raw": 2.42,
+ "why": "question does not rise (rise -2.18 st)",
+ "text": "So more lanes won't make my app feel faster?",
+ "status": "kept"
+}

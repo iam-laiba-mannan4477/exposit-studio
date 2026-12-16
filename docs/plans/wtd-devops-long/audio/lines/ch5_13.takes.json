@@ -1,0 +1,32 @@
+{
+ "text": "Next up, the last pair: the one that decides whether your app feels fast.",
+ "emotion": "warm",
+ "picked": "/app/docs/plans/wtd-devops-long/audio/takes/trim/ch5_13_t0.wav",
+ "ok": true,
+ "takes": [
+  {
+   "wav": "/app/docs/plans/wtd-devops-long/audio/takes/trim/ch5_13_t0.wav",
+   "heard": "Next up, the last pair, the one that decides whether your app feels fast.",
+   "words": 0.0,
+   "missing": 0,
+   "extra": 0,
+   "trail_extra": 0,
+   "hallucinated": 0,
+   "rejected": false,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.371,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.742,
+   "raw": "/app/docs/plans/wtd-devops-long/audio/takes/ch5_13_t0.wav",
+   "cut": 3.66,
+   "duration_raw": 4.02,
+   "junk_start": null,
+   "end_source": "whisper",
+   "widened": 0,
+   "raw_heard": "Next up, the last pair, the one that decides whether your app feels fast."
+  }
+ ]
+}

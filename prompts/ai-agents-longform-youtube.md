@@ -1,5 +1,5 @@
-> **Status (2026-12-16): queued. Not started.** Do not start G1 until the owner says so (and wtd-devops-long is
-> exported). Brief below, as given by the owner.
+> **Status (2026-12-16): G1 in progress** (the owner gave the go-ahead; wtd-devops-long is paused).
+> Brief below, as given by the owner.
 
 # Long-form YouTube video: "How companies build AI agents, from scratch to production"
 

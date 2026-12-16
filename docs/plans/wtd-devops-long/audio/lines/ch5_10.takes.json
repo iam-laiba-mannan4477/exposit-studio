@@ -1,0 +1,32 @@
+{
+ "text": "Ohh! 401 is the passport desk. 403 is the lounge door!",
+ "emotion": "warm",
+ "picked": "/app/docs/plans/wtd-devops-long/audio/takes/trim/ch5_10_t0.wav",
+ "ok": true,
+ "takes": [
+  {
+   "wav": "/app/docs/plans/wtd-devops-long/audio/takes/trim/ch5_10_t0.wav",
+   "heard": "Oh, 401 is the passport desk, 403 is the lounge door.",
+   "words": 0.0,
+   "missing": 0,
+   "extra": 0,
+   "trail_extra": 0,
+   "hallucinated": 0,
+   "rejected": false,
+   "tail": 0.0,
+   "clip": 3e-05,
+   "gaps": 0.0,
+   "length": 0.033,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.067,
+   "raw": "/app/docs/plans/wtd-devops-long/audio/takes/ch5_10_t0.wav",
+   "cut": 4.04,
+   "duration_raw": 4.42,
+   "junk_start": null,
+   "end_source": "whisper",
+   "widened": 0,
+   "raw_heard": "Oh, 401 is the passport desk. 403 is the lounge door. //"
+  }
+ ]
+}

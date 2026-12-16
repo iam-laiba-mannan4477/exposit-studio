@@ -1,0 +1,13 @@
+{
+ "fp": "3bb055713ecd",
+ "takes": 1,
+ "score": 0.455,
+ "heard": "Not for one user. If every request is slow, fix the trip itself. So ask, slow for one request, or slow because too many arrive at once.",
+ "raw_heard": "Not for one user. If every request is slow, fix the trip itself. So ask slow for one request, or slow because too many arrive at once.",
+ "rise_st": null,
+ "cut": 9.05,
+ "duration_raw": 9.3,
+ "why": "",
+ "text": "Not for one user. If every request is slow, fix the trip itself. So ask: slow for one request, or slow because too many arrive at once?",
+ "status": "done"
+}

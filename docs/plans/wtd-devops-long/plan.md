@@ -82,3 +82,12 @@ Commands are given at G3, after narration, with the frame cues anchored to measu
 | 16:9 scene toolkit (HUD with progress line, kinetic text, stamp and comment cards, chapter cards, transitions, diagram scenes per chapter) | next; no audio needed |
 | Blender shots (5) | scripts are written once the narration is measured: their frame cues anchor to measured words, so the commands come with the timings, not before |
 | Word alignment, sync to measured times, e2e sync, export, QC, subtitles, thumbnails, youtube-long.txt | after the narration |
+
+## PAUSED (2026-12-16, owner: start the AI-agents video instead). Pending review.
+Resume here:
+1. **Clipped tail cuts:** the narration was trimmed before the CTC weights were in the container, so whisper's word ends
+   were used. `check_cuts.py` found 34 of 95 checked lines cut early (e.g. ch6_07 "throughput", recap_02 "servers").
+   The weights are now in `/models/torch`. Run `narrate_long.py --reapply` (no recording), then `check_cuts.py` again.
+   A `--reapply` run was started and stopped before it wrote anything.
+2. `outro_03_p2`/`p3` ("Like.", "Share.") are empty: reuse the approved `end-yt.wav`, which is not on EC2 yet.
+3. Then: chapter assembly + alignment, 16:9 scenes, Blender commands, export.

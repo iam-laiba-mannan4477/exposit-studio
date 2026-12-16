@@ -1,0 +1,13 @@
+{
+ "fp": "ea925a042060",
+ "takes": 2,
+ "score": 0.588,
+ "heard": "Interview answer, latency is time per request, throughput is, requests per second.",
+ "raw_heard": "Interview answer, latency is time per request, throughput is, requests per second.",
+ "rise_st": null,
+ "cut": 6.0,
+ "duration_raw": 6.17,
+ "why": "",
+ "text": "Interview answer: latency is time per request. Throughput is requests per second.",
+ "status": "done"
+}

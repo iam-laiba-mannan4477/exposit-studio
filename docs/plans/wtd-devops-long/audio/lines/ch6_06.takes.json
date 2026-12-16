@@ -1,0 +1,32 @@
+{
+ "text": "Not for one user. If every request is slow, fix the trip itself. So ask: slow for one request, or slow because too many arrive at once?",
+ "emotion": "mature",
+ "picked": "/app/docs/plans/wtd-devops-long/audio/takes/trim/ch6_06_t0.wav",
+ "ok": true,
+ "takes": [
+  {
+   "wav": "/app/docs/plans/wtd-devops-long/audio/takes/trim/ch6_06_t0.wav",
+   "heard": "Not for one user. If every request is slow, fix the trip itself. So ask, slow for one request, or slow because too many arrive at once.",
+   "words": 0.0,
+   "missing": 0,
+   "extra": 0,
+   "trail_extra": 0,
+   "hallucinated": 0,
+   "rejected": false,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.08,
+   "length": 0.108,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.455,
+   "raw": "/app/docs/plans/wtd-devops-long/audio/takes/ch6_06_t0.wav",
+   "cut": 9.05,
+   "duration_raw": 9.3,
+   "junk_start": null,
+   "end_source": "whisper",
+   "widened": 1,
+   "raw_heard": "Not for one user. If every request is slow, fix the trip itself. So ask slow for one request, or slow because too many arrive at once."
+  }
+ ]
+}

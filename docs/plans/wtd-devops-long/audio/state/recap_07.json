@@ -1,0 +1,13 @@
+{
+ "fp": "37b154f26c3c",
+ "takes": 2,
+ "score": 127.245,
+ "heard": "But before we wrap up, bite has one last thing to say.",
+ "raw_heard": "But before we wrap up, bite has one last thing to say.",
+ "rise_st": null,
+ "cut": 3.6,
+ "duration_raw": 3.78,
+ "why": "scripted word wrong or missing (heard 'But before we wrap up, bite has one last thing to say.')",
+ "text": "But before we wrap up, Byte has one last thing to say.",
+ "status": "kept"
+}

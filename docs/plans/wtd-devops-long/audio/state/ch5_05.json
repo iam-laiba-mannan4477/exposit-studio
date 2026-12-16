@@ -1,0 +1,13 @@
+{
+ "fp": "0e8ba6a9ea4d",
+ "takes": 1,
+ "score": 0.22,
+ "heard": "A 401 unauthorized means the request lacks valid credentials. The server doesn't know who you are.",
+ "raw_heard": "A 401 unauthorized means the request lacks valid credentials. The server doesn't know who you are.",
+ "rise_st": null,
+ "cut": 6.72,
+ "duration_raw": 6.94,
+ "why": "",
+ "text": "A 401, Unauthorized, means the request lacks valid credentials. The server doesn't know who you are.",
+ "status": "done"
+}

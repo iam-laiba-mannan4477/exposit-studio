@@ -1,0 +1,13 @@
+{
+ "fp": "4fb0f3c353f5",
+ "takes": 1,
+ "score": 0.545,
+ "heard": "Example numbers for an API, 120 milliseconds per request is latency, 2 ,000 requests per second is through",
+ "raw_heard": "Example numbers for an API. 120 milliseconds per request is latency. 2 ,000 requests per second is throughput.",
+ "rise_st": null,
+ "cut": 7.8,
+ "duration_raw": 8.3,
+ "why": "",
+ "text": "Example numbers for an API: 120 milliseconds per request is latency. 2,000 requests per second is throughput.",
+ "status": "done"
+}

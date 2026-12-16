@@ -1,0 +1,13 @@
+{
+ "fp": "5d04cf801ce5",
+ "takes": 1,
+ "score": 0.247,
+ "heard": "A 403 forbidden means the server understood the request and refuses it. Usually it knows who you are and you're just not allowed.",
+ "raw_heard": "A 403 forbidden means the server understood the request and refuses it. Usually it knows who you are and you're just not allowed.",
+ "rise_st": null,
+ "cut": 7.74,
+ "duration_raw": 8.14,
+ "why": "",
+ "text": "A 403, Forbidden, means the server understood the request, and refuses it. Usually it knows who you are, and you're just not allowed.",
+ "status": "done"
+}

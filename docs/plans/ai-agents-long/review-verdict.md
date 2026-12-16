@@ -8,6 +8,10 @@ Input: `review-input.json` (117 lines, 43 claims), `script.md`, `sources.md`, `c
 
 All 8 required fixes are in. No new required fix.
 
+**Re-checked on request at 5ea5beb** (2026-12-16): no script, source or code file has changed since f57602f.
+Coverage PASS again; 63/63 quotes found on freshly fetched pages; all 117 script lines match `review-input.json`;
+code 1 and 2 compile and code 3 parses.
+
 ## Checks on this commit
 
 - `review_tools.coverage`: PASS (43 claim ids; no uncited factual line, unknown id, missing quote or URL, or claim

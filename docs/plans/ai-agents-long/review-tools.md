@@ -42,14 +42,14 @@ Lines marked story / opinion / transition / cta (the reviewer checks each mark):
 - line 82 [transition]: Next: everything it takes to run this for real.
 - line 83 [story]: Follow one request. A customer asks: where is my order?
 - line 85 [opinion]: The agent service runs your loop in containers, which are sealed packages of your app.
-- line 98 [opinion]: That's the whole system. And you built it one layer at a time.
-- line 102 [opinion]: Block its real actions too.
-- line 104 [opinion]: Add feedback buttons and a human review queue.
-- line 105 [opinion]: Set cost alerts. Review evals weekly, and add every new failure.
-- line 106 [opinion]: An agent is never done.
-- line 107 [transition]: Next: the whole build again, then a quiz.
-- line 108 [transition]: A model, then a gateway. Knowledge, tools and memory.
-- line 109 [transition]: Guardrails, evals, production, and a careful launch.
-- line 111 [cta]: Pause and think.
-- line 116 [cta]: Comment the agent you want to see built.
-- line 117 [cta]: If you want tech to make sense to you, Like. Share. And subscribe to Tech with Laiba.
+- line 96 [opinion]: That's the whole system. And you built it one layer at a time.
+- line 100 [opinion]: Block its real actions too.
+- line 102 [opinion]: Add feedback buttons and a human review queue.
+- line 103 [opinion]: Set cost alerts. Review evals weekly, and add every new failure.
+- line 104 [opinion]: An agent is never done.
+- line 105 [transition]: Next: the whole build again, then a quiz.
+- line 106 [transition]: A model, then a gateway. Knowledge, tools and memory.
+- line 107 [transition]: Guardrails, evals, production, and a careful launch.
+- line 109 [cta]: Pause and think.
+- line 114 [cta]: Comment the agent you want to see built.
+- line 115 [cta]: If you want tech to make sense to you, Like. Share. And subscribe to Tech with Laiba.

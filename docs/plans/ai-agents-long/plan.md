@@ -3,10 +3,10 @@
 Brief: `prompts/ai-agents-longform-youtube.md`. 16:9, 1920x1080, 9-10 min, one narrator (Chatterbox, ref_voice.wav).
 YouTube long-form only: no Instagram Reel or Short (the brief overrides AGENTS.md section 4).
 
-## G1 (2026-12-16): reviewer PASS; waiting for the owner
+## G1 (2026-12-16): review history
 | Item | Where | State |
 |---|---|---|
-| Script, 1,356 words, ~10.0 min estimated | `script.md` (source: `lines.py`), `code_blocks.md` | done |
+| Script, 1,350 words, ~10.0 min estimated | `script.md` (source: `lines.py`), `code_blocks.md` | done |
 | Sources, 43 claims; 63/63 quotes found | `sources.md` (from `make_sources.py`) | done |
 | Lint | `lint-report.md` | PASS, 0 errors |
 | Claim coverage | `review-tools.md`, `review-input.json` | PASS |
@@ -32,6 +32,17 @@ YouTube long-form only: no Instagram Reel or Short (the brief overrides AGENTS.m
   `end_slide.py`): "If you want tech" 0.04, "to make sense to you" 0.78, "Like" 2.49, "Share" 3.67, "Subscribe" 4.89,
   "Tech with Laiba" 5.71 s after the file starts.
 - Not started (later gates): narration, storyboard, toolkit table, Blender shots, render.
+
+## G1: APPROVED by the owner (2026-12-16)
+After the review: the owner's edits to lines 26, 53, 89, 90+91 (merged) and 92+93 (merged), same claims and notes
+(115 lines now). Lint PASS, 63/63 quotes, coverage PASS. Passive-voice warnings accepted. Voice tests approved.
+
+## G2 narration: ready, the owner starts it
+`narrate.py`: one take per line, CTC tail trim, one retake only for a wrong/missing/extra word, `end-yt.wav` whole.
+```
+tmux new -s agents "docker exec -it -w /app exposit-studio-studio-1 /opt/venv/bin/python docs/plans/ai-agents-long/narrate.py; exec bash"
+```
+Result: `audio/report.md`. Re-running the command resumes.
 
 ## Rebuild (in the container, from /app)
 `python3 docs/plans/ai-agents-long/make_sources.py` then `/opt/venv/bin/python docs/plans/ai-agents-long/g1.py`.

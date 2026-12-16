@@ -27,7 +27,10 @@ YouTube long-form only: no Instagram Reel or Short (the brief overrides AGENTS.m
 - "OWASP" is read "Oh-wasp" (added by the writer).
 - Code blocks 2 and 3 get only one or two spoken lines; line highlights are a G3 risk. Code 3 is 12 lines.
 - The "interview answer" card texts are not written yet; they go to review before G3.
-- Reuse the approved `end-yt.wav` for the end line; it is not on this machine yet.
+- **End line:** `end-yt.wav` (approved, from the PQC production; 6.71 s; not in git) is used WHOLE and never regenerated.
+  G2 narration skips `lines.END_LINE`. The end-screen text appears on the measured words (`end-yt.timing.json`, from
+  `end_slide.py`): "If you want tech" 0.04, "to make sense to you" 0.78, "Like" 2.49, "Share" 3.67, "Subscribe" 4.89,
+  "Tech with Laiba" 5.71 s after the file starts.
 - Not started (later gates): narration, storyboard, toolkit table, Blender shots, render.
 
 ## Rebuild (in the container, from /app)

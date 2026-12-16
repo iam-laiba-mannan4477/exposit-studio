@@ -161,6 +161,9 @@ def tts_spoken(text):
 
 
 END_PAUSE = 0.55
+# the outro end line is NEVER recorded: the approved audio is used whole (owner, 2026-12-16); times in end-yt.timing.json
+END_LINE = "If you want tech to make sense to you, | Like. | Share. | And subscribe to Tech with Laiba."
+END_AUDIO = "end-yt.wav"
 WPS = 2.6
 
 

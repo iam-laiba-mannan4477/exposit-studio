@@ -3,14 +3,14 @@
 Brief: `prompts/ai-agents-longform-youtube.md`. 16:9, 1920x1080, 9-10 min, one narrator (Chatterbox, ref_voice.wav).
 YouTube long-form only: no Instagram Reel or Short (the brief overrides AGENTS.md section 4).
 
-## G1 (2026-12-16): re-submitted to the reviewer after fixes; waiting for the verdict and the owner
+## G1 (2026-12-16): reviewer PASS; waiting for the owner
 | Item | Where | State |
 |---|---|---|
 | Script, 1,356 words, ~10.0 min estimated | `script.md` (source: `lines.py`), `code_blocks.md` | done |
 | Sources, 43 claims; 63/63 quotes found | `sources.md` (from `make_sources.py`) | done |
 | Lint | `lint-report.md` | PASS, 0 errors |
 | Claim coverage | `review-tools.md`, `review-input.json` | PASS |
-| Independent reviewer | `review-verdict.md` | first verdict FAIL (fixable); re-review pending |
+| Independent reviewer | `review-verdict.md` | PASS on f57602f (verdict commit 5ea5beb) |
 | 3 voice test lines | `voice-tests/g1_*.wav` (not in git) | see `voice-tests/*.takes.json` |
 
 ## Changes after the first review

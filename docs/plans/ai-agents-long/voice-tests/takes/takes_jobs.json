@@ -1,6 +1,6 @@
 [
  {
-  "text": "That's not an eh eye problem. That's an engineering problem.",
+  "text": "That's not just an eh eye problem. It's an engineering problem.",
   "out": "/app/docs/plans/ai-agents-long/voice-tests/takes/g1_1_confident_take0.wav",
   "ref": "/app/docs/plans/voice-samples/ref_voice.wav",
   "exaggeration": 0.6,
@@ -8,7 +8,7 @@
   "temperature": 0.8
  },
  {
-  "text": "That's not an eh eye problem. That's an engineering problem.",
+  "text": "That's not just an eh eye problem. It's an engineering problem.",
   "out": "/app/docs/plans/ai-agents-long/voice-tests/takes/g1_1_confident_take1.wav",
   "ref": "/app/docs/plans/voice-samples/ref_voice.wav",
   "exaggeration": 0.6,
@@ -16,7 +16,7 @@
   "temperature": 0.8
  },
  {
-  "text": "That's not an eh eye problem. That's an engineering problem.",
+  "text": "That's not just an eh eye problem. It's an engineering problem.",
   "out": "/app/docs/plans/ai-agents-long/voice-tests/takes/g1_1_confident_take2.wav",
   "ref": "/app/docs/plans/voice-samples/ref_voice.wav",
   "exaggeration": 0.6,

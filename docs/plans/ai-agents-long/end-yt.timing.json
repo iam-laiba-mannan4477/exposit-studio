@@ -1,0 +1,186 @@
+{
+ "duration": 6.713,
+ "words": [
+  {
+   "w": "If",
+   "s": 0.04,
+   "e": 0.08,
+   "si": 0,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "you",
+   "s": 0.14,
+   "e": 0.22,
+   "si": 0,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "want",
+   "s": 0.301,
+   "e": 0.481,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.924
+  },
+  {
+   "w": "tech",
+   "s": 0.541,
+   "e": 0.721,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.801
+  },
+  {
+   "w": "to",
+   "s": 0.782,
+   "e": 0.842,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.84
+  },
+  {
+   "w": "make",
+   "s": 0.902,
+   "e": 1.022,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.943
+  },
+  {
+   "w": "sense",
+   "s": 1.122,
+   "e": 1.343,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.997
+  },
+  {
+   "w": "to",
+   "s": 1.403,
+   "e": 1.483,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.893
+  },
+  {
+   "w": "you,",
+   "s": 1.543,
+   "e": 1.663,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "Like.",
+   "s": 2.485,
+   "e": 2.746,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.998
+  },
+  {
+   "w": "Share.",
+   "s": 3.667,
+   "e": 3.948,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.996
+  },
+  {
+   "w": "And",
+   "s": 4.79,
+   "e": 4.85,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.995
+  },
+  {
+   "w": "subscribe",
+   "s": 4.89,
+   "e": 5.491,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.994
+  },
+  {
+   "w": "to",
+   "s": 5.591,
+   "e": 5.651,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.998
+  },
+  {
+   "w": "Tech",
+   "s": 5.711,
+   "e": 5.872,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.775
+  },
+  {
+   "w": "with",
+   "s": 5.932,
+   "e": 6.052,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.993
+  },
+  {
+   "w": "Laiba.",
+   "s": 6.132,
+   "e": 6.533,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.77
+  }
+ ],
+ "sentences": [
+  {
+   "text": "If you want tech to make sense to you, Like. Share. And subscribe to Tech with Laiba.",
+   "s": 0.0,
+   "e": 6.7135
+  }
+ ],
+ "alignment": {
+  "engine": "wav2vec2 CTC forced alignment (known script)",
+  "measured": 17,
+  "words": 17
+ },
+ "reveals": [
+  {
+   "text": "If you want tech",
+   "at": 0.04,
+   "word": "If"
+  },
+  {
+   "text": "to make sense to you",
+   "at": 0.782,
+   "word": "to"
+  },
+  {
+   "text": "Like",
+   "at": 2.485,
+   "word": "Like."
+  },
+  {
+   "text": "Share",
+   "at": 3.667,
+   "word": "Share."
+  },
+  {
+   "text": "Subscribe",
+   "at": 4.89,
+   "word": "subscribe"
+  },
+  {
+   "text": "Tech with Laiba",
+   "at": 5.711,
+   "word": "Tech"
+  }
+ ],
+ "heard": "If you want tech to make sense to you, like, share, and subscribe to Tech with Lieba."
+}

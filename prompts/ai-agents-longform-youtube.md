@@ -1,4 +1,4 @@
-> **Status (2026-12-16): G1 in progress** (the owner gave the go-ahead; wtd-devops-long is paused).
+> **Status (2026-12-16): G1 approved; G2 narration prepared, the owner starts it** (wtd-devops-long is paused).
 > Brief below, as given by the owner.
 
 # Long-form YouTube video: "How companies build AI agents, from scratch to production"

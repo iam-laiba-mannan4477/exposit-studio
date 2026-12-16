@@ -79,6 +79,11 @@ C = {
      ("AWS SageMaker shadow tests", "without any end user impact", "https://docs.aws.amazon.com/sagemaker/latest/dg/shadow-tests.html")]),
  38: ("A canary is a partial, time-limited release that is evaluated.", [("Google SRE workbook", "a partial and time-limited deployment of a change in a service and its evaluation", "https://sre.google/workbook/canarying-releases/")]),
  39: ("A gateway can centralise authentication for services.", [("Microsoft Gateway Offloading", "When multiple services share responsibilities such as authentication, monitoring, or protocol translation", L + "architecture/patterns/gateway-offloading")]),
+ 40: ("Rate-limit and log an agent's actions.", [
+     ("OWASP LLM06:2025 Excessive Agency", "Implement rate-limiting to reduce the number of undesirable actions that can take place within a given time period", OW6),
+     ("OWASP LLM06:2025 Excessive Agency", "Log and monitor the activity of LLM extensions and downstream systems", OW6)]),
+ 41: ("Before retrying, consider whether the operation is idempotent.", [("Microsoft Retry pattern", "Consider whether the operation is idempotent", L + "architecture/patterns/retry")]),
+ 42: ("Sandboxing is one of the controls for agents.", [("OWASP AI Agent Security Cheat Sheet", "least privilege, short-lived credentials, egress policy or sandboxing", "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html")]),
 }
 
 out = ["# How companies build AI agents: sources", "",

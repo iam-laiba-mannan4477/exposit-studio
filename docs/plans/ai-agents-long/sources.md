@@ -135,3 +135,13 @@ NIST AI RMF is not cited: the script does not mention risk-management frameworks
 
 **c39. A gateway can centralise authentication for services.**
 - Microsoft Gateway Offloading: "When multiple services share responsibilities such as authentication, monitoring, or protocol translation" https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-offloading
+
+**c40. Rate-limit and log an agent's actions.**
+- OWASP LLM06:2025 Excessive Agency: "Implement rate-limiting to reduce the number of undesirable actions that can take place within a given time period" https://genai.owasp.org/llmrisk/llm062025-excessive-agency/
+- OWASP LLM06:2025 Excessive Agency: "Log and monitor the activity of LLM extensions and downstream systems" https://genai.owasp.org/llmrisk/llm062025-excessive-agency/
+
+**c41. Before retrying, consider whether the operation is idempotent.**
+- Microsoft Retry pattern: "Consider whether the operation is idempotent" https://learn.microsoft.com/en-us/azure/architecture/patterns/retry
+
+**c42. Sandboxing is one of the controls for agents.**
+- OWASP AI Agent Security Cheat Sheet: "least privilege, short-lived credentials, egress policy or sandboxing" https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html

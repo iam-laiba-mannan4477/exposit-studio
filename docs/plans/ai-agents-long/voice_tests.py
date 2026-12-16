@@ -10,7 +10,7 @@ import lines as LL
 
 OUT = P / "voice-tests"
 REF = str(R / "docs" / "plans" / "voice-samples" / "ref_voice.wav")
-TESTS = [("confident", "That's not an AI problem. That's an engineering problem.", dict(exaggeration=0.6, cfg_weight=0.4, temperature=0.8)),
+TESTS = [("confident", "That's not just an AI problem. It's an engineering problem.", dict(exaggeration=0.6, cfg_weight=0.4, temperature=0.8)),
          ("curious", "So why not just give it all your documents?", dict(exaggeration=0.7, cfg_weight=0.35, temperature=0.8)),
          ("mature", "Postgres holds orders and sessions. A cache like Redis keeps popular items close.", dict(exaggeration=0.4, cfg_weight=0.5, temperature=0.7))]
 

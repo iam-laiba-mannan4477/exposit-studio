@@ -2,19 +2,19 @@
 from pathlib import Path
 
 L = "https://learn.microsoft.com/en-us/azure/"
-OW1 = "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
-OW6 = "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+OW1 = "https://genai.owasp.org/llm2026/llm012026-prompt-injection/"
+OW3 = "https://genai.owasp.org/llm2026/llm032026-excessive-agency/"
 CS = "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
-FC = L + "ai-foundry/openai/how-to/function-calling"
+FC = L + "foundry/openai/how-to/function-calling"
 GW = L + "api-management/genai-gateway-capabilities"
-OBS = L + "ai-foundry/concepts/observability"
+OBS = L + "foundry/concepts/observability"
 WAF = L + "well-architected/ai/test"
 RAG = L + "search/retrieval-augmented-generation-overview"
 
 C = {
  1: ("An agent uses a model and tools, in a loop, acting on the results.", [
-     ("Microsoft Agent Framework", "Individual agents that use LLMs to process inputs, call tools and MCP servers, and generate responses", L.replace("azure/", "") + "agent-framework/overview/agent-framework-overview"),
-     ("Anthropic engineering", "They are typically just LLMs using tools based on environmental feedback in a loop", "https://www.anthropic.com/engineering/building-effective-agents")]),
+     ("Microsoft Agent Framework", "Individual agents that use LLMs to process inputs, call tools and MCP servers, and generate responses", L.replace("azure/", "") + "agent-framework/overview/"),
+     ("Anthropic engineering", "They are typically just LLMs using tools based on environmental feedback in a loop", "https://www.anthropic.com/research/building-effective-agents")]),
  2: ("The loop needs a limit.", [("Microsoft Architecture Center", "To guard against infinite tool-call loops, set iteration limits", L + "architecture/ai-ml/guide/ai-agent-design-patterns")]),
  3: ("Self-hosting keeps data in your own environment, unlike a hosted API.", [("Microsoft AKS", "ensures data stays within your organization's controlled environment, providing a secure, compliant alternative to cloud-hosted LLM APIs", L + "aks/ai-toolchain-operator")]),
  4: ("Self-hosting means running inference servers yourself, on GPUs.", [
@@ -28,12 +28,14 @@ C = {
  7: ("A model's built-in knowledge does not update by itself.", [("Lewis et al., RAG paper", "updating their world knowledge remain open research problems", "https://arxiv.org/abs/2005.11401")]),
  8: ("A model accepts a limited amount of input.", [("Microsoft Azure AI Search", "LLMs accept limited token inputs", RAG)]),
  9: ("Large documents are split into chunks.", [("Microsoft Azure AI Search", "use chunking to subdivide large documents so that portions can be matched on independently", RAG)]),
- 10: ("Embeddings are vectors; closeness tracks similarity of meaning.", [("Microsoft Foundry", "the distance between two embeddings in the vector space is correlated with semantic similarity", L + "ai-foundry/openai/concepts/understand-embeddings")]),
+ 10: ("Embeddings are vectors; similar texts get vectors that are close together.", [("Microsoft Foundry", "Similar text produces vectors that are close together", L + "foundry/openai/how-to/embeddings")]),
  11: ("Vector search returns the content whose vectors are most similar to the query's.", [("Microsoft Azure AI Search", "matching is based on vectors that are most similar to the query vector", L + "search/vector-search-overview")]),
  12: ("Reranking is a second pass that improves the order of results.", [
      ("Microsoft Azure AI Search", "rerank search results", L + "search/semantic-search-overview"),
      ("Sentence Transformers docs", "can substantially improve the final results for the user", "https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html")]),
- 13: ("The context window is all the text the model can use for one response; history is sent in it.", [("Claude docs", "refers to all the text a language model can reference when generating a response", "https://platform.claude.com/docs/en/build-with-claude/context-windows"),
+ 13: ("The context window is all the text the model can use for one response; the API keeps no history, so it is sent each time.", [
+     ("Claude docs", "refers to all the text a language model can reference when generating a response", "https://platform.claude.com/docs/en/build-with-claude/context-windows"),
+     ("Claude docs", "the Messages API is stateless, so you send the full conversation history with each request", "https://platform.claude.com/docs/en/build-with-claude/working-with-messages"),
      ("Microsoft Azure AI Search", "LLMs accept limited token inputs", RAG)]),
  14: ("With tool calling the model returns a structured request; the application runs it.", [
      ("Microsoft Foundry", "it responds with a JSON object that includes the arguments for the function", FC),
@@ -41,18 +43,22 @@ C = {
  15: ("Tool requests must be validated.", [("Microsoft Foundry", "Always verify the function calls generated by the model", FC)]),
  16: ("MCP is an open standard for connecting AI applications to external systems.", [
      ("MCP repository", "This repo contains the: MCP specification", "https://github.com/modelcontextprotocol/modelcontextprotocol"),
-     ("MCP documentation", "an open-source standard for connecting AI applications to external systems", "https://modelcontextprotocol.io/docs/getting-started/intro")]),
- 17: ("Give tools the fewest permissions needed.", [("OWASP LLM06:2025 Excessive Agency", "Limit the permissions that LLM extensions are granted to other systems to the minimum necessary", OW6)]),
- 18: ("A human approves high-impact actions.", [("OWASP LLM06:2025 Excessive Agency", "require a human to approve high-impact actions before they are taken", OW6)]),
- 19: ("Authorization is enforced by the downstream system, not the model.", [("OWASP LLM06:2025 Excessive Agency", "Implement authorization in downstream systems rather than relying on an LLM to decide if an action is allowed or not", OW6)]),
- 20: ("Prompt injection, including indirect injection through external content, is risk LLM01.", [
-     ("OWASP LLM01:2025 Prompt Injection", "Indirect prompt injections occur when an LLM accepts input from external sources, such as websites or files", OW1),
-     ("OWASP Top 10 for LLM Applications", "LLM01:2025 Prompt Injection", "https://genai.owasp.org/llm-top-10/")]),
- 21: ("No fool-proof prevention of prompt injection is known.", [("OWASP LLM01:2025", "it is unclear if there are fool-proof methods of prevention for prompt injection", OW1)]),
- 22: ("Mark untrusted content; filter input and output.", [
-     ("OWASP LLM01:2025", "Separate and clearly denote untrusted content", OW1),
-     ("OWASP LLM01:2025", "Implement input and output filtering", OW1)]),
- 23: ("Sensitive personal data should be kept out of logs, or masked.", [("OWASP Logging Cheat Sheet", "should usually not be recorded directly in the logs", CS)]),
+     ("MCP documentation", "an open-source standard for connecting AI applications to external systems", "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro")]),
+ 17: ("Give tools the fewest permissions needed.", [("OWASP LLM03:2026 Excessive Agency", "Limit the permissions that LLM tools are granted to other systems to the minimum necessary", OW3)]),
+ 18: ("A human approves high-impact actions.", [("OWASP LLM03:2026 Excessive Agency", "require a human to approve high-impact actions before they are taken", OW3)]),
+ 19: ("Authorization is enforced in logic, not by the model.", [("OWASP LLM03:2026 Excessive Agency", "Implement authorization in logic rather than relying on an LLM to decide if an action is allowed or not", OW3)]),
+ 20: ("Prompt injection, including indirect injection through external content, is LLM01:2026.", [
+     ("OWASP LLM01:2026 Prompt Injection", "The model ingests content from an external source (a web page, a document, an email", OW1),
+     ("OWASP Top 10 for LLM Applications 2026", "LLM01:2026 Prompt Injection", "https://genai.owasp.org/top-10-for-llm-applications-2026/")]),
+ 21: ("No reliable prevention of prompt injection is known.", [("OWASP LLM01:2026 Prompt Injection", "no reliable prevention mechanism exists today", OW1)]),
+ 22: ("Label external content and filter it; labelling alone can be beaten.", [
+     ("OWASP LLM01:2026 Prompt Injection", "Pass external content through a structurally separate, provenance-labeled channel", OW1),
+     ("OWASP LLM01:2026 Prompt Injection", "Filter at every modality boundary", OW1),
+     ("OWASP LLM01:2026 Prompt Injection", "This reduces attack success in non-adaptive tests only", OW1)]),
+ 23: ("PII is information that can identify a person; collect only what you need and keep it out of logs.", [
+     ("NIST glossary", "Information that can be used to distinguish or trace an individual's identity, either alone or when combined with other information", "https://csrc.nist.gov/glossary/term/PII"),
+     ("Microsoft GDPR guidance", "Minimize the collection and storage of personal data to only what's adequate and relevant for the intended purpose", "https://learn.microsoft.com/en-us/compliance/regulatory/gdpr"),
+     ("OWASP Logging Cheat Sheet", "should usually not be recorded directly in the logs", CS)]),
  24: ("A golden dataset is trusted input-output pairs used for testing.", [("Microsoft Well-Architected", "golden dataset consists of trusted input-output pairs, typically created or validated by humans", WAF)]),
  25: ("Rule-based and model-as-judge evaluators exist; judges have biases.", [
      ("Microsoft Foundry observability", "AI-assisted evaluators use a judge model to score responses", OBS),
@@ -61,7 +67,7 @@ C = {
      ("Microsoft Foundry observability", "integrate automated quality gates into CI/CD pipelines", OBS),
      ("Microsoft Well-Architected", "prevents quality regressions", WAF)]),
  27: ("Production monitoring continues after release.", [("Microsoft Foundry observability", "Production monitoring ensures your deployed AI applications maintain quality and performance in real-world conditions", OBS)]),
- 28: ("Kubernetes can add copies when load rises.", [("Kubernetes docs", "Horizontal scaling means that the response to increased load is to deploy more Pods", "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/")]),
+ 28: ("Kubernetes can add copies when load rises.", [("Kubernetes docs", "Horizontal scaling means that the response to increased load is to deploy more Pods", "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/")]),
  29: ("A queue lets workers handle tasks asynchronously.", [("Microsoft Competing Consumers", "pass requests through a messaging system to a consumer service that handles them asynchronously", L + "architecture/patterns/competing-consumers")]),
  30: ("A cache speeds up repeated access; Redis is an in-memory data store.", [
      ("Microsoft Cache-Aside", "Applications use a cache to improve performance for repeated access to information in a data store", L + "architecture/patterns/cache-aside"),
@@ -79,17 +85,20 @@ C = {
      ("AWS SageMaker shadow tests", "without any end user impact", "https://docs.aws.amazon.com/sagemaker/latest/dg/shadow-tests.html")]),
  38: ("A canary is a partial, time-limited release that is evaluated.", [("Google SRE workbook", "a partial and time-limited deployment of a change in a service and its evaluation", "https://sre.google/workbook/canarying-releases/")]),
  39: ("A gateway can centralise authentication for services.", [("Microsoft Gateway Offloading", "When multiple services share responsibilities such as authentication, monitoring, or protocol translation", L + "architecture/patterns/gateway-offloading")]),
- 40: ("Rate-limit and log an agent's actions.", [
-     ("OWASP LLM06:2025 Excessive Agency", "Implement rate-limiting to reduce the number of undesirable actions that can take place within a given time period", OW6),
-     ("OWASP LLM06:2025 Excessive Agency", "Log and monitor the activity of LLM extensions and downstream systems", OW6)]),
+ 40: ("Rate-limit and log an agent's tool use.", [
+     ("OWASP LLM03:2026 Excessive Agency", "halt, rate-limit or escalate for human review", OW3),
+     ("OWASP LLM03:2026 Excessive Agency", "Log and monitor the activity of LLM tools and downstream systems", OW3)]),
  41: ("Before retrying, consider whether the operation is idempotent.", [("Microsoft Retry pattern", "Consider whether the operation is idempotent", L + "architecture/patterns/retry")]),
  42: ("Sandboxing is one of the controls for agents.", [("OWASP AI Agent Security Cheat Sheet", "least privilege, short-lived credentials, egress policy or sandboxing", "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html")]),
+ 43: ("A model router can pick a faster or a stronger model per request.", [("Microsoft Foundry model router", "a fast model for a quick classification or edit, and a reasoning model for planning", L + "foundry/openai/concepts/model-router")]),
 }
 
 out = ["# How companies build AI agents: sources", "",
        "Checked 2026-12-16 against the pages below (snapshots cached by `review_tools.snapshot`). Quotes are verbatim.",
-       "OWASP: the current list found on genai.owasp.org on this date is the 2025 edition; prompt injection is LLM01.",
-       "NIST AI RMF is not cited: the script does not mention risk-management frameworks.", ""]
+       "OWASP: the Top 10 for LLM Applications 2026 edition (released 4 August 2026). LLM01:2026 Prompt Injection,",
+       "LLM03:2026 Excessive Agency. MCP: the latest specification revision on this date is 2026-07-28.",
+       "Microsoft pages that moved are cited at their current addresses; the '(classic)' embeddings page is replaced.",
+       "NIST is cited only for the definition of PII; no risk-management framework is mentioned.", ""]
 for n, (claim, src) in C.items():
     out += [f"**c{n}. {claim}**"] + [f'- {name}: "{q}" {url}' for name, q, url in src] + [""]
 Path(__file__).with_name("sources.md").write_text("\n".join(out), encoding="utf-8")

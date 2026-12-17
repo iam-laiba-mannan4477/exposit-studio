@@ -150,7 +150,7 @@ CHAPTERS = [
 # Laiba -> "Lye-bah"). Applied with tts.spoken(text, PRON) before synthesis only; never shown.
 PRON = {"LLM": "L L M", "LLMs": "L L Ms", "RAG": "rag", "MCP": "M C P", "PII": "P I I", "CI": "C I",
         "p99": "P ninety-nine", "99": "ninety-nine", "100": "one hundred", "Postgres": "post-gres", "Redis": "red-iss",
-        "vLLM": "V L L M", "OWASP": "Oh-wasp", "GPUs": "G P Us", "GPU": "G P U", "ID": "I D"}
+        "vLLM": "V L L M", "OWASP": "Oh-wasp", "GPUs": "G P Use", "GPU": "G P U", "ID": "I D"}
 
 
 def tts_spoken(text):

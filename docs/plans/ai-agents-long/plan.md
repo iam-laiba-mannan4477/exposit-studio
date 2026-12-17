@@ -52,5 +52,16 @@ Result: `audio/report.md`. Re-running the command resumes.
 The three lines the report flagged (`cold_03`, `ch8_13`, `ch9_05`: the aligner mis-hears AI/P99/cue, a transcript issue) are covered by that approval; nothing is re-recorded.
 WAVs are not in git; the reports and per-line state are.
 
-## G3 (in progress): storyboard + preview of the cold open and chapters 1-2
-See `storyboard.md`, `toolkit.md`, `qa-report.md`.
+## G3 (2026-12-17): storyboard + preview of the cold open and chapters 1-2: READY FOR THE OWNER (pending review)
+| Item | Where |
+|---|---|
+| **Preview video** (cold open + chapters 1-2, 130 s, 1080p30, voice + music + SFX) | `docs/plans/ai-agents-long/preview-g3.mp4` (not in git, like every mp4) |
+| Storyboard for the whole video, the fixed diagram layout, the build order by chapter, pattern interrupts, the 9 interview-answer card texts for review | `storyboard.md` |
+| Table "studio tool -> where it is used", with a reason for each unused tool | `toolkit.md` |
+| QA report: problems found and fixed, QC suite, sync table (87 word cues, 0 outside -0.10..+0.05 s; 62 structure cues exempt with reasons) | `qa-report.md` |
+| Stills sheet of the preview | `stills/qa-stills-sheet.png` |
+| Word times for all 114 narrated lines (CTC) | `audio/lines/*.timing.json` (from `measure.py`) |
+
+Open points for the owner: the 3D loop orbit is a labelled 2D stand-in; CAMBI/VMAF cannot run here (no libvmaf in the container's ffmpeg);
+the interview-answer card texts still need the reviewer; the centre box says "Model" in chapters 1-2 and "Agent" in the montage.
+Render and rebuild: `render_g3.sh` (tmux command in its header). Not started: G4 (full render, Blender shots as commands, e2e sync, QA, final QC), G5.

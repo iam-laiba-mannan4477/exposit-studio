@@ -120,10 +120,11 @@ def main():
     fx_pk = float(np.max(np.abs(fx)) or 1.0)
     fx_g = min(1.0, float(np.max(np.abs(voice))) * 10 ** (-19 / 20) / fx_pk)
     mix = voice + music * mus_g + fx * fx_g
-    mono = ML.master(mix.astype(np.float32), SR, -14.0, -1.0)
+    st = ML.master(np.stack([mix, mix], 1).astype(np.float32), SR, -14.0, -1.0)     # master the STEREO signal (dual mono adds 3 LU)
+    mono = st[:, 0]
     out = P / "out"; out.mkdir(exist_ok=True)
-    sf.write(str(out / "preview_audio.wav"), np.stack([mono, mono], 1), SR)
-    m = ML.measure(mono, SR)
+    sf.write(str(out / "preview_audio.wav"), st, SR)
+    m = ML.measure(st, SR)
     rep = dict(duration=round(len(mono) / SR, 2), loudness=m, music_below_voice_db=round(20 * np.log10(v / (rms(music * mus_g, talk))), 1),
                effects_peak_below_voice_peak_db=round(20 * np.log10(float(np.max(np.abs(voice))) / (fx_pk * fx_g)), 1), events=len(events(pv)))
     (out / "audio-report.json").write_text(json.dumps(rep, indent=1))

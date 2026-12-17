@@ -116,8 +116,8 @@ class Preview:
         for e in D.EDGES:
             self.eout[e].append(self.collapse)
         # chapter card 1 (between cold_06 and ch1_01)
-        self.card1 = Fixed("chapter card 1", E("cold_06") + 0.18, 0.5, e_io, why="chapter card + sting between chapters")
-        self.card1_out = Fixed("chapter card 1 out", S("ch1_01") - 0.05, 0.4, e_io, why="chapter card out (J-cut: voice leads 0.15 s)")
+        self.card1 = Fixed("chapter card 1", E("cold_06") + 0.45, 0.5, e_io, why="chapter card + sting between chapters")
+        self.card1_out = Fixed("chapter card 1 out", S("ch1_01") - 0.32, 0.35, e_io, why="chapter card out (J-cut: voice leads 0.15 s)")
         self.model_reset = Fixed("Model box leaves with the card", self.card1.t0 + 0.2, 0.3, e_io, why="the diagram restarts at chapter 1")
         self.nout["agent"].append(self.model_reset)
 
@@ -183,9 +183,9 @@ class Preview:
         self.ans1_out = Fixed("interview answer card 1 out", S("ch1_12") + 0.9, 0.4, e_io, why="card leaves into the B-roll")
         # --- 1.12 B-roll (2D stand-in for the Blender agent-loop orbit)
         self.orbit_in = Fixed("B-roll orbit in", S("ch1_12") + 0.85, 0.5, e_io, why="B-roll between chapters (3D shot in G4)")
-        self.orbit_out = Fixed("B-roll orbit out", S("ch2_01") - 0.1, 0.4, e_io, why="cut into chapter 2 on a sentence boundary")
-        self.card2 = Fixed("chapter card 2", E("ch1_12") + 0.15, 0.5, e_io, why="chapter card + sting between chapters")
-        self.card2_out = Fixed("chapter card 2 out", S("ch2_01") - 0.05, 0.4, e_io, why="chapter card out")
+        self.orbit_out = Fixed("B-roll orbit out", E("ch1_12") + 0.85, 0.3, e_io, why="cut into chapter 2 on a sentence boundary")
+        self.card2 = Fixed("chapter card 2", E("ch1_12") + 0.78, 0.5, e_io, why="chapter card + sting between chapters")
+        self.card2_out = Fixed("chapter card 2 out", S("ch2_01") - 0.32, 0.35, e_io, why="chapter card out")
         self.eq_model_out = Fixed("equation out", E("ch1_11") + 0.05, 0.4, e_io, why="equation hands over to the answer card")
 
     def _ch2(self, cue, S, E):
@@ -353,7 +353,7 @@ class Preview:
     # --- the world (diagram) under the camera
     def draw_world(self, c, t):
         dim = 0.0
-        dim = max(dim, 0.72 * self.lp_in.p(t) * (1 - self.lp_out.p(t)))
+        dim = max(dim, 0.8 * self.lp_in.p(t) * (1 - self.lp_out.p(t)))
         dim = max(dim, 0.8 * self.code_in.p(t) * (1 - self.code_out.p(t)))
         dim = max(dim, 0.8 * self.q_in.p(t) * (1 - self.ans1_out.p(t)))
         dim = max(dim, 0.8 * self.ans2.p(t) * (1 - self.ans2_out.p(t)))
@@ -365,7 +365,7 @@ class Preview:
         self.draw_intro_shapes(c, t)
         for e in list(D.EDGES) + ["agent>hosted", "agent>selfh"]:
             k = self.vis_e(e, t)
-            if k > 0:
+            if k > 0.02:
                 al = (1 - 0.7 * dim)
                 if e in ("agent>hosted", "agent>selfh"):
                     self.draw_direct(c, e, k, al, t)
@@ -393,7 +393,7 @@ class Preview:
         self.draw_world_chips(c, t, dim)
         c.restore()
         if dim > 0.01:
-            c.drawRect(skia.Rect.MakeWH(W, H), paint(BG, 0.95 * dim / 0.8))
+            c.drawRect(skia.Rect.MakeWH(W, H), paint(BG, 0.99 * dim / 0.8))
 
     def node_label(self, n, t):
         if n == "agent" and t < self.collapse.t0 and t > self.nin["agent"][0].t0:
@@ -467,6 +467,7 @@ class Preview:
         pos = D.pos
         hx, hy = pos("hosted"); sx, sy = pos("selfh"); gx, gy = pos("mgw"); ax, ay = pos("agent")
         al = 1 - 0.7 * dim
+        ga = al * (1 - self.desk.p(t))                          # the gateway demo tags leave with the front-desk card
         tg = al * (1 - self.sc_in.p(t))                         # the tags leave when the scorecard comes
         if self.api.on(t):
             pill(c, hx, hy - 98, "API", LAYER["infra"], tg * self.api.p(t), 34, icon_name="plug")
@@ -503,7 +504,7 @@ class Preview:
             pill(c, (ax + hx) / 2 + 30, (ay + hy) / 2 - 60, "PROVIDER RUNS THE MODEL" if t > self.pk_ret.t0 else "TEXT GOES OUT", LAYER["infra"], al, 28)
         if gone:
             if self.door.on(t):
-                pill(c, gx, gy + 96, "ONE DOOR", LAYER["infra"], al * self.door.p(t), 32, icon_name="router")
+                pill(c, gx, gy - 98, "ONE DOOR", LAYER["infra"], ga * self.door.p(t), 32, icon_name="router")
             if self.easy.on(t):
                 k = (t - self.easy.t0) / self.easy.dur
                 if 0 < k < 1:
@@ -513,12 +514,12 @@ class Preview:
                     else:
                         D.packet(c, "mgw>hosted", seg - 1, LAYER["warn"])
             if self.cheap.on(t) and t < self.down.t0 + 0.5:
-                pill(c, hx + 40, hy + 88, "CHEAPER MODEL", LAYER["warn"], al * self.cheap.p(t) * (1 - clamp((t - self.down.t0) / 0.4)), 30)
+                pill(c, hx + 40, hy + 88, "CHEAPER MODEL", LAYER["warn"], ga * self.cheap.p(t) * (1 - clamp((t - self.down.t0) / 0.4)), 30)
             if self.down.on(t):
                 k = self.down.p(t)
                 x0, y0, w_, h_ = hx - D.NW / 2, hy - D.NH / 2, D.NW, D.NH
-                rrect(c, x0, y0, w_, h_, 22, None, LAYER["security"], al * k, 5, glow=0.8 * k, glow_color=LAYER["security"])
-                pill(c, hx, hy - 98, "DOWN", LAYER["security"], al * k, 32, icon_name="triangle-alert")
+                rrect(c, x0, y0, w_, h_, 22, None, LAYER["security"], ga * k, 5, glow=0.8 * k, glow_color=LAYER["security"])
+                pill(c, hx, hy - 98, "DOWN", LAYER["security"], ga * k, 32, icon_name="triangle-alert")
                 if self.tries.on(t):
                     kk = (t - self.tries.t0) / self.tries.dur
                     if 0 < kk < 1:
@@ -528,17 +529,18 @@ class Preview:
                         else:
                             D.packet(c, "mgw>selfh", seg - 1, LAYER["core"])
             if self.lim.on(t):
-                pill(c, gx - 40, gy - 98, "RATE LIMIT", LAYER["infra"], al * self.lim.p(t), 30, icon_name="gauge")
+                pill(c, gx - 10, gy - 170, "RATE LIMIT", LAYER["infra"], ga * self.lim.p(t), 30, icon_name="gauge")
             if self.spend.on(t):
-                pill(c, gx + 60, gy + 96 if not self.door.on(t) else gy + 176, "SPEND  $0.42", LAYER["infra"], al * self.spend.p(t), 30, icon_name="timer")
+                pill(c, gx + 20, gy + 96, "SPEND  $0.42", LAYER["infra"], ga * self.spend.p(t), 30, icon_name="timer")
         # chapter 2 catch: the help pages are outside the brain, with a question mark
         if self.pages.on(t):
             dx, dy = pos("docs")
             k = self.pages.p(t)
             f = font(96, "Bold")
-            c.drawString("?", dx + 170 - 14, dy - 60, f, paint(LAYER["warn"], al * k))
+            c.drawString("?", dx - 22, dy - 66, f, paint(LAYER["warn"], al * k))
             if t > self.pages.t1:
-                M.indicate(c, skia.Rect.MakeXYWH(dx - 170, dy - 56, 340, 112), clamp((t - self.pages.t1) / 0.8), 0xFF52A7F5, 1.1)
+                M.indicate_wrap(c, skia.Rect.MakeXYWH(dx - 170, dy - 56, 340, 112), clamp((t - self.pages.t1) / 0.8),
+                                lambda cc: D.draw_node(cc, "docs", 1.0, 1.0), 0xFF52A7F5, 1.1)
 
     # --- screen-space overlays
     def draw_overlays(self, c, t):
@@ -772,7 +774,7 @@ class Preview:
         # the scorecard
         a = self.sc_in.p(t) * (1 - self.sc_out.p(t))
         if a > 0.01:
-            c.drawRect(skia.Rect.MakeWH(W, H), paint(BG, 0.88 * a))
+            c.drawRect(skia.Rect.MakeWH(W, H), paint(BG, 0.98 * a))
             items = [("COST", "gauge", LAYER["warn"]), ("SPEED", "zap", LAYER["knowledge"]), ("PRIVACY", "lock", LAYER["security"]), ("CONTROL", "settings", LAYER["tools"])]
             for i, ((lab, ic, col), cu) in enumerate(zip(items, self.sc)):
                 k = cu.p(t)
@@ -788,7 +790,7 @@ class Preview:
         # the front desk analogy
         a = self.desk.p(t) * (1 - self.desk_out.p(t))
         if a > 0.01:
-            c.drawRect(skia.Rect.MakeWH(W, H), paint(BG, 0.88 * a))
+            c.drawRect(skia.Rect.MakeWH(W, H), paint(BG, 0.98 * a))
             k = self.desk.p(t)
             dx, dy = 760, 520
             card(c, dx - 190, dy - 110, 380, 220, a, LAYER["infra"], PANEL, 30, 4, glow=0.3 * k, glow_color=LAYER["infra"])

@@ -12,5 +12,5 @@ $PY $D/render_preview.py --video --part 1/2 &
 $PY $D/render_preview.py --video --part 2/2 &
 wait
 printf "file 'preview_silent_1of2.mp4'\nfile 'preview_silent_2of2.mp4'\n" > $D/out/parts.txt
-ffmpeg -y -loglevel error -f concat -safe 0 -i $D/out/parts.txt -i $D/out/preview_audio.wav -c:v copy -c:a aac -b:a 192k -shortest $D/preview-g3.mp4
+ffmpeg -y -loglevel error -f concat -safe 0 -i $D/out/parts.txt -i $D/out/preview_audio.wav -c:v copy -c:a aac -b:a 192k -movflags +faststart -shortest $D/preview-g3.mp4
 ls -l $D/preview-g3.mp4

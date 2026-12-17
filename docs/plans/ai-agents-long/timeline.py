@@ -19,7 +19,7 @@ import lines as LL
 A = P / "audio" / "lines"
 LEAD = 0.10                     # seconds of silence kept before the first word
 FIRST = 0.60                    # the first line starts here (the hook is already on screen in frame 1)
-CH_GAP = 1.30                   # gap before a chapter's first line (card + sting)
+CH_GAP = 2.6                    # gap before a chapter's first line (chapter card + sting; the card holds about 1.5 s)
 END_TAIL = 1.2
 
 

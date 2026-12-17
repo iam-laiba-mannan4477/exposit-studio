@@ -1,0 +1,99 @@
+{
+ "uid": "ch4_07",
+ "duration": 2.638,
+ "text": "Give each tool the least access it needs.",
+ "spoken": "Give each tool the least access it needs.",
+ "words": [
+  {
+   "w": "Give",
+   "s": 0.222,
+   "e": 0.403,
+   "conf": 0.905
+  },
+  {
+   "w": "each",
+   "s": 0.524,
+   "e": 0.665,
+   "conf": 0.934
+  },
+  {
+   "w": "tool",
+   "s": 0.805,
+   "e": 1.027,
+   "conf": 0.892
+  },
+  {
+   "w": "the",
+   "s": 1.128,
+   "e": 1.208,
+   "conf": 0.999
+  },
+  {
+   "w": "least",
+   "s": 1.289,
+   "e": 1.51,
+   "conf": 0.996
+  },
+  {
+   "w": "access",
+   "s": 1.712,
+   "e": 2.034,
+   "conf": 0.989
+  },
+  {
+   "w": "it",
+   "s": 2.135,
+   "e": 2.175,
+   "conf": 0.998
+  },
+  {
+   "w": "needs.",
+   "s": 2.235,
+   "e": 2.517,
+   "conf": 0.971
+  }
+ ],
+ "disp": [
+  {
+   "w": "Give",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "each",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "tool",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "the",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "least",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "access",
+   "a": 5,
+   "b": 6
+  },
+  {
+   "w": "it",
+   "a": 6,
+   "b": 7
+  },
+  {
+   "w": "needs.",
+   "a": 7,
+   "b": 8
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

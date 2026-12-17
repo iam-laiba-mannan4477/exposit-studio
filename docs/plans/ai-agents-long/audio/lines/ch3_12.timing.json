@@ -1,0 +1,143 @@
+{
+ "uid": "ch3_12",
+ "duration": 3.299,
+ "text": "Put those chunks in the prompt, the text you send the model.",
+ "spoken": "Put those chunks in the prompt, the text you send the model.",
+ "words": [
+  {
+   "w": "Put",
+   "s": 0.382,
+   "e": 0.523,
+   "conf": 0.995
+  },
+  {
+   "w": "those",
+   "s": 0.583,
+   "e": 0.744,
+   "conf": 0.973
+  },
+  {
+   "w": "chunks",
+   "s": 0.825,
+   "e": 1.066,
+   "conf": 1.0
+  },
+  {
+   "w": "in",
+   "s": 1.126,
+   "e": 1.167,
+   "conf": 0.997
+  },
+  {
+   "w": "the",
+   "s": 1.227,
+   "e": 1.287,
+   "conf": 0.998
+  },
+  {
+   "w": "prompt,",
+   "s": 1.348,
+   "e": 1.629,
+   "conf": 0.828
+  },
+  {
+   "w": "the",
+   "s": 1.931,
+   "e": 2.012,
+   "conf": 0.998
+  },
+  {
+   "w": "text",
+   "s": 2.072,
+   "e": 2.293,
+   "conf": 1.0
+  },
+  {
+   "w": "you",
+   "s": 2.374,
+   "e": 2.454,
+   "conf": 1.0
+  },
+  {
+   "w": "send",
+   "s": 2.535,
+   "e": 2.716,
+   "conf": 0.995
+  },
+  {
+   "w": "the",
+   "s": 2.776,
+   "e": 2.836,
+   "conf": 0.995
+  },
+  {
+   "w": "model.",
+   "s": 2.897,
+   "e": 3.178,
+   "conf": 0.993
+  }
+ ],
+ "disp": [
+  {
+   "w": "Put",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "those",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "chunks",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "in",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "the",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "prompt,",
+   "a": 5,
+   "b": 6
+  },
+  {
+   "w": "the",
+   "a": 6,
+   "b": 7
+  },
+  {
+   "w": "text",
+   "a": 7,
+   "b": 8
+  },
+  {
+   "w": "you",
+   "a": 8,
+   "b": 9
+  },
+  {
+   "w": "send",
+   "a": 9,
+   "b": 10
+  },
+  {
+   "w": "the",
+   "a": 10,
+   "b": 11
+  },
+  {
+   "w": "model.",
+   "a": 11,
+   "b": 12
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

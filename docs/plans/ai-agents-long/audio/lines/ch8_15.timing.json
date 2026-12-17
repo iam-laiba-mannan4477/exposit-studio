@@ -1,0 +1,132 @@
+{
+ "uid": "ch8_15",
+ "duration": 2.578,
+ "text": "But how do you switch it on without breaking the shop?",
+ "spoken": "But how do you switch it on without breaking the shop?",
+ "words": [
+  {
+   "w": "But",
+   "s": 0.222,
+   "e": 0.302,
+   "conf": 0.999
+  },
+  {
+   "w": "how",
+   "s": 0.383,
+   "e": 0.504,
+   "conf": 1.0
+  },
+  {
+   "w": "do",
+   "s": 0.544,
+   "e": 0.584,
+   "conf": 0.997
+  },
+  {
+   "w": "you",
+   "s": 0.644,
+   "e": 0.725,
+   "conf": 0.997
+  },
+  {
+   "w": "switch",
+   "s": 0.806,
+   "e": 1.007,
+   "conf": 0.962
+  },
+  {
+   "w": "it",
+   "s": 1.067,
+   "e": 1.108,
+   "conf": 0.999
+  },
+  {
+   "w": "on",
+   "s": 1.229,
+   "e": 1.289,
+   "conf": 0.998
+  },
+  {
+   "w": "without",
+   "s": 1.41,
+   "e": 1.652,
+   "conf": 0.999
+  },
+  {
+   "w": "breaking",
+   "s": 1.732,
+   "e": 2.034,
+   "conf": 0.987
+  },
+  {
+   "w": "the",
+   "s": 2.095,
+   "e": 2.155,
+   "conf": 1.0
+  },
+  {
+   "w": "shop?",
+   "s": 2.215,
+   "e": 2.457,
+   "conf": 0.992
+  }
+ ],
+ "disp": [
+  {
+   "w": "But",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "how",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "do",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "you",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "switch",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "it",
+   "a": 5,
+   "b": 6
+  },
+  {
+   "w": "on",
+   "a": 6,
+   "b": 7
+  },
+  {
+   "w": "without",
+   "a": 7,
+   "b": 8
+  },
+  {
+   "w": "breaking",
+   "a": 8,
+   "b": 9
+  },
+  {
+   "w": "the",
+   "a": 9,
+   "b": 10
+  },
+  {
+   "w": "shop?",
+   "a": 10,
+   "b": 11
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

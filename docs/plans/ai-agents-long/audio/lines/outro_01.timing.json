@@ -1,0 +1,99 @@
+{
+ "uid": "outro_01",
+ "duration": 1.937,
+ "text": "Comment the agent you want to see built.",
+ "spoken": "Comment the agent you want to see built.",
+ "words": [
+  {
+   "w": "Comment",
+   "s": 0.202,
+   "e": 0.504,
+   "conf": 1.0
+  },
+  {
+   "w": "the",
+   "s": 0.545,
+   "e": 0.625,
+   "conf": 1.0
+  },
+  {
+   "w": "agent",
+   "s": 0.747,
+   "e": 0.948,
+   "conf": 1.0
+  },
+  {
+   "w": "you",
+   "s": 0.989,
+   "e": 1.069,
+   "conf": 1.0
+  },
+  {
+   "w": "want",
+   "s": 1.11,
+   "e": 1.251,
+   "conf": 0.994
+  },
+  {
+   "w": "to",
+   "s": 1.312,
+   "e": 1.372,
+   "conf": 1.0
+  },
+  {
+   "w": "see",
+   "s": 1.412,
+   "e": 1.554,
+   "conf": 0.972
+  },
+  {
+   "w": "built.",
+   "s": 1.634,
+   "e": 1.816,
+   "conf": 0.941
+  }
+ ],
+ "disp": [
+  {
+   "w": "Comment",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "the",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "agent",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "you",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "want",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "to",
+   "a": 5,
+   "b": 6
+  },
+  {
+   "w": "see",
+   "a": 6,
+   "b": 7
+  },
+  {
+   "w": "built.",
+   "a": 7,
+   "b": 8
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

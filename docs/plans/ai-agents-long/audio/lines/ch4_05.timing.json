@@ -1,0 +1,176 @@
+{
+ "uid": "ch4_05",
+ "duration": 4.739,
+ "text": "So your code checks first. Is the input valid? Is this the customer's own order?",
+ "spoken": "So your code checks first. Is the input valid? Is this the customer's own order?",
+ "words": [
+  {
+   "w": "So",
+   "s": 0.141,
+   "e": 0.221,
+   "conf": 0.999
+  },
+  {
+   "w": "your",
+   "s": 0.301,
+   "e": 0.422,
+   "conf": 0.827
+  },
+  {
+   "w": "code",
+   "s": 0.482,
+   "e": 0.703,
+   "conf": 0.999
+  },
+  {
+   "w": "checks",
+   "s": 0.783,
+   "e": 1.004,
+   "conf": 0.994
+  },
+  {
+   "w": "first.",
+   "s": 1.084,
+   "e": 1.345,
+   "conf": 0.999
+  },
+  {
+   "w": "Is",
+   "s": 1.767,
+   "e": 1.827,
+   "conf": 0.999
+  },
+  {
+   "w": "the",
+   "s": 1.888,
+   "e": 1.988,
+   "conf": 0.97
+  },
+  {
+   "w": "input",
+   "s": 2.068,
+   "e": 2.329,
+   "conf": 0.777
+  },
+  {
+   "w": "valid?",
+   "s": 2.39,
+   "e": 2.691,
+   "conf": 0.916
+  },
+  {
+   "w": "Is",
+   "s": 3.153,
+   "e": 3.213,
+   "conf": 1.0
+  },
+  {
+   "w": "this",
+   "s": 3.273,
+   "e": 3.394,
+   "conf": 0.943
+  },
+  {
+   "w": "the",
+   "s": 3.474,
+   "e": 3.534,
+   "conf": 0.999
+  },
+  {
+   "w": "customer's",
+   "s": 3.594,
+   "e": 4.016,
+   "conf": 0.924
+  },
+  {
+   "w": "own",
+   "s": 4.177,
+   "e": 4.277,
+   "conf": 0.879
+  },
+  {
+   "w": "order?",
+   "s": 4.418,
+   "e": 4.598,
+   "conf": 0.962
+  }
+ ],
+ "disp": [
+  {
+   "w": "So",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "your",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "code",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "checks",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "first.",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "Is",
+   "a": 5,
+   "b": 6
+  },
+  {
+   "w": "the",
+   "a": 6,
+   "b": 7
+  },
+  {
+   "w": "input",
+   "a": 7,
+   "b": 8
+  },
+  {
+   "w": "valid?",
+   "a": 8,
+   "b": 9
+  },
+  {
+   "w": "Is",
+   "a": 9,
+   "b": 10
+  },
+  {
+   "w": "this",
+   "a": 10,
+   "b": 11
+  },
+  {
+   "w": "the",
+   "a": 11,
+   "b": 12
+  },
+  {
+   "w": "customer's",
+   "a": 12,
+   "b": 13
+  },
+  {
+   "w": "own",
+   "a": 13,
+   "b": 14
+  },
+  {
+   "w": "order?",
+   "a": 14,
+   "b": 15
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

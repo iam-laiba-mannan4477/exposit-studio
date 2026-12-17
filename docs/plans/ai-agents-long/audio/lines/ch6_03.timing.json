@@ -1,0 +1,187 @@
+{
+ "uid": "ch6_03",
+ "duration": 5.939,
+ "text": "OWASP, an open security project, ranks it the number one risk for large language model apps.",
+ "spoken": "Oh-wasp, an open security project, ranks it the number one risk for large language model apps.",
+ "words": [
+  {
+   "w": "Oh-wasp,",
+   "s": 0.562,
+   "e": 0.923,
+   "conf": 0.856
+  },
+  {
+   "w": "an",
+   "s": 1.304,
+   "e": 1.344,
+   "conf": 0.999
+  },
+  {
+   "w": "open",
+   "s": 1.485,
+   "e": 1.665,
+   "conf": 0.992
+  },
+  {
+   "w": "security",
+   "s": 1.746,
+   "e": 2.127,
+   "conf": 0.978
+  },
+  {
+   "w": "project,",
+   "s": 2.207,
+   "e": 2.608,
+   "conf": 1.0
+  },
+  {
+   "w": "ranks",
+   "s": 2.869,
+   "e": 3.09,
+   "conf": 0.982
+  },
+  {
+   "w": "it",
+   "s": 3.17,
+   "e": 3.21,
+   "conf": 0.998
+  },
+  {
+   "w": "the",
+   "s": 3.27,
+   "e": 3.351,
+   "conf": 0.907
+  },
+  {
+   "w": "number",
+   "s": 3.451,
+   "e": 3.672,
+   "conf": 0.999
+  },
+  {
+   "w": "one",
+   "s": 3.832,
+   "e": 3.913,
+   "conf": 0.893
+  },
+  {
+   "w": "risk",
+   "s": 3.993,
+   "e": 4.193,
+   "conf": 0.985
+  },
+  {
+   "w": "for",
+   "s": 4.294,
+   "e": 4.394,
+   "conf": 1.0
+  },
+  {
+   "w": "large",
+   "s": 4.494,
+   "e": 4.775,
+   "conf": 1.0
+  },
+  {
+   "w": "language",
+   "s": 4.876,
+   "e": 5.177,
+   "conf": 0.993
+  },
+  {
+   "w": "model",
+   "s": 5.257,
+   "e": 5.498,
+   "conf": 0.988
+  },
+  {
+   "w": "apps.",
+   "s": 5.658,
+   "e": 5.819,
+   "conf": 0.784
+  }
+ ],
+ "disp": [
+  {
+   "w": "OWASP,",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "an",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "open",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "security",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "project,",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "ranks",
+   "a": 5,
+   "b": 6
+  },
+  {
+   "w": "it",
+   "a": 6,
+   "b": 7
+  },
+  {
+   "w": "the",
+   "a": 7,
+   "b": 8
+  },
+  {
+   "w": "number",
+   "a": 8,
+   "b": 9
+  },
+  {
+   "w": "one",
+   "a": 9,
+   "b": 10
+  },
+  {
+   "w": "risk",
+   "a": 10,
+   "b": 11
+  },
+  {
+   "w": "for",
+   "a": 11,
+   "b": 12
+  },
+  {
+   "w": "large",
+   "a": 12,
+   "b": 13
+  },
+  {
+   "w": "language",
+   "a": 13,
+   "b": 14
+  },
+  {
+   "w": "model",
+   "a": 14,
+   "b": 15
+  },
+  {
+   "w": "apps.",
+   "a": 15,
+   "b": 16
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

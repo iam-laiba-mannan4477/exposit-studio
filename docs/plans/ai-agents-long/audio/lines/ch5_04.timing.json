@@ -1,0 +1,132 @@
+{
+ "uid": "ch5_04",
+ "duration": 3.899,
+ "text": "Session state, like a refund awaiting approval, goes in a database.",
+ "spoken": "Session state, like a refund awaiting approval, goes in a database.",
+ "words": [
+  {
+   "w": "Session",
+   "s": 0.221,
+   "e": 0.523,
+   "conf": 0.965
+  },
+  {
+   "w": "state,",
+   "s": 0.603,
+   "e": 0.844,
+   "conf": 0.972
+  },
+  {
+   "w": "like",
+   "s": 1.085,
+   "e": 1.206,
+   "conf": 1.0
+  },
+  {
+   "w": "a",
+   "s": 1.246,
+   "e": 1.266,
+   "conf": 0.994
+  },
+  {
+   "w": "refund",
+   "s": 1.326,
+   "e": 1.728,
+   "conf": 0.979
+  },
+  {
+   "w": "awaiting",
+   "s": 1.789,
+   "e": 2.11,
+   "conf": 0.983
+  },
+  {
+   "w": "approval,",
+   "s": 2.15,
+   "e": 2.552,
+   "conf": 0.999
+  },
+  {
+   "w": "goes",
+   "s": 2.874,
+   "e": 3.075,
+   "conf": 0.939
+  },
+  {
+   "w": "in",
+   "s": 3.135,
+   "e": 3.175,
+   "conf": 0.995
+  },
+  {
+   "w": "a",
+   "s": 3.236,
+   "e": 3.256,
+   "conf": 0.965
+  },
+  {
+   "w": "database.",
+   "s": 3.316,
+   "e": 3.778,
+   "conf": 0.777
+  }
+ ],
+ "disp": [
+  {
+   "w": "Session",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "state,",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "like",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "a",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "refund",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "awaiting",
+   "a": 5,
+   "b": 6
+  },
+  {
+   "w": "approval,",
+   "a": 6,
+   "b": 7
+  },
+  {
+   "w": "goes",
+   "a": 7,
+   "b": 8
+  },
+  {
+   "w": "in",
+   "a": 8,
+   "b": 9
+  },
+  {
+   "w": "a",
+   "a": 9,
+   "b": 10
+  },
+  {
+   "w": "database.",
+   "a": 10,
+   "b": 11
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

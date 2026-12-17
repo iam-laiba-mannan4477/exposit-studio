@@ -1,0 +1,88 @@
+{
+ "uid": "ch6_10",
+ "duration": 1.937,
+ "text": "Next: how do you know it works?",
+ "spoken": "Next: how do you know it works?",
+ "words": [
+  {
+   "w": "Next:",
+   "s": 0.182,
+   "e": 0.464,
+   "conf": 1.0
+  },
+  {
+   "w": "how",
+   "s": 0.787,
+   "e": 0.908,
+   "conf": 0.941
+  },
+  {
+   "w": "do",
+   "s": 0.968,
+   "e": 1.009,
+   "conf": 0.989
+  },
+  {
+   "w": "you",
+   "s": 1.069,
+   "e": 1.15,
+   "conf": 0.994
+  },
+  {
+   "w": "know",
+   "s": 1.211,
+   "e": 1.332,
+   "conf": 1.0
+  },
+  {
+   "w": "it",
+   "s": 1.412,
+   "e": 1.453,
+   "conf": 0.999
+  },
+  {
+   "w": "works?",
+   "s": 1.533,
+   "e": 1.816,
+   "conf": 0.949
+  }
+ ],
+ "disp": [
+  {
+   "w": "Next:",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "how",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "do",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "you",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "know",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "it",
+   "a": 5,
+   "b": 6
+  },
+  {
+   "w": "works?",
+   "a": 6,
+   "b": 7
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

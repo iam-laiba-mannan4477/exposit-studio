@@ -1,0 +1,132 @@
+{
+ "uid": "ch1_01",
+ "duration": 4.239,
+ "text": "Meet Northwind Outfitters, an online store we invented for this video.",
+ "spoken": "Meet Northwind Outfitters, an online store we invented for this video.",
+ "words": [
+  {
+   "w": "Meet",
+   "s": 0.161,
+   "e": 0.342,
+   "conf": 0.865
+  },
+  {
+   "w": "Northwind",
+   "s": 0.502,
+   "e": 0.964,
+   "conf": 0.921
+  },
+  {
+   "w": "Outfitters,",
+   "s": 1.145,
+   "e": 1.607,
+   "conf": 0.962
+  },
+  {
+   "w": "an",
+   "s": 1.969,
+   "e": 2.029,
+   "conf": 0.963
+  },
+  {
+   "w": "online",
+   "s": 2.17,
+   "e": 2.451,
+   "conf": 0.983
+  },
+  {
+   "w": "store",
+   "s": 2.511,
+   "e": 2.752,
+   "conf": 0.869
+  },
+  {
+   "w": "we",
+   "s": 2.813,
+   "e": 2.893,
+   "conf": 1.0
+  },
+  {
+   "w": "invented",
+   "s": 2.973,
+   "e": 3.335,
+   "conf": 1.0
+  },
+  {
+   "w": "for",
+   "s": 3.415,
+   "e": 3.496,
+   "conf": 0.999
+  },
+  {
+   "w": "this",
+   "s": 3.536,
+   "e": 3.676,
+   "conf": 0.789
+  },
+  {
+   "w": "video.",
+   "s": 3.717,
+   "e": 4.118,
+   "conf": 0.359
+  }
+ ],
+ "disp": [
+  {
+   "w": "Meet",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "Northwind",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "Outfitters,",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "an",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "online",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "store",
+   "a": 5,
+   "b": 6
+  },
+  {
+   "w": "we",
+   "a": 6,
+   "b": 7
+  },
+  {
+   "w": "invented",
+   "a": 7,
+   "b": 8
+  },
+  {
+   "w": "for",
+   "a": 8,
+   "b": 9
+  },
+  {
+   "w": "this",
+   "a": 9,
+   "b": 10
+  },
+  {
+   "w": "video.",
+   "a": 10,
+   "b": 11
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

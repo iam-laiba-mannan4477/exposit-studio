@@ -1,0 +1,154 @@
+{
+ "uid": "ch5_01",
+ "duration": 4.399,
+ "text": "A model doesn't remember your last call. Your system sends the history again.",
+ "spoken": "A model doesn't remember your last call. Your system sends the history again.",
+ "words": [
+  {
+   "w": "A",
+   "s": 0.261,
+   "e": 0.281,
+   "conf": 0.998
+  },
+  {
+   "w": "model",
+   "s": 0.362,
+   "e": 0.623,
+   "conf": 0.998
+  },
+  {
+   "w": "doesn't",
+   "s": 0.703,
+   "e": 0.944,
+   "conf": 0.933
+  },
+  {
+   "w": "remember",
+   "s": 0.984,
+   "e": 1.286,
+   "conf": 0.949
+  },
+  {
+   "w": "your",
+   "s": 1.346,
+   "e": 1.446,
+   "conf": 0.998
+  },
+  {
+   "w": "last",
+   "s": 1.507,
+   "e": 1.687,
+   "conf": 0.997
+  },
+  {
+   "w": "call.",
+   "s": 1.768,
+   "e": 2.009,
+   "conf": 0.952
+  },
+  {
+   "w": "Your",
+   "s": 2.531,
+   "e": 2.651,
+   "conf": 0.997
+  },
+  {
+   "w": "system",
+   "s": 2.712,
+   "e": 3.033,
+   "conf": 0.998
+  },
+  {
+   "w": "sends",
+   "s": 3.174,
+   "e": 3.395,
+   "conf": 0.995
+  },
+  {
+   "w": "the",
+   "s": 3.475,
+   "e": 3.535,
+   "conf": 0.988
+  },
+  {
+   "w": "history",
+   "s": 3.616,
+   "e": 3.937,
+   "conf": 0.992
+  },
+  {
+   "w": "again.",
+   "s": 4.017,
+   "e": 4.278,
+   "conf": 0.662
+  }
+ ],
+ "disp": [
+  {
+   "w": "A",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "model",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "doesn't",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "remember",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "your",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "last",
+   "a": 5,
+   "b": 6
+  },
+  {
+   "w": "call.",
+   "a": 6,
+   "b": 7
+  },
+  {
+   "w": "Your",
+   "a": 7,
+   "b": 8
+  },
+  {
+   "w": "system",
+   "a": 8,
+   "b": 9
+  },
+  {
+   "w": "sends",
+   "a": 9,
+   "b": 10
+  },
+  {
+   "w": "the",
+   "a": 10,
+   "b": 11
+  },
+  {
+   "w": "history",
+   "a": 11,
+   "b": 12
+  },
+  {
+   "w": "again.",
+   "a": 12,
+   "b": 13
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

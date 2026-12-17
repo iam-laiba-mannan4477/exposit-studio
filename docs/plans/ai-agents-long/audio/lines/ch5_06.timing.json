@@ -1,0 +1,177 @@
+{
+ "uid": "ch5_06",
+ "duration": 6.37,
+ "text": "No. PII means personal data that identifies someone. Don't keep what you don't need.",
+ "spoken": "No. P I I means personal data that identifies someone. Don't keep what you don't need.",
+ "words": [
+  {
+   "w": "No.",
+   "s": 0.2,
+   "e": 0.341,
+   "conf": 0.98
+  },
+  {
+   "w": "P",
+   "s": 0.982,
+   "e": 1.002,
+   "conf": 1.0
+  },
+  {
+   "w": "I",
+   "s": 1.362,
+   "e": 1.382,
+   "conf": 0.994
+  },
+  {
+   "w": "I",
+   "s": 1.723,
+   "e": 1.743,
+   "conf": 1.0
+  },
+  {
+   "w": "means",
+   "s": 1.803,
+   "e": 1.983,
+   "conf": 0.947
+  },
+  {
+   "w": "personal",
+   "s": 2.063,
+   "e": 2.464,
+   "conf": 0.971
+  },
+  {
+   "w": "data",
+   "s": 2.544,
+   "e": 2.784,
+   "conf": 0.984
+  },
+  {
+   "w": "that",
+   "s": 2.885,
+   "e": 3.005,
+   "conf": 1.0
+  },
+  {
+   "w": "identifies",
+   "s": 3.065,
+   "e": 3.606,
+   "conf": 0.74
+  },
+  {
+   "w": "someone.",
+   "s": 3.666,
+   "e": 4.006,
+   "conf": 0.965
+  },
+  {
+   "w": "Don't",
+   "s": 4.868,
+   "e": 5.068,
+   "conf": 0.999
+  },
+  {
+   "w": "keep",
+   "s": 5.148,
+   "e": 5.328,
+   "conf": 0.994
+  },
+  {
+   "w": "what",
+   "s": 5.408,
+   "e": 5.509,
+   "conf": 0.993
+  },
+  {
+   "w": "you",
+   "s": 5.549,
+   "e": 5.629,
+   "conf": 1.0
+  },
+  {
+   "w": "don't",
+   "s": 5.789,
+   "e": 6.009,
+   "conf": 0.987
+  },
+  {
+   "w": "need.",
+   "s": 6.07,
+   "e": 6.25,
+   "conf": 0.957
+  }
+ ],
+ "disp": [
+  {
+   "w": "No.",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "PII",
+   "a": 1,
+   "b": 4
+  },
+  {
+   "w": "means",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "personal",
+   "a": 5,
+   "b": 6
+  },
+  {
+   "w": "data",
+   "a": 6,
+   "b": 7
+  },
+  {
+   "w": "that",
+   "a": 7,
+   "b": 8
+  },
+  {
+   "w": "identifies",
+   "a": 8,
+   "b": 9
+  },
+  {
+   "w": "someone.",
+   "a": 9,
+   "b": 10
+  },
+  {
+   "w": "Don't",
+   "a": 10,
+   "b": 11
+  },
+  {
+   "w": "keep",
+   "a": 11,
+   "b": 12
+  },
+  {
+   "w": "what",
+   "a": 12,
+   "b": 13
+  },
+  {
+   "w": "you",
+   "a": 13,
+   "b": 14
+  },
+  {
+   "w": "don't",
+   "a": 14,
+   "b": 15
+  },
+  {
+   "w": "need.",
+   "a": 15,
+   "b": 16
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

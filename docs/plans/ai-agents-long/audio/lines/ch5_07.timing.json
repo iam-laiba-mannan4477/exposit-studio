@@ -1,0 +1,77 @@
+{
+ "uid": "ch5_07",
+ "duration": 1.917,
+ "text": "Mask it in your logs, too.",
+ "spoken": "Mask it in your logs, too.",
+ "words": [
+  {
+   "w": "Mask",
+   "s": 0.444,
+   "e": 0.706,
+   "conf": 0.999
+  },
+  {
+   "w": "it",
+   "s": 0.767,
+   "e": 0.827,
+   "conf": 0.521
+  },
+  {
+   "w": "in",
+   "s": 0.888,
+   "e": 0.928,
+   "conf": 0.996
+  },
+  {
+   "w": "your",
+   "s": 0.969,
+   "e": 1.09,
+   "conf": 0.969
+  },
+  {
+   "w": "logs,",
+   "s": 1.15,
+   "e": 1.453,
+   "conf": 0.988
+  },
+  {
+   "w": "too.",
+   "s": 1.534,
+   "e": 1.796,
+   "conf": 0.334
+  }
+ ],
+ "disp": [
+  {
+   "w": "Mask",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "it",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "in",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "your",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "logs,",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "too.",
+   "a": 5,
+   "b": 6
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

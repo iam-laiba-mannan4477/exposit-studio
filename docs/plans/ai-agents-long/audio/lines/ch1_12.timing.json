@@ -1,0 +1,77 @@
+{
+ "uid": "ch1_12",
+ "duration": 2.578,
+ "text": "Next: which brain should Northwind use?",
+ "spoken": "Next: which brain should Northwind use?",
+ "words": [
+  {
+   "w": "Next:",
+   "s": 0.242,
+   "e": 0.504,
+   "conf": 0.989
+  },
+  {
+   "w": "which",
+   "s": 0.906,
+   "e": 1.067,
+   "conf": 0.999
+  },
+  {
+   "w": "brain",
+   "s": 1.168,
+   "e": 1.41,
+   "conf": 0.998
+  },
+  {
+   "w": "should",
+   "s": 1.47,
+   "e": 1.652,
+   "conf": 0.945
+  },
+  {
+   "w": "Northwind",
+   "s": 1.692,
+   "e": 2.115,
+   "conf": 0.978
+  },
+  {
+   "w": "use?",
+   "s": 2.316,
+   "e": 2.457,
+   "conf": 1.0
+  }
+ ],
+ "disp": [
+  {
+   "w": "Next:",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "which",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "brain",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "should",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "Northwind",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "use?",
+   "a": 5,
+   "b": 6
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

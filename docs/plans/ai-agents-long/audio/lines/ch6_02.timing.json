@@ -1,0 +1,121 @@
+{
+ "uid": "ch6_02",
+ "duration": 3.959,
+ "text": "The agent might obey it. This is called prompt injection.",
+ "spoken": "The agent might obey it. This is called prompt injection.",
+ "words": [
+  {
+   "w": "The",
+   "s": 0.442,
+   "e": 0.523,
+   "conf": 1.0
+  },
+  {
+   "w": "agent",
+   "s": 0.643,
+   "e": 0.924,
+   "conf": 0.954
+  },
+  {
+   "w": "might",
+   "s": 1.065,
+   "e": 1.226,
+   "conf": 0.999
+  },
+  {
+   "w": "obey",
+   "s": 1.306,
+   "e": 1.527,
+   "conf": 0.998
+  },
+  {
+   "w": "it.",
+   "s": 1.628,
+   "e": 1.688,
+   "conf": 1.0
+  },
+  {
+   "w": "This",
+   "s": 2.11,
+   "e": 2.251,
+   "conf": 0.95
+  },
+  {
+   "w": "is",
+   "s": 2.351,
+   "e": 2.412,
+   "conf": 0.978
+  },
+  {
+   "w": "called",
+   "s": 2.492,
+   "e": 2.773,
+   "conf": 0.964
+  },
+  {
+   "w": "prompt",
+   "s": 2.954,
+   "e": 3.256,
+   "conf": 0.949
+  },
+  {
+   "w": "injection.",
+   "s": 3.376,
+   "e": 3.838,
+   "conf": 1.0
+  }
+ ],
+ "disp": [
+  {
+   "w": "The",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "agent",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "might",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "obey",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "it.",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "This",
+   "a": 5,
+   "b": 6
+  },
+  {
+   "w": "is",
+   "a": 6,
+   "b": 7
+  },
+  {
+   "w": "called",
+   "a": 7,
+   "b": 8
+  },
+  {
+   "w": "prompt",
+   "a": 8,
+   "b": 9
+  },
+  {
+   "w": "injection.",
+   "a": 9,
+   "b": 10
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

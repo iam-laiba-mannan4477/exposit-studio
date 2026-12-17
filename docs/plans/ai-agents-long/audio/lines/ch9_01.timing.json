@@ -1,0 +1,77 @@
+{
+ "uid": "ch9_01",
+ "duration": 2.238,
+ "text": "Don't launch to everyone at once.",
+ "spoken": "Don't launch to everyone at once.",
+ "words": [
+  {
+   "w": "Don't",
+   "s": 0.464,
+   "e": 0.665,
+   "conf": 0.964
+  },
+  {
+   "w": "launch",
+   "s": 0.766,
+   "e": 1.028,
+   "conf": 0.776
+  },
+  {
+   "w": "to",
+   "s": 1.109,
+   "e": 1.19,
+   "conf": 0.954
+  },
+  {
+   "w": "everyone",
+   "s": 1.311,
+   "e": 1.653,
+   "conf": 0.989
+  },
+  {
+   "w": "at",
+   "s": 1.694,
+   "e": 1.734,
+   "conf": 1.0
+  },
+  {
+   "w": "once.",
+   "s": 1.915,
+   "e": 2.117,
+   "conf": 0.603
+  }
+ ],
+ "disp": [
+  {
+   "w": "Don't",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "launch",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "to",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "everyone",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "at",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "once.",
+   "a": 5,
+   "b": 6
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

@@ -1,0 +1,133 @@
+{
+ "uid": "ch8_02",
+ "duration": 3.578,
+ "text": "It enters through an API gateway, which checks who's calling.",
+ "spoken": "It enters through an eh P I gateway, which checks who's calling.",
+ "words": [
+  {
+   "w": "It",
+   "s": 0.281,
+   "e": 0.322,
+   "conf": 1.0
+  },
+  {
+   "w": "enters",
+   "s": 0.402,
+   "e": 0.623,
+   "conf": 0.947
+  },
+  {
+   "w": "through",
+   "s": 0.683,
+   "e": 0.864,
+   "conf": 0.999
+  },
+  {
+   "w": "an",
+   "s": 0.905,
+   "e": 0.945,
+   "conf": 0.999
+  },
+  {
+   "w": "eh",
+   "s": 1.085,
+   "e": 1.166,
+   "conf": 0.0
+  },
+  {
+   "w": "P",
+   "s": 1.206,
+   "e": 1.226,
+   "conf": 1.0
+  },
+  {
+   "w": "I",
+   "s": 1.548,
+   "e": 1.568,
+   "conf": 0.756
+  },
+  {
+   "w": "gateway,",
+   "s": 1.688,
+   "e": 2.091,
+   "conf": 0.965
+  },
+  {
+   "w": "which",
+   "s": 2.372,
+   "e": 2.513,
+   "conf": 0.998
+  },
+  {
+   "w": "checks",
+   "s": 2.633,
+   "e": 2.895,
+   "conf": 0.967
+  },
+  {
+   "w": "who's",
+   "s": 2.915,
+   "e": 3.055,
+   "conf": 0.812
+  },
+  {
+   "w": "calling.",
+   "s": 3.116,
+   "e": 3.437,
+   "conf": 1.0
+  }
+ ],
+ "disp": [
+  {
+   "w": "It",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "enters",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "through",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "an",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "API",
+   "a": 4,
+   "b": 7
+  },
+  {
+   "w": "gateway,",
+   "a": 7,
+   "b": 8
+  },
+  {
+   "w": "which",
+   "a": 8,
+   "b": 9
+  },
+  {
+   "w": "checks",
+   "a": 9,
+   "b": 10
+  },
+  {
+   "w": "who's",
+   "a": 10,
+   "b": 11
+  },
+  {
+   "w": "calling.",
+   "a": 11,
+   "b": 12
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

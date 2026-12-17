@@ -1,0 +1,200 @@
+"""Drawing kit for the AI-agents video (G3). Composes the studio's primitives; adds no engine:
+  design (template premium-technical: fonts, background, card), motion2 (Camera, draw_on, write_on, morph, indicate,
+  circumscribe, flash, lagged), codeblock (Code, draw, typing_done), assets.draw_icon (lucide icons).
+Cue(...) is the land-time sync rule: an action LANDS (is half visible) 25 ms before its spoken word starts
+(rule window: -0.10 .. +0.05 s); every cue is logged for the sync table (sync_check.py)."""
+from __future__ import annotations
+import math
+import skia
+from exposit.render import design, assets, motion2 as M
+
+TPL = design.template("premium-technical")
+design.set_active(TPL)
+W, H = 1920, 1080
+
+# layer colours (one per layer, the same on the diagram, the code highlights and the cards)
+LAYER = {"core": "#EDEDF2", "knowledge": "#52A7F5", "tools": "#3DCB8C", "security": "#F0575C", "infra": "#A3A3B2",
+         "obs": "#7C6CF6", "warn": "#F2B34A"}
+BG = "#0B0B0F"
+PANEL = "#171720"
+LINE = "#34343F"
+TEXT = "#EDEDF2"
+TEXT2 = "#A3A3B2"
+
+
+def rgb(hexs, a=1.0):
+    h = hexs.lstrip("#")
+    return skia.Color(int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), int(max(0.0, min(1.0, a)) * 255))
+
+
+def clamp(x, a=0.0, b=1.0):
+    return a if x < a else b if x > b else x
+
+
+def mix(a, b, k):
+    return a + (b - a) * k
+
+
+def paint(color=None, a=1.0, stroke=0.0, cap=None, dash=None, blur=0.0):
+    p = skia.Paint(AntiAlias=True, Color=rgb(color, a) if isinstance(color, str) else (color or 0xFFFFFFFF))
+    if stroke:
+        p.setStyle(skia.Paint.kStroke_Style)
+        p.setStrokeWidth(stroke)
+        p.setStrokeCap(cap or skia.Paint.kRound_Cap)
+        p.setStrokeJoin(skia.Paint.kRound_Join)
+    if dash:
+        p.setPathEffect(skia.DashPathEffect.Make(list(dash), 0))
+    if blur:
+        p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, blur))
+    return p
+
+
+import functools
+
+
+@functools.lru_cache(maxsize=512)
+def font(size, weight="SemiBold", mono=False):
+    return design.make_font(round(size * 2) / 2, weight, mono)
+
+
+def text(c, s, x, y, size, color=TEXT, weight="SemiBold", align="left", a=1.0, mono=False):
+    f = font(size, weight, mono)
+    w = f.measureText(s)
+    if align == "center":
+        x -= w / 2
+    elif align == "right":
+        x -= w
+    c.drawString(s, x, y, f, paint(color, a))
+    return w
+
+
+def fit_text(c, s, cx, cy, maxw, size, color=TEXT, weight="SemiBold", a=1.0, smallest=30):
+    sz = design.fit_size(s, maxw, size, smallest, weight)
+    f = font(sz, weight)
+    c.drawString(s, cx - f.measureText(s) / 2, cy + sz * 0.34, f, paint(color, a))
+
+
+def wrap(s, size, maxw, weight="SemiBold"):
+    f = font(size, weight)
+    out, cur = [], ""
+    for w in s.split():
+        t = (cur + " " + w).strip()
+        if f.measureText(t) <= maxw or not cur:
+            cur = t
+        else:
+            out.append(cur); cur = w
+    return out + ([cur] if cur else [])
+
+
+def icon(c, name, cx, cy, size, color, a=1.0, stroke=2.4):
+    assets.draw_icon(c, name, cx, cy, size, color, a, stroke)
+
+
+def rrect(c, x, y, w, h, r, fill=None, line=None, a=1.0, lw=2.5, glow=0.0, glow_color=None):
+    rect = skia.Rect.MakeXYWH(x, y, w, h)
+    if glow > 0:
+        c.drawRoundRect(rect, r, r, paint(glow_color or line or "#FFFFFF", 0.55 * glow * a, blur=18))
+    if fill:
+        c.drawRoundRect(rect, r, r, paint(fill, a))
+    if line:
+        c.drawRoundRect(rect, r, r, paint(line, a, stroke=lw))
+
+
+# ------------------------------------------------------------------ easing and cues
+def e_out(t): return 1 - (1 - clamp(t)) ** 3
+def e_back(t): return design.spring(clamp(t), 1.3)
+def e_io(t): return design.ease_in_out(clamp(t))
+def e_lin(t): return clamp(t)
+
+
+CUES: list[dict] = []          # the sync table; filled while the scene is built
+CUE_OBJS: list = []            # the cue objects (sync_check re-measures each one from its own curve)
+
+
+class Cue:
+    """An action tied to a spoken word. p(t) runs 0..1 over `dur`; it is HALF done (landed) at word start - 0.025 + off.
+    `kind`: "word" (sync-checked) or "struct" (fixed time; exempt, with the reason)."""
+    TARGET = -0.025
+
+    def __init__(self, name, tl, line, word, occ=1, dur=0.4, fn=e_out, off=0.0, note=""):
+        s, e = tl.word(line, word, occ)
+        self.name, self.dur, self.fn, self.word_t, self.line, self.word = name, dur, fn, s, line, word
+        half = self._half(fn)
+        CUE_OBJS.append(self)
+        self.land = s + self.TARGET + off
+        self.t0 = self.land - half * dur
+        CUES.append(dict(name=name, line=line, word=word, occ=occ, word_t=round(s, 3), land=self.land_actual(), exempt="",
+                         note=note))
+
+    @staticmethod
+    def _half(fn):
+        lo, hi = 0.0, 1.0
+        for _ in range(40):
+            mid = (lo + hi) / 2
+            if fn(mid) < 0.5:
+                lo = mid
+            else:
+                hi = mid
+        return hi
+
+    def land_actual(self):
+        return round(self.t0 + self._half(self.fn) * self.dur, 3)
+
+    def p(self, t):
+        return self.fn((t - self.t0) / self.dur) if t >= self.t0 else 0.0
+
+    def on(self, t):
+        return t >= self.t0
+
+    @property
+    def t1(self):
+        return self.t0 + self.dur
+
+
+class Fixed:
+    """A fixed-time structure cue (transition, card hold, music). Exempt from the word rule; the reason is logged."""
+
+    def __init__(self, name, t0, dur=0.4, fn=e_out, why="scene structure"):
+        self.name, self.t0, self.dur, self.fn = name, t0, dur, fn
+        CUES.append(dict(name=name, line="", word="", occ=0, word_t=None, land=round(t0 + 0.5 * dur, 3), exempt=why, note=""))
+
+    def p(self, t):
+        return self.fn((t - self.t0) / self.dur) if t >= self.t0 else 0.0
+
+    def on(self, t):
+        return t >= self.t0
+
+    @property
+    def t1(self):
+        return self.t0 + self.dur
+
+
+def span(a, b, t):
+    """1 between cue a's start and cue b's start (b may be None), with its in-ease and the out-ease of b."""
+    return a.p(t) * (1 - (b.p(t) if b is not None else 0.0))
+
+
+# ------------------------------------------------------------------ shared pieces
+def bg(c, t=0.0):
+    design.background(c, TPL, W, H)
+
+
+def stamp(c, label, cx, cy, k, color, size=96, angle=-6):
+    """A rubber stamp slam: scales down from 1.9 to 1 and rotates in."""
+    if k <= 0:
+        return
+    sc = 1 + 0.9 * (1 - design.spring(clamp(k * 1.4), 1.2))
+    f = font(size, "Bold")
+    w = f.measureText(label)
+    c.save()
+    c.translate(cx, cy); c.rotate(angle); c.scale(sc, sc)
+    a = clamp(k * 4)
+    r = skia.Rect.MakeXYWH(-w / 2 - 36, -size * 0.78, w + 72, size * 1.4)
+    c.drawRoundRect(r, 14, 14, paint(color, 0.14 * a))
+    c.drawRoundRect(r, 14, 14, paint(color, a, stroke=9))
+    c.drawString(label, -w / 2, size * 0.3, f, paint(color, a))
+    c.restore()
+
+
+def card(c, x, y, w, h, a=1.0, line=LINE, fill=PANEL, r=22, lw=2.5, glow=0.0, glow_color=None):
+    rrect(c, x, y, w, h, r, fill, line, a, lw, glow, glow_color)

@@ -1,0 +1,154 @@
+{
+ "uid": "ch8_14",
+ "duration": 4.09,
+ "text": "That's the whole system. And you built it one layer at a time.",
+ "spoken": "That's the whole system. And you built it one layer at a time.",
+ "words": [
+  {
+   "w": "That's",
+   "s": 0.2,
+   "e": 0.461,
+   "conf": 0.934
+  },
+  {
+   "w": "the",
+   "s": 0.561,
+   "e": 0.642,
+   "conf": 0.999
+  },
+  {
+   "w": "whole",
+   "s": 0.722,
+   "e": 0.942,
+   "conf": 1.0
+  },
+  {
+   "w": "system.",
+   "s": 1.043,
+   "e": 1.363,
+   "conf": 0.994
+  },
+  {
+   "w": "And",
+   "s": 2.045,
+   "e": 2.145,
+   "conf": 0.999
+  },
+  {
+   "w": "you",
+   "s": 2.225,
+   "e": 2.326,
+   "conf": 1.0
+  },
+  {
+   "w": "built",
+   "s": 2.486,
+   "e": 2.687,
+   "conf": 0.998
+  },
+  {
+   "w": "it",
+   "s": 2.767,
+   "e": 2.807,
+   "conf": 1.0
+  },
+  {
+   "w": "one",
+   "s": 3.047,
+   "e": 3.148,
+   "conf": 1.0
+  },
+  {
+   "w": "layer",
+   "s": 3.208,
+   "e": 3.448,
+   "conf": 0.971
+  },
+  {
+   "w": "at",
+   "s": 3.489,
+   "e": 3.529,
+   "conf": 0.999
+  },
+  {
+   "w": "a",
+   "s": 3.609,
+   "e": 3.629,
+   "conf": 0.999
+  },
+  {
+   "w": "time.",
+   "s": 3.689,
+   "e": 3.99,
+   "conf": 0.622
+  }
+ ],
+ "disp": [
+  {
+   "w": "That's",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "the",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "whole",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "system.",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "And",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "you",
+   "a": 5,
+   "b": 6
+  },
+  {
+   "w": "built",
+   "a": 6,
+   "b": 7
+  },
+  {
+   "w": "it",
+   "a": 7,
+   "b": 8
+  },
+  {
+   "w": "one",
+   "a": 8,
+   "b": 9
+  },
+  {
+   "w": "layer",
+   "a": 9,
+   "b": 10
+  },
+  {
+   "w": "at",
+   "a": 10,
+   "b": 11
+  },
+  {
+   "w": "a",
+   "a": 11,
+   "b": 12
+  },
+  {
+   "w": "time.",
+   "a": 12,
+   "b": 13
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

@@ -1,0 +1,110 @@
+{
+ "uid": "ch5_02",
+ "duration": 3.218,
+ "text": "Short-term memory is that history, in the context window.",
+ "spoken": "Short-term memory is that history, in the context window.",
+ "words": [
+  {
+   "w": "Short-term",
+   "s": 0.221,
+   "e": 0.623,
+   "conf": 0.782
+  },
+  {
+   "w": "memory",
+   "s": 0.704,
+   "e": 1.006,
+   "conf": 0.999
+  },
+  {
+   "w": "is",
+   "s": 1.207,
+   "e": 1.247,
+   "conf": 1.0
+  },
+  {
+   "w": "that",
+   "s": 1.307,
+   "e": 1.428,
+   "conf": 0.995
+  },
+  {
+   "w": "history,",
+   "s": 1.529,
+   "e": 1.911,
+   "conf": 0.993
+  },
+  {
+   "w": "in",
+   "s": 2.112,
+   "e": 2.152,
+   "conf": 0.984
+  },
+  {
+   "w": "the",
+   "s": 2.212,
+   "e": 2.273,
+   "conf": 0.999
+  },
+  {
+   "w": "context",
+   "s": 2.333,
+   "e": 2.776,
+   "conf": 1.0
+  },
+  {
+   "w": "window.",
+   "s": 2.856,
+   "e": 3.097,
+   "conf": 1.0
+  }
+ ],
+ "disp": [
+  {
+   "w": "Short-term",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "memory",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "is",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "that",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "history,",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "in",
+   "a": 5,
+   "b": 6
+  },
+  {
+   "w": "the",
+   "a": 6,
+   "b": 7
+  },
+  {
+   "w": "context",
+   "a": 7,
+   "b": 8
+  },
+  {
+   "w": "window.",
+   "a": 8,
+   "b": 9
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

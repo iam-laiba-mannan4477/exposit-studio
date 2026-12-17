@@ -1,0 +1,66 @@
+{
+ "uid": "ch9_03",
+ "duration": 1.757,
+ "text": "Block its real actions too.",
+ "spoken": "Block its real actions too.",
+ "words": [
+  {
+   "w": "Block",
+   "s": 0.121,
+   "e": 0.384,
+   "conf": 0.999
+  },
+  {
+   "w": "its",
+   "s": 0.464,
+   "e": 0.565,
+   "conf": 0.913
+  },
+  {
+   "w": "real",
+   "s": 0.626,
+   "e": 0.788,
+   "conf": 0.976
+  },
+  {
+   "w": "actions",
+   "s": 0.99,
+   "e": 1.272,
+   "conf": 0.999
+  },
+  {
+   "w": "too.",
+   "s": 1.353,
+   "e": 1.636,
+   "conf": 0.464
+  }
+ ],
+ "disp": [
+  {
+   "w": "Block",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "its",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "real",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "actions",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "too.",
+   "a": 4,
+   "b": 5
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

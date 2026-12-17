@@ -1,0 +1,99 @@
+{
+ "uid": "ch9_08",
+ "duration": 2.598,
+ "text": "Next: the whole build again, then a quiz.",
+ "spoken": "Next: the whole build again, then a quiz.",
+ "words": [
+  {
+   "w": "Next:",
+   "s": 0.222,
+   "e": 0.483,
+   "conf": 0.935
+  },
+  {
+   "w": "the",
+   "s": 0.725,
+   "e": 0.806,
+   "conf": 1.0
+  },
+  {
+   "w": "whole",
+   "s": 0.846,
+   "e": 1.007,
+   "conf": 0.998
+  },
+  {
+   "w": "build",
+   "s": 1.067,
+   "e": 1.249,
+   "conf": 0.735
+  },
+  {
+   "w": "again,",
+   "s": 1.329,
+   "e": 1.531,
+   "conf": 0.987
+  },
+  {
+   "w": "then",
+   "s": 1.974,
+   "e": 2.074,
+   "conf": 0.999
+  },
+  {
+   "w": "a",
+   "s": 2.135,
+   "e": 2.155,
+   "conf": 0.992
+  },
+  {
+   "w": "quiz.",
+   "s": 2.215,
+   "e": 2.477,
+   "conf": 0.96
+  }
+ ],
+ "disp": [
+  {
+   "w": "Next:",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "the",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "whole",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "build",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "again,",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "then",
+   "a": 5,
+   "b": 6
+  },
+  {
+   "w": "a",
+   "a": 6,
+   "b": 7
+  },
+  {
+   "w": "quiz.",
+   "a": 7,
+   "b": 8
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

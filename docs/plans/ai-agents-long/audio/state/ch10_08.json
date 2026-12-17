@@ -1,0 +1,13 @@
+{
+ "fp": "beeaaf8c0021",
+ "status": "done",
+ "takes": 1,
+ "score": 0.609,
+ "heard": "But which agent should we build next?",
+ "rise_st": null,
+ "cut": 2.057,
+ "duration_raw": 2.22,
+ "end_source": "ctc",
+ "why": "",
+ "text": "But which agent should we build next?"
+}

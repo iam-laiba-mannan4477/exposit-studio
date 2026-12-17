@@ -1,0 +1,132 @@
+{
+ "uid": "ch8_11",
+ "duration": 3.759,
+ "text": "Then watch it. A trace records every step of one request.",
+ "spoken": "Then watch it. A trace records every step of one request.",
+ "words": [
+  {
+   "w": "Then",
+   "s": 0.161,
+   "e": 0.281,
+   "conf": 0.999
+  },
+  {
+   "w": "watch",
+   "s": 0.362,
+   "e": 0.583,
+   "conf": 0.871
+  },
+  {
+   "w": "it.",
+   "s": 0.663,
+   "e": 0.704,
+   "conf": 1.0
+  },
+  {
+   "w": "A",
+   "s": 1.287,
+   "e": 1.307,
+   "conf": 1.0
+  },
+  {
+   "w": "trace",
+   "s": 1.387,
+   "e": 1.628,
+   "conf": 0.996
+  },
+  {
+   "w": "records",
+   "s": 1.709,
+   "e": 2.03,
+   "conf": 0.978
+  },
+  {
+   "w": "every",
+   "s": 2.211,
+   "e": 2.392,
+   "conf": 0.996
+  },
+  {
+   "w": "step",
+   "s": 2.493,
+   "e": 2.734,
+   "conf": 1.0
+  },
+  {
+   "w": "of",
+   "s": 2.834,
+   "e": 2.875,
+   "conf": 1.0
+  },
+  {
+   "w": "one",
+   "s": 3.035,
+   "e": 3.136,
+   "conf": 0.999
+  },
+  {
+   "w": "request.",
+   "s": 3.196,
+   "e": 3.618,
+   "conf": 0.971
+  }
+ ],
+ "disp": [
+  {
+   "w": "Then",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "watch",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "it.",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "A",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "trace",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "records",
+   "a": 5,
+   "b": 6
+  },
+  {
+   "w": "every",
+   "a": 6,
+   "b": 7
+  },
+  {
+   "w": "step",
+   "a": 7,
+   "b": 8
+  },
+  {
+   "w": "of",
+   "a": 8,
+   "b": 9
+  },
+  {
+   "w": "one",
+   "a": 9,
+   "b": 10
+  },
+  {
+   "w": "request.",
+   "a": 10,
+   "b": 11
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

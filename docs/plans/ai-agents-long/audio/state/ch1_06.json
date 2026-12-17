@@ -1,0 +1,13 @@
+{
+ "fp": "8e9cc3c452de",
+ "status": "done",
+ "takes": 1,
+ "score": 0.533,
+ "heard": "Here's the loop. You give it a goal. It thinks and picks a tool.",
+ "rise_st": null,
+ "cut": 4.119,
+ "duration_raw": 4.22,
+ "end_source": "ctc",
+ "why": "",
+ "text": "Here's the loop. You give it a goal. It thinks, and picks a tool."
+}

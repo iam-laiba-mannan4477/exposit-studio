@@ -1,0 +1,121 @@
+{
+ "uid": "ch3_13",
+ "duration": 2.889,
+ "text": "And ask for a source link, so people can check.",
+ "spoken": "And ask for a source link, so people can check.",
+ "words": [
+  {
+   "w": "And",
+   "s": 0.181,
+   "e": 0.261,
+   "conf": 0.952
+  },
+  {
+   "w": "ask",
+   "s": 0.341,
+   "e": 0.421,
+   "conf": 0.934
+  },
+  {
+   "w": "for",
+   "s": 0.502,
+   "e": 0.602,
+   "conf": 0.996
+  },
+  {
+   "w": "a",
+   "s": 0.662,
+   "e": 0.682,
+   "conf": 0.997
+  },
+  {
+   "w": "source",
+   "s": 0.762,
+   "e": 1.003,
+   "conf": 0.968
+  },
+  {
+   "w": "link,",
+   "s": 1.063,
+   "e": 1.204,
+   "conf": 0.992
+  },
+  {
+   "w": "so",
+   "s": 1.866,
+   "e": 1.926,
+   "conf": 1.0
+  },
+  {
+   "w": "people",
+   "s": 2.046,
+   "e": 2.307,
+   "conf": 0.976
+  },
+  {
+   "w": "can",
+   "s": 2.367,
+   "e": 2.468,
+   "conf": 1.0
+  },
+  {
+   "w": "check.",
+   "s": 2.548,
+   "e": 2.769,
+   "conf": 0.973
+  }
+ ],
+ "disp": [
+  {
+   "w": "And",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "ask",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "for",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "a",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "source",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "link,",
+   "a": 5,
+   "b": 6
+  },
+  {
+   "w": "so",
+   "a": 6,
+   "b": 7
+  },
+  {
+   "w": "people",
+   "a": 7,
+   "b": 8
+  },
+  {
+   "w": "can",
+   "a": 8,
+   "b": 9
+  },
+  {
+   "w": "check.",
+   "a": 9,
+   "b": 10
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

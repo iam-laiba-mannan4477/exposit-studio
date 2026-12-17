@@ -1,0 +1,187 @@
+{
+ "uid": "ch3_08",
+ "duration": 5.759,
+ "text": "Similar meanings get similar numbers. A vector database is a store that searches by those numbers.",
+ "spoken": "Similar meanings get similar numbers. A vector database is a store that searches by those numbers.",
+ "words": [
+  {
+   "w": "Similar",
+   "s": 0.401,
+   "e": 0.722,
+   "conf": 0.955
+  },
+  {
+   "w": "meanings",
+   "s": 0.803,
+   "e": 1.124,
+   "conf": 0.973
+  },
+  {
+   "w": "get",
+   "s": 1.204,
+   "e": 1.324,
+   "conf": 0.996
+  },
+  {
+   "w": "similar",
+   "s": 1.425,
+   "e": 1.706,
+   "conf": 1.0
+  },
+  {
+   "w": "numbers.",
+   "s": 1.806,
+   "e": 2.107,
+   "conf": 1.0
+  },
+  {
+   "w": "A",
+   "s": 2.689,
+   "e": 2.709,
+   "conf": 0.897
+  },
+  {
+   "w": "vector",
+   "s": 2.809,
+   "e": 3.07,
+   "conf": 0.967
+  },
+  {
+   "w": "database",
+   "s": 3.13,
+   "e": 3.632,
+   "conf": 0.671
+  },
+  {
+   "w": "is",
+   "s": 3.793,
+   "e": 3.853,
+   "conf": 0.998
+  },
+  {
+   "w": "a",
+   "s": 3.933,
+   "e": 3.953,
+   "conf": 0.998
+  },
+  {
+   "w": "store",
+   "s": 4.033,
+   "e": 4.314,
+   "conf": 0.998
+  },
+  {
+   "w": "that",
+   "s": 4.394,
+   "e": 4.495,
+   "conf": 1.0
+  },
+  {
+   "w": "searches",
+   "s": 4.575,
+   "e": 4.896,
+   "conf": 0.987
+  },
+  {
+   "w": "by",
+   "s": 4.976,
+   "e": 5.057,
+   "conf": 1.0
+  },
+  {
+   "w": "those",
+   "s": 5.117,
+   "e": 5.277,
+   "conf": 0.996
+  },
+  {
+   "w": "numbers.",
+   "s": 5.338,
+   "e": 5.639,
+   "conf": 0.913
+  }
+ ],
+ "disp": [
+  {
+   "w": "Similar",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "meanings",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "get",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "similar",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "numbers.",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "A",
+   "a": 5,
+   "b": 6
+  },
+  {
+   "w": "vector",
+   "a": 6,
+   "b": 7
+  },
+  {
+   "w": "database",
+   "a": 7,
+   "b": 8
+  },
+  {
+   "w": "is",
+   "a": 8,
+   "b": 9
+  },
+  {
+   "w": "a",
+   "a": 9,
+   "b": 10
+  },
+  {
+   "w": "store",
+   "a": 10,
+   "b": 11
+  },
+  {
+   "w": "that",
+   "a": 11,
+   "b": 12
+  },
+  {
+   "w": "searches",
+   "a": 12,
+   "b": 13
+  },
+  {
+   "w": "by",
+   "a": 13,
+   "b": 14
+  },
+  {
+   "w": "those",
+   "a": 14,
+   "b": 15
+  },
+  {
+   "w": "numbers.",
+   "a": 15,
+   "b": 16
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

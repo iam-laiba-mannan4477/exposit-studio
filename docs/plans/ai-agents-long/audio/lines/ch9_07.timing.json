@@ -1,0 +1,66 @@
+{
+ "uid": "ch9_07",
+ "duration": 1.598,
+ "text": "An agent is never done.",
+ "spoken": "An agent is never done.",
+ "words": [
+  {
+   "w": "An",
+   "s": 0.121,
+   "e": 0.182,
+   "conf": 0.981
+  },
+  {
+   "w": "agent",
+   "s": 0.324,
+   "e": 0.566,
+   "conf": 0.999
+  },
+  {
+   "w": "is",
+   "s": 0.829,
+   "e": 0.89,
+   "conf": 1.0
+  },
+  {
+   "w": "never",
+   "s": 0.951,
+   "e": 1.133,
+   "conf": 0.963
+  },
+  {
+   "w": "done.",
+   "s": 1.214,
+   "e": 1.477,
+   "conf": 0.503
+  }
+ ],
+ "disp": [
+  {
+   "w": "An",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "agent",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "is",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "never",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "done.",
+   "a": 4,
+   "b": 5
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

@@ -1,0 +1,110 @@
+{
+ "uid": "ch3_02",
+ "duration": 2.518,
+ "text": "So why not just give it all your documents?",
+ "spoken": "So why not just give it all your documents?",
+ "words": [
+  {
+   "w": "So",
+   "s": 0.363,
+   "e": 0.443,
+   "conf": 1.0
+  },
+  {
+   "w": "why",
+   "s": 0.564,
+   "e": 0.705,
+   "conf": 1.0
+  },
+  {
+   "w": "not",
+   "s": 0.786,
+   "e": 0.947,
+   "conf": 1.0
+  },
+  {
+   "w": "just",
+   "s": 1.007,
+   "e": 1.188,
+   "conf": 0.99
+  },
+  {
+   "w": "give",
+   "s": 1.269,
+   "e": 1.41,
+   "conf": 1.0
+  },
+  {
+   "w": "it",
+   "s": 1.45,
+   "e": 1.491,
+   "conf": 1.0
+  },
+  {
+   "w": "all",
+   "s": 1.551,
+   "e": 1.652,
+   "conf": 1.0
+  },
+  {
+   "w": "your",
+   "s": 1.692,
+   "e": 1.813,
+   "conf": 1.0
+  },
+  {
+   "w": "documents?",
+   "s": 1.894,
+   "e": 2.397,
+   "conf": 0.868
+  }
+ ],
+ "disp": [
+  {
+   "w": "So",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "why",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "not",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "just",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "give",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "it",
+   "a": 5,
+   "b": 6
+  },
+  {
+   "w": "all",
+   "a": 6,
+   "b": 7
+  },
+  {
+   "w": "your",
+   "a": 7,
+   "b": 8
+  },
+  {
+   "w": "documents?",
+   "a": 8,
+   "b": 9
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

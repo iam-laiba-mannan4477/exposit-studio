@@ -1,0 +1,110 @@
+{
+ "uid": "ch10_01",
+ "duration": 3.798,
+ "text": "A model, then a gateway. Knowledge, tools and memory.",
+ "spoken": "A model, then a gateway. Knowledge, tools and memory.",
+ "words": [
+  {
+   "w": "A",
+   "s": 0.261,
+   "e": 0.281,
+   "conf": 0.999
+  },
+  {
+   "w": "model,",
+   "s": 0.362,
+   "e": 0.643,
+   "conf": 0.983
+  },
+  {
+   "w": "then",
+   "s": 0.965,
+   "e": 1.105,
+   "conf": 0.881
+  },
+  {
+   "w": "a",
+   "s": 1.166,
+   "e": 1.186,
+   "conf": 0.994
+  },
+  {
+   "w": "gateway.",
+   "s": 1.266,
+   "e": 1.648,
+   "conf": 0.995
+  },
+  {
+   "w": "Knowledge,",
+   "s": 2.07,
+   "e": 2.452,
+   "conf": 0.995
+  },
+  {
+   "w": "tools",
+   "s": 2.673,
+   "e": 3.054,
+   "conf": 0.955
+  },
+  {
+   "w": "and",
+   "s": 3.215,
+   "e": 3.296,
+   "conf": 0.971
+  },
+  {
+   "w": "memory.",
+   "s": 3.356,
+   "e": 3.677,
+   "conf": 0.938
+  }
+ ],
+ "disp": [
+  {
+   "w": "A",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "model,",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "then",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "a",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "gateway.",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "Knowledge,",
+   "a": 5,
+   "b": 6
+  },
+  {
+   "w": "tools",
+   "a": 6,
+   "b": 7
+  },
+  {
+   "w": "and",
+   "a": 7,
+   "b": 8
+  },
+  {
+   "w": "memory.",
+   "a": 8,
+   "b": 9
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

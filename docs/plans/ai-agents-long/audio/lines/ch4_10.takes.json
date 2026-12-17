@@ -1,0 +1,32 @@
+{
+ "text": "Keep that limit in code, not in the prompt. A model can be talked into things.",
+ "emotion": "mature",
+ "picked": "/app/docs/plans/ai-agents-long/audio/takes/trim/ch4_10_t0.wav",
+ "ok": true,
+ "takes": [
+  {
+   "wav": "/app/docs/plans/ai-agents-long/audio/takes/trim/ch4_10_t0.wav",
+   "heard": "Keep that limit in code, not in the prompt. A model can be talked into things.",
+   "words": 0.0,
+   "missing": 0,
+   "extra": 0,
+   "trail_extra": 0,
+   "hallucinated": 0,
+   "rejected": false,
+   "tail": 0.06,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.226,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.751,
+   "raw": "/app/docs/plans/ai-agents-long/audio/takes/ch4_10_t0.wav",
+   "cut": 4.879,
+   "duration_raw": 5.02,
+   "junk_start": null,
+   "end_source": "ctc",
+   "widened": 0,
+   "raw_heard": "Keep that limit in code, not in the prompt. A model can be talked into things."
+  }
+ ]
+}

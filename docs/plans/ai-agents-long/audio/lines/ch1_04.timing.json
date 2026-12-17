@@ -1,0 +1,110 @@
+{
+ "uid": "ch1_04",
+ "duration": 2.858,
+ "text": "The model reads and writes text. It's the brain.",
+ "spoken": "The model reads and writes text. It's the brain.",
+ "words": [
+  {
+   "w": "The",
+   "s": 0.201,
+   "e": 0.262,
+   "conf": 0.998
+  },
+  {
+   "w": "model",
+   "s": 0.322,
+   "e": 0.564,
+   "conf": 0.823
+  },
+  {
+   "w": "reads",
+   "s": 0.644,
+   "e": 0.946,
+   "conf": 0.791
+  },
+  {
+   "w": "and",
+   "s": 1.006,
+   "e": 1.087,
+   "conf": 0.879
+  },
+  {
+   "w": "writes",
+   "s": 1.127,
+   "e": 1.389,
+   "conf": 0.668
+  },
+  {
+   "w": "text.",
+   "s": 1.469,
+   "e": 1.771,
+   "conf": 0.994
+  },
+  {
+   "w": "It's",
+   "s": 2.214,
+   "e": 2.335,
+   "conf": 0.925
+  },
+  {
+   "w": "the",
+   "s": 2.415,
+   "e": 2.476,
+   "conf": 0.998
+  },
+  {
+   "w": "brain.",
+   "s": 2.516,
+   "e": 2.737,
+   "conf": 0.988
+  }
+ ],
+ "disp": [
+  {
+   "w": "The",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "model",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "reads",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "and",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "writes",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "text.",
+   "a": 5,
+   "b": 6
+  },
+  {
+   "w": "It's",
+   "a": 6,
+   "b": 7
+  },
+  {
+   "w": "the",
+   "a": 7,
+   "b": 8
+  },
+  {
+   "w": "brain.",
+   "a": 8,
+   "b": 9
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

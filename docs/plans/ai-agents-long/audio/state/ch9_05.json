@@ -1,0 +1,13 @@
+{
+ "fp": "c35898d7533a",
+ "status": "kept",
+ "takes": 2,
+ "score": 128.124,
+ "heard": "Add feedback buttons and a human review cue.",
+ "rise_st": null,
+ "cut": 2.64,
+ "duration_raw": 2.94,
+ "end_source": "ctc",
+ "why": "scripted word wrong or missing (heard 'Add feedback buttons and a human review cue.')",
+ "text": "Add feedback buttons and a human review queue."
+}

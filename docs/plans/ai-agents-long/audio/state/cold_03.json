@@ -1,0 +1,13 @@
+{
+ "fp": "34b79b5a2db9",
+ "status": "kept",
+ "takes": 2,
+ "score": 127.693,
+ "heard": "That's not just an EII problem. It's an engineering problem.",
+ "rise_st": null,
+ "cut": 4.01,
+ "duration_raw": 4.05,
+ "end_source": "ctc",
+ "why": "scripted word wrong or missing (heard \"That's not just an EII problem. It's an engineering problem.\")",
+ "text": "That's not just an AI problem. It's an engineering problem."
+}

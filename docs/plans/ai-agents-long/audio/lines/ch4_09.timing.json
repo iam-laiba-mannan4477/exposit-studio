@@ -1,0 +1,143 @@
+{
+ "uid": "ch4_09",
+ "duration": 4.378,
+ "text": "Then a person decides. Above a limit, a human must approve it.",
+ "spoken": "Then a person decides. Above a limit, a human must approve it.",
+ "words": [
+  {
+   "w": "Then",
+   "s": 0.221,
+   "e": 0.321,
+   "conf": 0.994
+  },
+  {
+   "w": "a",
+   "s": 0.422,
+   "e": 0.442,
+   "conf": 0.999
+  },
+  {
+   "w": "person",
+   "s": 0.502,
+   "e": 0.783,
+   "conf": 0.998
+  },
+  {
+   "w": "decides.",
+   "s": 0.823,
+   "e": 1.265,
+   "conf": 0.972
+  },
+  {
+   "w": "Above",
+   "s": 2.028,
+   "e": 2.309,
+   "conf": 1.0
+  },
+  {
+   "w": "a",
+   "s": 2.35,
+   "e": 2.39,
+   "conf": 0.826
+  },
+  {
+   "w": "limit,",
+   "s": 2.47,
+   "e": 2.711,
+   "conf": 0.937
+  },
+  {
+   "w": "a",
+   "s": 3.053,
+   "e": 3.073,
+   "conf": 1.0
+  },
+  {
+   "w": "human",
+   "s": 3.173,
+   "e": 3.494,
+   "conf": 0.945
+  },
+  {
+   "w": "must",
+   "s": 3.575,
+   "e": 3.735,
+   "conf": 1.0
+  },
+  {
+   "w": "approve",
+   "s": 3.816,
+   "e": 4.097,
+   "conf": 0.983
+  },
+  {
+   "w": "it.",
+   "s": 4.157,
+   "e": 4.258,
+   "conf": 0.589
+  }
+ ],
+ "disp": [
+  {
+   "w": "Then",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "a",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "person",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "decides.",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "Above",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "a",
+   "a": 5,
+   "b": 6
+  },
+  {
+   "w": "limit,",
+   "a": 6,
+   "b": 7
+  },
+  {
+   "w": "a",
+   "a": 7,
+   "b": 8
+  },
+  {
+   "w": "human",
+   "a": 8,
+   "b": 9
+  },
+  {
+   "w": "must",
+   "a": 9,
+   "b": 10
+  },
+  {
+   "w": "approve",
+   "a": 10,
+   "b": 11
+  },
+  {
+   "w": "it.",
+   "a": 11,
+   "b": 12
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

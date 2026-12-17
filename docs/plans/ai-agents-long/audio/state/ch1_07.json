@@ -1,0 +1,13 @@
+{
+ "fp": "f0b6f3db3ea7",
+ "status": "done",
+ "takes": 1,
+ "score": 0.498,
+ "heard": "The tool runs, and the agent reads the result. Then it goes around again until the job is done.",
+ "rise_st": null,
+ "cut": 5.799,
+ "duration_raw": 5.86,
+ "end_source": "ctc",
+ "why": "",
+ "text": "The tool runs, and the agent reads the result. Then it goes around again, until the job is done."
+}

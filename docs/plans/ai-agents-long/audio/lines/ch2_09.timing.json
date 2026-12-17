@@ -1,0 +1,165 @@
+{
+ "uid": "ch2_09",
+ "duration": 4.819,
+ "text": "If one is down, it tries another. It also limits traffic and tracks spend.",
+ "spoken": "If one is down, it tries another. It also limits traffic and tracks spend.",
+ "words": [
+  {
+   "w": "If",
+   "s": 0.402,
+   "e": 0.442,
+   "conf": 1.0
+  },
+  {
+   "w": "one",
+   "s": 0.562,
+   "e": 0.643,
+   "conf": 0.994
+  },
+  {
+   "w": "is",
+   "s": 0.703,
+   "e": 0.763,
+   "conf": 1.0
+  },
+  {
+   "w": "down,",
+   "s": 0.823,
+   "e": 1.064,
+   "conf": 1.0
+  },
+  {
+   "w": "it",
+   "s": 1.345,
+   "e": 1.385,
+   "conf": 1.0
+  },
+  {
+   "w": "tries",
+   "s": 1.446,
+   "e": 1.667,
+   "conf": 0.997
+  },
+  {
+   "w": "another.",
+   "s": 1.747,
+   "e": 2.008,
+   "conf": 0.982
+  },
+  {
+   "w": "It",
+   "s": 2.61,
+   "e": 2.65,
+   "conf": 1.0
+  },
+  {
+   "w": "also",
+   "s": 2.711,
+   "e": 2.932,
+   "conf": 0.993
+  },
+  {
+   "w": "limits",
+   "s": 3.032,
+   "e": 3.273,
+   "conf": 0.942
+  },
+  {
+   "w": "traffic",
+   "s": 3.373,
+   "e": 3.735,
+   "conf": 0.999
+  },
+  {
+   "w": "and",
+   "s": 3.976,
+   "e": 4.036,
+   "conf": 1.0
+  },
+  {
+   "w": "tracks",
+   "s": 4.096,
+   "e": 4.377,
+   "conf": 0.889
+  },
+  {
+   "w": "spend.",
+   "s": 4.397,
+   "e": 4.699,
+   "conf": 0.98
+  }
+ ],
+ "disp": [
+  {
+   "w": "If",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "one",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "is",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "down,",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "it",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "tries",
+   "a": 5,
+   "b": 6
+  },
+  {
+   "w": "another.",
+   "a": 6,
+   "b": 7
+  },
+  {
+   "w": "It",
+   "a": 7,
+   "b": 8
+  },
+  {
+   "w": "also",
+   "a": 8,
+   "b": 9
+  },
+  {
+   "w": "limits",
+   "a": 9,
+   "b": 10
+  },
+  {
+   "w": "traffic",
+   "a": 10,
+   "b": 11
+  },
+  {
+   "w": "and",
+   "a": 11,
+   "b": 12
+  },
+  {
+   "w": "tracks",
+   "a": 12,
+   "b": 13
+  },
+  {
+   "w": "spend.",
+   "a": 13,
+   "b": 14
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

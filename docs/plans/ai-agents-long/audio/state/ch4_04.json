@@ -1,0 +1,13 @@
+{
+ "fp": "6fd7979317ee",
+ "status": "done",
+ "takes": 1,
+ "score": 0.284,
+ "heard": "Now the key point. The model only requests a tool. Your code runs it.",
+ "rise_st": null,
+ "cut": 5.21,
+ "duration_raw": 5.29,
+ "end_source": "ctc",
+ "why": "",
+ "text": "Now the key point. The model only requests a tool. Your code runs it."
+}

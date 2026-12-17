@@ -1,0 +1,99 @@
+{
+ "uid": "ch8_04",
+ "duration": 2.999,
+ "text": "When traffic grows, Kubernetes can start more copies.",
+ "spoken": "When traffic grows, Kubernetes can start more copies.",
+ "words": [
+  {
+   "w": "When",
+   "s": 0.362,
+   "e": 0.483,
+   "conf": 1.0
+  },
+  {
+   "w": "traffic",
+   "s": 0.543,
+   "e": 0.865,
+   "conf": 0.99
+  },
+  {
+   "w": "grows,",
+   "s": 0.926,
+   "e": 1.228,
+   "conf": 0.955
+  },
+  {
+   "w": "Kubernetes",
+   "s": 1.409,
+   "e": 1.892,
+   "conf": 0.772
+  },
+  {
+   "w": "can",
+   "s": 1.932,
+   "e": 2.033,
+   "conf": 1.0
+  },
+  {
+   "w": "start",
+   "s": 2.093,
+   "e": 2.274,
+   "conf": 0.855
+  },
+  {
+   "w": "more",
+   "s": 2.335,
+   "e": 2.456,
+   "conf": 1.0
+  },
+  {
+   "w": "copies.",
+   "s": 2.516,
+   "e": 2.878,
+   "conf": 0.987
+  }
+ ],
+ "disp": [
+  {
+   "w": "When",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "traffic",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "grows,",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "Kubernetes",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "can",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "start",
+   "a": 5,
+   "b": 6
+  },
+  {
+   "w": "more",
+   "a": 6,
+   "b": 7
+  },
+  {
+   "w": "copies.",
+   "a": 7,
+   "b": 8
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

@@ -1,0 +1,55 @@
+{
+ "uid": "ch5_05",
+ "duration": 1.738,
+ "text": "Should it remember everything?",
+ "spoken": "Should it remember everything?",
+ "words": [
+  {
+   "w": "Should",
+   "s": 0.121,
+   "e": 0.283,
+   "conf": 1.0
+  },
+  {
+   "w": "it",
+   "s": 0.323,
+   "e": 0.384,
+   "conf": 0.991
+  },
+  {
+   "w": "remember",
+   "s": 0.424,
+   "e": 0.768,
+   "conf": 1.0
+  },
+  {
+   "w": "everything?",
+   "s": 1.233,
+   "e": 1.617,
+   "conf": 0.954
+  }
+ ],
+ "disp": [
+  {
+   "w": "Should",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "it",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "remember",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "everything?",
+   "a": 3,
+   "b": 4
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

@@ -1,0 +1,13 @@
+{
+ "fp": "13ac6c934ca0",
+ "status": "done",
+ "takes": 1,
+ "score": 0.047,
+ "heard": "Stream answers word -by -word. Set timeouts, retry brief failures, and keep a fallback.",
+ "rise_st": null,
+ "cut": 5.399,
+ "duration_raw": 5.54,
+ "end_source": "ctc",
+ "why": "",
+ "text": "Stream answers word by word. Set timeouts, retry brief failures, and keep a fallback."
+}

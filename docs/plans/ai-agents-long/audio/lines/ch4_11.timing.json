@@ -1,0 +1,143 @@
+{
+ "uid": "ch4_11",
+ "duration": 4.079,
+ "text": "Next problem: by the third message, what does the agent still remember?",
+ "spoken": "Next problem: by the third message, what does the agent still remember?",
+ "words": [
+  {
+   "w": "Next",
+   "s": 0.201,
+   "e": 0.382,
+   "conf": 0.995
+  },
+  {
+   "w": "problem:",
+   "s": 0.442,
+   "e": 0.764,
+   "conf": 0.955
+  },
+  {
+   "w": "by",
+   "s": 1.005,
+   "e": 1.105,
+   "conf": 1.0
+  },
+  {
+   "w": "the",
+   "s": 1.165,
+   "e": 1.246,
+   "conf": 1.0
+  },
+  {
+   "w": "third",
+   "s": 1.346,
+   "e": 1.547,
+   "conf": 0.988
+  },
+  {
+   "w": "message,",
+   "s": 1.628,
+   "e": 1.929,
+   "conf": 1.0
+  },
+  {
+   "w": "what",
+   "s": 2.451,
+   "e": 2.572,
+   "conf": 0.988
+  },
+  {
+   "w": "does",
+   "s": 2.612,
+   "e": 2.753,
+   "conf": 0.982
+  },
+  {
+   "w": "the",
+   "s": 2.793,
+   "e": 2.873,
+   "conf": 1.0
+  },
+  {
+   "w": "agent",
+   "s": 2.994,
+   "e": 3.215,
+   "conf": 1.0
+  },
+  {
+   "w": "still",
+   "s": 3.315,
+   "e": 3.516,
+   "conf": 0.97
+  },
+  {
+   "w": "remember?",
+   "s": 3.557,
+   "e": 3.958,
+   "conf": 0.727
+  }
+ ],
+ "disp": [
+  {
+   "w": "Next",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "problem:",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "by",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "the",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "third",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "message,",
+   "a": 5,
+   "b": 6
+  },
+  {
+   "w": "what",
+   "a": 6,
+   "b": 7
+  },
+  {
+   "w": "does",
+   "a": 7,
+   "b": 8
+  },
+  {
+   "w": "the",
+   "a": 8,
+   "b": 9
+  },
+  {
+   "w": "agent",
+   "a": 9,
+   "b": 10
+  },
+  {
+   "w": "still",
+   "a": 10,
+   "b": 11
+  },
+  {
+   "w": "remember?",
+   "a": 11,
+   "b": 12
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

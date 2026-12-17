@@ -1,0 +1,165 @@
+{
+ "uid": "ch3_04",
+ "duration": 5.959,
+ "text": "Instead, you use RAG, retrieval-augmented generation: find the right pages, then answer from them.",
+ "spoken": "Instead, you use rag, retrieval-augmented generation: find the right pages, then answer from them.",
+ "words": [
+  {
+   "w": "Instead,",
+   "s": 0.241,
+   "e": 0.642,
+   "conf": 0.994
+  },
+  {
+   "w": "you",
+   "s": 0.803,
+   "e": 0.883,
+   "conf": 0.997
+  },
+  {
+   "w": "use",
+   "s": 1.043,
+   "e": 1.164,
+   "conf": 0.987
+  },
+  {
+   "w": "rag,",
+   "s": 1.264,
+   "e": 1.525,
+   "conf": 0.898
+  },
+  {
+   "w": "retrieval-augmented",
+   "s": 1.846,
+   "e": 2.99,
+   "conf": 0.901
+  },
+  {
+   "w": "generation:",
+   "s": 3.03,
+   "e": 3.531,
+   "conf": 0.956
+  },
+  {
+   "w": "find",
+   "s": 3.832,
+   "e": 4.013,
+   "conf": 0.821
+  },
+  {
+   "w": "the",
+   "s": 4.053,
+   "e": 4.113,
+   "conf": 0.979
+  },
+  {
+   "w": "right",
+   "s": 4.153,
+   "e": 4.294,
+   "conf": 0.298
+  },
+  {
+   "w": "pages,",
+   "s": 4.314,
+   "e": 4.695,
+   "conf": 0.886
+  },
+  {
+   "w": "then",
+   "s": 5.016,
+   "e": 5.116,
+   "conf": 0.921
+  },
+  {
+   "w": "answer",
+   "s": 5.277,
+   "e": 5.498,
+   "conf": 0.976
+  },
+  {
+   "w": "from",
+   "s": 5.558,
+   "e": 5.678,
+   "conf": 0.903
+  },
+  {
+   "w": "them.",
+   "s": 5.738,
+   "e": 5.839,
+   "conf": 1.0
+  }
+ ],
+ "disp": [
+  {
+   "w": "Instead,",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "you",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "use",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "RAG,",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "retrieval-augmented",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "generation:",
+   "a": 5,
+   "b": 6
+  },
+  {
+   "w": "find",
+   "a": 6,
+   "b": 7
+  },
+  {
+   "w": "the",
+   "a": 7,
+   "b": 8
+  },
+  {
+   "w": "right",
+   "a": 8,
+   "b": 9
+  },
+  {
+   "w": "pages,",
+   "a": 9,
+   "b": 10
+  },
+  {
+   "w": "then",
+   "a": 10,
+   "b": 11
+  },
+  {
+   "w": "answer",
+   "a": 11,
+   "b": 12
+  },
+  {
+   "w": "from",
+   "a": 12,
+   "b": 13
+  },
+  {
+   "w": "them.",
+   "a": 13,
+   "b": 14
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

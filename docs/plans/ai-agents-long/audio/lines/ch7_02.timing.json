@@ -1,0 +1,154 @@
+{
+ "uid": "ch7_02",
+ "duration": 4.359,
+ "text": "Start with a golden set: real questions, each with the outcome you expect.",
+ "spoken": "Start with a golden set: real questions, each with the outcome you expect.",
+ "words": [
+  {
+   "w": "Start",
+   "s": 0.281,
+   "e": 0.502,
+   "conf": 0.985
+  },
+  {
+   "w": "with",
+   "s": 0.542,
+   "e": 0.643,
+   "conf": 1.0
+  },
+  {
+   "w": "a",
+   "s": 0.703,
+   "e": 0.723,
+   "conf": 0.867
+  },
+  {
+   "w": "golden",
+   "s": 0.763,
+   "e": 1.045,
+   "conf": 0.997
+  },
+  {
+   "w": "set:",
+   "s": 1.145,
+   "e": 1.346,
+   "conf": 1.0
+  },
+  {
+   "w": "real",
+   "s": 1.687,
+   "e": 1.848,
+   "conf": 0.999
+  },
+  {
+   "w": "questions,",
+   "s": 1.928,
+   "e": 2.431,
+   "conf": 0.947
+  },
+  {
+   "w": "each",
+   "s": 2.953,
+   "e": 3.093,
+   "conf": 0.996
+  },
+  {
+   "w": "with",
+   "s": 3.134,
+   "e": 3.254,
+   "conf": 0.955
+  },
+  {
+   "w": "the",
+   "s": 3.294,
+   "e": 3.355,
+   "conf": 1.0
+  },
+  {
+   "w": "outcome",
+   "s": 3.435,
+   "e": 3.696,
+   "conf": 0.94
+  },
+  {
+   "w": "you",
+   "s": 3.716,
+   "e": 3.797,
+   "conf": 1.0
+  },
+  {
+   "w": "expect.",
+   "s": 3.857,
+   "e": 4.238,
+   "conf": 0.96
+  }
+ ],
+ "disp": [
+  {
+   "w": "Start",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "with",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "a",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "golden",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "set:",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "real",
+   "a": 5,
+   "b": 6
+  },
+  {
+   "w": "questions,",
+   "a": 6,
+   "b": 7
+  },
+  {
+   "w": "each",
+   "a": 7,
+   "b": 8
+  },
+  {
+   "w": "with",
+   "a": 8,
+   "b": 9
+  },
+  {
+   "w": "the",
+   "a": 9,
+   "b": 10
+  },
+  {
+   "w": "outcome",
+   "a": 10,
+   "b": 11
+  },
+  {
+   "w": "you",
+   "a": 11,
+   "b": 12
+  },
+  {
+   "w": "expect.",
+   "a": 12,
+   "b": 13
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

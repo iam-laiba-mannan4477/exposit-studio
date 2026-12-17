@@ -1,0 +1,132 @@
+{
+ "uid": "ch7_06",
+ "duration": 4.839,
+ "text": "But judges have biases, like favouring longer answers. So spot-check them.",
+ "spoken": "But judges have biases, like favouring longer answers. So spot-check them.",
+ "words": [
+  {
+   "w": "But",
+   "s": 0.301,
+   "e": 0.422,
+   "conf": 0.992
+  },
+  {
+   "w": "judges",
+   "s": 0.482,
+   "e": 0.783,
+   "conf": 0.992
+  },
+  {
+   "w": "have",
+   "s": 0.843,
+   "e": 0.964,
+   "conf": 1.0
+  },
+  {
+   "w": "biases,",
+   "s": 1.024,
+   "e": 1.506,
+   "conf": 0.94
+  },
+  {
+   "w": "like",
+   "s": 1.948,
+   "e": 2.088,
+   "conf": 1.0
+  },
+  {
+   "w": "favouring",
+   "s": 2.169,
+   "e": 2.55,
+   "conf": 0.93
+  },
+  {
+   "w": "longer",
+   "s": 2.61,
+   "e": 2.891,
+   "conf": 0.989
+  },
+  {
+   "w": "answers.",
+   "s": 2.992,
+   "e": 3.293,
+   "conf": 0.973
+  },
+  {
+   "w": "So",
+   "s": 3.895,
+   "e": 3.996,
+   "conf": 1.0
+  },
+  {
+   "w": "spot-check",
+   "s": 4.076,
+   "e": 4.538,
+   "conf": 0.999
+  },
+  {
+   "w": "them.",
+   "s": 4.618,
+   "e": 4.719,
+   "conf": 0.999
+  }
+ ],
+ "disp": [
+  {
+   "w": "But",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "judges",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "have",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "biases,",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "like",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "favouring",
+   "a": 5,
+   "b": 6
+  },
+  {
+   "w": "longer",
+   "a": 6,
+   "b": 7
+  },
+  {
+   "w": "answers.",
+   "a": 7,
+   "b": 8
+  },
+  {
+   "w": "So",
+   "a": 8,
+   "b": 9
+  },
+  {
+   "w": "spot-check",
+   "a": 9,
+   "b": 10
+  },
+  {
+   "w": "them.",
+   "a": 10,
+   "b": 11
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

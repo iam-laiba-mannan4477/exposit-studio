@@ -1,0 +1,249 @@
+{
+ "uid": "ch4_06",
+ "duration": 8.179,
+ "text": "To plug in tools, there's MCP, the Model Context Protocol, an open standard for connecting AI apps to other systems.",
+ "spoken": "To plug in tools, there's M C P, the Model Context Protocol, an open standard for connecting eh eye apps to other systems.",
+ "words": [
+  {
+   "w": "To",
+   "s": 0.221,
+   "e": 0.281,
+   "conf": 1.0
+  },
+  {
+   "w": "plug",
+   "s": 0.341,
+   "e": 0.521,
+   "conf": 0.999
+  },
+  {
+   "w": "in",
+   "s": 0.601,
+   "e": 0.662,
+   "conf": 0.866
+  },
+  {
+   "w": "tools,",
+   "s": 0.762,
+   "e": 1.083,
+   "conf": 0.997
+  },
+  {
+   "w": "there's",
+   "s": 1.503,
+   "e": 1.744,
+   "conf": 0.933
+  },
+  {
+   "w": "M",
+   "s": 1.924,
+   "e": 1.945,
+   "conf": 1.0
+  },
+  {
+   "w": "C",
+   "s": 2.045,
+   "e": 2.065,
+   "conf": 0.999
+  },
+  {
+   "w": "P,",
+   "s": 2.265,
+   "e": 2.285,
+   "conf": 1.0
+  },
+  {
+   "w": "the",
+   "s": 2.907,
+   "e": 2.987,
+   "conf": 0.998
+  },
+  {
+   "w": "Model",
+   "s": 3.047,
+   "e": 3.288,
+   "conf": 0.98
+  },
+  {
+   "w": "Context",
+   "s": 3.388,
+   "e": 3.809,
+   "conf": 0.875
+  },
+  {
+   "w": "Protocol,",
+   "s": 3.909,
+   "e": 4.33,
+   "conf": 0.903
+  },
+  {
+   "w": "an",
+   "s": 4.811,
+   "e": 4.871,
+   "conf": 0.906
+  },
+  {
+   "w": "open",
+   "s": 5.032,
+   "e": 5.232,
+   "conf": 0.946
+  },
+  {
+   "w": "standard",
+   "s": 5.352,
+   "e": 5.713,
+   "conf": 0.997
+  },
+  {
+   "w": "for",
+   "s": 5.773,
+   "e": 5.894,
+   "conf": 0.983
+  },
+  {
+   "w": "connecting",
+   "s": 5.954,
+   "e": 6.335,
+   "conf": 1.0
+  },
+  {
+   "w": "eh",
+   "s": 6.575,
+   "e": 6.635,
+   "conf": 0.0
+  },
+  {
+   "w": "eye",
+   "s": 6.836,
+   "e": 6.916,
+   "conf": 0.0
+  },
+  {
+   "w": "apps",
+   "s": 7.096,
+   "e": 7.237,
+   "conf": 0.829
+  },
+  {
+   "w": "to",
+   "s": 7.317,
+   "e": 7.377,
+   "conf": 0.998
+  },
+  {
+   "w": "other",
+   "s": 7.477,
+   "e": 7.638,
+   "conf": 0.918
+  },
+  {
+   "w": "systems.",
+   "s": 7.698,
+   "e": 8.059,
+   "conf": 0.992
+  }
+ ],
+ "disp": [
+  {
+   "w": "To",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "plug",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "in",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "tools,",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "there's",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "MCP,",
+   "a": 5,
+   "b": 8
+  },
+  {
+   "w": "the",
+   "a": 8,
+   "b": 9
+  },
+  {
+   "w": "Model",
+   "a": 9,
+   "b": 10
+  },
+  {
+   "w": "Context",
+   "a": 10,
+   "b": 11
+  },
+  {
+   "w": "Protocol,",
+   "a": 11,
+   "b": 12
+  },
+  {
+   "w": "an",
+   "a": 12,
+   "b": 13
+  },
+  {
+   "w": "open",
+   "a": 13,
+   "b": 14
+  },
+  {
+   "w": "standard",
+   "a": 14,
+   "b": 15
+  },
+  {
+   "w": "for",
+   "a": 15,
+   "b": 16
+  },
+  {
+   "w": "connecting",
+   "a": 16,
+   "b": 17
+  },
+  {
+   "w": "AI",
+   "a": 17,
+   "b": 19
+  },
+  {
+   "w": "apps",
+   "a": 19,
+   "b": 20
+  },
+  {
+   "w": "to",
+   "a": 20,
+   "b": 21
+  },
+  {
+   "w": "other",
+   "a": 21,
+   "b": 22
+  },
+  {
+   "w": "systems.",
+   "a": 22,
+   "b": 23
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

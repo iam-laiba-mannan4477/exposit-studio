@@ -1,0 +1,143 @@
+{
+ "uid": "ch7_05",
+ "duration": 3.438,
+ "text": "For tone and helpfulness, a second model can act as the judge.",
+ "spoken": "For tone and helpfulness, a second model can act as the judge.",
+ "words": [
+  {
+   "w": "For",
+   "s": 0.201,
+   "e": 0.302,
+   "conf": 1.0
+  },
+  {
+   "w": "tone",
+   "s": 0.402,
+   "e": 0.663,
+   "conf": 0.877
+  },
+  {
+   "w": "and",
+   "s": 0.744,
+   "e": 0.824,
+   "conf": 0.956
+  },
+  {
+   "w": "helpfulness,",
+   "s": 0.865,
+   "e": 1.327,
+   "conf": 0.973
+  },
+  {
+   "w": "a",
+   "s": 1.689,
+   "e": 1.709,
+   "conf": 1.0
+  },
+  {
+   "w": "second",
+   "s": 1.809,
+   "e": 2.091,
+   "conf": 0.903
+  },
+  {
+   "w": "model",
+   "s": 2.131,
+   "e": 2.372,
+   "conf": 0.966
+  },
+  {
+   "w": "can",
+   "s": 2.433,
+   "e": 2.513,
+   "conf": 1.0
+  },
+  {
+   "w": "act",
+   "s": 2.614,
+   "e": 2.714,
+   "conf": 0.993
+  },
+  {
+   "w": "as",
+   "s": 2.795,
+   "e": 2.855,
+   "conf": 0.871
+  },
+  {
+   "w": "the",
+   "s": 2.915,
+   "e": 2.996,
+   "conf": 0.978
+  },
+  {
+   "w": "judge.",
+   "s": 3.036,
+   "e": 3.317,
+   "conf": 0.97
+  }
+ ],
+ "disp": [
+  {
+   "w": "For",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "tone",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "and",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "helpfulness,",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "a",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "second",
+   "a": 5,
+   "b": 6
+  },
+  {
+   "w": "model",
+   "a": 6,
+   "b": 7
+  },
+  {
+   "w": "can",
+   "a": 7,
+   "b": 8
+  },
+  {
+   "w": "act",
+   "a": 8,
+   "b": 9
+  },
+  {
+   "w": "as",
+   "a": 9,
+   "b": 10
+  },
+  {
+   "w": "the",
+   "a": 10,
+   "b": 11
+  },
+  {
+   "w": "judge.",
+   "a": 11,
+   "b": 12
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

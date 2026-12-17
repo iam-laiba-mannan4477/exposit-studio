@@ -1,0 +1,160 @@
+{
+ "uid": "cold_01",
+ "duration": 5.159,
+ "text": "A support chat. An AI agent refunds a customer, then refunds them again.",
+ "spoken": "A support chat. An eh eye agent refunds a customer, then refunds them again.",
+ "words": [
+  {
+   "w": "A",
+   "s": 0.221,
+   "e": 0.241,
+   "conf": 0.997
+  },
+  {
+   "w": "support",
+   "s": 0.301,
+   "e": 0.622,
+   "conf": 0.973
+  },
+  {
+   "w": "chat.",
+   "s": 0.683,
+   "e": 0.923,
+   "conf": 0.946
+  },
+  {
+   "w": "An",
+   "s": 1.686,
+   "e": 1.726,
+   "conf": 0.998
+  },
+  {
+   "w": "eh",
+   "s": 1.927,
+   "e": 1.967,
+   "conf": 0.0
+  },
+  {
+   "w": "eye",
+   "s": 2.128,
+   "e": 2.228,
+   "conf": 0.011
+  },
+  {
+   "w": "agent",
+   "s": 2.349,
+   "e": 2.59,
+   "conf": 0.905
+  },
+  {
+   "w": "refunds",
+   "s": 2.69,
+   "e": 3.071,
+   "conf": 0.911
+  },
+  {
+   "w": "a",
+   "s": 3.111,
+   "e": 3.132,
+   "conf": 0.999
+  },
+  {
+   "w": "customer,",
+   "s": 3.192,
+   "e": 3.593,
+   "conf": 0.957
+  },
+  {
+   "w": "then",
+   "s": 3.854,
+   "e": 3.995,
+   "conf": 0.986
+  },
+  {
+   "w": "refunds",
+   "s": 4.095,
+   "e": 4.497,
+   "conf": 0.958
+  },
+  {
+   "w": "them",
+   "s": 4.557,
+   "e": 4.657,
+   "conf": 1.0
+  },
+  {
+   "w": "again.",
+   "s": 4.737,
+   "e": 5.039,
+   "conf": 0.6
+  }
+ ],
+ "disp": [
+  {
+   "w": "A",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "support",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "chat.",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "An",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "AI",
+   "a": 4,
+   "b": 6
+  },
+  {
+   "w": "agent",
+   "a": 6,
+   "b": 7
+  },
+  {
+   "w": "refunds",
+   "a": 7,
+   "b": 8
+  },
+  {
+   "w": "a",
+   "a": 8,
+   "b": 9
+  },
+  {
+   "w": "customer,",
+   "a": 9,
+   "b": 10
+  },
+  {
+   "w": "then",
+   "a": 10,
+   "b": 11
+  },
+  {
+   "w": "refunds",
+   "a": 11,
+   "b": 12
+  },
+  {
+   "w": "them",
+   "a": 12,
+   "b": 13
+  },
+  {
+   "w": "again.",
+   "a": 13,
+   "b": 14
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

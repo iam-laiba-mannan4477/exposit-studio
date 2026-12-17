@@ -1,0 +1,13 @@
+{
+ "fp": "26519be4f1fd",
+ "status": "done",
+ "takes": 1,
+ "score": 0.187,
+ "heard": "In code, embed the question, search, re -rank, keep 4.",
+ "rise_st": null,
+ "cut": 3.758,
+ "duration_raw": 3.94,
+ "end_source": "ctc",
+ "why": "",
+ "text": "In code: embed the question, search, rerank, keep four."
+}

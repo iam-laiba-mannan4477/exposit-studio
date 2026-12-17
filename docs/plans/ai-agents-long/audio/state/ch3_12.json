@@ -1,0 +1,13 @@
+{
+ "fp": "3d53599ee135",
+ "status": "done",
+ "takes": 1,
+ "score": 0.887,
+ "heard": "Put those chunks in the prompt, the text you send the model.",
+ "rise_st": null,
+ "cut": 3.299,
+ "duration_raw": 3.42,
+ "end_source": "ctc",
+ "why": "",
+ "text": "Put those chunks in the prompt, the text you send the model."
+}

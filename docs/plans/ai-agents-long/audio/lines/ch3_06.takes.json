@@ -1,0 +1,32 @@
+{
+ "text": "First, split each document into chunks, which are small pieces.",
+ "emotion": "mature",
+ "picked": "/app/docs/plans/ai-agents-long/audio/takes/trim/ch3_06_t0.wav",
+ "ok": true,
+ "takes": [
+  {
+   "wav": "/app/docs/plans/ai-agents-long/audio/takes/trim/ch3_06_t0.wav",
+   "heard": "First, split each document into chunks, which are small pieces.",
+   "words": 0.0,
+   "missing": 0,
+   "extra": 0,
+   "trail_extra": 0,
+   "hallucinated": 0,
+   "rejected": false,
+   "tail": 0.07,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.032,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.413,
+   "raw": "/app/docs/plans/ai-agents-long/audio/takes/ch3_06_t0.wav",
+   "cut": 3.698,
+   "duration_raw": 3.9,
+   "junk_start": null,
+   "end_source": "ctc",
+   "widened": 0,
+   "raw_heard": "First, split each document into chunks, which are small pieces."
+  }
+ ]
+}

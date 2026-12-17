@@ -1,0 +1,44 @@
+{
+ "uid": "ch10_04",
+ "duration": 1.216,
+ "text": "Pause and think.",
+ "spoken": "Pause and think.",
+ "words": [
+  {
+   "w": "Pause",
+   "s": 0.142,
+   "e": 0.486,
+   "conf": 1.0
+  },
+  {
+   "w": "and",
+   "s": 0.709,
+   "e": 0.79,
+   "conf": 0.987
+  },
+  {
+   "w": "think.",
+   "s": 0.892,
+   "e": 1.094,
+   "conf": 1.0
+  }
+ ],
+ "disp": [
+  {
+   "w": "Pause",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "and",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "think.",
+   "a": 2,
+   "b": 3
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

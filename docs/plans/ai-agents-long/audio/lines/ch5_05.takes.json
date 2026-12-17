@@ -1,0 +1,32 @@
+{
+ "text": "Should it remember everything?",
+ "emotion": "curious",
+ "picked": "/app/docs/plans/ai-agents-long/audio/takes/trim/ch5_05_t0.wav",
+ "ok": true,
+ "takes": [
+  {
+   "wav": "/app/docs/plans/ai-agents-long/audio/takes/trim/ch5_05_t0.wav",
+   "heard": "Should it remember everything?",
+   "words": 0.0,
+   "missing": 0,
+   "extra": 0,
+   "trail_extra": 0,
+   "hallucinated": 0,
+   "rejected": false,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.042,
+   "rise_st": -3.1,
+   "range_st": 7.98,
+   "score": 3.132,
+   "raw": "/app/docs/plans/ai-agents-long/audio/takes/ch5_05_t0.wav",
+   "cut": 1.738,
+   "duration_raw": 1.82,
+   "junk_start": null,
+   "end_source": "ctc",
+   "widened": 0,
+   "raw_heard": "Should it remember everything?"
+  }
+ ]
+}

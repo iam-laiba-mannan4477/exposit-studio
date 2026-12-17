@@ -1,0 +1,154 @@
+{
+ "uid": "ch3_10",
+ "duration": 3.917,
+ "text": "Then you can rerank them, a second pass that puts the best first.",
+ "spoken": "Then you can rerank them, a second pass that puts the best first.",
+ "words": [
+  {
+   "w": "Then",
+   "s": 0.462,
+   "e": 0.583,
+   "conf": 1.0
+  },
+  {
+   "w": "you",
+   "s": 0.663,
+   "e": 0.723,
+   "conf": 1.0
+  },
+  {
+   "w": "can",
+   "s": 0.783,
+   "e": 0.884,
+   "conf": 0.997
+  },
+  {
+   "w": "rerank",
+   "s": 0.964,
+   "e": 1.286,
+   "conf": 0.952
+  },
+  {
+   "w": "them,",
+   "s": 1.366,
+   "e": 1.486,
+   "conf": 0.999
+  },
+  {
+   "w": "a",
+   "s": 1.868,
+   "e": 1.888,
+   "conf": 1.0
+  },
+  {
+   "w": "second",
+   "s": 1.969,
+   "e": 2.23,
+   "conf": 0.991
+  },
+  {
+   "w": "pass",
+   "s": 2.29,
+   "e": 2.551,
+   "conf": 0.968
+  },
+  {
+   "w": "that",
+   "s": 2.752,
+   "e": 2.852,
+   "conf": 1.0
+  },
+  {
+   "w": "puts",
+   "s": 2.893,
+   "e": 3.073,
+   "conf": 0.97
+  },
+  {
+   "w": "the",
+   "s": 3.134,
+   "e": 3.214,
+   "conf": 0.945
+  },
+  {
+   "w": "best",
+   "s": 3.254,
+   "e": 3.435,
+   "conf": 0.996
+  },
+  {
+   "w": "first.",
+   "s": 3.515,
+   "e": 3.796,
+   "conf": 0.989
+  }
+ ],
+ "disp": [
+  {
+   "w": "Then",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "you",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "can",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "rerank",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "them,",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "a",
+   "a": 5,
+   "b": 6
+  },
+  {
+   "w": "second",
+   "a": 6,
+   "b": 7
+  },
+  {
+   "w": "pass",
+   "a": 7,
+   "b": 8
+  },
+  {
+   "w": "that",
+   "a": 8,
+   "b": 9
+  },
+  {
+   "w": "puts",
+   "a": 9,
+   "b": 10
+  },
+  {
+   "w": "the",
+   "a": 10,
+   "b": 11
+  },
+  {
+   "w": "best",
+   "a": 11,
+   "b": 12
+  },
+  {
+   "w": "first.",
+   "a": 12,
+   "b": 13
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

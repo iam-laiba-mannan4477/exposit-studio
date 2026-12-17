@@ -1,0 +1,143 @@
+{
+ "uid": "ch5_03",
+ "duration": 4.299,
+ "text": "Long-term memory is a store of useful facts, like a preferred language.",
+ "spoken": "Long-term memory is a store of useful facts, like a preferred language.",
+ "words": [
+  {
+   "w": "Long-term",
+   "s": 0.221,
+   "e": 0.663,
+   "conf": 0.878
+  },
+  {
+   "w": "memory",
+   "s": 0.723,
+   "e": 1.025,
+   "conf": 0.996
+  },
+  {
+   "w": "is",
+   "s": 1.286,
+   "e": 1.346,
+   "conf": 0.973
+  },
+  {
+   "w": "a",
+   "s": 1.426,
+   "e": 1.446,
+   "conf": 0.998
+  },
+  {
+   "w": "store",
+   "s": 1.527,
+   "e": 1.808,
+   "conf": 0.999
+  },
+  {
+   "w": "of",
+   "s": 1.929,
+   "e": 1.969,
+   "conf": 1.0
+  },
+  {
+   "w": "useful",
+   "s": 2.17,
+   "e": 2.391,
+   "conf": 0.989
+  },
+  {
+   "w": "facts,",
+   "s": 2.511,
+   "e": 2.853,
+   "conf": 0.987
+  },
+  {
+   "w": "like",
+   "s": 3.174,
+   "e": 3.315,
+   "conf": 0.995
+  },
+  {
+   "w": "a",
+   "s": 3.355,
+   "e": 3.395,
+   "conf": 0.766
+  },
+  {
+   "w": "preferred",
+   "s": 3.435,
+   "e": 3.777,
+   "conf": 0.948
+  },
+  {
+   "w": "language.",
+   "s": 3.817,
+   "e": 4.178,
+   "conf": 0.997
+  }
+ ],
+ "disp": [
+  {
+   "w": "Long-term",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "memory",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "is",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "a",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "store",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "of",
+   "a": 5,
+   "b": 6
+  },
+  {
+   "w": "useful",
+   "a": 6,
+   "b": 7
+  },
+  {
+   "w": "facts,",
+   "a": 7,
+   "b": 8
+  },
+  {
+   "w": "like",
+   "a": 8,
+   "b": 9
+  },
+  {
+   "w": "a",
+   "a": 9,
+   "b": 10
+  },
+  {
+   "w": "preferred",
+   "a": 10,
+   "b": 11
+  },
+  {
+   "w": "language.",
+   "a": 11,
+   "b": 12
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

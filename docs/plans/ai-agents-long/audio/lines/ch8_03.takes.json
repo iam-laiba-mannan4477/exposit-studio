@@ -1,0 +1,32 @@
+{
+ "text": "The agent service runs your loop in containers, which are sealed packages of your app.",
+ "emotion": "mature",
+ "picked": "/app/docs/plans/ai-agents-long/audio/takes/trim/ch8_03_t0.wav",
+ "ok": true,
+ "takes": [
+  {
+   "wav": "/app/docs/plans/ai-agents-long/audio/takes/trim/ch8_03_t0.wav",
+   "heard": "The agent service runs your loop in containers, which are sealed packages of your app.",
+   "words": 0.0,
+   "missing": 0,
+   "extra": 0,
+   "trail_extra": 0,
+   "hallucinated": 0,
+   "rejected": false,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.213,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.426,
+   "raw": "/app/docs/plans/ai-agents-long/audio/takes/ch8_03_t0.wav",
+   "cut": 4.879,
+   "duration_raw": 5.02,
+   "junk_start": null,
+   "end_source": "ctc",
+   "widened": 0,
+   "raw_heard": "The agent service runs your loop in containers, which are sealed packages of your app. //"
+  }
+ ]
+}

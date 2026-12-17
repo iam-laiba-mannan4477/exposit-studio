@@ -33,6 +33,7 @@ pydantic-core==2.46.5
 python-multipart==0.0.32
 scipy==1.18.1
 skia-python==144.1
+pygments==2.21.0
 soundfile==0.14.0
 starlette==1.7.0
 typing-extensions==4.16.0

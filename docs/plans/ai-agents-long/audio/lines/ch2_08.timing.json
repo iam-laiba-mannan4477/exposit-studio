@@ -1,0 +1,121 @@
+{
+ "uid": "ch2_08",
+ "duration": 3.698,
+ "text": "Some gateways even send easy questions to a cheaper model.",
+ "spoken": "Some gateways even send easy questions to a cheaper model.",
+ "words": [
+  {
+   "w": "Some",
+   "s": 0.261,
+   "e": 0.442,
+   "conf": 1.0
+  },
+  {
+   "w": "gateways",
+   "s": 0.502,
+   "e": 0.965,
+   "conf": 0.976
+  },
+  {
+   "w": "even",
+   "s": 1.246,
+   "e": 1.407,
+   "conf": 0.983
+  },
+  {
+   "w": "send",
+   "s": 1.507,
+   "e": 1.688,
+   "conf": 1.0
+  },
+  {
+   "w": "easy",
+   "s": 1.869,
+   "e": 2.07,
+   "conf": 0.874
+  },
+  {
+   "w": "questions",
+   "s": 2.15,
+   "e": 2.633,
+   "conf": 0.981
+  },
+  {
+   "w": "to",
+   "s": 2.733,
+   "e": 2.834,
+   "conf": 0.88
+  },
+  {
+   "w": "a",
+   "s": 2.914,
+   "e": 2.934,
+   "conf": 0.99
+  },
+  {
+   "w": "cheaper",
+   "s": 2.974,
+   "e": 3.276,
+   "conf": 0.99
+  },
+  {
+   "w": "model.",
+   "s": 3.336,
+   "e": 3.577,
+   "conf": 0.934
+  }
+ ],
+ "disp": [
+  {
+   "w": "Some",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "gateways",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "even",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "send",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "easy",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "questions",
+   "a": 5,
+   "b": 6
+  },
+  {
+   "w": "to",
+   "a": 6,
+   "b": 7
+  },
+  {
+   "w": "a",
+   "a": 7,
+   "b": 8
+  },
+  {
+   "w": "cheaper",
+   "a": 8,
+   "b": 9
+  },
+  {
+   "w": "model.",
+   "a": 9,
+   "b": 10
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

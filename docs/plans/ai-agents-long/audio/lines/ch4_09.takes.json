@@ -1,0 +1,32 @@
+{
+ "text": "Then a person decides. Above a limit, a human must approve it.",
+ "emotion": "mature",
+ "picked": "/app/docs/plans/ai-agents-long/audio/takes/trim/ch4_09_t0.wav",
+ "ok": true,
+ "takes": [
+  {
+   "wav": "/app/docs/plans/ai-agents-long/audio/takes/trim/ch4_09_t0.wav",
+   "heard": "Then a person decides. Above a limit, a human must approve it.",
+   "words": 0.0,
+   "missing": 0,
+   "extra": 0,
+   "trail_extra": 0,
+   "hallucinated": 0,
+   "rejected": false,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.03,
+   "length": 0.059,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.208,
+   "raw": "/app/docs/plans/ai-agents-long/audio/takes/ch4_09_t0.wav",
+   "cut": 4.378,
+   "duration_raw": 4.66,
+   "junk_start": null,
+   "end_source": "ctc",
+   "widened": 0,
+   "raw_heard": "Then a person decides. Above a limit, a human must approve it."
+  }
+ ]
+}

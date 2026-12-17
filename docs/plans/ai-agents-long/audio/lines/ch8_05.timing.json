@@ -1,0 +1,143 @@
+{
+ "uid": "ch8_05",
+ "duration": 3.778,
+ "text": "Slow jobs wait in a queue, and background workers pick them up.",
+ "spoken": "Slow jobs wait in a queue, and background workers pick them up.",
+ "words": [
+  {
+   "w": "Slow",
+   "s": 0.422,
+   "e": 0.623,
+   "conf": 0.934
+  },
+  {
+   "w": "jobs",
+   "s": 0.703,
+   "e": 0.985,
+   "conf": 0.96
+  },
+  {
+   "w": "wait",
+   "s": 1.045,
+   "e": 1.206,
+   "conf": 0.981
+  },
+  {
+   "w": "in",
+   "s": 1.286,
+   "e": 1.326,
+   "conf": 0.995
+  },
+  {
+   "w": "a",
+   "s": 1.387,
+   "e": 1.407,
+   "conf": 0.996
+  },
+  {
+   "w": "queue,",
+   "s": 1.487,
+   "e": 1.708,
+   "conf": 0.158
+  },
+  {
+   "w": "and",
+   "s": 2.211,
+   "e": 2.291,
+   "conf": 0.977
+  },
+  {
+   "w": "background",
+   "s": 2.391,
+   "e": 2.793,
+   "conf": 0.981
+  },
+  {
+   "w": "workers",
+   "s": 2.833,
+   "e": 3.155,
+   "conf": 0.993
+  },
+  {
+   "w": "pick",
+   "s": 3.215,
+   "e": 3.336,
+   "conf": 0.956
+  },
+  {
+   "w": "them",
+   "s": 3.396,
+   "e": 3.497,
+   "conf": 0.996
+  },
+  {
+   "w": "up.",
+   "s": 3.597,
+   "e": 3.657,
+   "conf": 1.0
+  }
+ ],
+ "disp": [
+  {
+   "w": "Slow",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "jobs",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "wait",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "in",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "a",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "queue,",
+   "a": 5,
+   "b": 6
+  },
+  {
+   "w": "and",
+   "a": 6,
+   "b": 7
+  },
+  {
+   "w": "background",
+   "a": 7,
+   "b": 8
+  },
+  {
+   "w": "workers",
+   "a": 8,
+   "b": 9
+  },
+  {
+   "w": "pick",
+   "a": 9,
+   "b": 10
+  },
+  {
+   "w": "them",
+   "a": 10,
+   "b": 11
+  },
+  {
+   "w": "up.",
+   "a": 11,
+   "b": 12
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

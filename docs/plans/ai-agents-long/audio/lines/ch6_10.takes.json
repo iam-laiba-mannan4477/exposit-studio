@@ -1,0 +1,32 @@
+{
+ "text": "Next: how do you know it works?",
+ "emotion": "mature",
+ "picked": "/app/docs/plans/ai-agents-long/audio/takes/trim/ch6_10_t0.wav",
+ "ok": true,
+ "takes": [
+  {
+   "wav": "/app/docs/plans/ai-agents-long/audio/takes/trim/ch6_10_t0.wav",
+   "heard": "Next, how do you know it works?",
+   "words": 0.0,
+   "missing": 0,
+   "extra": 0,
+   "trail_extra": 0,
+   "hallucinated": 0,
+   "rejected": false,
+   "tail": 0.01,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.323,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.696,
+   "raw": "/app/docs/plans/ai-agents-long/audio/takes/ch6_10_t0.wav",
+   "cut": 1.937,
+   "duration_raw": 2.1,
+   "junk_start": null,
+   "end_source": "ctc",
+   "widened": 0,
+   "raw_heard": "Next, how do you know it works?"
+  }
+ ]
+}

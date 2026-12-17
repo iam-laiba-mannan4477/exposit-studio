@@ -1,0 +1,13 @@
+{
+ "fp": "c0e5d29cd903",
+ "status": "done",
+ "takes": 1,
+ "score": 0.767,
+ "heard": "An EVAL is a repeatable test of your agent.",
+ "rise_st": null,
+ "cut": 2.658,
+ "duration_raw": 2.82,
+ "end_source": "ctc",
+ "why": "",
+ "text": "An eval is a repeatable test of your agent."
+}

@@ -1,0 +1,13 @@
+{
+ "fp": "83f56e178305",
+ "status": "done",
+ "takes": 1,
+ "score": 0.175,
+ "heard": "Tools are actions it can ask for. Memory is what it keeps between steps.",
+ "rise_st": null,
+ "cut": 5.018,
+ "duration_raw": 5.3,
+ "end_source": "ctc",
+ "why": "",
+ "text": "Tools are actions it can ask for. Memory is what it keeps between steps."
+}

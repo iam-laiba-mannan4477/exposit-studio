@@ -1,0 +1,13 @@
+{
+ "fp": "a4fb8c7dc740",
+ "status": "done",
+ "takes": 1,
+ "score": 0.227,
+ "heard": "Instead, you use RAC, retrieval, augmented generation, find the right pages, then answer from them.",
+ "rise_st": null,
+ "cut": 5.959,
+ "duration_raw": 6.1,
+ "end_source": "ctc",
+ "why": "",
+ "text": "Instead, you use RAG, retrieval-augmented generation: find the right pages, then answer from them."
+}

@@ -1,0 +1,165 @@
+{
+ "uid": "ch8_08",
+ "duration": 6.399,
+ "text": "Postgres holds orders and sessions. Redis caches popular data. Object storage holds big files.",
+ "spoken": "post-gres holds orders and sessions. red-iss caches popular data. Object storage holds big files.",
+ "words": [
+  {
+   "w": "post-gres",
+   "s": 0.241,
+   "e": 0.782,
+   "conf": 0.953
+  },
+  {
+   "w": "holds",
+   "s": 0.843,
+   "e": 1.043,
+   "conf": 0.926
+  },
+  {
+   "w": "orders",
+   "s": 1.204,
+   "e": 1.464,
+   "conf": 0.927
+  },
+  {
+   "w": "and",
+   "s": 1.565,
+   "e": 1.645,
+   "conf": 0.923
+  },
+  {
+   "w": "sessions.",
+   "s": 1.705,
+   "e": 2.106,
+   "conf": 0.993
+  },
+  {
+   "w": "red-iss",
+   "s": 2.568,
+   "e": 2.889,
+   "conf": 0.696
+  },
+  {
+   "w": "caches",
+   "s": 2.969,
+   "e": 3.39,
+   "conf": 0.838
+  },
+  {
+   "w": "popular",
+   "s": 3.49,
+   "e": 3.871,
+   "conf": 0.957
+  },
+  {
+   "w": "data.",
+   "s": 3.952,
+   "e": 4.192,
+   "conf": 0.999
+  },
+  {
+   "w": "Object",
+   "s": 4.634,
+   "e": 4.895,
+   "conf": 0.996
+  },
+  {
+   "w": "storage",
+   "s": 4.955,
+   "e": 5.296,
+   "conf": 0.999
+  },
+  {
+   "w": "holds",
+   "s": 5.376,
+   "e": 5.577,
+   "conf": 0.978
+  },
+  {
+   "w": "big",
+   "s": 5.657,
+   "e": 5.797,
+   "conf": 1.0
+  },
+  {
+   "w": "files.",
+   "s": 5.898,
+   "e": 6.279,
+   "conf": 0.998
+  }
+ ],
+ "disp": [
+  {
+   "w": "Postgres",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "holds",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "orders",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "and",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "sessions.",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "Redis",
+   "a": 5,
+   "b": 6
+  },
+  {
+   "w": "caches",
+   "a": 6,
+   "b": 7
+  },
+  {
+   "w": "popular",
+   "a": 7,
+   "b": 8
+  },
+  {
+   "w": "data.",
+   "a": 8,
+   "b": 9
+  },
+  {
+   "w": "Object",
+   "a": 9,
+   "b": 10
+  },
+  {
+   "w": "storage",
+   "a": 10,
+   "b": 11
+  },
+  {
+   "w": "holds",
+   "a": 11,
+   "b": 12
+  },
+  {
+   "w": "big",
+   "a": 12,
+   "b": 13
+  },
+  {
+   "w": "files.",
+   "a": 13,
+   "b": 14
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

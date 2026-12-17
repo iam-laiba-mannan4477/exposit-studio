@@ -1,0 +1,13 @@
+{
+ "fp": "9671bcf6ef21",
+ "status": "done",
+ "takes": 1,
+ "score": 0.535,
+ "heard": "The model reads and writes text. It's the brain.",
+ "rise_st": null,
+ "cut": 2.858,
+ "duration_raw": 3.1,
+ "end_source": "ctc",
+ "why": "",
+ "text": "The model reads and writes text. It's the brain."
+}

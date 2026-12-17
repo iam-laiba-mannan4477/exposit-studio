@@ -1,0 +1,88 @@
+{
+ "uid": "ch4_08",
+ "duration": 1.597,
+ "text": "And what if the refund is huge?",
+ "spoken": "And what if the refund is huge?",
+ "words": [
+  {
+   "w": "And",
+   "s": 0.04,
+   "e": 0.162,
+   "conf": 0.586
+  },
+  {
+   "w": "what",
+   "s": 0.222,
+   "e": 0.344,
+   "conf": 0.949
+  },
+  {
+   "w": "if",
+   "s": 0.404,
+   "e": 0.445,
+   "conf": 0.375
+  },
+  {
+   "w": "the",
+   "s": 0.485,
+   "e": 0.566,
+   "conf": 0.931
+  },
+  {
+   "w": "refund",
+   "s": 0.606,
+   "e": 0.93,
+   "conf": 0.71
+  },
+  {
+   "w": "is",
+   "s": 0.991,
+   "e": 1.051,
+   "conf": 0.918
+  },
+  {
+   "w": "huge?",
+   "s": 1.132,
+   "e": 1.476,
+   "conf": 0.911
+  }
+ ],
+ "disp": [
+  {
+   "w": "And",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "what",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "if",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "the",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "refund",
+   "a": 4,
+   "b": 5
+  },
+  {
+   "w": "is",
+   "a": 5,
+   "b": 6
+  },
+  {
+   "w": "huge?",
+   "a": 6,
+   "b": 7
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

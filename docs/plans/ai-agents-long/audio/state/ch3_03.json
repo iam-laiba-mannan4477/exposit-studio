@@ -1,0 +1,13 @@
+{
+ "fp": "b9bddb68d475",
+ "status": "done",
+ "takes": 1,
+ "score": 0.422,
+ "heard": "because a model can only read so much at once. That space is called the context window.",
+ "rise_st": null,
+ "cut": 5.959,
+ "duration_raw": 6.3,
+ "end_source": "ctc",
+ "why": "",
+ "text": "Because a model can only read so much at once. That space is called the context window."
+}

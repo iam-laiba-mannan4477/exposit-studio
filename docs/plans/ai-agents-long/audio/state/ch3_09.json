@@ -1,0 +1,13 @@
+{
+ "fp": "c7fed381659c",
+ "status": "done",
+ "takes": 1,
+ "score": 0.659,
+ "heard": "For each question, you fetch the closest chunks.",
+ "rise_st": null,
+ "cut": 2.758,
+ "duration_raw": 2.9,
+ "end_source": "ctc",
+ "why": "",
+ "text": "For each question, you fetch the closest chunks."
+}

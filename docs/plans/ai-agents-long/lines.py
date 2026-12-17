@@ -150,11 +150,19 @@ CHAPTERS = [
 # Laiba -> "Lye-bah"). Applied with tts.spoken(text, PRON) before synthesis only; never shown.
 PRON = {"LLM": "L L M", "LLMs": "L L Ms", "RAG": "rag", "MCP": "M C P", "PII": "P I I", "CI": "C I",
         "p99": "P ninety-nine", "99": "ninety-nine", "100": "one hundred", "Postgres": "post-gres", "Redis": "red-iss",
-        "vLLM": "V L L M", "OWASP": "Oh-wasp", "GPUs": "G P Use", "GPU": "G P U", "ID": "I D"}
+        "vLLM": "V L L M", "AI": "A I", "OWASP": "Oh-wasp", "GPUs": "G P Use", "GPU": "G P U", "ID": "I D"}
 
 
-def tts_spoken(text):
+# cold_01 and ch4_06 were recorded (and approved) with the library reading AI = "eh eye"; the aligner heard "AI" in both.
+# They keep that spoken text, so their state stays valid. Only cold_03 (heard "EII") is re-recorded with "A I".
+# To redo one of them too: delete it from this set and run narrate.py --redo <id>.
+AI_AS_RECORDED = {"cold_01", "ch4_06"}
+
+
+def tts_spoken(text, uid=None):
     from exposit import tts
+    if uid in AI_AS_RECORDED:
+        return tts.spoken(text, {k: v for k, v in PRON.items() if k != "AI"})
     return tts.spoken(text, PRON)
 
 

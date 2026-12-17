@@ -17,11 +17,11 @@ from exposit import align_ctc
 A = P / "audio" / "lines"
 
 
-def disp_map(text):
+def disp_map(text, uid=None):
     """On-screen words of a line -> spoken-word index ranges (PRON expansions make one word several)."""
     out, n = [], 0
     for tok in text.replace("|", " ").split():
-        k = max(1, len(LL.tts_spoken(tok).split()))
+        k = max(1, len(LL.tts_spoken(tok, uid).split()))
         out.append({"w": tok, "a": n, "b": n + k})
         n += k
     return out, n
@@ -34,13 +34,19 @@ def main():
         if u["end"]:
             continue
         wav = A / f"{u['uid']}.wav"
+        tj = A / f"{u['uid']}.timing.json"
+        if tj.exists() and "--all" not in sys.argv and tj.stat().st_mtime >= wav.stat().st_mtime \
+                and json.loads(tj.read_text(encoding="utf-8")).get("spoken") == u["spoken"]:
+            continue                                   # up to date: same spoken text, wav not newer than its timing
         dur = sf.info(str(wav)).duration
         sp = u["spoken"].split()
-        disp, n = disp_map(u["text"])
+        disp, n = disp_map(u["text"], u["uid"])
         assert n == len(sp), (u["uid"], n, len(sp), u["spoken"])
         t = {"duration": round(dur, 3), "words": [{"w": w, "s": 0.0, "e": 0.0, "si": 0} for w in sp],
              "sentences": [{"text": u["spoken"], "s": 0.0, "e": dur}]}
         items.append((wav, t)); units.append((u, disp))
+    if not items:
+        print("all timings up to date (use --all to measure again)"); return
     res = align_ctc.measure_many(items)
     bad = []
     for (u, disp), t in zip(units, res):

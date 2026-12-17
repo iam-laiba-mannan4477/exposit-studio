@@ -39,10 +39,10 @@ def units():
             if u["end"]:
                 u.update(text=LL.spoken(text), spoken="")
             elif "|" in text:
-                left, right = (LL.tts_spoken(x.strip()) for x in text.split("|"))
+                left, right = (LL.tts_spoken(x.strip(), u["uid"]) for x in text.split("|"))
                 u.update(text=LL.spoken(text), spoken=f"{left} {right}", pause_at=len(left))
             else:
-                u.update(text=text, spoken=LL.tts_spoken(text))
+                u.update(text=text, spoken=LL.tts_spoken(text, u["uid"]))
             out.append(u)
     return out
 

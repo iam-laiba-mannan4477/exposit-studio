@@ -34,8 +34,7 @@ def voice_track(tl):
         a = a[int(tl.cut[u] * VSR):]
         i = int(tl.start[u] * VSR)
         out[i:i + len(a)] += a[: n - i]
-    y = V.chain(out, VSR)                      # high-pass, presence, de-ess, compress, limit, -16 LUFS (voice.polish minus its
-    return (y + V.room_tone(len(y) / VSR + 1, VSR)[:len(y)]).astype(np.float32)   # off-by-one room tone) + room tone
+    return V.polish(out, VSR)                  # broadcast chain + room tone (the room-tone length bug is fixed in voice.py)
 
 
 def events(pv):

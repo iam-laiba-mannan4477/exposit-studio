@@ -28,6 +28,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       libgl1 libegl1 libegl-mesa0 libgles2 libgbm1 mesa-utils libglib2.0-0 libsm6 libxext6 libxrender1 libxi6 \
       libxxf86vm1 libxfixes3 libxkbcommon0 libx11-6 libsndfile1 time \
     && rm -rf /var/lib/apt/lists/*
+# ffmpeg with libvmaf, ahead of the apt ffmpeg on PATH (the apt package stays for its shared libraries) (CAMBI banding + VMAF in qc_final). Debian's ffmpeg is built without it, so take the static build
+# (x264, libvmaf, loudnorm ...) and fail the image build if libvmaf is missing.
+COPY --from=mwader/static-ffmpeg:7.1 /ffmpeg /ffprobe /usr/local/bin/
+RUN ffmpeg -hide_banner -filters | grep -q libvmaf && ffmpeg -hide_banner -encoders | grep -q libx264
 # uv creates both envs with their exact Python versions (studio 3.13, Chatterbox 3.11). Pinned by range; pin exactly if you like.
 RUN pip install --no-cache-dir "uv>=0.5,<1"
 ENV UV_LINK_MODE=copy UV_PYTHON_INSTALL_DIR=/opt/uv-python
@@ -50,7 +54,7 @@ RUN fc-cache -f \
 USER exposit
 # EXPOSIT_HOST=0.0.0.0 is for the container only (the port is published on 127.0.0.1 by compose); the Windows default stays 127.0.0.1.
 ENV EXPOSIT_PY=/opt/venv/bin/python EXPOSIT_TTS_PY=/opt/venv-tts/bin/python EXPOSIT_BLENDER=/opt/blender/blender \
-    EXPOSIT_FFMPEG=/usr/bin/ffmpeg EXPOSIT_DATA=/data EXPOSIT_MODELS=/models HF_HOME=/models/hf XDG_CACHE_HOME=/models/cache \
+    EXPOSIT_FFMPEG=/usr/local/bin/ffmpeg EXPOSIT_DATA=/data EXPOSIT_MODELS=/models HF_HOME=/models/hf XDG_CACHE_HOME=/models/cache \
     EXPOSIT_HOST=0.0.0.0 PIP_CACHE_DIR=/models/cache/pip EXPOSIT_PORT=8600 EXPOSIT_THREADS=2 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 PYTHONUNBUFFERED=1 \
     EXPOSIT_HEAVY_LOCK=1 EXPOSIT_BLENDER_MEM_GB=4 EXPOSIT_BLENDER_CYCLES_FALLBACK=1 EXPOSIT_X264_PRESET=veryfast \
     EGL_PLATFORM=surfaceless LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe PATH=/opt/venv/bin:$PATH

@@ -6,7 +6,7 @@ set -e
 PY=/opt/venv/bin/python
 D=docs/plans/ai-agents-long
 mkdir -p $D/out
-$PY $D/sync_check.py
+$PY $D/calibrate.py
 $PY $D/audio_mix.py
 $PY $D/render_preview.py --video --part 1/2 &
 $PY $D/render_preview.py --video --part 2/2 &

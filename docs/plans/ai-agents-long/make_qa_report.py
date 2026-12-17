@@ -25,7 +25,11 @@ master {au['loudness']['lufs']} LUFS / {au['loudness']['true_peak_db']} dBTP.
 | 9 | The chapter card overlapped the first words of the next scene | the card leaves 0.3 s earlier; the gap before a chapter is 2.0 s (the card holds about 1.5 s) |
 | 10 | The montage's last camera frame cut off the Observability box | camera centre and zoom changed (0.80) |
 | 11 | Stray dots after the collapse (zero-length arrows) | arrows with progress under 2% are not drawn |
-| 12 | One cue was 75 ms late (code typing start) | the offset was removed; 0 of 87 word cues are outside the rule |
+| 12 | The first sync check only measured each cue's easing curve, which cannot fail | replaced by `calibrate.py`, which measures from pixels (the frames around each word at 480x270, with and without that cue; landed = half of the maximum difference). It found stamps about 0.2 s early, packets and draw-ons up to 0.3 s off; every cue was shifted (`calibration.json`). Now all 84 word cues land 24-25 ms before their word |
+| 13 | Code 1 highlighted lines that were not typed yet (typing started on "code") | the panel opens as the loop closes; typing is fast through line 5 (110 chars/s), then 45 chars/s; the check asserts every focused line is typed before its focus lands |
+| 14 | At about 71 s the frame was nearly black (the question card left before the equation arrived) | the card leaves on "model", as the first equation chip arrives |
+| 15 | The gateway demo tags (DOWN, RATE LIMIT, SPEND) stayed on screen into the "catch" scene | they leave with the front-desk card |
+| 16 | The last 1.5 s of the video were empty: `motion2.indicate` was used without restoring the canvas | `indicate_wrap` |
 
 ## Not fixed / to know
 - **CAMBI banding and VMAF could not run**: the container's ffmpeg has no libvmaf. The QC row shows FAIL at warn level for that reason only. A build with libvmaf is needed to get the number at G4.

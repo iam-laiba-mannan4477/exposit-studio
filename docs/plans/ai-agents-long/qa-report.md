@@ -18,7 +18,11 @@ master -13.9 LUFS / -2.1 dBTP.
 | 9 | The chapter card overlapped the first words of the next scene | the card leaves 0.3 s earlier; the gap before a chapter is 2.0 s (the card holds about 1.5 s) |
 | 10 | The montage's last camera frame cut off the Observability box | camera centre and zoom changed (0.80) |
 | 11 | Stray dots after the collapse (zero-length arrows) | arrows with progress under 2% are not drawn |
-| 12 | One cue was 75 ms late (code typing start) | the offset was removed; 0 of 87 word cues are outside the rule |
+| 12 | The first sync check only measured each cue's easing curve, which cannot fail | replaced by `calibrate.py`, which measures from pixels (the frames around each word at 480x270, with and without that cue; landed = half of the maximum difference). It found stamps about 0.2 s early, packets and draw-ons up to 0.3 s off; every cue was shifted (`calibration.json`). Now all 84 word cues land 24-25 ms before their word |
+| 13 | Code 1 highlighted lines that were not typed yet (typing started on "code") | the panel opens as the loop closes; typing is fast through line 5 (110 chars/s), then 45 chars/s; the check asserts every focused line is typed before its focus lands |
+| 14 | At about 71 s the frame was nearly black (the question card left before the equation arrived) | the card leaves on "model", as the first equation chip arrives |
+| 15 | The gateway demo tags (DOWN, RATE LIMIT, SPEND) stayed on screen into the "catch" scene | they leave with the front-desk card |
+| 16 | The last 1.5 s of the video were empty: `motion2.indicate` was used without restoring the canvas | `indicate_wrap` |
 
 ## Not fixed / to know
 - **CAMBI banding and VMAF could not run**: the container's ffmpeg has no libvmaf. The QC row shows FAIL at warn level for that reason only. A build with libvmaf is needed to get the number at G4.
@@ -30,16 +34,17 @@ master -13.9 LUFS / -2.1 dBTP.
 
 | Check | Result | Level | Value | Rule |
 |---|---|---|---|---|
-| spec | ok | error | `{"codec": "h264", "pix": "yuv420p", "size": "1920x1080", "fps": 30.0, "audio": "aac", "rate": 48000, "mb": 11.8, "faststart": true}` | h264 yuv420p 1920x1080 30 fps, AAC 48 kHz, faststart, < 2 GB |
+| spec | ok | error | `{"codec": "h264", "pix": "yuv420p", "size": "1920x1080", "fps": 30.0, "audio": "aac", "rate": 48000, "mb": 11.9, "faststart": true}` | h264 yuv420p 1920x1080 30 fps, AAC 48 kHz, faststart, < 2 GB |
 | loudness | ok | error | `{"lufs": -14.0, "true_peak_db": -2.0}` | -15..-13 LUFS integrated, true peak <= -1.0 dBTP |
 | banding | FAIL | warn | `{"cambi_mean": null, "windows": 0}` | CAMBI mean <= 5 (0 none, 24 severe) |
 | levels | ok | warn | `{"frames": 65, "luma_out_worst": 0.0, "chroma_out_worst": 0.0}` | <= 1% of luma (16-235) and chroma (16-240) samples outside broadcast range on every sampled frame |
 
 
-# Sync table (cold open, chapters 1-2 preview)
+# Sync table (cold open, chapters 1-2 preview), measured from pixels
 
-Rule: an action lands (half visible) from 0.10 s before to 0.05 s after its word starts. Word times are measured (CTC).
-**87 word-anchored cues, 0 outside the rule.**
+Rule (AGENTS.md section 5): an action lands (is half visible in its own pixels) from 0.10 s before to 0.05 s after its word starts.
+Method: `calibrate.py` renders the frames around each cue at 480x270 with and without that cue; the land time is where the pixel difference reaches half of its maximum. Word times are measured (CTC).
+**84 word-anchored cues, 0 outside the rule or not visible.**
 
 | cue | line | word | word starts (s) | action lands (s) | diff (ms) | result |
 |---|---|---|---|---|---|---|
@@ -56,7 +61,7 @@ Rule: an action lands (half visible) from 0.10 s before to 0.05 s after its word
 | montage group 3: build | cold_04 | build | 13.450 | 13.425 | -25 | ok |
 | montage group 4: limit | cold_04 | limit | 14.436 | 14.411 | -25 | ok |
 | montage group 5: damage | cold_04 | damage | 15.240 | 15.215 | -25 | ok |
-| montage: edges pulse (draw) | cold_05 | draw | 17.470 | 17.445 | -25 | ok |
+| montage: edges pulse (draw) | cold_05 | draw | 17.470 | 17.446 | -24 | ok |
 | montage collapses to one box | cold_06 | first | 19.660 | 19.635 | -25 | ok |
 | Model box indicated | cold_06 | agent | 20.609 | 20.584 | -25 | ok |
 | Northwind written on | ch1_01 | Northwind | 24.457 | 24.432 | -25 | ok |
@@ -82,8 +87,6 @@ Rule: an action lands (half visible) from 0.10 s before to 0.05 s after its word
 | loop: OBSERVE | ch1_07 | reads | 50.843 | 50.818 | -25 | ok |
 | loop: repeat arrow | ch1_07 | again | 53.070 | 53.045 | -25 | ok |
 | loop: STOP | ch1_07 | done | 54.375 | 54.350 | -25 | ok |
-| loop overlay out | ch1_08 | code | 55.336 | 55.311 | -25 | ok |
-| code 1 in + typing starts | ch1_08 | code | 55.336 | 55.311 | -25 | ok |
 | focus: short loop (for) | ch1_08 | short | 56.219 | 56.194 | -25 | ok |
 | focus: hard limit (MAX_STEPS) | ch1_08 | hard | 57.122 | 57.097 | -25 | ok |
 | focus: confused agent, spin forever | ch1_08 | confused | 58.226 | 58.201 | -25 | ok |
@@ -96,7 +99,7 @@ Rule: an action lands (half visible) from 0.10 s before to 0.05 s after its word
 | code caption | ch1_08 | short | 56.219 | 56.194 | -25 | ok |
 | question card: smarter chatbot? | ch1_10 | smarter | 68.060 | 68.035 | -25 | ok |
 | stamp MYTH | ch1_11 | Not | 69.598 | 69.573 | -25 | ok |
-| question card out | ch1_11 | smarter | 70.861 | 70.836 | -25 | ok |
+| question card out | ch1_11 | model | 71.283 | 71.258 | -25 | ok |
 | equation: MODEL | ch1_11 | model | 71.283 | 71.258 | -25 | ok |
 | equation: + TOOLS | ch1_11 | tools | 74.191 | 74.166 | -25 | ok |
 | equation: + LOOP | ch1_11 | act | 74.933 | 74.908 | -25 | ok |
@@ -128,55 +131,70 @@ Rule: an action lands (half visible) from 0.10 s before to 0.05 s after its word
 | front desk card | ch2_10 | front | 120.429 | 120.404 | -25 | ok |
 | desk: your app talks to the desk | ch2_10 | app | 121.653 | 121.628 | -25 | ok |
 | desk: swap models | ch2_10 | swap | 123.219 | 123.194 | -25 | ok |
-| catch: help pages | ch2_11 | catch | 125.306 | 125.281 | -25 | ok |
 | Help pages box + ? | ch2_11 | help | 128.138 | 128.113 | -25 | ok |
 
-## Exempt: structure cues (62)
+## Code 1: every focused line is typed before its focus lands
+
+| focus cue | code lines | typed by (s) | focus lands (s) | result |
+|---|---|---|---|---|
+| focus: short loop (for) | lines [5] | 55.94 | 56.19 | ok |
+| focus: hard limit (MAX_STEPS) | lines [1, 5] | 55.94 | 57.10 | ok |
+| focus: confused agent, spin forever | lines [5] | 55.94 | 58.20 | ok |
+| focus: Ask the model | lines [6] | 57.00 | 60.69 | ok |
+| focus: if it wants a tool | lines [8] | 58.56 | 62.23 | ok |
+| focus: run it | lines [10] | 60.56 | 63.15 | ok |
+| focus: save the result | lines [7, 11] | 61.65 | 63.80 | ok |
+| focus: if not | lines [8, 9] | 59.58 | 65.08 | ok |
+| focus: you're done | lines [9] | 59.58 | 65.88 | ok |
+
+## Exempt: structure cues (64)
 
 | cue | lands (s) | reason |
 |---|---|---|
 | chat window (on screen from frame 1) | 0.005 | hook element built on frame 1 |
-| montage node mem (stagger 1 after group 1) | 12.852 | montage stagger inside a group anchored on a word |
-| montage node vec (stagger 2 after group 1) | 12.962 | montage stagger inside a group anchored on a word |
-| montage node docs (stagger 3 after group 1) | 13.072 | montage stagger inside a group anchored on a word |
-| montage node orders (stagger 1 after group 2) | 13.255 | montage stagger inside a group anchored on a word |
-| montage node refund (stagger 2 after group 2) | 13.365 | montage stagger inside a group anchored on a word |
-| montage node capappr (stagger 3 after group 2) | 13.475 | montage stagger inside a group anchored on a word |
-| montage node hosted (stagger 1 after group 3) | 13.697 | montage stagger inside a group anchored on a word |
-| montage node selfh (stagger 2 after group 3) | 13.807 | montage stagger inside a group anchored on a word |
-| montage node apigw (stagger 3 after group 3) | 13.917 | montage stagger inside a group anchored on a word |
-| montage node users (stagger 4 after group 3) | 14.027 | montage stagger inside a group anchored on a word |
-| montage node queue (stagger 5 after group 3) | 14.137 | montage stagger inside a group anchored on a word |
-| montage node pg (stagger 6 after group 3) | 14.247 | montage stagger inside a group anchored on a word |
-| montage node redis (stagger 7 after group 3) | 14.357 | montage stagger inside a group anchored on a word |
-| montage node obj (stagger 8 after group 3) | 14.467 | montage stagger inside a group anchored on a word |
-| montage node obs (stagger 1 after group 5) | 15.487 | montage stagger inside a group anchored on a word |
-| montage edge users>apigw | 14.232 | montage: edge draws after its two nodes |
-| montage edge apigw>agent | 14.122 | montage: edge draws after its two nodes |
-| montage edge apigw>queue | 14.342 | montage: edge draws after its two nodes |
-| montage edge queue>agent | 14.342 | montage: edge draws after its two nodes |
-| montage edge agent>guard | 14.778 | montage: edge draws after its two nodes |
-| montage edge guard>tools | 14.778 | montage: edge draws after its two nodes |
-| montage edge tools>orders | 13.46 | montage: edge draws after its two nodes |
-| montage edge tools>refund | 13.57 | montage: edge draws after its two nodes |
-| montage edge refund>cap | 13.68 | montage: edge draws after its two nodes |
-| montage edge agent>mgw | 13.792 | montage: edge draws after its two nodes |
-| montage edge mgw>hosted | 13.902 | montage: edge draws after its two nodes |
-| montage edge mgw>selfh | 14.012 | montage: edge draws after its two nodes |
-| montage edge agent>mem | 13.057 | montage: edge draws after its two nodes |
-| montage edge agent>vec | 13.167 | montage: edge draws after its two nodes |
-| montage edge docs>vec | 13.277 | montage: edge draws after its two nodes |
-| montage edge mem>pg | 14.452 | montage: edge draws after its two nodes |
-| montage edge vec>redis | 14.562 | montage: edge draws after its two nodes |
-| montage edge obj>docs | 14.672 | montage: edge draws after its two nodes |
-| montage edge selfh>obs | 15.692 | montage: edge draws after its two nodes |
-| montage edge evals>obs | 15.692 | montage: edge draws after its two nodes |
+| montage node mem (stagger 1 after group 1) | 12.813 | montage stagger inside a group anchored on a word |
+| montage node vec (stagger 2 after group 1) | 12.923 | montage stagger inside a group anchored on a word |
+| montage node docs (stagger 3 after group 1) | 13.033 | montage stagger inside a group anchored on a word |
+| montage node orders (stagger 1 after group 2) | 13.273 | montage stagger inside a group anchored on a word |
+| montage node refund (stagger 2 after group 2) | 13.383 | montage stagger inside a group anchored on a word |
+| montage node capappr (stagger 3 after group 2) | 13.493 | montage stagger inside a group anchored on a word |
+| montage node hosted (stagger 1 after group 3) | 13.717 | montage stagger inside a group anchored on a word |
+| montage node selfh (stagger 2 after group 3) | 13.827 | montage stagger inside a group anchored on a word |
+| montage node apigw (stagger 3 after group 3) | 13.937 | montage stagger inside a group anchored on a word |
+| montage node users (stagger 4 after group 3) | 14.047 | montage stagger inside a group anchored on a word |
+| montage node queue (stagger 5 after group 3) | 14.157 | montage stagger inside a group anchored on a word |
+| montage node pg (stagger 6 after group 3) | 14.267 | montage stagger inside a group anchored on a word |
+| montage node redis (stagger 7 after group 3) | 14.377 | montage stagger inside a group anchored on a word |
+| montage node obj (stagger 8 after group 3) | 14.487 | montage stagger inside a group anchored on a word |
+| montage node obs (stagger 1 after group 5) | 15.502 | montage stagger inside a group anchored on a word |
+| montage edge users>apigw | 14.252 | montage: edge draws after its two nodes |
+| montage edge apigw>agent | 14.142 | montage: edge draws after its two nodes |
+| montage edge apigw>queue | 14.362 | montage: edge draws after its two nodes |
+| montage edge queue>agent | 14.362 | montage: edge draws after its two nodes |
+| montage edge agent>guard | 14.793 | montage: edge draws after its two nodes |
+| montage edge guard>tools | 14.793 | montage: edge draws after its two nodes |
+| montage edge tools>orders | 13.478 | montage: edge draws after its two nodes |
+| montage edge tools>refund | 13.588 | montage: edge draws after its two nodes |
+| montage edge refund>cap | 13.698 | montage: edge draws after its two nodes |
+| montage edge agent>mgw | 13.812 | montage: edge draws after its two nodes |
+| montage edge mgw>hosted | 13.922 | montage: edge draws after its two nodes |
+| montage edge mgw>selfh | 14.032 | montage: edge draws after its two nodes |
+| montage edge agent>mem | 13.018 | montage: edge draws after its two nodes |
+| montage edge agent>vec | 13.128 | montage: edge draws after its two nodes |
+| montage edge docs>vec | 13.238 | montage: edge draws after its two nodes |
+| montage edge mem>pg | 14.472 | montage: edge draws after its two nodes |
+| montage edge vec>redis | 14.582 | montage: edge draws after its two nodes |
+| montage edge obj>docs | 14.692 | montage: edge draws after its two nodes |
+| montage edge selfh>obs | 15.707 | montage: edge draws after its two nodes |
+| montage edge evals>obs | 15.707 | montage: edge draws after its two nodes |
 | chapter card 1 | 22.116 | chapter card + sting between chapters |
 | chapter card 1 out | 23.871 | chapter card out (J-cut: voice leads 0.15 s) |
 | Model box leaves with the card | 22.216 | the diagram restarts at chapter 1 |
 | Northwind card out | 28.494 | card hands over to the next sentence |
-| edge agent>tools | 40.279 | edge draws after its box |
-| edge agent>mem | 42.707 | edge draws after its box |
+| edge agent>tools | 40.297 | edge draws after its box |
+| edge agent>mem | 42.725 | edge draws after its box |
+| loop overlay out | 55.056 | structure: the loop hands over to the code panel |
+| code 1 in + typing starts (before the first word, so lines are typed when their words come) | 55.056 | structure: the panel opens as the loop closes; typing runs ahead of the narration |
 | code 1 out | 66.61 | code panel leaves before the question card (J-cut) |
 | interview answer card 1 | 76.426 | end-of-chapter summary card, after the sentence |
 | interview answer card 1 out | 77.476 | card leaves into the B-roll |
@@ -186,14 +204,14 @@ Rule: an action lands (half visible) from 0.10 s before to 0.05 s after its word
 | chapter card 2 out | 81.267 | chapter card out |
 | equation out | 76.326 | equation hands over to the answer card |
 | diagram returns after card 2 | 81.512 | diagram resumes after the chapter card |
-| edge agent>hosted | 84.008 | edge draws after its box |
-| edge agent>selfh | 91.377 | edge draws after its box |
+| edge agent>hosted | 84.025 | edge draws after its box |
+| edge agent>selfh | 91.395 | edge draws after its box |
 | scorecard out | 106.656 | scorecard leaves before the gateway |
-| direct edge agent>hosted fades | 108.046 | direct edge replaced by the gateway |
-| direct edge agent>selfh fades | 108.046 | direct edge replaced by the gateway |
-| edge agent>mgw | 108.296 | edge draws after the gateway box |
-| edge mgw>hosted | 108.496 | edge draws after the gateway box |
-| edge mgw>selfh | 108.696 | edge draws after the gateway box |
+| direct edge agent>hosted fades | 108.067 | direct edge replaced by the gateway |
+| direct edge agent>selfh fades | 108.067 | direct edge replaced by the gateway |
+| edge agent>mgw | 108.317 | edge draws after the gateway box |
+| edge mgw>hosted | 108.517 | edge draws after the gateway box |
+| edge mgw>selfh | 108.717 | edge draws after the gateway box |
 | front desk card out | 124.714 | card hands over to the answer card |
 | interview answer card 2 | 124.814 | end-of-chapter summary card, after the sentence |
 | interview answer card 2 out | 124.864 | card leaves before the catch |

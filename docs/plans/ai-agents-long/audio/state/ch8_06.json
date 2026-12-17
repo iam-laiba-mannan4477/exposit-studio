@@ -1,0 +1,13 @@
+{
+ "fp": "10af73885a92",
+ "status": "done",
+ "takes": 2,
+ "score": 0.702,
+ "heard": "Model calls passed through your gateway to a hosted API or your own servers.",
+ "rise_st": null,
+ "cut": 4.679,
+ "duration_raw": 4.9,
+ "end_source": "ctc",
+ "why": "",
+ "text": "Model calls pass through your gateway, to a hosted API or your own servers."
+}

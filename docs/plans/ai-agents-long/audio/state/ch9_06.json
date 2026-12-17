@@ -1,0 +1,13 @@
+{
+ "fp": "f2a2b7bff319",
+ "status": "done",
+ "takes": 1,
+ "score": 0.138,
+ "heard": "Set cost alerts, review EVOLs weekly, and add every new failure.",
+ "rise_st": null,
+ "cut": 4.619,
+ "duration_raw": 4.66,
+ "end_source": "ctc",
+ "why": "",
+ "text": "Set cost alerts. Review evals weekly, and add every new failure."
+}

@@ -1,0 +1,13 @@
+{
+ "fp": "f8e26ce22185",
+ "status": "done",
+ "takes": 1,
+ "score": 1.215,
+ "heard": "You have two main choices. You can call a hosted model through an API.",
+ "rise_st": null,
+ "cut": 4.079,
+ "duration_raw": 4.1,
+ "end_source": "ctc",
+ "why": "",
+ "text": "You have two main choices. You can call a hosted model through an API."
+}

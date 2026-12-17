@@ -1,0 +1,32 @@
+{
+ "text": "Next, a canary: a small slice of real users. If numbers hold, widen it. If not, roll back.",
+ "emotion": "mature",
+ "picked": "/app/docs/plans/ai-agents-long/audio/takes/trim/ch9_04_t0.wav",
+ "ok": true,
+ "takes": [
+  {
+   "wav": "/app/docs/plans/ai-agents-long/audio/takes/trim/ch9_04_t0.wav",
+   "heard": "Next, a canary. A small slice of real users. If numbers hold, widen it. If not, roll back.",
+   "words": 0.0,
+   "missing": 0,
+   "extra": 0,
+   "trail_extra": 0,
+   "hallucinated": 0,
+   "rejected": false,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.052,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.103,
+   "raw": "/app/docs/plans/ai-agents-long/audio/takes/ch9_04_t0.wav",
+   "cut": 7.039,
+   "duration_raw": 7.38,
+   "junk_start": null,
+   "end_source": "ctc",
+   "widened": 0,
+   "raw_heard": "Next, a canary. A small slice of real users. If numbers hold, widen it. If not, roll back."
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "fp": "76ae7c5e9fce",
+ "status": "done",
+ "takes": 1,
+ "score": 0.201,
+ "heard": "Now the agent can answer. Next, we give it hands.",
+ "rise_st": null,
+ "cut": 3.358,
+ "duration_raw": 3.54,
+ "end_source": "ctc",
+ "why": "",
+ "text": "Now the agent can answer. Next, we give it hands."
+}

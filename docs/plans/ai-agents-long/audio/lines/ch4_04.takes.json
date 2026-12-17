@@ -1,0 +1,32 @@
+{
+ "text": "Now the key point. The model only requests a tool. Your code runs it.",
+ "emotion": "confident",
+ "picked": "/app/docs/plans/ai-agents-long/audio/takes/trim/ch4_04_t0.wav",
+ "ok": true,
+ "takes": [
+  {
+   "wav": "/app/docs/plans/ai-agents-long/audio/takes/trim/ch4_04_t0.wav",
+   "heard": "Now the key point. The model only requests a tool. Your code runs it.",
+   "words": 0.0,
+   "missing": 0,
+   "extra": 0,
+   "trail_extra": 0,
+   "hallucinated": 0,
+   "rejected": false,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.08,
+   "length": 0.022,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.284,
+   "raw": "/app/docs/plans/ai-agents-long/audio/takes/ch4_04_t0.wav",
+   "cut": 5.21,
+   "duration_raw": 5.29,
+   "junk_start": null,
+   "end_source": "ctc",
+   "widened": 0,
+   "raw_heard": "Now the key point. The model only requests a tool. Your code runs it."
+  }
+ ]
+}

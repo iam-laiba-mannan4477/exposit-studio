@@ -1,0 +1,32 @@
+{
+ "text": "But first, what is an agent, really?",
+ "emotion": "mature",
+ "picked": "/app/docs/plans/ai-agents-long/audio/takes/trim/cold_06_t0.wav",
+ "ok": true,
+ "takes": [
+  {
+   "wav": "/app/docs/plans/ai-agents-long/audio/takes/trim/cold_06_t0.wav",
+   "heard": "But first, what is an agent, really?",
+   "words": 0.0,
+   "missing": 0,
+   "extra": 0,
+   "trail_extra": 0,
+   "hallucinated": 0,
+   "rejected": false,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.374,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.748,
+   "raw": "/app/docs/plans/ai-agents-long/audio/takes/cold_06_t0.wav",
+   "cut": 2.139,
+   "duration_raw": 2.14,
+   "junk_start": null,
+   "end_source": "ctc",
+   "widened": 0,
+   "raw_heard": "But first, what is an agent, really?"
+  }
+ ]
+}

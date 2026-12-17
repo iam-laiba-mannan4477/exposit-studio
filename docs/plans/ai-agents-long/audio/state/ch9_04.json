@@ -1,0 +1,13 @@
+{
+ "fp": "b3a065fd841a",
+ "status": "done",
+ "takes": 1,
+ "score": 0.103,
+ "heard": "Next, a canary. A small slice of real users. If numbers hold, widen it. If not, roll back.",
+ "rise_st": null,
+ "cut": 7.039,
+ "duration_raw": 7.38,
+ "end_source": "ctc",
+ "why": "",
+ "text": "Next, a canary: a small slice of real users. If numbers hold, widen it. If not, roll back."
+}

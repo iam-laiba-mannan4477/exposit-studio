@@ -1,0 +1,13 @@
+{
+ "fp": "0e371a999185",
+ "status": "done",
+ "takes": 1,
+ "score": 0.541,
+ "heard": "Slow jobs wait in a queue, and background workers pick them up.",
+ "rise_st": null,
+ "cut": 3.778,
+ "duration_raw": 4.1,
+ "end_source": "ctc",
+ "why": "",
+ "text": "Slow jobs wait in a queue, and background workers pick them up."
+}

@@ -1,0 +1,13 @@
+{
+ "fp": "0b3bb42d50f7",
+ "status": "done",
+ "takes": 1,
+ "score": 0.8,
+ "heard": "Think of a front desk. Your app talks to the desk so you can swap models behind it.",
+ "rise_st": null,
+ "cut": 4.979,
+ "duration_raw": 5.1,
+ "end_source": "ctc",
+ "why": "",
+ "text": "Think of a front desk. Your app talks to the desk, so you can swap models behind it."
+}

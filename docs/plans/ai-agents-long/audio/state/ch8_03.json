@@ -1,0 +1,13 @@
+{
+ "fp": "01a31841edb5",
+ "status": "done",
+ "takes": 1,
+ "score": 0.426,
+ "heard": "The agent service runs your loop in containers, which are sealed packages of your app.",
+ "rise_st": null,
+ "cut": 4.879,
+ "duration_raw": 5.02,
+ "end_source": "ctc",
+ "why": "",
+ "text": "The agent service runs your loop in containers, which are sealed packages of your app."
+}

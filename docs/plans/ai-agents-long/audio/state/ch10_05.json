@@ -1,0 +1,13 @@
+{
+ "fp": "19a7ca3788aa",
+ "status": "done",
+ "takes": 1,
+ "score": 0.054,
+ "heard": "First, guardrails mark the email as untrusted. That helps, but it can fail.",
+ "rise_st": null,
+ "cut": 5.199,
+ "duration_raw": 5.46,
+ "end_source": "ctc",
+ "why": "",
+ "text": "First, guardrails mark the email as untrusted. That helps, but it can fail."
+}

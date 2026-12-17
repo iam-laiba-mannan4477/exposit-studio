@@ -46,3 +46,11 @@ Result: `audio/report.md`. Re-running the command resumes.
 
 ## Rebuild (in the container, from /app)
 `python3 docs/plans/ai-agents-long/make_sources.py` then `/opt/venv/bin/python docs/plans/ai-agents-long/g1.py`.
+
+## G2 narration: APPROVED by the owner (2026-12-17)
+115 of 115 lines recorded (`audio/report.md`). `ch8_07` re-recorded with PRON GPUs = "G P Use"; the owner says it sounds right and approved the narration as a whole.
+The three lines the report flagged (`cold_03`, `ch8_13`, `ch9_05`: the aligner mis-hears AI/P99/cue, a transcript issue) are covered by that approval; nothing is re-recorded.
+WAVs are not in git; the reports and per-line state are.
+
+## G3 (in progress): storyboard + preview of the cold open and chapters 1-2
+See `storyboard.md`, `toolkit.md`, `qa-report.md`.

@@ -1,0 +1,32 @@
+{
+ "text": "The model reads and writes text. It's the brain.",
+ "emotion": "mature",
+ "picked": "/app/docs/plans/ai-agents-long/audio/takes/trim/ch1_04_t0.wav",
+ "ok": true,
+ "takes": [
+  {
+   "wav": "/app/docs/plans/ai-agents-long/audio/takes/trim/ch1_04_t0.wav",
+   "heard": "The model reads and writes text. It's the brain.",
+   "words": 0.0,
+   "missing": 0,
+   "extra": 0,
+   "trail_extra": 0,
+   "hallucinated": 0,
+   "rejected": false,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.267,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.535,
+   "raw": "/app/docs/plans/ai-agents-long/audio/takes/ch1_04_t0.wav",
+   "cut": 2.858,
+   "duration_raw": 3.1,
+   "junk_start": null,
+   "end_source": "ctc",
+   "widened": 0,
+   "raw_heard": "The model reads and writes text. It's the brain."
+  }
+ ]
+}

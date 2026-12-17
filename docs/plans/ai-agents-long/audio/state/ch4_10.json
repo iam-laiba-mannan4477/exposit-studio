@@ -1,0 +1,13 @@
+{
+ "fp": "c777af08387c",
+ "status": "done",
+ "takes": 1,
+ "score": 0.751,
+ "heard": "Keep that limit in code, not in the prompt. A model can be talked into things.",
+ "rise_st": null,
+ "cut": 4.879,
+ "duration_raw": 5.02,
+ "end_source": "ctc",
+ "why": "",
+ "text": "Keep that limit in code, not in the prompt. A model can be talked into things."
+}

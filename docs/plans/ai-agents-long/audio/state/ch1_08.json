@@ -1,0 +1,13 @@
+{
+ "fp": "aeea1b105284",
+ "status": "done",
+ "takes": 1,
+ "score": 0.364,
+ "heard": "In code, it's a short loop with a hard limit, so a confused agent can't spin forever.",
+ "rise_st": null,
+ "cut": 5.639,
+ "duration_raw": 5.78,
+ "end_source": "ctc",
+ "why": "",
+ "text": "In code, it's a short loop with a hard limit, so a confused agent can't spin forever."
+}

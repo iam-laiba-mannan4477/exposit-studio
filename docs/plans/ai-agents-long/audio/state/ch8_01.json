@@ -1,0 +1,13 @@
+{
+ "fp": "0cc5da48c756",
+ "status": "done",
+ "takes": 1,
+ "score": 0.213,
+ "heard": "Follow one request. A customer asks, where is my order?",
+ "rise_st": null,
+ "cut": 3.658,
+ "duration_raw": 3.86,
+ "end_source": "ctc",
+ "why": "",
+ "text": "Follow one request. A customer asks: where is my order?"
+}

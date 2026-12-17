@@ -1,0 +1,13 @@
+{
+ "fp": "ab7e50464a4a",
+ "status": "done",
+ "takes": 2,
+ "score": 0.511,
+ "heard": "Each tool has a schema, a form listing its inputs and their types.",
+ "rise_st": null,
+ "cut": 4.258,
+ "duration_raw": 4.54,
+ "end_source": "ctc",
+ "why": "",
+ "text": "Each tool has a schema: a form listing its inputs and their types."
+}

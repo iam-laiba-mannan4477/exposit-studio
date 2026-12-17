@@ -1,0 +1,32 @@
+{
+ "text": "Similar meanings get similar numbers. A vector database is a store that searches by those numbers.",
+ "emotion": "mature",
+ "picked": "/app/docs/plans/ai-agents-long/audio/takes/trim/ch3_08_t0.wav",
+ "ok": true,
+ "takes": [
+  {
+   "wav": "/app/docs/plans/ai-agents-long/audio/takes/trim/ch3_08_t0.wav",
+   "heard": "Similar meanings get similar numbers, a vector database is a store that searches by those numbers.",
+   "words": 0.0,
+   "missing": 0,
+   "extra": 0,
+   "trail_extra": 0,
+   "hallucinated": 0,
+   "rejected": false,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.053,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.106,
+   "raw": "/app/docs/plans/ai-agents-long/audio/takes/ch3_08_t0.wav",
+   "cut": 5.759,
+   "duration_raw": 5.94,
+   "junk_start": null,
+   "end_source": "ctc",
+   "widened": 0,
+   "raw_heard": "Similar meanings get similar numbers. A vector database is a store that searches by those numbers."
+  }
+ ]
+}

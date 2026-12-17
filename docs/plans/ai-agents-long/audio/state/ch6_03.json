@@ -1,0 +1,13 @@
+{
+ "fp": "7b5a7dce77a1",
+ "status": "done",
+ "takes": 1,
+ "score": 0.117,
+ "heard": "OWASP, an open security project, ranks it the number one risk for large language model apps.",
+ "rise_st": null,
+ "cut": 5.939,
+ "duration_raw": 6.14,
+ "end_source": "ctc",
+ "why": "",
+ "text": "OWASP, an open security project, ranks it the number one risk for large language model apps."
+}

@@ -1,0 +1,32 @@
+{
+ "text": "Don't launch to everyone at once.",
+ "emotion": "mature",
+ "picked": "/app/docs/plans/ai-agents-long/audio/takes/trim/ch9_01_t0.wav",
+ "ok": true,
+ "takes": [
+  {
+   "wav": "/app/docs/plans/ai-agents-long/audio/takes/trim/ch9_01_t0.wav",
+   "heard": "Don't launch to everyone at once.",
+   "words": 0.0,
+   "missing": 0,
+   "extra": 0,
+   "trail_extra": 0,
+   "hallucinated": 0,
+   "rejected": false,
+   "tail": 0.03,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.174,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.499,
+   "raw": "/app/docs/plans/ai-agents-long/audio/takes/ch9_01_t0.wav",
+   "cut": 2.238,
+   "duration_raw": 2.34,
+   "junk_start": null,
+   "end_source": "ctc",
+   "widened": 0,
+   "raw_heard": "Don't launch to everyone at once."
+  }
+ ]
+}

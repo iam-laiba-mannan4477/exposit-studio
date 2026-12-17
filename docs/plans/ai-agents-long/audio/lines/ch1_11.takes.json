@@ -1,0 +1,32 @@
+{
+ "text": "Not quite. A smarter model gives better answers. An agent can also use tools, and act on what they return.",
+ "emotion": "confident",
+ "picked": "/app/docs/plans/ai-agents-long/audio/takes/trim/ch1_11_t0.wav",
+ "ok": true,
+ "takes": [
+  {
+   "wav": "/app/docs/plans/ai-agents-long/audio/takes/trim/ch1_11_t0.wav",
+   "heard": "Not quite, a smarter model gives better answers, an agent can also use tools and act on what they return.",
+   "words": 0.0,
+   "missing": 0,
+   "extra": 0,
+   "trail_extra": 0,
+   "hallucinated": 0,
+   "rejected": false,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.099,
+   "rise_st": null,
+   "range_st": null,
+   "score": 0.198,
+   "raw": "/app/docs/plans/ai-agents-long/audio/takes/ch1_11_t0.wav",
+   "cut": 6.819,
+   "duration_raw": 6.9,
+   "junk_start": null,
+   "end_source": "ctc",
+   "widened": 0,
+   "raw_heard": "Not quite, a smarter model gives better answers, an agent can also use tools and act on what they return."
+  }
+ ]
+}

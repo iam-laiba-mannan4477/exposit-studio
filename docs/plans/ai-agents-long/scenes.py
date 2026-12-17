@@ -156,13 +156,15 @@ class Preview:
         self.lp_obs = cue("loop: OBSERVE", "ch1_07", "reads", 1, dur=0.4, fn=e_back)
         self.lp_back = cue("loop: repeat arrow", "ch1_07", "again", 1, dur=0.5, fn=e_io)
         self.lp_stop = cue("loop: STOP", "ch1_07", "done", 1, dur=0.4, fn=e_back)
-        self.lp_out = cue("loop overlay out", "ch1_08", "code", 1, dur=0.4, fn=e_io)
+        self.lp_out = Fixed("loop overlay out", E("ch1_07") + 0.10, 0.4, e_io, why="structure: the loop hands over to the code panel")
         # --- 1.8/1.9 code block 1, lines highlighted with the words
-        self.code_in = cue("code 1 in + typing starts", "ch1_08", "code", 1, dur=0.4, fn=e_io)
+        self.code_in = Fixed("code 1 in + typing starts (before the first word, so lines are typed when their words come)", E("ch1_07") + 0.10, 0.4, e_io, why="structure: the panel opens as the loop closes; typing runs ahead of the narration")
         self.code = CB.Code(CODE1, "python", 110, 150, size=34)
-        self.cps = 52.0
-        self.code_t0 = self.code_in.land
-        self.code_done = CB.typing_done(self.code, self.code_t0, self.cps)
+        self.cps = 50.0
+        self.code_t0 = self.code_in.t0
+        # typing: fast through line 5 (the loop is the first thing the narration talks about), then at a readable pace
+        self.fast_n = max(t["i"] + len(t["text"]) for t in self.code.tokens if t["line"] == 5)
+        self.fast_cps, self.slow_cps = 110.0, 45.0
         f = lambda name, line, word, lines, occ=1: (cue(name, line, word, occ, dur=0.35, fn=e_io), lines)
         self.focus = [f("focus: short loop (for)", "ch1_08", "short", {5}), f("focus: hard limit (MAX_STEPS)", "ch1_08", "hard", {1, 5}),
                       f("focus: confused agent, spin forever", "ch1_08", "confused", {5}),
@@ -174,7 +176,7 @@ class Preview:
         # --- 1.10/1.11 question, myth, answer
         self.q_in = cue("question card: smarter chatbot?", "ch1_10", "smarter", 1, dur=0.5, fn=e_back)
         self.myth = cue("stamp MYTH", "ch1_11", "Not", 1, dur=0.5, fn=e_lin)
-        self.q_out = cue("question card out", "ch1_11", "smarter", 1, dur=0.4, fn=e_io)
+        self.q_out = cue("question card out", "ch1_11", "model", 1, dur=0.35, fn=e_io)
         self.eq_model = cue("equation: MODEL", "ch1_11", "model", 1, dur=0.4, fn=e_back)
         self.eq_tools = cue("equation: + TOOLS", "ch1_11", "tools", 1, dur=0.4, fn=e_back)
         self.eq_loop = cue("equation: + LOOP", "ch1_11", "act", 1, dur=0.4, fn=e_back)
@@ -233,9 +235,20 @@ class Preview:
         self.desk_out = Fixed("front desk card out", E("ch2_10") + 0.05, 0.4, e_io, why="card hands over to the answer card")
         self.ans2 = Fixed("interview answer card 2", E("ch2_10") + 0.1, 0.5, e_back, why="end-of-chapter summary card, after the sentence")
         self.ans2_out = Fixed("interview answer card 2 out", S("ch2_11") - 0.1, 0.4, e_io, why="card leaves before the catch")
-        self.catch = cue("catch: help pages", "ch2_11", "catch", 1, dur=0.4, fn=e_back)
         self.pages = cue("Help pages box + ?", "ch2_11", "help", 1, dur=0.5, fn=e_back)
         self.nin["docs"].append(self.pages)
+
+    def chars(self, t):
+        """Characters of code 1 typed at time t."""
+        dt = t - self.code_t0
+        if dt <= 0:
+            return 0.0
+        tf = self.fast_n / self.fast_cps
+        return dt * self.fast_cps if dt <= tf else self.fast_n + (dt - tf) * self.slow_cps
+
+    def typed_time(self, need):
+        tf = self.fast_n / self.fast_cps
+        return self.code_t0 + (need / self.fast_cps if need <= self.fast_n else tf + (need - self.fast_n) / self.slow_cps)
 
     def _camera(self, S, E):
         """Eased camera keys on the world (x, y, zoom, rotation); at least one move every 20-30 s."""
@@ -682,7 +695,7 @@ class Preview:
             focus, fk = cur[1], cur[0].p(t)
         c.save()
         c.translate((1 - a) * -40, 0)
-        CB.draw(c, self.code, t, self.code_t0, self.cps, focus, fk, a)
+        CB.draw(c, self.code, self.code_t0 + self.chars(t) / self.cps, self.code_t0, self.cps, focus, fk, a)
         if self.focus[1][0].on(t) and t < self.focus[2][0].t0:        # MAX_STEPS glows on "hard limit"
             r = skia.Rect.MakeXYWH(self.code.gx, self.code.y + 0.22 * self.code.lh, self.code.cw * 9.6, self.code.lh * 0.9)
             M.circumscribe(c, r, clamp((t - self.focus[1][0].t0) / 0.9), 0xFFF2B34A, 5.0, 8.0)

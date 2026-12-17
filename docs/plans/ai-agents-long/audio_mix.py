@@ -40,7 +40,8 @@ def voice_track(tl):
 
 def events(pv):
     """(time, kind, name): sfx names are music_lib.KENNEY keys; stings are music cues."""
-    L = lambda cu: cu.land if hasattr(cu, "land") else cu.t0 + 0.5 * cu.dur
+    # word cues are calibrated from pixels (calibrate.py): they land 25 ms before their word; structure cues use their midpoint
+    L = lambda cu: cu.word_t - 0.025 if hasattr(cu, "word_t") else cu.t0 + 0.5 * cu.dur
     ev = []
     add = lambda cu, name: ev.append((L(cu), "sfx", name))
     for cu in (pv.b2, pv.b3, pv.b4):

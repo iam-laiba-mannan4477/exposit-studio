@@ -108,7 +108,12 @@ def e_lin(t): return clamp(t)
 
 
 CUES: list[dict] = []          # the sync table; filled while the scene is built
-CUE_OBJS: list = []            # the cue objects (sync_check re-measures each one from its own curve)
+CUE_OBJS: list = []
+DISABLED: set = set()          # calibrate.py forces a cue's progress to 0 to find the pixels it is responsible for
+import json as _json
+from pathlib import Path as _Path
+_ADJ_FILE = _Path(__file__).parent / "calibration.json"
+ADJ: dict = _json.loads(_ADJ_FILE.read_text()) if _ADJ_FILE.exists() else {}   # per-cue start shifts, measured from pixels            # the cue objects (sync_check re-measures each one from its own curve)
 
 
 class Cue:
@@ -122,7 +127,7 @@ class Cue:
         half = self._half(fn)
         CUE_OBJS.append(self)
         self.land = s + self.TARGET + off
-        self.t0 = self.land - half * dur
+        self.t0 = self.land - half * dur + ADJ.get(name, 0.0)
         CUES.append(dict(name=name, line=line, word=word, occ=occ, word_t=round(s, 3), land=self.land_actual(), exempt="",
                          note=note))
 
@@ -141,10 +146,10 @@ class Cue:
         return round(self.t0 + self._half(self.fn) * self.dur, 3)
 
     def p(self, t):
-        return self.fn((t - self.t0) / self.dur) if t >= self.t0 else 0.0
+        return self.fn((t - self.t0) / self.dur) if (t >= self.t0 and self not in DISABLED) else 0.0
 
     def on(self, t):
-        return t >= self.t0
+        return t >= self.t0 and self not in DISABLED
 
     @property
     def t1(self):

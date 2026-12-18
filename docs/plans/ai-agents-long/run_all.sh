@@ -36,7 +36,7 @@ run 0 "preflight (audio, Blender)" 00_preflight $PY $D/full.py check-early
 run 1 "measure word times" 01_measure $PY $D/measure.py
 
 # 2 G3 preview: calibrate (verify), mix, render in two halves, mux -> preview-g3.mp4
-run 2 "sync fit for the preview (cold_03 was re-recorded)" 02_prefit $PY $D/calibrate.py --fit
+run 2 "sync fit for the preview (cold_03 was re-recorded)" 02_prefit sh $D/sync_settle.sh
 run 2 "G3 preview" 02_preview sh $D/render_g3.sh
 [ -f "$M/02_preview.done" ] && say "G3 PREVIEW READY: /home/ubuntu/exposit-studio/$D/preview-g3.mp4  (check it now; the rest continues)"
 
@@ -47,15 +47,14 @@ export AGENTS_FULL=1
 # 4 full render. The scenes of every chapter must exist (fail HERE, before hours of rendering): audio, sync fit (cues of the new chapters), then one chunk per chapter, each in two halves (2 CPUs)
 [ -f "$M/04_gate.done" ] || { $PY $D/full.py check > $LOGD/04_gate.log 2>&1 || fail "STEP 4/$N scene check" "scenes.Full is missing or incomplete" 04_gate; touch "$M/04_gate.done"; }
 run 4 "full audio mix" 04_audio $PY $D/audio_mix.py
-run 4 "sync fit 1/2 (word cues -> pixels)" 04_fit1 $PY $D/calibrate.py --fit
-run 4 "sync fit 2/2" 04_fit2 $PY $D/calibrate.py --fit
+run 4 "sync fit (word cues -> pixels, fits until every cue is inside the rule)" 04_fit sh $D/sync_settle.sh
 for c in $($PY $D/full.py chunks); do
   run 4 "render chapter $c" 04_render_$c sh -c "$PY $D/full.py render $c 1/2 & p1=\$!; $PY $D/full.py render $c 2/2 & p2=\$!; wait \$p1 && wait \$p2"
 done
 
 # 5 join   6 full sync check (pixel-based, every word cue)   7 QA stills
 run 5 "join chunks + audio" 05_join $PY $D/full.py join
-run 6 "full sync check" 06_sync $PY $D/calibrate.py
+run 6 "full sync check" 06_sync sh $D/sync_settle.sh
 run 7 "QA stills" 07_stills $PY $D/full.py stills
 
 # 9 export (1080p, CRF 23), captions, thumbnails, YouTube text; 8 QC runs on the export and the thumbnails

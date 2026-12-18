@@ -1,0 +1,127 @@
+{
+ "uid": "cold_03",
+ "duration": 3.33,
+ "text": "That's not just an AI problem. It's an engineering problem.",
+ "spoken": "That's not just an ay eye problem. It's an engineering problem.",
+ "words": [
+  {
+   "w": "That's",
+   "s": 0.16,
+   "e": 0.341,
+   "conf": 0.94
+  },
+  {
+   "w": "not",
+   "s": 0.401,
+   "e": 0.542,
+   "conf": 0.993
+  },
+  {
+   "w": "just",
+   "s": 0.582,
+   "e": 0.742,
+   "conf": 1.0
+  },
+  {
+   "w": "an",
+   "s": 0.802,
+   "e": 0.843,
+   "conf": 0.998
+  },
+  {
+   "w": "ay",
+   "s": 0.983,
+   "e": 1.043,
+   "conf": 0.497
+  },
+  {
+   "w": "eye",
+   "s": 1.103,
+   "e": 1.204,
+   "conf": 0.005
+  },
+  {
+   "w": "problem.",
+   "s": 1.284,
+   "e": 1.645,
+   "conf": 0.954
+  },
+  {
+   "w": "It's",
+   "s": 2.207,
+   "e": 2.307,
+   "conf": 0.996
+  },
+  {
+   "w": "an",
+   "s": 2.347,
+   "e": 2.387,
+   "conf": 0.999
+  },
+  {
+   "w": "engineering",
+   "s": 2.447,
+   "e": 2.849,
+   "conf": 0.996
+  },
+  {
+   "w": "problem.",
+   "s": 2.889,
+   "e": 3.21,
+   "conf": 0.96
+  }
+ ],
+ "disp": [
+  {
+   "w": "That's",
+   "a": 0,
+   "b": 1
+  },
+  {
+   "w": "not",
+   "a": 1,
+   "b": 2
+  },
+  {
+   "w": "just",
+   "a": 2,
+   "b": 3
+  },
+  {
+   "w": "an",
+   "a": 3,
+   "b": 4
+  },
+  {
+   "w": "AI",
+   "a": 4,
+   "b": 6
+  },
+  {
+   "w": "problem.",
+   "a": 6,
+   "b": 7
+  },
+  {
+   "w": "It's",
+   "a": 7,
+   "b": 8
+  },
+  {
+   "w": "an",
+   "a": 8,
+   "b": 9
+  },
+  {
+   "w": "engineering",
+   "a": 9,
+   "b": 10
+  },
+  {
+   "w": "problem.",
+   "a": 10,
+   "b": 11
+  }
+ ],
+ "alignment": "wav2vec2 CTC forced alignment (known script)"
+}

@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | cold_01 | done | 1 | A support chat. An AI agent refunds a customer, then refunds them again. |  |
 | cold_02 | done | 1 | Next, it shares an internal phone number. |  |
-| cold_03 | done | 1 | That's not just an AI problem. It's an engineering problem. |  |
+| cold_03 | done | 1 | That's not just an AI problem, it's an engineering problem. |  |
 | cold_04 | done | 1 | Here's how companies build agents that limit this kind of damage. |  |
 | cold_05 | done | 1 | By the end, you'll be able to draw that whole system yourself. |  |
 | cold_06 | done | 1 | But first, what is an agent, really? |  |

@@ -86,7 +86,25 @@ def wrap(s, size, maxw, weight="SemiBold"):
     return out + ([cur] if cur else [])
 
 
+NOW = 0.0                       # the frame time, set by Preview.draw: icons and idle effects are pure functions of it
+NO_AMBIENT = False              # stillness.py: draw without drift, to measure only the content's own motion
+
+
 def icon(c, name, cx, cy, size, color, a=1.0, stroke=2.4):
+    """Lucide icon. Two are alive: the gear (settings) turns, the network icon (the model's 'brain') pulses with a ring."""
+    if name == "settings" and a > 0.02:
+        c.save(); c.translate(cx, cy); c.rotate((NOW * 50.0) % 360.0)
+        assets.draw_icon(c, name, 0, 0, size, color, a, stroke)
+        c.restore()
+        return
+    if name == "network" and a > 0.02:
+        ph = (NOW * 0.9 + cx * 0.001) % 1.0
+        c.drawCircle(cx, cy, size * (0.52 + 0.30 * ph), paint(color, 0.35 * a * (1 - ph), stroke=2.5))
+        k = 1.0 + 0.09 * math.sin(NOW * 5.6)
+        c.save(); c.translate(cx, cy); c.scale(k, k)
+        assets.draw_icon(c, name, 0, 0, size, color, a, stroke)
+        c.restore()
+        return
     assets.draw_icon(c, name, cx, cy, size, color, a, stroke)
 
 
@@ -151,6 +169,10 @@ class Cue:
     def on(self, t):
         return t >= self.t0 and self not in DISABLED
 
+    def raw(self, t):
+        """Linear progress 0..1 of the cue (for effects that have their own shape: pulses, shakes, humps)."""
+        return clamp((t - self.t0) / self.dur) if (t >= self.t0 and self not in DISABLED) else 0.0
+
     @property
     def t1(self):
         return self.t0 + self.dur
@@ -184,22 +206,83 @@ def bg(c, t=0.0):
     design.background(c, TPL, W, H)
 
 
+def noise(n):
+    """Deterministic 0..1 noise from an integer (frame index): never a shared RNG, so every render half agrees."""
+    return (math.sin(n * 12.9898 + 78.233) * 43758.5453) % 1.0
+
+
+def hump(k):
+    """0 -> 1 -> 0 over k in 0..1, eased both ways (a push-in that comes back)."""
+    k = clamp(k)
+    return e_io(k * 2) if k < 0.5 else 1 - e_io((k - 0.5) * 2)
+
+
+def pulses(k, n=2):
+    """n soft pulses over k in 0..1, fading out: for a box that 'breathes' when it is mentioned."""
+    k = clamp(k)
+    return (0.5 - 0.5 * math.cos(2 * math.pi * n * k)) * (1 - 0.5 * k) if 0 < k < 1 else 0.0
+
+
+def shake(t, t_hit, amp=18.0, decay=7.0, freq=55.0, dur=0.7):
+    """Screen shake after an impact at t_hit: (dx, dy, rot_deg), a damped oscillation (pure function of t)."""
+    dt = t - t_hit
+    if dt <= 0 or dt > dur:
+        return 0.0, 0.0, 0.0
+    e = math.exp(-decay * dt)
+    return amp * e * math.sin(freq * dt), amp * 0.7 * e * math.cos(freq * 0.83 * dt + 1.0), 0.45 * (amp / 18.0) * e * math.sin(freq * 0.7 * dt)
+
+
+STAMP_HIT = 0.55                 # share of the stamp's cue at which it hits the screen
+
+
 def stamp(c, label, cx, cy, k, color, size=96, angle=-6):
-    """A rubber stamp slam: scales down from 1.9 to 1 and rotates in."""
+    """A rubber stamp slam: starts big and rotated, drops fast onto the screen (hit at STAMP_HIT), bounces once, ink ring."""
     if k <= 0:
         return
-    sc = 1 + 0.9 * (1 - design.spring(clamp(k * 1.4), 1.2))
+    s_in = clamp(k / STAMP_HIT)
+    sc = 1 + 1.9 * (1 - e_out(s_in)) ** 1.5
+    if k > STAMP_HIT:
+        sc -= 0.05 * math.sin(math.pi * clamp((k - STAMP_HIT) / 0.3))
     f = font(size, "Bold")
     w = f.measureText(label)
     c.save()
-    c.translate(cx, cy); c.rotate(angle); c.scale(sc, sc)
-    a = clamp(k * 4)
+    c.translate(cx, cy); c.rotate(angle + 5.0 * (1 - e_out(s_in))); c.scale(sc, sc)
+    a = clamp(k * 6)
     r = skia.Rect.MakeXYWH(-w / 2 - 36, -size * 0.78, w + 72, size * 1.4)
-    c.drawRoundRect(r, 14, 14, paint(color, 0.14 * a))
+    c.drawRoundRect(r, 14, 14, paint(BG, 0.85 * a))
+    c.drawRoundRect(r, 14, 14, paint(color, 0.16 * a))
     c.drawRoundRect(r, 14, 14, paint(color, a, stroke=9))
     c.drawString(label, -w / 2, size * 0.3, f, paint(color, a))
     c.restore()
+    if k > STAMP_HIT:                                    # the ink ring that leaves the stamp on impact
+        q = clamp((k - STAMP_HIT) / 0.45)
+        c.save(); c.translate(cx, cy); c.rotate(angle)
+        pad = 36 + 120 * e_out(q)
+        c.drawRoundRect(skia.Rect.MakeXYWH(-w / 2 - pad, -size * 0.78 - pad * 0.6, w + 2 * pad, size * 1.4 + pad * 1.2), 30, 30,
+                        paint(color, 0.5 * (1 - q), stroke=5))
+        c.restore()
 
 
-def card(c, x, y, w, h, a=1.0, line=LINE, fill=PANEL, r=22, lw=2.5, glow=0.0, glow_color=None):
+def sheen(c, x, y, w, h, r, t, period=3.4, phase=0.0, a=0.10):
+    """An idle highlight band that crosses a card now and then (keeps long holds alive). Pure function of t."""
+    ph = ((t + phase) % period) / period
+    if ph > 0.45:
+        return
+    k = ph / 0.45
+    c.save()
+    pth = skia.Path(); pth.addRoundRect(skia.Rect.MakeXYWH(x, y, w, h), r, r)
+    c.clipPath(pth, True)
+    bx = x - 0.3 * w + k * 1.6 * w
+    band = skia.Path(); band.moveTo(bx, y + h); band.lineTo(bx + 0.12 * w, y + h); band.lineTo(bx + 0.12 * w + 0.25 * h, y); band.lineTo(bx + 0.25 * h, y); band.close()
+    c.drawPath(band, paint("#FFFFFF", a * math.sin(math.pi * k)))
+    c.restore()
+
+
+FULL = skia.Rect.MakeLTRB(-120, -120, W + 120, H + 120)      # scrims reach past the frame: the overlay layer drifts
+
+
+def card(c, x, y, w, h, a=1.0, line=LINE, fill=PANEL, r=22, lw=2.5, glow=0.0, glow_color=None, idle=True):
     rrect(c, x, y, w, h, r, fill, line, a, lw, glow, glow_color)
+    if idle and a > 0.3 and w > 300:
+        # the sheen is local to the card's own space; callers that scale/translate the canvas get it moved with them
+        sheen(c, x, y, w, h, r, NOW, 3.4 + (w % 7) * 0.1, (x * 0.37 + y * 0.11) % 3.0, 0.07 * a)

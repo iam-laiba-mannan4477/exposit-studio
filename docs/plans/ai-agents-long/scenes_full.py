@@ -430,8 +430,8 @@ class Full(Preview):
                 off = (j - (cnt - 1) / 2) * 34 * (1 if cnt > 1 else 0)
                 card(c, -bw / 2 + off, -110 + abs(off) * 0.25, bw - (0 if cnt == 1 else 40), 220, a * k, col, PANEL, 26, 3.5, glow=0.3 * k, glow_color=col, idle=False)
             icon(c, it.get("icon", "file-text"), 0, -52, 70, col, a * k, 2.6)
-            for j, r in enumerate(wrap(it["label"], 40, bw - 30, "Bold")[:2]):
-                text(c, r, 0, 28 + j * 44, 40, TEXT, "Bold", "center", a * k)
+            lsz = design.fit_size(it["label"], bw - 70, 40, 30, "Bold")
+            text(c, it["label"], 0, 30, lsz, TEXT, "Bold", "center", a * k)
             if it.get("sub"):
                 text(c, it["sub"], 0, 200, 32, col, "SemiBold", "center", a * k, mono=it.get("mono", False))
             c.restore()
@@ -446,12 +446,12 @@ class Full(Preview):
                 continue
             col = self._col(it, "obs")
             y = y0 + i * rowh
-            text(c, it["label"], 330, y + 16, 48, TEXT, "SemiBold", "right", a * k)
-            c.drawRoundRect(skia.Rect.MakeXYWH(370, y - 28, 1000, 56), 20, 20, paint(LINE, 0.5 * a * k))
+            text(c, it["label"], 560, y + 16, 46, TEXT, "SemiBold", "right", a * k)
+            c.drawRoundRect(skia.Rect.MakeXYWH(600, y - 28, 900, 56), 20, 20, paint(LINE, 0.5 * a * k))
             grow = e_out(clamp((t - it["cu"].t0) / 0.9))
-            c.drawRoundRect(skia.Rect.MakeXYWH(370, y - 28, max(30, 1000 * it["val"] * grow), 56), 20, 20, paint(col, a * k))
+            c.drawRoundRect(skia.Rect.MakeXYWH(600, y - 28, max(30, 900 * it["val"] * grow), 56), 20, 20, paint(col, a * k))
             if it.get("sub"):
-                text(c, it["sub"], 1410, y + 14, 40, col, "Bold", a=a * k)
+                text(c, it["sub"], 1540, y + 14, 40, col, "Bold", a=a * k)
 
     def bd_window(self, c, t, b, a):
         """The context window: a box that fills with pages until they spill out."""
@@ -507,12 +507,12 @@ class Full(Preview):
                 continue
             y = y0 + i * rowh
             col = self._col(it, "obs")
-            card(c, 360, y - 46, 1200, 92, a * k, LINE, PANEL, 24, 3, idle=False)
+            card(c, 360, y - 46, 1300, 92, a * k, LINE, PANEL, 24, 3, idle=False)
             text(c, it["label"], 400, y + 15, 42, TEXT, "SemiBold", a=a * k)
             text(c, it["sub"], 1160, y + 15, 42, col, "SemiBold", a=a * k)
             if it.get("cu2") is not None and it["cu2"].on(t):
                 s = it["cu2"].p(t)
-                icon(c, "circle-check", 1500, y, 64 * (0.6 + 0.4 * s), LAYER["tools"], a * s, 3.0)
+                icon(c, "circle-check", 1612, y, 64 * (0.6 + 0.4 * s), LAYER["tools"], a * s, 3.0)
 
     def bd_answer(self, c, t, b, a):
         its = b["items"]
@@ -554,7 +554,7 @@ class Full(Preview):
         hh = b["kw"].get("h", 460)
         card(c, -700, -hh / 2, 1400, hh, a, col, PANEL, 34, 3.5, glow=0.25, glow_color=col)
         if b["kw"].get("tag"):
-            pill(c, -470, -hh / 2 + 52, b["kw"]["tag"], col, a, 30, icon_name=b["kw"].get("tag_icon", "mail"))
+            pill(c, -640, -hh / 2 + 52, b["kw"]["tag"], col, a, 30, icon_name=b["kw"].get("tag_icon", "mail"), left=True)
         y = -hh / 2 + 150
         for it in its:
             if it["cu"].on(t):

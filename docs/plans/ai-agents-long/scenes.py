@@ -744,10 +744,10 @@ class Preview:
         # chapter 2 catch: the help pages are outside the brain, with a question mark
         if self.pages.on(t):
             dx, dy = pos("docs")
-            k = self.pages.p(t)
+            k = self.pages.p(t) * (1 - (self.pages_out.p(t) if getattr(self, "pages_out", None) is not None else 0.0))
             f = font(96, "Bold")
             c.drawString("?", dx - 22, dy - 66, f, paint(LAYER["warn"], al * k))
-            if t > self.pages.t1:
+            if t > self.pages.t1 and k > 0.02:
                 M.indicate_wrap(c, skia.Rect.MakeXYWH(dx - 170, dy - 56, 340, 112), clamp((t - self.pages.t1) / 0.8),
                                 lambda cc: D.draw_node(cc, "docs", 1.0, 1.0), 0xFF52A7F5, 1.1)
 
@@ -1124,3 +1124,10 @@ class Preview:
                     y1 = 300 + row * 220
                     px, py = dx + 200 + (1340 - dx - 200) * v, dy + (row - 1) * 30 + (y1 - dy - (row - 1) * 30) * v
                 c.drawCircle(px, py, 9, paint(LAYER["core"], 0.25 * a, blur=5)); c.drawCircle(px, py, 5, paint(LAYER["core"], 0.9 * a))
+
+
+def __getattr__(name):                                  # scenes.Full lives in scenes_full.py (it extends Preview)
+    if name == "Full":
+        import scenes_full
+        return scenes_full.Full
+    raise AttributeError(name)

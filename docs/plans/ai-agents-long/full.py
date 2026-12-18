@@ -57,11 +57,15 @@ def cmd_check(scenes_too=True):
     miss = need_audio()
     if miss:
         problems.append(f"{len(miss)} narration files missing (first: {miss[:3]}); run narrate.py, then measure.py")
-    import scenes
-    if scenes_too and not hasattr(scenes, "Full"):
-        have = {"cold", "ch1", "ch2"}
-        todo = [c for c, *_ in LL.CHAPTERS if c not in have]
-        problems.append("scenes.Full does not exist: there are scenes only for cold, ch1, ch2. Missing scenes: " + ", ".join(todo))
+    if scenes_too:
+        import chapters_full
+        todo = chapters_full.missing()
+        if todo:
+            problems.append("scenes.Full is incomplete: no scene code yet for " + ", ".join(todo))
+        else:
+            _, pv = build()
+            if pv.missing_shots:
+                problems.append(f"Blender shots not rendered yet: {pv.missing_shots} (run_all.sh step 3)")
     from exposit.render import blender3d
     if not blender3d.available():
         problems.append("Blender is not available (/opt/blender/blender)")

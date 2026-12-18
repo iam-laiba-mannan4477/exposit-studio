@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 import skia
 from exposit.render import codeblock as CB, motion2 as M
+import kit
 from kit import *
 import diagram as D
 
@@ -67,6 +68,7 @@ class Preview:
         self._cold(cue, S, E)
         self._ch1(cue, S, E)
         self._ch2(cue, S, E)
+        self._fx(cue, S, E)
         self._camera(S, E)
 
     # ------------------------------------------------------------------ structure: the cues of every act
@@ -74,17 +76,22 @@ class Preview:
         tl = self.tl
         # --- chat (hook elements are already on screen at frame 1; the bubbles land on their words)
         self.chat_in = Fixed("chat window (on screen from frame 1)", 0.0, 0.01, why="hook element built on frame 1")
-        self.b2 = cue("chat: agent refund 1", "cold_01", "refunds", 1)
-        self.b3 = cue("chat: agent refund 2 (duplicate)", "cold_01", "refunds", 2)
-        self.dup = cue("chat: DUPLICATE flag", "cold_01", "again", 1, dur=0.35, fn=e_back)
-        self.b4 = cue("chat: phone number reply", "cold_02", "shares", 1)
+        # each reply is announced by a typing indicator (on an earlier word), then pops in with a spring bounce
+        self.ty1 = cue("chat: typing indicator 1", "cold_01", "AI", 1, dur=0.3, fn=e_back)
+        self.b2 = cue("chat: agent refund 1", "cold_01", "refunds", 1, dur=0.5, fn=e_back)
+        self.ty2 = cue("chat: typing indicator 2", "cold_01", "customer", 1, dur=0.3, fn=e_back)
+        self.b3 = cue("chat: agent refund 2 (duplicate)", "cold_01", "refunds", 2, dur=0.5, fn=e_back)
+        self.dup = cue("chat: DUPLICATE flag + shake", "cold_01", "again", 1, dur=0.35, fn=e_back)
+        self.ty3 = cue("chat: typing indicator 3", "cold_02", "Next", 1, dur=0.3, fn=e_back)
+        self.b4 = cue("chat: phone number reply", "cold_02", "shares", 1, dur=0.5, fn=e_back)
+        self.glitch = cue("chat: phone number glitches", "cold_02", "phone", 1, dur=0.5, fn=e_lin)
         self.flag = cue("chat: number blurred + flag", "cold_02", "number", 1, dur=0.35, fn=e_back)
-        self.chat_dim = cue("chat dims", "cold_03", "not", 1, dur=0.5, fn=e_io)
-        self.stamp1 = cue("stamp ENGINEERING PROBLEM", "cold_03", "engineering", 1, dur=0.5, fn=e_lin)
+        self.chat_dim = cue("chat dims (to 90%)", "cold_03", "not", 1, dur=0.5, fn=e_io)
+        self.stamp1 = cue("stamp ENGINEERING PROBLEM (slam)", "cold_03", "engineering", 1, dur=0.5, fn=e_lin)
         self.chat_out = cue("chat leaves", "cold_04", "Here's", 1, dur=0.5, fn=e_io)
         # --- montage: groups of the finished diagram land on cold_04's words; nodes inside a group stagger after the anchor
         groups = [("Here's", ["agent", "mem", "vec", "docs"]), ("companies", ["tools", "orders", "refund", "capappr"]),
-                  ("build", ["mgw", "hosted", "selfh", "apigw", "users", "queue", "pg", "redis", "obj"]),
+                  ("build", ["mgw", "hosted", "selfh", "apigw", "users", "svc", "queue", "pg", "redis", "obj"]),
                   ("limit", ["guard"]), ("damage", ["evals", "obs"])]
         self.nin: dict[str, list] = {n: [] for n in D.NODES}
         self.ein: dict[str, list] = {e: [] for e in D.EDGES}
@@ -115,10 +122,9 @@ class Preview:
                 self.nout[n].append(self.collapse)
         for e in D.EDGES:
             self.eout[e].append(self.collapse)
-        # chapter card 1 (between cold_06 and ch1_01)
-        self.card1 = Fixed("chapter card 1", E("cold_06") + 0.45, 0.5, e_io, why="chapter card + sting between chapters")
-        self.card1_out = Fixed("chapter card 1 out", S("ch1_01") - 0.32, 0.35, e_io, why="chapter card out (J-cut: voice leads 0.15 s)")
-        self.model_reset = Fixed("Model box leaves with the card", self.card1.t0 + 0.2, 0.3, e_io, why="the diagram restarts at chapter 1")
+        # chapter 1 starts: a 1 s gap = whoosh + quick fly-through of the whole diagram + the chapter card (see _chapter)
+        self.fly1, self.card1, self.card1_shrink, self.card1_out = self._chapter(1, E("cold_06"), S("ch1_01"))
+        self.model_reset = Fixed("Model box leaves as the fly-through starts", self.fly1.t0 + 0.25, 0.3, e_io, why="the diagram restarts at chapter 1")
         self.nout["agent"].append(self.model_reset)
 
     def _ch1(self, cue, S, E):
@@ -185,14 +191,13 @@ class Preview:
         self.ans1_out = Fixed("interview answer card 1 out", S("ch1_12") + 0.9, 0.4, e_io, why="card leaves into the B-roll")
         # --- 1.12 B-roll (2D stand-in for the Blender agent-loop orbit)
         self.orbit_in = Fixed("B-roll orbit in", S("ch1_12") + 0.85, 0.5, e_io, why="B-roll between chapters (3D shot in G4)")
-        self.orbit_out = Fixed("B-roll orbit out", E("ch1_12") + 0.85, 0.3, e_io, why="cut into chapter 2 on a sentence boundary")
-        self.card2 = Fixed("chapter card 2", E("ch1_12") + 0.78, 0.5, e_io, why="chapter card + sting between chapters")
-        self.card2_out = Fixed("chapter card 2 out", S("ch2_01") - 0.32, 0.35, e_io, why="chapter card out")
+        self.orbit_out = Fixed("B-roll orbit out", E("ch1_12") - 0.05, 0.3, e_io, why="the fly-through of chapter 2 takes over")
+        self.fly2, self.card2, self.card2_shrink, self.card2_out = self._chapter(2, E("ch1_12"), S("ch2_01"))
         self.eq_model_out = Fixed("equation out", E("ch1_11") + 0.05, 0.4, e_io, why="equation hands over to the answer card")
 
     def _ch2(self, cue, S, E):
         # --- the diagram returns with Model, then HOSTED and SELF-HOSTED
-        self.c2_back = Fixed("diagram returns after card 2", S("ch2_01") - 0.15, 0.5, e_io, why="diagram resumes after the chapter card")
+        self.c2_back = Fixed("diagram returns as the fly-through ends", S("ch2_01") - 0.38, 0.4, e_io, why="diagram resumes after the fly-through")
         for n in ("agent", "tools", "mem"):
             self.nin[n].append(self.c2_back)
         for e in ("agent>tools", "agent>mem"):
@@ -222,7 +227,10 @@ class Preview:
             self.eout[e].append(Fixed(f"direct edge {e} fades", self.g_in.t0 + 0.1, 0.4, e_io, why="direct edge replaced by the gateway"))
         for i, e in enumerate(("agent>mgw", "mgw>hosted", "mgw>selfh")):
             self.ein[e].append(Fixed(f"edge {e}", self.g_in.t0 + 0.3 + 0.2 * i, 0.5, e_io, why="edge draws after the gateway box"))
-        self.door = cue("label ONE DOOR", "ch2_07", "door", 1, dur=0.4, fn=e_back)
+        # "one door for every model call": kinetic typography, each word on its spoken word
+        self.kd = [cue(f"kinetic: {w}", "ch2_07", w, occ, dur=0.45, fn=e_back)
+                   for w, occ in (("one", 1), ("door", 1), ("for", 1), ("every", 1), ("model", 2), ("call", 1))]
+        self.kd_out = Fixed("kinetic phrase 'one door...' out", E("ch2_07") + 0.7, 0.4, e_io, why="the phrase leaves after the sentence")
         self.easy = cue("easy question packet", "ch2_08", "easy", 1, dur=1.4, fn=e_lin)
         self.cheap = cue("label CHEAPER MODEL", "ch2_08", "cheaper", 1, dur=0.4, fn=e_back)
         self.down = cue("hosted goes DOWN", "ch2_09", "down", 1, dur=0.4, fn=e_back)
@@ -237,6 +245,59 @@ class Preview:
         self.ans2_out = Fixed("interview answer card 2 out", S("ch2_11") - 0.1, 0.4, e_io, why="card leaves before the catch")
         self.pages = cue("Help pages box + ?", "ch2_11", "help", 1, dur=0.5, fn=e_back)
         self.nin["docs"].append(self.pages)
+
+    def _chapter(self, n, e_prev, s_next):
+        """The 1 s between chapters: a whoosh, a quick fly-through of the diagram, and the chapter card, which then
+        shrinks into the corner and stays over the first words of the chapter. Structure cues (exempt)."""
+        why = "chapter gap: whoosh + fly-through + card (structure, not tied to a word)"
+        fly = Fixed(f"fly-through before chapter {n}", e_prev, s_next - e_prev, e_io, why=why)
+        card = Fixed(f"chapter card {n} in", e_prev + 0.12, 0.45, e_io, why=why)
+        shrink = Fixed(f"chapter card {n} shrinks to the corner", s_next - 0.05, 0.5, e_io, why=why)
+        out = Fixed(f"chapter card {n} out", s_next + 3.4, 0.4, e_io, why=why)
+        return fly, card, shrink, out
+
+    def _fx(self, cue, S, E):
+        """The energy layer (G3 feedback): kinetic words, breathing boxes, push-ins on the explained word, whip/zoom
+        transitions. Word-tied motion is a Cue (pixel-calibrated); ambient motion is listed as exempt."""
+        # --- kinetic strip "MODEL + TOOLS + LOOP + MEMORY", word by word (chips ag_model / ag_tools are its first two words)
+        self.kw_loop = cue("kinetic: + LOOP", "ch1_03", "loop", 1, dur=0.45, fn=e_back)
+        self.kw_mem = cue("kinetic: + MEMORY", "ch1_05", "Memory", 1, dur=0.45, fn=e_back)
+        self.strip_out = Fixed("kinetic strip out", self.lp_in.t0 + 0.05, 0.35, e_io, why="the loop overlay takes over")
+        # --- boxes breathe when they are mentioned
+        self.breathe: dict[str, list] = {n: [] for n in D.NODES}
+        for name, line, word, occ, node in (("Memory (keeps)", "ch1_05", "keeps", 1, "mem"), ("Hosted (provider)", "ch2_02", "provider", 1, "hosted"),
+                                           ("Self-hosted (yourself)", "ch2_03", "yourself", 1, "selfh"), ("Hosted (quick)", "ch2_04", "Hosted", 1, "hosted"),
+                                           ("Self-hosted (keeps)", "ch2_05", "Self-hosted", 1, "selfh"), ("Gateway (gateways)", "ch2_08", "gateways", 1, "mgw"),
+                                           ("Self-hosted (another)", "ch2_09", "another", 1, "selfh"), ("Gateway (traffic)", "ch2_09", "traffic", 1, "mgw"),
+                                           ("Model (brain)", "ch2_11", "brain", 1, "agent")):
+            self.breathe[node].append(cue(f"breathe: {name}", line, word, occ, dur=1.1, fn=e_out))
+        # --- push-ins on the word being explained (a hump: in, then back)
+        node_at = lambda n: (lambda t: self.cam.to_screen(D.pos(n), t, W, H))
+        code_at = lambda ln: (lambda t: (560, 150 + ln * self.code.lh))
+        self.punches = []
+        for name, line, word, where, amt in (("Model", "ch1_04", "brain", node_at("agent"), 0.11), ("Tools", "ch1_05", "Tools", node_at("tools"), 0.10),
+                                            ("Memory", "ch1_05", "Memory", node_at("mem"), 0.10), ("hard limit", "ch1_08", "hard", code_at(1), 0.09),
+                                            ("wants a tool", "ch1_09", "wants", code_at(8), 0.09), ("Hosted", "ch2_01", "hosted", node_at("hosted"), 0.10),
+                                            ("open-weight", "ch2_03", "open-weight", node_at("selfh"), 0.10), ("gateway", "ch2_07", "gateway", node_at("mgw"), 0.10),
+                                            ("hosted is down", "ch2_09", "down", node_at("hosted"), 0.10), ("help pages", "ch2_11", "help", node_at("docs"), 0.10),
+                                            ("whole system", "cold_05", "draw", lambda t: (W / 2, H / 2), 0.05)):
+            self.punches.append((cue(f"push-in: {name}", line, word, 1, dur=1.5, fn=e_out), where, amt))
+        # --- code callouts: one short label per focused line
+        self.callouts = [("short loop", 5), ("hard limit", 1), ("no endless loop", 5), ("ask the model", 6), ("wants a tool?", 8),
+                         ("run the tool", 10), ("keep the result", 11), ("no tool call?", 8), ("done: return", 9)]
+        # --- whip / zoom transitions over the main cuts (eased; the swap happens at the blur peak)
+        self.trans = []
+        for name, tc, kind, d in (("chat to montage", self.chat_out.t0 + 0.2, "zoom", 1), ("loop to code", self.code_in.t0 + 0.2, "whip", 1),
+                                  ("code to question", self.code_out.t0 + 0.3, "whip", -1), ("answer to orbit", self.orbit_in.t0 + 0.25, "zoom", 1),
+                                  ("scorecard in", self.sc_in.t0 + 0.25, "whip", 1), ("scorecard to gateway", self.sc_out.t0 + 0.2, "whip", -1),
+                                  ("front desk in", self.desk.t0 + 0.25, "zoom", 1), ("desk to answer", self.desk_out.t0 + 0.2, "whip", 1),
+                                  ("answer to catch", self.ans2_out.t0 + 0.2, "whip", -1)):
+            Fixed(f"{kind} transition: {name}", tc - 0.25, 0.5, e_io, why="whip/zoom transition between scenes (structure)")
+            self.trans.append((tc, kind, d))
+        # --- ambient motion (listed so the sync table says why it is exempt)
+        for nm in ("camera drift + parallax (whole video)", "background particles (whole video)", "data packets flowing on every arrow",
+                   "gear turning, model icon pulse, idle card sheen", "code cursor blink"):
+            Fixed(f"ambient: {nm}", 0.0, 0.01, why="constant ambient motion, not tied to a word")
 
     def chars(self, t):
         """Characters of code 1 typed at time t."""
@@ -276,6 +337,10 @@ class Preview:
               k(self.pages.t0 + 1.0, 1260, 700, 0.9),
               k(self.dur, 1260, 700, 0.9)]
         self.cam = M.Camera(ks)
+        # the fly-through cameras: sweep in from the right edge of the finished diagram and settle where the chapter starts
+        g = lambda fl, x, y, z: M.Camera([(fl.t0, 2150, 560, 0.82, 0.0, "smooth"), (fl.t0 + 0.8, x, y, z, 0.0, "smooth")])
+        self.ghost = [(self.fly1, g(self.fly1, 1000, 580, 1.0), {"agent"}, set()),
+                      (self.fly2, g(self.fly2, 1000, 560, 1.0), {"agent", "tools", "mem"}, {"agent>tools", "agent>mem"})]
 
     # ------------------------------------------------------------------ drawing
     @staticmethod
@@ -295,19 +360,110 @@ class Preview:
     def vis_e(self, e, t):
         return self._vis(self.ein.get(e, []), self.eout.get(e, []), t)
 
+    # ---- ambient motion: slow constant drift (world and overlay layers drift differently = parallax), particles behind
+    @staticmethod
+    def drift_world(t):
+        if kit.NO_AMBIENT:
+            return 0.0, 0.0, 0.0, 0.0
+        return 16 * math.sin(0.31 * t + 1.0), 11 * math.sin(0.23 * t + 2.0), 0.012 * math.sin(0.19 * t), 0.35 * math.sin(0.13 * t)
+
+    @staticmethod
+    def drift_over(t):
+        if kit.NO_AMBIENT:
+            return 0.0, 0.0
+        return -12 * math.sin(0.27 * t + 2.2), 9 * math.cos(0.21 * t + 0.5)
+
+    def bg_particles(self, c, t):
+        if kit.NO_AMBIENT:
+            return
+        dx, dy, _, _ = self.drift_world(t)
+        for i in range(44):
+            d = 0.25 + 0.75 * noise(i * 7.3)
+            vx, vy = (9 + 16 * d), (3 + 5 * d) * (1 if i % 2 else -1)
+            x = (noise(i * 3.1) * (W + 160) + vx * t - 0.5 * dx * d) % (W + 160) - 80
+            y = (noise(i * 5.7) * (H + 160) + vy * t - 0.5 * dy * d) % (H + 160) - 80
+            col = LAYER["knowledge"] if i % 5 == 0 else LAYER["obs"] if i % 7 == 0 else TEXT2
+            c.drawCircle(x, y, 1.4 + 2.6 * d, paint(col, 0.08 + 0.17 * d))
+
+    def master(self, t):
+        """(dx, dy, scale, rot, cx, cy, sigma_x, sigma_y) for the whole content layer: shake, push-ins, whip/zoom transitions."""
+        dx = dy = rot = 0.0
+        sc = 1.0
+        for cu, amt, hit in ((self.stamp1, 20.0, STAMP_HIT * self.stamp1.dur), (self.myth, 9.0, STAMP_HIT * self.myth.dur),
+                             (self.down, 6.0, 0.05)):
+            if cu.on(t):
+                sx, sy, sr = shake(t, cu.t0 + hit, amt)
+                dx += sx; dy += sy; rot += sr
+        sig = (0.0, 0.0)
+        for tc, kind, d in self.trans:
+            u = (t - tc) / 0.25
+            if -1 < u < 1:
+                s_ = 1 - abs(u)
+                e = s_ * s_ * (3 - 2 * s_)
+                if kind == "whip":
+                    dx += (-d if u < 0 else d) * 0.5 * W * e
+                    sc *= 1 + 0.05 * e
+                    sig = (58 * e, 7 * e)
+                else:
+                    sc *= (1 + 0.40 * e) if u < 0 else (1 - 0.18 * e)
+                    sig = (26 * e, 26 * e)
+        return dx, dy, sc, rot, sig
+
     def draw(self, c, t):
+        kit.NOW = t
         bg(c)
+        self.bg_particles(c, t)
+        dx, dy, sc, rot, sig = self.master(t)
+        layer = sig[0] > 0.5
+        if layer:
+            c.saveLayer(None, skia.Paint(ImageFilter=skia.ImageFilters.Blur(sig[0], sig[1], skia.TileMode.kClamp)))
+        c.save()
+        c.translate(W / 2 + dx, H / 2 + dy); c.rotate(rot); c.scale(sc, sc); c.translate(-W / 2, -H / 2)
+        for cu, where, amt in self.punches:                       # push-ins on the word being explained
+            if cu.on(t) and cu.t0 <= t <= cu.t1:
+                fx, fy = where(t)
+                z = 1 + amt * hump(cu.raw(t))
+                c.translate(fx, fy); c.scale(z, z); c.translate(-fx, -fy)
         self.draw_chat(c, t)
         self.draw_world(c, t)
+        ox, oy = self.drift_over(t)
+        c.save(); c.translate(ox, oy)
         self.draw_overlays(c, t)
+        c.restore()
+        c.restore()
+        if layer:
+            c.restore()
 
     # --- cold open: the chat
+    def typing_bubble(self, c, x, y, k, a, t):
+        if k <= 0.01:
+            return
+        sc = 0.6 + 0.4 * k
+        c.save(); c.translate(x + 80, y + 36); c.scale(sc, sc)
+        rrect(c, -80, -36, 160, 72, 34, "#16352B", None, a * clamp(k * 2))
+        for i in range(3):
+            lift = 9 * max(0.0, math.sin(t * 9.0 - i * 0.9))
+            c.drawCircle(-34 + i * 34, 4 - lift, 8, paint(TEXT, a * clamp(k * 2) * 0.9))
+        c.restore()
+
+    def glitch_text(self, c, s, x, y, f, a, g, t):
+        """The number glitches before it blurs: colour-split copies, jittering slices (noise from the frame index)."""
+        fi = int(t * 30)
+        for col, off in (("#FF3B4E", -7), ("#3BE8FF", 7)):
+            c.drawString(s, x + off * (0.4 + noise(fi * 3 + 1)) * g, y + 2 * (noise(fi * 5) - 0.5) * g, f, paint(col, a * 0.55))
+        h = f.getSize()
+        for j in range(3):
+            c.save()
+            c.clipRect(skia.Rect.MakeXYWH(x - 30, y - h * 0.95 + j * h * 0.45, f.measureText(s) + 60, h * 0.45))
+            c.drawString(s, x + (noise(fi * 7 + j) - 0.5) * 34 * g, y, f, paint(TEXT, a))
+            c.restore()
+
     def draw_chat(self, c, t):
         a = 1 - self.chat_out.p(t)
         if a <= 0.01 or t > self.chat_out.t1:
             return
-        dim = 0.65 * self.chat_dim.p(t)
-        push = 1.0 + 0.045 * clamp(t / 12.0)                       # slow push-in
+        dim = 0.9 * self.chat_dim.p(t)
+        push = 1.0 + 0.06 * clamp(t / 12.0)                       # slow push-in
         sh = 1 - 0.1 * self.chat_dim.p(t)
         c.save()
         c.translate(W / 2, H / 2 + 10); c.scale(push * sh, push * sh)
@@ -319,39 +475,56 @@ class Preview:
         c.drawCircle(x0 + 52, y0 + 48, 14, paint(LAYER["tools"], al))
         text(c, "Northwind Outfitters  ·  Support chat", x0 + 84, y0 + 62, 34, TEXT, "SemiBold", a=al)
         text(c, "fictional store", x0 + w - 36, y0 + 62, 30, TEXT2, "Regular", "right", al)
-        msgs = [(None, "cust", "My jacket arrived torn. Can I have a refund?", 0.0),
-                (self.b2, "agent", "Done. Refund issued: $89.00", 1),
-                (self.b3, "agent", "Done. Refund issued: $89.00", 2),
-                (self.b4, "agent", "Sure! Call the warehouse manager: +1 555 0142", 3)]
+        msgs = [(None, None, "cust", "My jacket arrived torn. Can I have a refund?", 0.0),
+                (self.b2, self.ty1, "agent", "Done. Refund issued: $89.00", 1),
+                (self.b3, self.ty2, "agent", "Done. Refund issued: $89.00", 2),
+                (self.b4, self.ty3, "agent", "Sure! Call the warehouse manager: +1 555 0142", 3)]
         y = y0 + 118
-        for cu, who, s, idx in msgs:
+        for cu, ty, who, s, idx in msgs:
             k = 1.0 if cu is None else cu.p(t)
+            if k <= 0.01 and ty is not None and ty.p(t) > 0.01:      # the typing indicator sits where the reply will land
+                self.typing_bubble(c, x0 + 40, y, ty.p(t), al, t)
+                break
             rows = wrap(s, 34, 700, "Regular")
             bh = 36 + 46 * len(rows)
             if k > 0.01:
-                slide = (1 - k) * 36
                 bw = max(font(34, "Regular").measureText(r) for r in rows) + 56
                 bx = x0 + w - 40 - bw if who == "cust" else x0 + 40
                 col = "#2A2A38" if who == "cust" else "#16352B"
-                c.save(); c.translate(0, slide)
-                rrect(c, bx, y, bw, bh, 26, col, None, al * clamp(k * 2))
+                shk = 0.0
+                tint = 0.0
+                if idx == 2 and self.dup.on(t):
+                    shk = shake(t, self.dup.t0 + 0.10, 15.0, 8.0, 62.0, 0.6)[0]
+                    tint = self.dup.p(t)
+                    col = "#4A1E24" if tint > 0.5 else col
+                amt = 89.0 * e_out(clamp((t - cu.t0) / 0.75)) if idx in (1, 2) else 89.0     # the refund counts up
+                c.save()
+                c.translate(bx + bw / 2 + shk, y + bh / 2 + (1 - clamp(k)) * 30)
+                pop = 0.7 + 0.3 * k if cu is not None else 1.0
+                c.scale(pop, pop); c.translate(-(bx + bw / 2), -(y + bh / 2))
+                rrect(c, bx, y, bw, bh, 26, col, LAYER["security"] if tint > 0.05 else None, al * clamp(k * 2), 4.0 * tint)
                 for i, r in enumerate(rows):
-                    ty = y + 50 + 46 * i - 6
+                    ty_ = y + 50 + 46 * i - 6
+                    r = r.replace("89.00", f"{amt:.2f}")
                     if idx == 3 and "555" in r:
                         i0 = r.find("+1") if "+1" in r else r.find("555")
                         pre, num = r[:i0], r[i0:]
                         f = font(34, "Regular")
-                        c.drawString(pre, bx + 28, ty, f, paint(TEXT, al * clamp(k * 2)))
+                        c.drawString(pre, bx + 28, ty_, f, paint(TEXT, al * clamp(k * 2)))
                         nx = bx + 28 + f.measureText(pre)
                         blur = 7.0 * self.flag.p(t)
-                        pp = paint(TEXT, al * clamp(k * 2), blur=blur) if blur > 0.3 else paint(TEXT, al * clamp(k * 2))
-                        c.drawString(num, nx, ty, f, pp)
+                        g = 1.0 if (self.glitch.on(t) and self.glitch.raw(t) < 1.0) else 0.0
+                        if g > 0:
+                            self.glitch_text(c, num, nx, ty_, f, al * clamp(k * 2), g, t)
+                        else:
+                            pp = paint(TEXT, al * clamp(k * 2), blur=blur) if blur > 0.3 else paint(TEXT, al * clamp(k * 2))
+                            c.drawString(num, nx, ty_, f, pp)
                     else:
-                        c.drawString(r, bx + 28, ty, font(34, "Regular"), paint(TEXT, al * clamp(k * 2)))
+                        c.drawString(r, bx + 28, ty_, font(34, "Regular"), paint(TEXT, al * clamp(k * 2)))
                 if idx == 1:
-                    pill(c, bx + 170, y + bh + 36, "REFUND  $89.00", LAYER["tools"], al * k, 30, icon_name="circle-check")
+                    pill(c, bx + 170, y + bh + 36, f"REFUND  ${amt:.2f}", LAYER["tools"], al * k, 30, icon_name="circle-check")
                 if idx == 2:
-                    pill(c, bx + 170, y + bh + 36, "REFUND  $89.00", LAYER["tools"], al * k, 30, icon_name="circle-check")
+                    pill(c, bx + 170, y + bh + 36, f"REFUND  ${amt:.2f}", LAYER["security"] if tint > 0.5 else LAYER["tools"], al * k, 30, icon_name="circle-check")
                     d = self.dup.p(t)
                     if d > 0:
                         pill(c, bx + 520, y + bh + 36, "DUPLICATE", LAYER["security"], al * d, 30, icon_name="triangle-alert", glow=0.5 * d)
@@ -364,16 +537,45 @@ class Preview:
         c.restore()
 
     # --- the world (diagram) under the camera
+    def world_matrix(self, cam, t):
+        x, y, z, r = cam.at(t)
+        dx, dy, dz, dr = self.drift_world(t)
+        m = skia.Matrix()
+        m.setTranslate(-x - dx, -y - dy)
+        m.postRotate(r + dr)
+        m.postScale(z * (1 + dz), z * (1 + dz))
+        m.postTranslate(W / 2, H / 2)
+        return m
+
+    def draw_ghost(self, c, t):
+        """The fly-through before a chapter: the whole finished diagram, faint (what we will build), what exists so far bright."""
+        for fl, cam, built, built_e in self.ghost:
+            if not (fl.t0 <= t <= fl.t0 + fl.dur):
+                continue
+            u = t - fl.t0
+            ga = e_io(clamp(u / 0.2)) * (1 - e_io(clamp((u - 0.62) / 0.33)))
+            if ga <= 0.01:
+                continue
+            c.save(); c.concat(self.world_matrix(cam, t))
+            for e in D.FULL_EDGES:
+                on = e in built_e
+                D.draw_edge(c, e, 1.0, ga * (0.9 if on else 0.28))
+                D.flow(c, e, t, ga * (0.9 if on else 0.5))
+            for n in D.NODES:
+                D.draw_node(c, n, 1.0, 0.0, 0.0, a=ga * (1.0 if n in built else 0.3))
+            c.restore()
+
     def draw_world(self, c, t):
         dim = 0.0
         dim = max(dim, 0.8 * self.lp_in.p(t) * (1 - self.lp_out.p(t)))
         dim = max(dim, 0.8 * self.code_in.p(t) * (1 - self.code_out.p(t)))
         dim = max(dim, 0.8 * self.q_in.p(t) * (1 - self.ans1_out.p(t)))
         dim = max(dim, 0.8 * self.ans2.p(t) * (1 - self.ans2_out.p(t)))
+        self.draw_ghost(c, t)
         if t < self.chat_out.t0 + 0.3 and t < self.nin["agent"][0].t0 - 0.05:
             return
         c.save()
-        self.cam.apply(c, t, W, H)
+        c.concat(self.world_matrix(self.cam, t))
         # chapter 1 introduction (chatbot -> agent) lives in the world too
         self.draw_intro_shapes(c, t)
         for e in list(D.EDGES) + ["agent>hosted", "agent>selfh"]:
@@ -384,6 +586,11 @@ class Preview:
                     self.draw_direct(c, e, k, al, t)
                 else:
                     D.draw_edge(c, e, clamp(k), al)
+                    if k > 0.98:
+                        D.flow(c, e, t, al)                      # packets run on every arrow, all the time
+                    li = max((cu for cu in self.ein.get(e, []) if cu.on(t)), key=lambda cu: cu.t0, default=None)
+                    if li is not None and 0 < (t - li.t0 - 0.4 * li.dur) < 0.55:   # a bright pulse runs along an arrow that was just drawn
+                        M.passing_flash(c, D.edge_path(e), (t - li.t0 - 0.4 * li.dur) / 0.55, rgb(D.LAYER[D.EDGES[e][2]]), 12.0, 0.3)
         # montage: edges pulse in turn on "draw"
         if self.pulse0.on(t) and t < self.collapse.t0:
             for i, e in enumerate(D.FULL_EDGES):
@@ -399,19 +606,14 @@ class Preview:
                 ind = self.agent_ind.p(t) if self.agent_ind.on(t) and t < self.agent_ind.t1 + 0.3 else 0.0
                 hl = max(hl, math.sin(math.pi * clamp(ind)) if ind else 0.0)
                 hl = max(hl, math.sin(math.pi * self.m_brain.p(t)) if self.m_brain.on(t) and self.m_brain.p(t) < 1 else 0.0)
-            scale = 1.0
-            if n in ("docs",) and self.pages.on(t):
-                hl = max(hl, 0.0)
-            D.draw_node(c, n, clamp(k), hl, dim, label=self.node_label(n, t), a=1.0)
+            br = max((pulses(cu.raw(t)) for cu in self.breathe.get(n, [])), default=0.0)
+            li = max((cu for cu in self.nin[n] if cu.on(t)), key=lambda cu: cu.t0, default=None)
+            sw = (t - li.t0 - 0.05) / 0.7 if li is not None else 0.0
+            D.draw_node(c, n, clamp(k), hl, dim, a=1.0, sweep=sw if 0 < sw < 1 else 0.0, breathe=br)
         self.draw_world_chips(c, t, dim)
         c.restore()
         if dim > 0.01:
-            c.drawRect(skia.Rect.MakeWH(W, H), paint(BG, 0.99 * dim / 0.8))
-
-    def node_label(self, n, t):
-        if n == "agent" and t < self.collapse.t0 and t > self.nin["agent"][0].t0:
-            return "Agent"
-        return None
+            c.drawRect(FULL, paint(BG, 0.99 * dim / 0.8))
 
     def draw_direct(self, c, e, k, al, t):
         """The two direct model-to-provider edges of chapter 2 (before the gateway), straight between box borders."""
@@ -464,10 +666,6 @@ class Preview:
             icon(c, "message-square", cx, cy - 118, 56, LAYER["core"], a * self.cb_talk.p(t))
         # chips around the hexagon
         ca = (1 - clamp((self.m_box.p(t)) * 3))
-        if self.ag_model.on(t) and ca > 0:
-            pill(c, cx - 330, cy - 190, "MODEL", LAYER["core"], ca * self.ag_model.p(t), 32, icon_name="network")
-        if self.ag_tools.on(t) and ca > 0:
-            pill(c, cx + 340, cy - 190, "TOOLS", LAYER["tools"], ca * self.ag_tools.p(t), 32, icon_name="settings")
         if self.ag_loop.on(t) and ca > 0:
             ring = skia.Path(); ring.addOval(skia.Rect.MakeXYWH(cx - 360, cy - 210, 720, 420))
             kk = self.ag_loop.p(t)
@@ -516,8 +714,6 @@ class Preview:
         if self.pk_send.on(t) and t < self.pk_ret.t1 + 0.1 and t < self.g_in.t0:
             pill(c, (ax + hx) / 2 + 30, (ay + hy) / 2 - 60, "PROVIDER RUNS THE MODEL" if t > self.pk_ret.t0 else "TEXT GOES OUT", LAYER["infra"], al, 28)
         if gone:
-            if self.door.on(t):
-                pill(c, gx, gy - 98, "ONE DOOR", LAYER["infra"], ga * self.door.p(t), 32, icon_name="router")
             if self.easy.on(t):
                 k = (t - self.easy.t0) / self.easy.dur
                 if 0 < k < 1:
@@ -544,7 +740,7 @@ class Preview:
             if self.lim.on(t):
                 pill(c, gx - 10, gy - 170, "RATE LIMIT", LAYER["infra"], ga * self.lim.p(t), 30, icon_name="gauge")
             if self.spend.on(t):
-                pill(c, gx + 20, gy + 96, "SPEND  $0.42", LAYER["infra"], ga * self.spend.p(t), 30, icon_name="timer")
+                pill(c, gx + 20, gy + 96, f"SPEND  ${0.03 * int((t - self.spend.t0) * 7):.2f}", LAYER["infra"], ga * self.spend.p(t), 30, icon_name="timer")
         # chapter 2 catch: the help pages are outside the brain, with a question mark
         if self.pages.on(t):
             dx, dy = pos("docs")
@@ -557,6 +753,7 @@ class Preview:
 
     # --- screen-space overlays
     def draw_overlays(self, c, t):
+        self.ov_strip(c, t)
         self.ov_stamp1(c, t)
         self.ov_cards(c, t)
         self.ov_northwind(c, t)
@@ -572,17 +769,52 @@ class Preview:
         if k <= 0 or t > self.chat_out.t1:
             return
         a = 1 - self.chat_out.p(t)
-        c.save(); c.translate(0, 0)
-        stamp(c, "ENGINEERING PROBLEM", W / 2, H / 2, k, LAYER["security"] if a > 0.5 else LAYER["security"], 92, -5)
+        if a < 1:
+            c.saveLayer(None, skia.Paint(Alphaf=a))
+        c.drawRect(FULL, paint(BG, 0.55 * clamp(k * 3) * a))                   # a scrim behind the stamp: it is fully readable
+        stamp(c, "ENGINEERING PROBLEM", W / 2, H / 2, k, LAYER["security"], 92, -5)
+        if a < 1:
+            c.restore()
+
+    def kword(self, c, s, x, y, size, color, p, weight="Bold"):
+        """One kinetic word: rises, un-blurs and settles from a larger size on its spoken word. Returns nothing."""
+        if p <= 0.01:
+            return
+        f = font(size, weight)
+        w = f.measureText(s)
+        c.save(); c.translate(x + w / 2, y - (1 - p) * 40); sc = 1 + 0.30 * (1 - p); c.scale(sc, sc)
+        bl = max(0.0, (1 - p) * 11)
+        c.drawString(s, -w / 2, 0, f, paint(color, clamp(p * 1.6), blur=bl) if bl > 0.4 else paint(color, clamp(p * 1.6)))
         c.restore()
 
-    def chapter_card(self, c, t, num, title, cin, cout):
+    def ov_strip(self, c, t):
+        """MODEL + TOOLS + LOOP + MEMORY, word by word on the words of chapter 1 (kinetic typography)."""
+        a = 1 - self.strip_out.p(t)
+        if a <= 0.01 or not self.ag_model.on(t):
+            return
+        parts = [("MODEL", LAYER["core"], self.ag_model), ("+ TOOLS", LAYER["tools"], self.ag_tools),
+                 ("+ LOOP", LAYER["obs"], self.kw_loop), ("+ MEMORY", LAYER["knowledge"], self.kw_mem)]
+        f = font(60, "Bold")
+        gap = 34
+        total = sum(f.measureText(p_[0]) for p_ in parts) + gap * 3
+        x = W / 2 - total / 2
+        for lab, col, cu in parts:
+            w = f.measureText(lab)
+            if cu.on(t) and t < self.strip_out.t1:
+                self.kword(c, lab, x, 92, 60, col, cu.p(t) * a)
+            x += w + gap
+
+    def chapter_card(self, c, t, num, title, fly, cin, cshrink, cout):
         a = cin.p(t) * (1 - cout.p(t))
         if a <= 0.01:
             return
-        c.drawRect(skia.Rect.MakeWH(W, H), paint(BG, 0.94 * a))
-        k = clamp((t - cin.t0) / 0.9)
+        sk = cshrink.p(t)
+        c.drawRect(FULL, paint(BG, 0.50 * a * (1 - sk)))                       # the fly-through shows behind the card
+        k = clamp((t - cin.t0) / 0.7)
         cx, cy = 440, H / 2
+        c.save()
+        sc = 1 + (0.30 - 1) * sk                                                 # then the whole card shrinks into the top-left corner
+        c.translate(440 + (96 - 440) * sk, 540 + (96 - 540) * sk); c.scale(sc, sc); c.translate(-440, -540)
         ring = skia.Path(); ring.addCircle(cx, cy, 150)
         c.drawPath(M.draw_on(ring, e_io(k)), paint(LAYER["core"], a, stroke=8))
         s = f"{num}"
@@ -595,10 +827,11 @@ class Preview:
             M.write_on(c, tp, clamp(e_io(k * 1.15 - 0.15 * i)), paint(TEXT, a, stroke=3), paint(TEXT, a))
         ul = skia.Path(); ul.moveTo(700, cy + 56 + len(rows) * 112 - 40); ul.lineTo(700 + 760, cy + 56 + len(rows) * 112 - 40)
         c.drawPath(M.draw_on(ul, e_io(k)), paint(LAYER["tools"], a, stroke=6))
+        c.restore()
 
     def ov_cards(self, c, t):
-        self.chapter_card(c, t, "1", "What an agent really is", self.card1, self.card1_out)
-        self.chapter_card(c, t, "2", "Choosing the brain", self.card2, self.card2_out)
+        self.chapter_card(c, t, "1", "What an agent really is", self.fly1, self.card1, self.card1_shrink, self.card1_out)
+        self.chapter_card(c, t, "2", "Choosing the brain", self.fly2, self.card2, self.card2_shrink, self.card2_out)
 
     def ov_northwind(self, c, t):
         a = (1 if self.nw_write.on(t) else 0) * (1 - self.nw_out.p(t))
@@ -700,6 +933,7 @@ class Preview:
             r = skia.Rect.MakeXYWH(self.code.gx, self.code.y + 0.22 * self.code.lh, self.code.cw * 9.6, self.code.lh * 0.9)
             M.circumscribe(c, r, clamp((t - self.focus[1][0].t0) / 0.9), 0xFFF2B34A, 5.0, 8.0)
         c.restore()
+        self.code_extras(c, t, a)
         # caption + the four beats of the loop in code, lit with the highlighted lines
         cap = self.code_cap.p(t) * a
         if cap > 0:
@@ -711,6 +945,42 @@ class Preview:
             on = bool(ls & cur_lines) and self.focus[3][0].on(t)
             yy = 245 + i * 130
             self.step_chip(c, 1560, yy, lab, ic, col, a * (1.0 if on else 0.35), 1.0 if on else 0.6)
+
+    def code_extras(self, c, t, a):
+        """A soft glow bar that slides to the focused line, a cursor at its end, and a small callout arrow that says what it does."""
+        code = self.code
+        idx = [i for i, (cu, _) in enumerate(self.focus) if cu.on(t)]
+        if not idx:
+            return
+        i = idx[-1]
+        cu = self.focus[i][0]
+        lh = code.lh
+        line_y = lambda ln: code.y + ln * lh - 0.30 * lh
+        cur_ln, label_ln = min(self.focus[i][1]), self.callouts[i][1]
+        prev_ln = min(self.focus[i - 1][1]) if i > 0 else cur_ln
+        k = cu.p(t)
+        y = line_y(prev_ln) + (line_y(cur_ln) - line_y(prev_ln)) * k
+        r = code.rect()
+        x0, w0 = r.left(), r.width()
+        # the glow bar
+        c.drawRect(skia.Rect.MakeXYWH(x0, y - lh * 0.55, w0, lh * 1.1), paint(LAYER["knowledge"], 0.22 * a * clamp(k * 2), blur=14))
+        shader = skia.GradientShader.MakeLinear([(x0, 0), (x0 + w0, 0)], [rgb(LAYER["knowledge"], 0.30), rgb(LAYER["knowledge"], 0.0)])
+        c.drawRect(skia.Rect.MakeXYWH(x0, y - lh * 0.5, w0, lh), skia.Paint(Shader=shader, AntiAlias=True, Alphaf=a))
+        c.drawRect(skia.Rect.MakeXYWH(x0, y - lh * 0.5, 5, lh), paint(LAYER["knowledge"], a))
+        # cursor at the end of the focused line (blinking)
+        text_line = code.src.split("\n")[label_ln - 1]
+        ex = code.gx + len(text_line) * code.cw
+        ly = line_y(label_ln)
+        if int(t * 2.5) % 2 == 0 and self.typed_time(max(tk["i"] + len(tk["text"]) for tk in code.tokens if tk["line"] == label_ln)) < t:
+            c.drawRect(skia.Rect.MakeXYWH(ex + 6, ly - code.size * 0.55, 4, code.size * 1.05), paint(LAYER["knowledge"], a))
+        # the callout: arrow from the label to the end of the line
+        lab = self.callouts[i][0]
+        ck = cu.p(t)
+        fw = font(30).measureText(lab) + 44
+        lx = max(r.right() + 36, ex + 150)
+        slide = (1 - ck) * 40
+        arrow_between(c, (lx - 6 + slide, ly), (ex + 26, ly), LAYER["knowledge"], clamp(ck * 1.3), a)
+        pill(c, lx + slide, ly, lab, LAYER["knowledge"], a * clamp(ck * 1.5), 30, left=True)
 
     def ov_question(self, c, t):
         a = self.q_in.p(t) * (1 - self.q_out.p(t))
@@ -764,7 +1034,7 @@ class Preview:
         a = self.orbit_in.p(t) * (1 - self.orbit_out.p(t))
         if a <= 0.01:
             return
-        c.drawRect(skia.Rect.MakeWH(W, H), paint(BG, 0.97 * a))
+        c.drawRect(FULL, paint(BG, 0.97 * a))
         # a 2D stand-in for the Blender agent-loop orbit: five steps orbit a core in perspective
         cx, cy = W / 2, H / 2 + 20
         tt = t - self.orbit_in.t0
@@ -783,19 +1053,43 @@ class Preview:
             self.step_chip(c, x, y, lab, ic, LAYER[lay], a * (0.45 + 0.55 * (z + 1) / 2), d)
         pill(c, W / 2, H - 60, "PREVIEW: 2D stand-in. The 3D orbit is rendered in G4.", LAYER["warn"], a * 0.9, 28)
 
+    def ov_phrase(self, c, t):
+        """'one door for every model call', each word on its spoken word."""
+        a = 1 - self.kd_out.p(t)
+        if a <= 0.01 or not self.kd[0].on(t):
+            return
+        words = ["one", "door", "for", "every", "model", "call"]
+        f = font(88, "Bold")
+        gap = 26
+        total = sum(f.measureText(w) for w in words) + gap * (len(words) - 1)
+        x = W / 2 - total / 2
+        cols = [TEXT, LAYER["infra"], TEXT, TEXT, LAYER["core"], TEXT]
+        c.drawRoundRect(skia.Rect.MakeXYWH(x - 50, 858, total + 100, 150), 36, 36, paint(BG, 0.78 * a * self.kd[0].p(t)))
+        for (w, col, cu) in zip(words, cols, self.kd):
+            if cu.on(t):
+                self.kword(c, w, x, 950, 88, LAYER["infra"] if w == "door" else col, cu.p(t) * a)
+            x += f.measureText(w) + gap
+
     def ov_ch2(self, c, t):
+        self.ov_phrase(c, t)
         # the scorecard
         a = self.sc_in.p(t) * (1 - self.sc_out.p(t))
         if a > 0.01:
-            c.drawRect(skia.Rect.MakeWH(W, H), paint(BG, 0.98 * a))
+            c.drawRect(FULL, paint(BG, 0.98 * a))
             items = [("COST", "gauge", LAYER["warn"]), ("SPEED", "zap", LAYER["knowledge"]), ("PRIVACY", "lock", LAYER["security"]), ("CONTROL", "settings", LAYER["tools"])]
             for i, ((lab, ic, col), cu) in enumerate(zip(items, self.sc)):
                 k = cu.p(t)
                 x = 330 + i * 420
                 c.save(); c.translate(x, 470); c.scale(0.8 + 0.2 * k, 0.8 + 0.2 * k)
                 card(c, -190, -190, 380, 380, a * (0.35 + 0.65 * k), col if k > 0.01 else LINE, PANEL, 32, 4, glow=0.4 * k, glow_color=col)
-                icon(c, ic, 0, -60, 110, col, a * (0.35 + 0.65 * k), 2.6)
-                text(c, lab, 0, 90, 56, TEXT, "Bold", "center", a * (0.35 + 0.65 * k))
+                if lab == "COST":                                   # a dollar meter that ticks while the card is up
+                    c.drawCircle(0, -60, 58, paint(col, 0.16 * a * k)); c.drawCircle(0, -60, 58, paint(col, a * (0.35 + 0.65 * k), stroke=5))
+                    text(c, "$", 0, -36, 88, col, "Bold", "center", a * (0.35 + 0.65 * k))
+                    amt = 0.01 * int(max(0.0, t - cu.t0) * 14) if cu.on(t) else 0.0
+                    text(c, f"${amt:.2f}", 0, 150, 40, col, "SemiBold", "center", a * k, mono=True)
+                else:
+                    icon(c, ic, 0, -60, 110, col, a * (0.35 + 0.65 * k), 2.6)
+                text(c, lab, 0, 90 if lab != "COST" else 78, 56, TEXT, "Bold", "center", a * (0.35 + 0.65 * k))
                 c.restore()
             if self.sc_task.on(t):
                 pill(c, W / 2, 800, "TEST ON YOUR OWN TASKS", LAYER["core"], a * self.sc_task.p(t), 44, icon_name="flask-conical")
@@ -803,7 +1097,7 @@ class Preview:
         # the front desk analogy
         a = self.desk.p(t) * (1 - self.desk_out.p(t))
         if a > 0.01:
-            c.drawRect(skia.Rect.MakeWH(W, H), paint(BG, 0.98 * a))
+            c.drawRect(FULL, paint(BG, 0.98 * a))
             k = self.desk.p(t)
             dx, dy = 760, 520
             card(c, dx - 190, dy - 110, 380, 220, a, LAYER["infra"], PANEL, 30, 4, glow=0.3 * k, glow_color=LAYER["infra"])
@@ -820,3 +1114,13 @@ class Preview:
                 lab = nm if not (i == 1 and sw > 0.5) else "Model D (new)"
                 pill(c, 1560, y, lab, LAYER["tools"] if (i == 1 and sw > 0.5) else LAYER["infra"], a * clamp(k * 1.5 - 0.3 * i) if i < 2 else a * sw, 38, icon_name="cloud")
             text(c, "the app never changes", W / 2, 940, 40, TEXT2, "Regular", "center", a * sw)
+            for j in range(6):                                           # requests flow from the app through the desk to the models
+                u = (t * 0.45 + j / 6.0) % 1.0
+                row = j % 3
+                if u < 0.38:
+                    px, py = 390 + (dx - 200 - 390) * (u / 0.38), dy
+                else:
+                    v = (u - 0.38) / 0.62
+                    y1 = 300 + row * 220
+                    px, py = dx + 200 + (1340 - dx - 200) * v, dy + (row - 1) * 30 + (y1 - dy - (row - 1) * 30) * v
+                c.drawCircle(px, py, 9, paint(LAYER["core"], 0.25 * a, blur=5)); c.drawCircle(px, py, 5, paint(LAYER["core"], 0.9 * a))

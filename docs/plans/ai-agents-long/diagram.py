@@ -16,8 +16,9 @@ LABEL = 38
 NODES = {
     "users":   (0, 2, "Users",                 "core",      "users",         8),
     "apigw":   (1, 2, "API gateway + auth",    "infra",     "router",        8),
-    "queue":   (1, 1, "Queue + workers",       "infra",     "list",          8),
-    "agent":   (2, 2, "Model",                 "core",      "network",         1),
+    "queue":   (0, 1, "Queue + workers",       "infra",     "list",          8),
+    "svc":     (1, 1, "Agent service",         "core",      "server-cog",    8),
+    "agent":   (2, 2, "Model",                 "core",      "network",         1),   # the MODEL box: this label everywhere
     "guard":   (2, 1, "Guardrails",            "security",  "shield",        6),
     "tools":   (2, 0, "Tools",                 "tools",     "settings",        1),
     "orders":  (3, 0, "get_order_status",      "tools",     "package",       4),
@@ -38,9 +39,9 @@ NODES = {
 # id: (from, to, layer, dashed). Straight arrows from border to border along the line between the centres.
 EDGES = {
     "users>apigw":  ("users", "apigw", "infra", False),
-    "apigw>agent":  ("apigw", "agent", "infra", False),
-    "apigw>queue":  ("apigw", "queue", "infra", False),
-    "queue>agent":  ("queue", "agent", "infra", False),
+    "apigw>svc":    ("apigw", "svc", "infra", False),             # the request path: users > API gateway > agent service
+    "svc>agent":    ("svc", "agent", "core", False),              # the service runs the loop and calls the Model
+    "svc>queue":    ("svc", "queue", "infra", False),             # long jobs go to the queue + workers
     "agent>tools":  ("agent", "tools", "tools", False),          # chapter 4: straight up (the guardrail slot sits on it)
     "agent>guard":  ("agent", "guard", "security", False),       # chapter 6: replaces agent>tools
     "guard>tools":  ("guard", "tools", "tools", False),
@@ -62,7 +63,7 @@ EDGES = {
 FULL_EDGES = [e for e in EDGES if e != "agent>tools"]      # the finished system: the guardrail sits on the agent-to-tools line
 # the finished diagram, layer by layer (the build order; also the montage and recap order)
 BUILD = ["agent", "mem", "tools", "mgw", "hosted", "selfh", "docs", "vec", "orders", "refund", "capappr", "guard",
-         "evals", "queue", "apigw", "users", "pg", "redis", "obj", "obs"]
+         "evals", "svc", "queue", "apigw", "users", "pg", "redis", "obj", "obs"]
 
 
 def pos(n):
@@ -135,13 +136,33 @@ def packet(c, eid, k, color=None, r=11, a=1.0):
     c.drawCircle(x, y, r * 0.45, paint("#FFFFFF", 0.9 * a))
 
 
-def draw_node(c, n, k=1.0, hl=0.0, dim=0.0, label=None, scale=1.0, a=1.0):
+AMBIENT_SPEED = 0.30            # edge lengths per second
+
+
+def flow(c, eid, t, a=1.0, n=2):
+    """Data packets that run along an arrow all the time (small; the story packets are bigger). Pure function of t."""
+    if a <= 0.02:
+        return
+    col = LAYER[EDGES[eid][2]]
+    h = sum(ord(ch) for ch in eid) % 97 / 97.0
+    for j in range(n):
+        k = (t * AMBIENT_SPEED + h + j / n) % 1.0
+        if 0.12 < k < 0.9:
+            x, y = point_on(eid, k)
+            fade = min(1.0, (k - 0.12) / 0.1, (0.9 - k) / 0.1)
+            c.drawCircle(x, y, 13, paint(col, 0.28 * a * fade, blur=5))
+            c.drawCircle(x, y, 6, paint(col, 0.95 * a * fade))
+            c.drawCircle(x, y, 2.5, paint("#FFFFFF", 0.9 * a * fade))
+
+
+def draw_node(c, n, k=1.0, hl=0.0, dim=0.0, label=None, scale=1.0, a=1.0, sweep=0.0, breathe=0.0):
     """A node card: icon badge left, label right. k = appear progress (scale-in with a small overshoot)."""
     if k <= 0.01:
         return
     col = LAYER[NODES[n][3]]
     x, y = pos(n)
-    s = scale * (0.82 + 0.18 * k)
+    hl = max(hl, breathe)
+    s = scale * (0.82 + 0.18 * k) * (1 + 0.05 * breathe)
     al = clamp(k * 1.6) * a * (1 - 0.6 * dim)
     c.save()
     c.translate(x, y); c.scale(s, s)
@@ -161,6 +182,14 @@ def draw_node(c, n, k=1.0, hl=0.0, dim=0.0, label=None, scale=1.0, a=1.0):
     for i, r_ in enumerate(rows[:2]):
         yy = (sz * 0.34) if len(rows) == 1 else (-sz * 0.12 + i * sz * 1.1)
         c.drawString(r_, lx, yy, font(sz), paint(TEXT, al))
+    if 0 < sweep < 1:                                   # the layer's sweep: a bright band crosses the box as it arrives
+        c.save()
+        pth = skia.Path(); pth.addRoundRect(skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h), 22, 22)
+        c.clipPath(pth, True)
+        bx = -w / 2 - 80 + sweep * (w + 160)
+        band = skia.Path(); band.moveTo(bx, h / 2); band.lineTo(bx + 70, h / 2); band.lineTo(bx + 70 + h * 0.5, -h / 2); band.lineTo(bx + h * 0.5, -h / 2); band.close()
+        c.drawPath(band, paint(col, 0.55 * math.sin(math.pi * sweep) * al))
+        c.restore()
     c.restore()
 
 

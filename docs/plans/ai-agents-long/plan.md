@@ -26,7 +26,7 @@ YouTube long-form only: no Instagram Reel or Short (the brief overrides AGENTS.m
 - "API" keeps the studio's pronunciation entry ("eh P I"), which makes the voice say the letter A correctly.
 - "OWASP" is read "Oh-wasp" (added by the writer).
 - Code blocks 2 and 3 get only one or two spoken lines; line highlights are a G3 risk. Code 3 is 12 lines.
-- The "interview answer" card texts are not written yet; they go to review before G3.
+- The "interview answer" card texts are written (storyboard.md) and go to the reviewer; pending review.
 - **End line:** `end-yt.wav` (approved, from the PQC production; 6.71 s; not in git) is used WHOLE and never regenerated.
   G2 narration skips `lines.END_LINE`. The end-screen text appears on the measured words (`end-yt.timing.json`, from
   `end_slide.py`): "If you want tech" 0.04, "to make sense to you" 0.78, "Like" 2.49, "Share" 3.67, "Subscribe" 4.89,
@@ -65,3 +65,11 @@ WAVs are not in git; the reports and per-line state are.
 Open points for the owner: the 3D loop orbit is a labelled 2D stand-in; CAMBI/VMAF cannot run here (no libvmaf in the container's ffmpeg);
 the interview-answer card texts still need the reviewer; the centre box says "Model" in chapters 1-2 and "Agent" in the montage.
 Render and rebuild: `render_g3.sh` (tmux command in its header). Not started: G4 (full render, Blender shots as commands, e2e sync, QA, final QC), G5.
+
+## G4 pipeline (2026-12-18, pending review): `run_all.sh` (not run yet)
+One resumable script, in the container, one heavy job at a time (2 CPUs, 8 GB, no GPU): preflight, measure, G3 preview
+(path printed when done), 5 Blender shots one by one, full audio + sync fit, render per chapter, join, full sync check, QA stills,
+export (1080p, CRF 23), subtitles.srt, thumbnails A/B, youtube-long.txt (chapter times from the timeline), full QC.
+Progress: `~/run_all.log`; per-step logs in `logs/run_all/`; markers in `out/run_all/`.
+**Blocker:** `scenes.py` has scenes only for the cold open and chapters 1-2 (`Preview`). Chapters 3-10 and the outro (about 85 of
+the 115 lines) have no scene code yet (`scenes.Full`). `full.py check` stops the run before the render with that message.

@@ -90,8 +90,8 @@ def bed(dur):
 
 
 def main():
-    tl = timeline.Timeline(timeline.preview_ids())
-    pv = scenes.Preview(tl)
+    import full
+    tl, pv = full.build()
     voice = to48(voice_track(tl), VSR)
     n = int((tl.end + 0.5) * SR)
     voice = np.pad(voice, (0, max(0, n - len(voice))))[:n]
@@ -99,7 +99,8 @@ def main():
     music = ML.duck(voice, music * 0.35, SR)
     fx = np.zeros(n, dtype=np.float32)
     cache = {}
-    for t, kind, name in events(pv):
+    evs = pv.events() if full.FULL else events(pv)
+    for t, kind, name in evs:
         i = int(t * SR)
         if kind == "sting":
             s, _ = ML.cue("sting", "calm")
@@ -123,11 +124,11 @@ def main():
     st = ML.master(np.stack([mix, mix], 1).astype(np.float32), SR, -14.0, -1.0)     # master the STEREO signal (dual mono adds 3 LU)
     mono = st[:, 0]
     out = P / "out"; out.mkdir(exist_ok=True)
-    sf.write(str(out / "preview_audio.wav"), st, SR)
+    sf.write(str(out / ("full_audio.wav" if full.FULL else "preview_audio.wav")), st, SR)
     m = ML.measure(st, SR)
     rep = dict(duration=round(len(mono) / SR, 2), loudness=m, music_below_voice_db=round(20 * np.log10(v / (rms(music * mus_g, talk))), 1),
-               effects_peak_below_voice_peak_db=round(20 * np.log10(float(np.max(np.abs(voice))) / (fx_pk * fx_g)), 1), events=len(events(pv)))
-    (out / "audio-report.json").write_text(json.dumps(rep, indent=1))
+               effects_peak_below_voice_peak_db=round(20 * np.log10(float(np.max(np.abs(voice))) / (fx_pk * fx_g)), 1), events=len(evs))
+    (out / ("audio-report-full.json" if full.FULL else "audio-report.json")).write_text(json.dumps(rep, indent=1))
     print(json.dumps(rep, indent=1))
 
 

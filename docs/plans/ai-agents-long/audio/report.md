@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | cold_01 | done | 1 | A support chat. An AI agent refunds a customer, then refunds them again. |  |
 | cold_02 | done | 1 | Next, it shares an internal phone number. |  |
-| cold_03 | kept | 2 | That's not just an EII problem. It's an engineering problem. | scripted word wrong or missing (heard "That's not just an EII problem. It's an engineering problem.") |
+| cold_03 | done | 1 | That's not just an AI problem. It's an engineering problem. |  |
 | cold_04 | done | 1 | Here's how companies build agents that limit this kind of damage. |  |
 | cold_05 | done | 1 | By the end, you'll be able to draw that whole system yourself. |  |
 | cold_06 | done | 1 | But first, what is an agent, really? |  |
@@ -120,4 +120,4 @@
 | outro_01 | done | 2 | Comment the agent you want to see built. |  |
 | outro_02 | approved |  |  |  |
 
-Not recorded: none. Listen to: cold_03, ch5_05, ch8_13, ch9_05.
+Not recorded: none. Listen to: ch5_05, ch8_13, ch9_05.

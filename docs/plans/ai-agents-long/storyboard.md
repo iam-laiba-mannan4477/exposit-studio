@@ -37,19 +37,24 @@ on every chapter card, ducked under the voice. SFX: Kenney CC0, at least 18 dB u
 Cold-open chat, question card ch1 (65 s), 3D loop orbit (75 s), scorecard ch2 (100 s), front-desk card (117 s), question ch3 (~130 s),
 open-book card, 3D fly-through (end of ch3), quiz-like question ch4, OWASP source card ch6, 3D layered stack ch8, the quiz ch10.
 
-## Interview-answer cards (texts for the owner's review; each statement is in the script and its claims)
+## Interview-answer cards (G3 feedback: 9 texts for the reviewer; each statement is in the script and its claims)
+Format: a title that is the interview question, then 3 short bullets (one idea each, at most about 60 characters, so
+each fits one line on the card at the card font size). Layer colour of the chapter on the bullet marker. The card
+shows after the chapter's last spoken line (script lines 17, 28, 43, 53, 61, 71, 81, 96, 104) and leaves into the B-roll.
 | Ch | Card title | Bullets | Claims |
 |---|---|---|---|
-| 1 | What is an AI agent? | A model that uses tools, in a loop. / Your code runs the tool and feeds the result back. / A step limit stops it. | c1, c2, c14 |
-| 2 | Why put a gateway in front of the models? | One door for every model call. / It routes, falls back, limits traffic and tracks spend. / You can swap models behind it. | c5, c43 |
-| 3 | How does an agent answer from your documents? | Split the documents into chunks, then embed them. / Store them in a vector database and fetch the closest chunks. / Rerank, put the best in the prompt, and ask for a source link. | c6, c9-c12 |
-| 4 | How do you let an agent act safely? | The model requests a tool; your code checks and runs it. / Give each tool the least access it needs. / Keep the refund limit in code, and let a person approve big refunds. | c14, c17, c19, c20 |
-| 5 | What should an agent remember? | Short-term: the history in the context window. Long-term: a store of useful facts. / Session state goes in a database. / Do not keep personal data you do not need; mask it in logs. | c13, c23 |
-| 6 | How do you defend against prompt injection? | Assume the model can be fooled. / Treat emails, web pages and tool results as data, not orders. / Limit what a fooled model can do: filters, allow-list, refund cap, sandbox, audit log. | c17, c21, c40, c42 |
-| 7 | How do you test an agent? | A golden set of real questions with expected outcomes. / Rules for facts, a model as judge for tone; spot-check the judge. / Run evals in CI before each release, then measure real traffic. | c24-c27 |
-| 8 | What does a production agent need? | Gateway, containers that autoscale, a queue for slow jobs. / Stores for data, a model gateway to hosted or GPU servers. / Traces, token counts, cost and p99 latency. | c28-c39, c41 |
-| 9 | How do you ship it safely? | Shadow mode, then a small canary, then everyone. / Feedback buttons and a human review queue. / Cost alerts and a weekly eval review. An agent is never done. | c37, c38 |
-The claim ids above are the ones the card's lines already cite in `lines.py`; the reviewer should check each card text against them.
+| 1 | What is an AI agent? | A model that uses tools, in a loop. / Your code runs each tool and returns the result. / A hard step limit stops it. | c1, c2, c14 |
+| 2 | Why put a gateway in front of the models? | One door for every model call. / It routes, falls back, limits traffic, tracks spend. / Swap models behind it; the app does not change. | c5, c43 |
+| 3 | How does an agent answer from your documents? | Split into chunks, turn each into an embedding. / Search a vector database for the closest chunks. / Rerank, put the best in the prompt, ask for a source link. | c6, c9-c12 |
+| 4 | How do you let an agent act safely? | The model asks; your code checks and runs the tool. / Give each tool the least access it needs. / Keep the refund limit in code; a person approves big ones. | c14, c17, c18, c19 |
+| 5 | What should an agent remember? | Short-term: the history in the context window. / Long-term: useful facts. Session state: a database. / Do not keep personal data you do not need; mask logs. | c13, c23 |
+| 6 | How do you defend against prompt injection? | Assume the model can be fooled. / Emails, pages, tool results are data, not orders. / Limit the damage: allow-list, refund cap, sandbox, audit log. | c17, c20-c22, c40, c42 |
+| 7 | How do you test an agent? | A golden set: real questions, expected outcomes. / Rules check facts; a model judges tone, so spot-check it. / Evals in CI before release; measure real traffic after. | c24-c27 |
+| 8 | What does a production agent need? | Gateway and auth, containers that autoscale, a queue. / Databases, cache, a model gateway to hosted or GPU. / Traces, token counts, cost, p99 latency. | c4, c5, c28-c36, c39, c41 |
+| 9 | How do you ship it safely? | Shadow mode, then a small canary, then everyone. / Feedback buttons and a human review queue. / Cost alerts, weekly evals. An agent is never done. | c37, c38 |
+Changes from the first draft: shorter bullets (card 1, 2, 5, 8 were too long for one line); card 4 cites c18 (refund cap); card 6 adds c20-c22 (the data-not-orders and injection lines);
+card 8 adds c4, c5, c36. Long-term memory and session state (card 5) are spoken without a claim id; the reviewer
+should confirm they need none.
 
 ## Scene-by-scene (every line of the script)
 `L` = line id. Camera: Z = zoom, P = pan. Music: bed continues; STING = chapter sting; SFX in brackets.

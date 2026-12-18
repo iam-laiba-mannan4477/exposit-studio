@@ -34,8 +34,10 @@ def breath_gap(sentence: str) -> float:
     return {"?": 0.35, "!": 0.30, ".": 0.30, ":": 0.25, ";": 0.25, ",": 0.18, "-": 0.18, "—": 0.18}.get(last, 0.22)
 
 
-def room_tone(seconds: float, sr: int = SR, level_db: float = ROOM_DB, seed: int = 11) -> np.ndarray:
-    n = max(1, int(seconds * sr))
+def room_tone(seconds: float, sr: int = SR, level_db: float = ROOM_DB, seed: int = 11, samples: int | None = None) -> np.ndarray:
+    """`samples` gives the exact length. Without it the length is round(seconds * sr): int() truncated, so a length
+    that came from len(x) / sr could come back one sample short (e.g. 27 samples at 24 kHz)."""
+    n = max(1, int(samples) if samples is not None else int(round(seconds * sr)))
     rng = np.random.default_rng(seed)
     x = rng.standard_normal(n).astype(np.float32)
     from scipy.signal import lfilter
@@ -72,4 +74,4 @@ def chain(audio: np.ndarray, sr: int = SR, lufs: float = VOICE_LUFS) -> np.ndarr
 
 def polish(audio: np.ndarray, sr: int = SR) -> np.ndarray:
     y = chain(audio, sr)
-    return (y + room_tone(len(y) / sr, sr)[:len(y)]).astype(np.float32)
+    return (y + room_tone(0, sr, samples=len(y))).astype(np.float32)

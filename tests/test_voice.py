@@ -37,6 +37,14 @@ def test_room_tone_level_and_never_digital_silence():
     assert np.count_nonzero(r == 0) < 10
 
 
+def test_room_tone_length_is_exact_and_polish_keeps_every_length():
+    for n in (27, 49, 54, 61, 98, 24000, 24001, 71999):         # int(n / SR * SR) is n - 1 for 27, 49, 54, 61, 98
+        assert len(V.room_tone(n / SR, SR)) == n
+        assert len(V.room_tone(0, SR, samples=n)) == n
+    x = _speechlike(0.37)[:8883]                                  # not a whole number of milliseconds
+    assert len(V.polish(x)) == len(x)
+
+
 def test_chain_keeps_length_and_timing():
     x = _speechlike()
     assert len(V.chain(x)) == len(x)

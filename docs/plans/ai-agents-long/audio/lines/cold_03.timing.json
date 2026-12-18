@@ -2,7 +2,7 @@
  "uid": "cold_03",
  "duration": 4.01,
  "text": "That's not just an AI problem. It's an engineering problem.",
- "spoken": "That's not just an eh eye problem. It's an engineering problem.",
+ "spoken": "That's not just an A I problem. It's an engineering problem.",
  "words": [
   {
    "w": "That's",
@@ -29,16 +29,16 @@
    "conf": 0.991
   },
   {
-   "w": "eh",
-   "s": 1.223,
+   "w": "A",
+   "s": 1.363,
    "e": 1.383,
-   "conf": 0.47
+   "conf": 0.784
   },
   {
-   "w": "eye",
+   "w": "I",
    "s": 1.524,
-   "e": 1.604,
-   "conf": 0.381
+   "e": 1.544,
+   "conf": 0.155
   },
   {
    "w": "problem.",

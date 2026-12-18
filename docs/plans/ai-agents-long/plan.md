@@ -65,3 +65,11 @@ WAVs are not in git; the reports and per-line state are.
 Open points for the owner: the 3D loop orbit is a labelled 2D stand-in; CAMBI/VMAF cannot run here (no libvmaf in the container's ffmpeg);
 the interview-answer card texts still need the reviewer; the centre box says "Model" in chapters 1-2 and "Agent" in the montage.
 Render and rebuild: `render_g3.sh` (tmux command in its header). Not started: G4 (full render, Blender shots as commands, e2e sync, QA, final QC), G5.
+
+## G4 pipeline (2026-12-18, pending review): `run_all.sh` (not run yet)
+One resumable script, in the container, one heavy job at a time (2 CPUs, 8 GB, no GPU): preflight, measure, G3 preview
+(path printed when done), 5 Blender shots one by one, full audio + sync fit, render per chapter, join, full sync check, QA stills,
+export (1080p, CRF 23), subtitles.srt, thumbnails A/B, youtube-long.txt (chapter times from the timeline), full QC.
+Progress: `~/run_all.log`; per-step logs in `logs/run_all/`; markers in `out/run_all/`.
+**Blocker:** `scenes.py` has scenes only for the cold open and chapters 1-2 (`Preview`). Chapters 3-10 and the outro (about 85 of
+the 115 lines) have no scene code yet (`scenes.Full`). `full.py check` stops the run before the render with that message.

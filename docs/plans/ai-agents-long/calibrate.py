@@ -51,8 +51,8 @@ def pixel_land(pv, cu):
 
 
 def build():
-    tl = timeline.Timeline(timeline.preview_ids())
-    return tl, scenes.Preview(tl)
+    import full
+    return full.build()
 
 
 def main():
@@ -78,9 +78,9 @@ def main():
         print(f"fit written; {bad} were outside the rule before this fit")
         return
     # typing check: every focused code line is typed by the time its focus lands
-    code, cps, t0 = pv.code, pv.cps, pv.code_t0
     trows = []
-    for cu, lines in pv.focus:
+    for cu, lines in getattr(pv, "focus", []):
+        code, cps, t0 = pv.code, pv.cps, pv.code_t0
         land, _ = pixel_land(pv, cu)
         need = max(max(t["i"] + len(t["text"]) for t in code.tokens if t["line"] == ln) for ln in lines)
         typed_at = pv.typed_time(need)
@@ -97,7 +97,7 @@ def main():
            "| focus cue | code lines | typed by (s) | focus lands (s) | result |", "|---|---|---|---|---|"] + trows + [
            "", f"## Exempt: structure cues ({len(ex)})", "", "| cue | lands (s) | reason |", "|---|---|---|"] + [f"| {c['name']} | {c['land']} | {c['exempt']} |" for c in ex]
     (P / "out").mkdir(exist_ok=True)
-    (P / "out" / "sync-table.md").write_text("\n".join(out), encoding="utf-8")
+    (P / "out" / ("sync-table-full.md" if __import__("full").FULL else "sync-table.md")).write_text("\n".join(out), encoding="utf-8")
     print(f"{len(rows)} word cues, {bad} outside the rule; blind: {blind}")
     sys.exit(1 if bad else 0)
 

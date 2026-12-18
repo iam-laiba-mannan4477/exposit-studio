@@ -14,8 +14,8 @@ FPS = 30
 
 
 def build():
-    tl = timeline.Timeline(timeline.preview_ids())
-    return tl, scenes.Preview(tl)
+    import full
+    return full.build()
 
 
 def frame(pv, surf, t):

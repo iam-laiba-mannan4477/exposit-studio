@@ -126,6 +126,46 @@ class Full(Preview):
         o = self.until(out or ("e", self.chap_last), f"band {layer} out")
         self.bands.append(dict(layer=layer, nodes=nodes, inn=inn, out=o))
 
+    def copies(self, n, line, word, out=None, occ=1):
+        """More copies of a box (autoscaling): two outlines peek out behind it."""
+        self.copyset = getattr(self, "copyset", [])
+        self.copyset.append(dict(n=n, inn=self.c(f"copies of {n}", line, word, occ, 0.7, e_out), out=self.until(out or ("e", self.chap_last), f"copies of {n} out")))
+
+    def replay(self, groups, start_spec):
+        """The recap: the diagram resets and replays its whole build, group by group, on the words."""
+        out = self.until(start_spec, "diagram resets for the recap")
+        for n in D.NODES:
+            self.nout[n].append(out)
+        for e in D.EDGES:
+            self.eout.setdefault(e, []).append(out)
+        t_node = {}
+        for gi, (line, word, ns) in enumerate(groups):
+            anchor = self.c(f"recap group {gi + 1}: {word}", line, word, 1, 0.45, e_back)
+            for i, n in enumerate(ns):
+                cu = anchor if i == 0 else Fixed(self._name(f"recap node {n}"), anchor.t0 + 0.11 * i, 0.45, e_back, why="recap stagger inside a group anchored on a word")
+                self.nin[n].append(cu); t_node[n] = cu.t0
+        for e in D.FULL_EDGES:
+            a_, b_ = D.EDGES[e][:2]
+            self.ein.setdefault(e, []).append(Fixed(self._name(f"recap edge {e}"), max(t_node[a_], t_node[b_]) + 0.18, 0.5, e_io, why="recap: edge draws after its two boxes"))
+
+    def spotlight(self, nodes, edges, line, word, out, pulse=None, occ=1):
+        """One layer lights up and the rest of the diagram dims (also keeps the end-screen corner calm)."""
+        self.focuses = getattr(self, "focuses", [])
+        self.focuses.append(dict(nodes=nodes, edges=edges, inn=self.c(f"focus {nodes[0]}", line, word, occ, 0.6, e_io), out=self.until(out, f"focus {nodes[0]} out"),
+                                 pulse=self.c(f"focus pulse {nodes[0]}", pulse[0], pulse[1], 1, 1.6, e_lin) if pulse else None))
+
+    def curtain(self, line, word):
+        """Everything fades out (to the outro)."""
+        self.curt = self.c("curtain to the outro", line, word, 1, 0.8, e_io)
+
+    def outro_line(self, text, line, word, occ, y, size, color):
+        self.outro_lines = getattr(self, "outro_lines", [])
+        self.outro_lines.append(dict(text=text, cu=self.c(f"outro: {text}", line, word, occ, 0.45, e_back), y=y, size=size, color=color))
+
+    def outro_text(self, text, sub, line, word):
+        self.outro_t = getattr(self, "outro_t", [])
+        self.outro_t.append(dict(text=text, sub=sub, cu=self.c("outro: comment prompt", line, word, 1, 0.5, e_back)))
+
     def hl(self, n, line, word, occ=1):
         """The box glows (indicate) for ~1 s: layers lighting in the recap."""
         cu = self.c(f"indicate {n}", line, word, occ, 1.0, e_lin)
@@ -211,6 +251,17 @@ class Full(Preview):
                 k = math.sin(math.pi * cu.raw(t))
                 x, y = D.pos(n)
                 rrect(c, x - D.NW / 2, y - D.NH / 2, D.NW, D.NH, 22, None, LAYER[D.NODES[n][3]], al * k, 5, glow=k, glow_color=LAYER[D.NODES[n][3]])
+        for cp in getattr(self, "copyset", []):
+            a = cp["inn"].p(t) * (1 - cp["out"].p(t))
+            if a > 0.01:
+                x, y = D.pos(cp["n"]); col = LAYER[D.NODES[cp["n"]][3]]
+                c.save()
+                hole = skia.Path(); hole.addRoundRect(skia.Rect.MakeXYWH(x - D.NW / 2, y - D.NH / 2, D.NW, D.NH), 22, 22)
+                c.clipPath(hole, skia.ClipOp.kDifference, True)
+                for i in (2, 1):
+                    o = 16 * i * a
+                    rrect(c, x - D.NW / 2 + o, y - D.NH / 2 + o, D.NW, D.NH, 22, PANEL, col, al * a * (0.9 - 0.25 * i), 2.6)
+                c.restore()
         for d in self.dotsets:
             self.draw_dots(c, t, d, al)
         for p in self.pkts:
@@ -261,10 +312,51 @@ class Full(Preview):
             self.draw_q(c, t, q)
         for s in self.stamps:
             self.draw_stamp(c, t, s)
+        for f_ in getattr(self, "focuses", []):
+            self.draw_focus(c, t, f_)
         for key, i, o in self.anss:
             self.answer_card(c, t, key, i, o)
         for num, title, fly, card, shrink, out in self.chcards:
             self.chapter_card(c, t, num, title, fly, card, shrink, out)
+        if getattr(self, "curt", None) is not None and self.curt.p(t) > 0.001:
+            c.drawRect(FULL, paint(BG, self.curt.p(t)))
+            self.draw_outro(c, t)
+
+    def draw_focus(self, c, t, f_):
+        a = f_["inn"].p(t) * (1 - f_["out"].p(t))
+        if a <= 0.01:
+            return
+        c.drawRect(FULL, paint(BG, 0.88 * a))                       # the rest of the diagram dims
+        c.save(); c.concat(self.world_matrix(self.cam, t))
+        pk = 0.0
+        if f_["pulse"] is not None and f_["pulse"].on(t):
+            pk = 0.5 - 0.5 * math.cos(2 * math.pi * 3 * f_["pulse"].raw(t))
+        for e in f_["edges"]:
+            D.draw_edge(c, e, 1.0, a, hl=pk)
+            D.flow(c, e, t, a)
+        for n in f_["nodes"]:
+            D.draw_node(c, n, 1.0, hl=max(pk, 0.35 * a), a=a)
+        c.restore()
+
+    def draw_outro(self, c, t):
+        for o in getattr(self, "outro_t", []):
+            k = o["cu"].p(t)
+            ol = getattr(self, "outro_lines", [])
+            if ol:
+                k *= 1 - ol[0]["cu"].p(t)
+            if k <= 0.01:
+                continue
+            c.save(); c.translate(0, (1 - k) * 40)
+            icon(c, "message-square", 220, 360, 110, LAYER["core"], k, 2.8)
+            f = font(104, "Bold")
+            for j, r in enumerate(wrap(o["text"], 104, 1100, "Bold")):
+                c.drawString(r, 340, 330 + j * 120, f, paint(TEXT, k))
+            pill(c, 340, 330 + 120 * len(wrap(o["text"], 104, 1100, "Bold")) + 20, o["sub"], LAYER["warn"], k, 44, icon_name="message-square", left=True)
+            c.restore()
+        for ln in getattr(self, "outro_lines", []):
+            k = ln["cu"].p(t)
+            if k > 0.01:
+                self.kword(c, ln["text"], 140, ln["y"], ln["size"], ln["color"], k, "Bold")
 
     def ov_orbit(self, c, t):
         a = self.orbit_in.p(t) * (1 - self.orbit_out.p(t))

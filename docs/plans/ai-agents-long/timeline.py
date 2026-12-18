@@ -19,6 +19,7 @@ import lines as LL
 A = P / "audio" / "lines"
 LEAD = 0.10                     # seconds of silence kept before the first word
 FIRST = 0.60                    # the first line starts here (the hook is already on screen in frame 1)
+PAUSE_AFTER = {"ch10_04": 1.9}   # "Pause and think.": the quiz timer needs about 3 s in all
 CH_GAP = 1.0                    # gap before a chapter: a whoosh and a quick fly-through of the diagram (owner, G3 feedback)
 END_TAIL = 1.2
 
@@ -60,7 +61,7 @@ class Timeline:
             self.dur[u] = tj["duration"] - self.cut[u]
             if i:
                 pu = ids[i - 1]
-                gap = breath_gap(meta[pu][3])
+                gap = max(breath_gap(meta[pu][3]), PAUSE_AFTER.get(pu, 0.0))
                 if c != prev_c:
                     gap = max(gap, CH_GAP)
                 t = self.start[pu] + self.dur[pu] + gap

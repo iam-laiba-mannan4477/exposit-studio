@@ -30,3 +30,10 @@ for t in ts:
     surf.makeImageSnapshot().save(str(f))
     print(f, flush=True)
 print(f"{cid}: {t0:.1f}-{t1:.1f} s")
+if os.environ.get("SHEET"):                                # one 2x2 contact sheet (fewer images to review)
+    from PIL import Image
+    fs = [Image.open(out / f"{cid}_{t:07.2f}.png").resize((960, 540)) for t in ts][:4]
+    sh = Image.new("RGB", (1920, 1080 if len(fs) > 2 else 540))
+    for i, im in enumerate(fs):
+        sh.paste(im, ((i % 2) * 960, (i // 2) * 540))
+    sh.save(out / f"{cid}_sheet.png"); print(out / f"{cid}_sheet.png")

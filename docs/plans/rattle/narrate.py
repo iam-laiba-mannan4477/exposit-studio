@@ -40,6 +40,10 @@ if __name__ == "__main__":
         print(Path(j["out"]).stem, "ok" if r["ok"] else "REJECTED", {k: r[k] for k in r if k in ("score", "n")}, flush=True)
         if not r["ok"]:
             bad.append(Path(j["out"]).stem)
+            d = json.loads(Path(j["out"]).with_suffix(".takes.json").read_text(encoding="utf-8"))
+            print("   script:", j["text"])
+            for t in d["takes"]:
+                print("   heard :", t["heard"], f"(missing {t['missing']}, extra {t['extra']}, score {t['score']})", flush=True)
     if bad:
         sys.exit("every take rejected for: " + ", ".join(bad) + " -> re-run (new takes are made for these lines only)")
     cur = {}

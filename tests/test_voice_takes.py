@@ -164,3 +164,9 @@ def test_wh_question_detection_skips_filler_words():
     from exposit.voice_takes import is_wh_question as w
     assert w("What's the difference?") and w("Why?") and w("So how does it work?") and w("Okay, but which one?")
     assert not w("Is it fast?") and not w("So is it fast?") and not w("How it works.")
+
+
+def test_x86_matches_x_eighty_six():
+    from exposit import voice_takes as V
+    c = V.compare(V._words("the x eighty-six machine code"), V._words("the X86 machine code"))
+    assert not c["missing"] and not c["extra"]

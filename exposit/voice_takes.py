@@ -74,6 +74,7 @@ def _words(text: str) -> list[str]:
 def _words_flat(text: str) -> list[str]:
     text = re.sub(r"(?<=\d)\.(?=\d)", " ", text.replace("\u2019", "'"))            # 2.0 -> 2 0
     text = re.sub(r"(?<=[A-Za-z])(?=\d)|(?<=\d)(?=[A-Za-z])", " ", text)           # p99 -> p 99
+    text = re.sub(r"(?<=[A-Za-z])-(?=[A-Za-z])", " ", text)                        # eighty-six -> eighty six (x86 = x eighty-six)
     out = []
     for w in text.split():
         n = _norm(w)

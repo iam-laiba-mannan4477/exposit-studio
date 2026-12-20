@@ -395,10 +395,18 @@ class Scene:
             p = skia.Path(); p.addCircle(fx2, fy2, max(1.0, r))
             c.clipPath(p, skia.ClipOp.kIntersect, True)
         if blur:                                            # motion blur for the whip: faint copies along the move
-            step = 26.0 * (1 if tin == "whip" and t < TR_DUR else -1)
-            for j in range(1, blur + 1):
-                mm = skia.Matrix.Concat(skia.Matrix.Translate(step * j, 0), m)
-                c.drawPicture(pic, mm, skia.Paint(Alphaf=0.16))
+            rt_ = self.kind.startswith("rt_")
+            step = (40.0 if rt_ else 26.0) * (1 if tin == "whip" and t < TR_DUR else -1)
+            for j in range(1, (blur * 2 if rt_ else blur) + 1):
+                mm = skia.Matrix.Concat(skia.Matrix.Translate(step * j * (0.5 if rt_ else 1), 0), m)
+                c.drawPicture(pic, mm, skia.Paint(Alphaf=0.13 if rt_ else 0.16))
+        elif self.kind.startswith("rt_") and tout in ("zoom", "push") and t > self.dur - TR_DUR and not (tin in ("whip", "zoom", "push") and t < TR_DUR):
+            fx3, fy3 = self._focus("out")                   # radial motion blur: ghost copies a little smaller than the picture
+            kk = io((t - (self.dur - TR_DUR)) / TR_DUR)
+            for j in range(1, 6):
+                ms_ = skia.Matrix(); ms_.setScale(1 - 0.035 * j * kk, 1 - 0.035 * j * kk, fx3, fy3)
+                mm = skia.Matrix.Concat(ms_, m)
+                c.drawPicture(pic, mm, skia.Paint(Alphaf=0.10 * (1 - j / 7)))
         m.postTranslate(*self.shake(t))
         if frozen:                                          # a subtle chromatic split on the edges while frozen
             for dx, tint in ((-6, "#FF3B3B"), (6, "#3DD6D0")):
@@ -476,9 +484,15 @@ class Scene:
             if k > 0:
                 z *= lerp(1.0, float(p.get("z", 1.08)), k)
                 fx, fy = lerp(fx, p.get("x", fx), k), lerp(fy, p.get("y", fy), k)
+        if self.kind.startswith("rt_"):                   # Rattle short: a subtle handheld float + a settle on arrival
+            from . import rattle
+            z, fx, fy = rattle.handheld(self, t, z, fx, fy)
         return z, fx, fy
 
     def _overlays(self, c, t):
+        if self.kind.startswith("rt_"):
+            from . import rattle
+            rattle.overlay(self, c, t)
         if self.sp.get("file") and not self.kind.startswith("ide_"):   # the IDE's tab and breadcrumbs name the file
             heading(c, self.sp["file"])
         for p in self.sp.get("pops", []):
@@ -893,6 +907,9 @@ class Scene:
                 assets.draw_icon(c, "circle-check", 1000, y + 150, 44, P["ok"], 1, 2.6)
 
     def shake(self, t):
+        if self.kind.startswith("rt_"):
+            from . import rattle
+            return rattle.shake(self, t)
         if self.sp.get("shake_at"):                       # a small camera shake on a cue (e.g. "denied"); one cue or a list
             cues = self.sp["shake_at"] if isinstance(self.sp["shake_at"], list) else [self.sp["shake_at"]]
             for cue in cues:

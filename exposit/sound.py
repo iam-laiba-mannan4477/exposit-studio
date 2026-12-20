@@ -233,6 +233,45 @@ SFX.update(vault=vault, keyclick=keyclick, clunk=clunk, glitch=glitch_fx, stamp=
 SFX.update(pen=pen_fx, pop=pop_fx, hmm=hmm_fx, ding=ding_fx, tear=tear_fx, flip=flip_fx, splat=splat_fx)   # paper-explainer
 
 
+def bass_hit() -> np.ndarray:
+    """A cinematic sub hit: a 70 -> 34 Hz pitch drop with a soft click and a short low tail (generated)."""
+    t = np.arange(int(1.1 * SR)) / SR
+    f = 34 + 40 * np.exp(-t * 14)
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 3.2) * 0.8
+    click = _lp(np.random.default_rng(21).standard_normal(len(t)), 900) * np.exp(-t * 60) * 0.35
+    return (body + click).astype(np.float32)
+
+
+def riser_short() -> np.ndarray:
+    """A 0.9 s riser: band-passed noise sweeping up with a rising sine; its energy peaks at the very end (generated)."""
+    n = int(0.9 * SR)
+    t = np.arange(n) / SR
+    noise = np.random.default_rng(31).standard_normal(n)
+    sweep = _lp(noise, 6000) - _lp(noise, 300)
+    env = (t / 0.9) ** 2.2
+    tone = np.sin(2 * np.pi * np.cumsum(180 * 2 ** (t / 0.9 * 2.0)) / SR) * 0.25
+    return ((sweep * 0.5 + tone) * env * np.clip((0.9 - t) / 0.02, 0, 1)).astype(np.float32)
+
+
+def music_hit() -> np.ndarray:
+    """A low D minor chord stab with a bloom of reverb tail: the musical accent on big beats (generated)."""
+    n = int(1.6 * SR)
+    t = np.arange(n) / SR
+    x = sum(np.sin(2 * np.pi * f * t) * a for f, a in ((73.4, 0.5), (110.0, 0.35), (146.8, 0.3), (174.6, 0.22), (220.0, 0.18)))
+    return (x * np.exp(-t * 2.6) * np.clip(t / 0.01, 0, 1) * 0.6).astype(np.float32)
+
+
+def shimmer() -> np.ndarray:
+    """A short glassy sparkle for glows and seals (generated)."""
+    n = int(0.6 * SR)
+    t = np.arange(n) / SR
+    x = sum(np.sin(2 * np.pi * f * t) * np.exp(-t * d) for f, d in ((1568, 7), (2093, 9), (2637, 12), (3136, 15)))
+    return (x * 0.12).astype(np.float32)
+
+
+SFX.update(bass_hit=bass_hit, riser_short=riser_short, music_hit=music_hit, shimmer=shimmer)
+
+
 def mix(narration: list[tuple[float, str]], events: list[tuple[float, str]], duration: float, out_wav: str,
         music: bool = True, sfx: bool = True, recorded: list[tuple[float, str]] | None = None,
         score: np.ndarray | None = None) -> dict:

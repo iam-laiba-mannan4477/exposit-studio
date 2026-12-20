@@ -10,5 +10,5 @@ LINES = [
  ("s5", "Speed", [("And it aims to rebuild your code in under a tenth of a second.", ["c7"])]),
  ("s6", "The catch", [("The catch: it's a research preview.", ["c8"]),
                       ("Not maintained, not security audited, x eighty-six Linux only, and not for production.", ["c8"])]),
- ("s7", "Question", [("Would you trust AI-written code if it came with a proof?", [])]),
+ ("s7", "Question", [("Would you trust AI-written code if it came with a proof?", []), ("Yes or no?", [])]),
 ]

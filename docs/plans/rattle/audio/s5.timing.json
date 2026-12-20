@@ -1,0 +1,134 @@
+{
+ "duration": 3.291,
+ "sentences": [
+  {
+   "text": "And it aims to rebuild your code in under a tenth of a second.",
+   "s": 0.0,
+   "e": 3.291
+  }
+ ],
+ "words": [
+  {
+   "w": "And",
+   "s": 0.06,
+   "e": 0.14,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.937
+  },
+  {
+   "w": "it",
+   "s": 0.201,
+   "e": 0.241,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.99
+  },
+  {
+   "w": "aims",
+   "s": 0.321,
+   "e": 0.502,
+   "si": 0,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "to",
+   "s": 0.582,
+   "e": 0.662,
+   "si": 0,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "rebuild",
+   "s": 0.762,
+   "e": 1.144,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.942
+  },
+  {
+   "w": "your",
+   "s": 1.184,
+   "e": 1.324,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.94
+  },
+  {
+   "w": "code",
+   "s": 1.405,
+   "e": 1.686,
+   "si": 0,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "in",
+   "s": 1.766,
+   "e": 1.806,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.501
+  },
+  {
+   "w": "under",
+   "s": 1.946,
+   "e": 2.127,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.97
+  },
+  {
+   "w": "a",
+   "s": 2.187,
+   "e": 2.227,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.709
+  },
+  {
+   "w": "tenth",
+   "s": 2.287,
+   "e": 2.548,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.95
+  },
+  {
+   "w": "of",
+   "s": 2.609,
+   "e": 2.649,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.998
+  },
+  {
+   "w": "a",
+   "s": 2.729,
+   "e": 2.749,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.995
+  },
+  {
+   "w": "second.",
+   "s": 2.829,
+   "e": 3.13,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.941
+  }
+ ],
+ "alignment": {
+  "engine": "wav2vec2 CTC forced alignment (known script)",
+  "measured": 14,
+  "words": 14
+ },
+ "voice": "chatterbox (ref_voice.wav), best of 4 takes",
+ "speed": 1.0,
+ "gap": "auto",
+ "polish": true,
+ "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\s5.wav"
+}

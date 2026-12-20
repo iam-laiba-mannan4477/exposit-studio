@@ -1,0 +1,227 @@
+{
+ "duration": 8.257,
+ "sentences": [
+  {
+   "text": "It's built for a world where AI writes most code.",
+   "s": 0.0,
+   "e": 3.192
+  },
+  {
+   "text": "It even ships skills, so AI models can help write the code and its proofs.",
+   "s": 3.492,
+   "e": 8.257
+  }
+ ],
+ "words": [
+  {
+   "w": "It's",
+   "s": 0.262,
+   "e": 0.383,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.968
+  },
+  {
+   "w": "built",
+   "s": 0.483,
+   "e": 0.665,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.975
+  },
+  {
+   "w": "for",
+   "s": 0.785,
+   "e": 0.906,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.995
+  },
+  {
+   "w": "a",
+   "s": 1.007,
+   "e": 1.027,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.997
+  },
+  {
+   "w": "world",
+   "s": 1.108,
+   "e": 1.369,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.933
+  },
+  {
+   "w": "where",
+   "s": 1.45,
+   "e": 1.631,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.954
+  },
+  {
+   "w": "AI",
+   "s": 1.732,
+   "e": 1.953,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.951
+  },
+  {
+   "w": "writes",
+   "s": 2.054,
+   "e": 2.336,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.924
+  },
+  {
+   "w": "most",
+   "s": 2.457,
+   "e": 2.658,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.939
+  },
+  {
+   "w": "code.",
+   "s": 2.779,
+   "e": 3.041,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.992
+  },
+  {
+   "w": "It",
+   "s": 3.743,
+   "e": 3.783,
+   "si": 1,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "even",
+   "s": 3.863,
+   "e": 4.024,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.959
+  },
+  {
+   "w": "ships",
+   "s": 4.104,
+   "e": 4.345,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.962
+  },
+  {
+   "w": "skills,",
+   "s": 4.365,
+   "e": 4.726,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.993
+  },
+  {
+   "w": "so",
+   "s": 5.288,
+   "e": 5.388,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.963
+  },
+  {
+   "w": "AI",
+   "s": 5.529,
+   "e": 5.749,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.622
+  },
+  {
+   "w": "models",
+   "s": 5.85,
+   "e": 6.151,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.995
+  },
+  {
+   "w": "can",
+   "s": 6.211,
+   "e": 6.311,
+   "si": 1,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "help",
+   "s": 6.371,
+   "e": 6.512,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.95
+  },
+  {
+   "w": "write",
+   "s": 6.612,
+   "e": 6.773,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.787
+  },
+  {
+   "w": "the",
+   "s": 6.833,
+   "e": 6.893,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.998
+  },
+  {
+   "w": "code",
+   "s": 6.953,
+   "e": 7.234,
+   "si": 1,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "and",
+   "s": 7.495,
+   "e": 7.555,
+   "si": 1,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "its",
+   "s": 7.635,
+   "e": 7.736,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.957
+  },
+  {
+   "w": "proofs.",
+   "s": 7.796,
+   "e": 8.077,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.957
+  }
+ ],
+ "alignment": {
+  "engine": "wav2vec2 CTC forced alignment (known script)",
+  "measured": 25,
+  "words": 25
+ },
+ "voice": "chatterbox (ref_voice.wav), best of 4 takes",
+ "speed": 1.0,
+ "gap": "auto",
+ "polish": true,
+ "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\s4.wav"
+}

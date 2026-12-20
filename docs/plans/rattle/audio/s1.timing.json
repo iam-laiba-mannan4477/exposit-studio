@@ -1,0 +1,107 @@
+{
+ "duration": 4.25,
+ "sentences": [
+  {
+   "text": "Anthropic just released its own programming language.",
+   "s": 0.0,
+   "e": 2.725
+  },
+  {
+   "text": "It's called Rattle.",
+   "s": 3.025,
+   "e": 4.25
+  }
+ ],
+ "words": [
+  {
+   "w": "Anthropic",
+   "s": 0.08,
+   "e": 0.563,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.981
+  },
+  {
+   "w": "just",
+   "s": 0.643,
+   "e": 0.804,
+   "si": 0,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "released",
+   "s": 0.865,
+   "e": 1.186,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.998
+  },
+  {
+   "w": "its",
+   "s": 1.247,
+   "e": 1.347,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.946
+  },
+  {
+   "w": "own",
+   "s": 1.508,
+   "e": 1.609,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.957
+  },
+  {
+   "w": "programming",
+   "s": 1.709,
+   "e": 2.172,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.991
+  },
+  {
+   "w": "language.",
+   "s": 2.232,
+   "e": 2.574,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.991
+  },
+  {
+   "w": "It's",
+   "s": 3.076,
+   "e": 3.177,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.976
+  },
+  {
+   "w": "called",
+   "s": 3.258,
+   "e": 3.562,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.94
+  },
+  {
+   "w": "Rattle.",
+   "s": 3.866,
+   "e": 4.169,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.982
+  }
+ ],
+ "alignment": {
+  "engine": "wav2vec2 CTC forced alignment (known script)",
+  "measured": 10,
+  "words": 10
+ },
+ "voice": "chatterbox (ref_voice.wav), best of 4 takes",
+ "speed": 1.0,
+ "gap": "auto",
+ "polish": true,
+ "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\s1.wav"
+}

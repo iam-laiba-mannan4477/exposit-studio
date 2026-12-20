@@ -1,0 +1,139 @@
+{
+ "duration": 4.21,
+ "sentences": [
+  {
+   "text": "Would you trust AI-written code if it came with a proof?",
+   "s": 0.0,
+   "e": 3.141
+  },
+  {
+   "text": "Yes or no?",
+   "s": 3.491,
+   "e": 4.21
+  }
+ ],
+ "words": [
+  {
+   "w": "Would",
+   "s": 0.221,
+   "e": 0.361,
+   "si": 0,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "you",
+   "s": 0.401,
+   "e": 0.482,
+   "si": 0,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "trust",
+   "s": 0.582,
+   "e": 0.843,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.987
+  },
+  {
+   "w": "AI-written",
+   "s": 1.044,
+   "e": 1.565,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.74
+  },
+  {
+   "w": "code",
+   "s": 1.646,
+   "e": 1.907,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.761
+  },
+  {
+   "w": "if",
+   "s": 1.927,
+   "e": 1.967,
+   "si": 0,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "it",
+   "s": 2.067,
+   "e": 2.107,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "came",
+   "s": 2.167,
+   "e": 2.408,
+   "si": 0,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "with",
+   "s": 2.469,
+   "e": 2.589,
+   "si": 0,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "a",
+   "s": 2.669,
+   "e": 2.689,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.996
+  },
+  {
+   "w": "proof?",
+   "s": 2.749,
+   "e": 2.99,
+   "si": 0,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "Yes",
+   "s": 3.522,
+   "e": 3.704,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.756
+  },
+  {
+   "w": "or",
+   "s": 3.805,
+   "e": 3.866,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.963
+  },
+  {
+   "w": "no?",
+   "s": 3.947,
+   "e": 4.048,
+   "si": 1,
+   "src": "measured",
+   "conf": 1.0
+  }
+ ],
+ "alignment": {
+  "engine": "wav2vec2 CTC forced alignment (known script)",
+  "measured": 14,
+  "words": 14
+ },
+ "voice": "chatterbox (ref_voice.wav), best of 4 takes",
+ "speed": 1.0,
+ "gap": "auto",
+ "polish": true,
+ "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\s7.wav"
+}

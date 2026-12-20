@@ -1,0 +1,384 @@
+{
+ "duration": 14.701,
+ "sentences": [
+  {
+   "text": "Here's how it works: Rattle looks like Rust.",
+   "s": 0.0,
+   "e": 2.425
+  },
+  {
+   "text": "But every function carries a contract: what it needs, and what it promises.",
+   "s": 2.725,
+   "e": 7.195
+  },
+  {
+   "text": "A proof checker then verifies the code keeps that promise. All the way down to the x eighty-six machine code your processor runs.",
+   "s": 7.495,
+   "e": 14.701
+  }
+ ],
+ "words": [
+  {
+   "w": "Here's",
+   "s": 0.06,
+   "e": 0.282,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.939
+  },
+  {
+   "w": "how",
+   "s": 0.322,
+   "e": 0.402,
+   "si": 0,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "it",
+   "s": 0.503,
+   "e": 0.543,
+   "si": 0,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "works:",
+   "s": 0.604,
+   "e": 0.845,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.965
+  },
+  {
+   "w": "Rattle",
+   "s": 1.207,
+   "e": 1.469,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.994
+  },
+  {
+   "w": "looks",
+   "s": 1.529,
+   "e": 1.71,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.997
+  },
+  {
+   "w": "like",
+   "s": 1.771,
+   "e": 1.912,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.956
+  },
+  {
+   "w": "Rust.",
+   "s": 2.012,
+   "e": 2.274,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.997
+  },
+  {
+   "w": "But",
+   "s": 2.916,
+   "e": 3.016,
+   "si": 1,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "every",
+   "s": 3.156,
+   "e": 3.336,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.995
+  },
+  {
+   "w": "function",
+   "s": 3.457,
+   "e": 3.777,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.963
+  },
+  {
+   "w": "carries",
+   "s": 3.858,
+   "e": 4.158,
+   "si": 1,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "a",
+   "s": 4.218,
+   "e": 4.238,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "contract:",
+   "s": 4.299,
+   "e": 4.78,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.994
+  },
+  {
+   "w": "what",
+   "s": 5.16,
+   "e": 5.281,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.994
+  },
+  {
+   "w": "it",
+   "s": 5.341,
+   "e": 5.381,
+   "si": 1,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "needs,",
+   "s": 5.461,
+   "e": 5.722,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.996
+  },
+  {
+   "w": "and",
+   "s": 6.123,
+   "e": 6.223,
+   "si": 1,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "what",
+   "s": 6.303,
+   "e": 6.423,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.995
+  },
+  {
+   "w": "it",
+   "s": 6.463,
+   "e": 6.503,
+   "si": 1,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "promises.",
+   "s": 6.564,
+   "e": 7.045,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.791
+  },
+  {
+   "w": "A",
+   "s": 7.766,
+   "e": 7.786,
+   "si": 2,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "proof",
+   "s": 7.846,
+   "e": 8.046,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.857
+  },
+  {
+   "w": "checker",
+   "s": 8.126,
+   "e": 8.387,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.977
+  },
+  {
+   "w": "then",
+   "s": 8.447,
+   "e": 8.547,
+   "si": 2,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "verifies",
+   "s": 8.668,
+   "e": 9.149,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "the",
+   "s": 9.229,
+   "e": 9.289,
+   "si": 2,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "code",
+   "s": 9.349,
+   "e": 9.61,
+   "si": 2,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "keeps",
+   "s": 9.71,
+   "e": 9.93,
+   "si": 2,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "that",
+   "s": 9.991,
+   "e": 10.111,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "promise.",
+   "s": 10.171,
+   "e": 10.532,
+   "si": 2,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "All",
+   "s": 11.153,
+   "e": 11.273,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "the",
+   "s": 11.313,
+   "e": 11.374,
+   "si": 2,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "way",
+   "s": 11.434,
+   "e": 11.514,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.983
+  },
+  {
+   "w": "down",
+   "s": 11.594,
+   "e": 11.794,
+   "si": 2,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "to",
+   "s": 11.875,
+   "e": 11.935,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.998
+  },
+  {
+   "w": "the",
+   "s": 11.975,
+   "e": 12.055,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.998
+  },
+  {
+   "w": "x",
+   "s": 12.215,
+   "e": 12.235,
+   "si": 2,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "eighty-six",
+   "s": 12.376,
+   "e": 12.736,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.976
+  },
+  {
+   "w": "machine",
+   "s": 12.877,
+   "e": 13.197,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.943
+  },
+  {
+   "w": "code",
+   "s": 13.278,
+   "e": 13.498,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.877
+  },
+  {
+   "w": "your",
+   "s": 13.558,
+   "e": 13.679,
+   "si": 2,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "processor",
+   "s": 13.739,
+   "e": 14.2,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.978
+  },
+  {
+   "w": "runs.",
+   "s": 14.28,
+   "e": 14.56,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.963
+  }
+ ],
+ "alignment": {
+  "engine": "wav2vec2 CTC forced alignment (known script)",
+  "measured": 44,
+  "words": 44
+ },
+ "voice": "chatterbox (ref_voice.wav), best of 4 takes",
+ "speed": 1.0,
+ "gap": "auto",
+ "polish": true,
+ "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\s3.wav"
+}

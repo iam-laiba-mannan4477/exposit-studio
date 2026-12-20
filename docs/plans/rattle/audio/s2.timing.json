@@ -1,0 +1,192 @@
+{
+ "duration": 7.151,
+ "sentences": [
+  {
+   "text": "AI writes more and more of our code.",
+   "s": 0.0,
+   "e": 2.524
+  },
+  {
+   "text": "So who checks it?",
+   "s": 2.824,
+   "e": 4.099
+  },
+  {
+   "text": "Reading all of it by hand doesn't scale.",
+   "s": 4.449,
+   "e": 7.151
+  }
+ ],
+ "words": [
+  {
+   "w": "AI",
+   "s": 0.121,
+   "e": 0.442,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.502
+  },
+  {
+   "w": "writes",
+   "s": 0.563,
+   "e": 0.784,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.972
+  },
+  {
+   "w": "more",
+   "s": 0.905,
+   "e": 1.186,
+   "si": 0,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "and",
+   "s": 1.367,
+   "e": 1.448,
+   "si": 0,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "more",
+   "s": 1.528,
+   "e": 1.75,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.975
+  },
+  {
+   "w": "of",
+   "s": 1.83,
+   "e": 1.87,
+   "si": 0,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "our",
+   "s": 1.951,
+   "e": 2.031,
+   "si": 0,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "code.",
+   "s": 2.111,
+   "e": 2.373,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.928
+  },
+  {
+   "w": "So",
+   "s": 2.895,
+   "e": 2.996,
+   "si": 1,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "who",
+   "s": 3.32,
+   "e": 3.421,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.964
+  },
+  {
+   "w": "checks",
+   "s": 3.563,
+   "e": 3.825,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "it?",
+   "s": 3.906,
+   "e": 3.967,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "Reading",
+   "s": 4.7,
+   "e": 4.961,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.997
+  },
+  {
+   "w": "all",
+   "s": 5.122,
+   "e": 5.223,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "of",
+   "s": 5.283,
+   "e": 5.323,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.99
+  },
+  {
+   "w": "it",
+   "s": 5.383,
+   "e": 5.444,
+   "si": 2,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "by",
+   "s": 5.504,
+   "e": 5.624,
+   "si": 2,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "hand",
+   "s": 5.745,
+   "e": 6.046,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.977
+  },
+  {
+   "w": "doesn't",
+   "s": 6.267,
+   "e": 6.548,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.939
+  },
+  {
+   "w": "scale.",
+   "s": 6.629,
+   "e": 7.031,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.64
+  }
+ ],
+ "alignment": {
+  "engine": "wav2vec2 CTC forced alignment (known script)",
+  "measured": 20,
+  "words": 20
+ },
+ "voice": "chatterbox (ref_voice.wav), best of 4 takes",
+ "speed": 1.0,
+ "gap": "auto",
+ "polish": true,
+ "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\s2.wav"
+}

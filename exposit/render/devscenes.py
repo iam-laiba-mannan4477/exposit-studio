@@ -375,9 +375,9 @@ class Scene:
         pc.translate(fx, fy); pc.scale(z, z); pc.translate(-fx, -fy)
         fn = getattr(self, "_" + self.kind, None)
         if fn is None:
-            from . import ide, story, launch, proof, keynote, locknoir, paperexp
+            from . import ide, story, launch, proof, keynote, locknoir, paperexp, rattle
             fn = {**ide.SCENES, **story.SCENES, **launch.SCENES, **proof.SCENES, **keynote.SCENES, **locknoir.SCENES,
-                  **paperexp.SCENES}[self.kind].__get__(self)
+                  **paperexp.SCENES, **rattle.SCENES}[self.kind].__get__(self)
         fn(pc, t)
         pc.restore()
         self._overlays(pc, t)

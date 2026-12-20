@@ -1,0 +1,179 @@
+{
+ "duration": 7.972,
+ "sentences": [
+  {
+   "text": "The catch: it's a research preview.",
+   "s": 0.0,
+   "e": 2.233
+  },
+  {
+   "text": "Not maintained, not security audited, x eighty-six Linux only, and not for production.",
+   "s": 2.533,
+   "e": 7.972
+  }
+ ],
+ "words": [
+  {
+   "w": "The",
+   "s": 0.061,
+   "e": 0.141,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "catch:",
+   "s": 0.202,
+   "e": 0.505,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.922
+  },
+  {
+   "w": "it's",
+   "s": 1.051,
+   "e": 1.172,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.894
+  },
+  {
+   "w": "a",
+   "s": 1.212,
+   "e": 1.232,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.997
+  },
+  {
+   "w": "research",
+   "s": 1.313,
+   "e": 1.657,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.978
+  },
+  {
+   "w": "preview.",
+   "s": 1.738,
+   "e": 2.101,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.972
+  },
+  {
+   "w": "Not",
+   "s": 2.603,
+   "e": 2.723,
+   "si": 1,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "maintained,",
+   "s": 2.763,
+   "e": 3.284,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.979
+  },
+  {
+   "w": "not",
+   "s": 3.625,
+   "e": 3.765,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.914
+  },
+  {
+   "w": "security",
+   "s": 3.825,
+   "e": 4.206,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.992
+  },
+  {
+   "w": "audited,",
+   "s": 4.366,
+   "e": 4.667,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.982
+  },
+  {
+   "w": "x",
+   "s": 5.167,
+   "e": 5.187,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "eighty-six",
+   "s": 5.368,
+   "e": 5.768,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.986
+  },
+  {
+   "w": "Linux",
+   "s": 5.949,
+   "e": 6.149,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.759
+  },
+  {
+   "w": "only,",
+   "s": 6.349,
+   "e": 6.57,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.911
+  },
+  {
+   "w": "and",
+   "s": 6.89,
+   "e": 6.97,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.847
+  },
+  {
+   "w": "not",
+   "s": 7.051,
+   "e": 7.231,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.898
+  },
+  {
+   "w": "for",
+   "s": 7.271,
+   "e": 7.351,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "production.",
+   "s": 7.411,
+   "e": 7.812,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.991
+  }
+ ],
+ "alignment": {
+  "engine": "wav2vec2 CTC forced alignment (known script)",
+  "measured": 19,
+  "words": 19
+ },
+ "voice": "chatterbox (ref_voice.wav), best of 4 takes",
+ "speed": 1.0,
+ "gap": "auto",
+ "polish": true,
+ "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\s6.wav"
+}

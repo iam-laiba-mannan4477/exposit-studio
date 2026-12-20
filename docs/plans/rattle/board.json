@@ -1,0 +1,925 @@
+{
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook",
+   "treatment": "motion",
+   "effect": "dev_scene",
+   "transition": "cut",
+   "theme": "claude-orange-dark",
+   "pad_start": 0.06,
+   "pad_end": 0.6,
+   "sentence_gap": 0.12,
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "Rattle: contracts + proofs, a research preview.",
+   "kind": "rt_hook",
+   "tout": "zoom",
+   "focus_out": [
+    540,
+    900
+   ],
+   "objective": "Anthropic tag, a code window types a first program; 'RATTLE' slams in with a thud, chromatic glitch and shockwave; subtitle 'a new language from Anthropic'",
+   "beats": {
+    "kick": {
+     "word": "Anthropic",
+     "offset": 0.0,
+     "occurrence": 1
+    },
+    "win": {
+     "word": "programming",
+     "offset": -0.05,
+     "occurrence": 1
+    },
+    "slam": {
+     "word": "Rattle.",
+     "offset": -0.05,
+     "occurrence": 1
+    },
+    "sub": {
+     "word": "Rattle.",
+     "offset": 0.04,
+     "occurrence": 1
+    }
+   },
+   "cues": [
+    {
+     "at": {
+      "word": "Anthropic",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "whoosh_soft"
+    },
+    {
+     "at": {
+      "word": "programming",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "type"
+    },
+    {
+     "at": {
+      "word": "Rattle.",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "thud"
+    },
+    {
+     "at": {
+      "word": "Rattle.",
+      "offset": 0.04,
+      "occurrence": 1
+     },
+     "action": "soft"
+    },
+    {
+     "at": {
+      "word": "Rattle.",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "glitch"
+    },
+    {
+     "at": {
+      "word": "Anthropic",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "score:sec:thin"
+    },
+    {
+     "at": {
+      "word": "Rattle.",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "score:sec:swell"
+    }
+   ],
+   "push": [
+    {
+     "at": {
+      "word": "programming",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "x": 560,
+     "y": 880,
+     "z": 1.05,
+     "hold": 1.1
+    },
+    {
+     "at": {
+      "word": "Rattle.",
+      "offset": -0.3,
+      "occurrence": 1
+     },
+     "x": 540,
+     "y": 900,
+     "z": 1.07,
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Problem",
+   "treatment": "motion",
+   "effect": "dev_scene",
+   "transition": "cut",
+   "theme": "claude-orange-dark",
+   "pad_start": 0.0,
+   "pad_end": 0.34,
+   "sentence_gap": 0.12,
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "Rattle: contracts + proofs, a research preview.",
+   "kind": "rt_problem",
+   "tout": "whip",
+   "objective": "A flood of code lines pours down and buries a tiny reviewer; a 'who checks it?' card slams in; a hand-review meter is overrun: DOESN'T SCALE",
+   "beats": {
+    "who": {
+     "word": "who",
+     "offset": -0.05,
+     "occurrence": 1
+    },
+    "meter": {
+     "word": "Reading",
+     "offset": -0.05,
+     "occurrence": 1
+    },
+    "race": {
+     "word": "all",
+     "offset": 0.0,
+     "occurrence": 1
+    },
+    "scale": {
+     "word": "scale.",
+     "offset": -0.05,
+     "occurrence": 1
+    }
+   },
+   "cues": [
+    {
+     "at": {
+      "word": "who",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "stamp"
+    },
+    {
+     "at": {
+      "word": "Reading",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "soft"
+    },
+    {
+     "at": {
+      "word": "all",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "ticks"
+    },
+    {
+     "at": {
+      "word": "scale.",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "buzz"
+    },
+    {
+     "at": {
+      "word": "who",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "score:sec:dark"
+    }
+   ],
+   "push": [
+    {
+     "at": {
+      "word": "who",
+      "offset": -0.25,
+      "occurrence": 1
+     },
+     "x": 540,
+     "y": 1000,
+     "z": 1.06,
+     "hold": 1.4
+    }
+   ],
+   "audio_lead": 0.12
+  },
+  {
+   "id": "s3",
+   "title": "What it is",
+   "treatment": "motion",
+   "effect": "dev_scene",
+   "transition": "cut",
+   "theme": "claude-orange-dark",
+   "pad_start": 0.0,
+   "pad_end": 0.34,
+   "sentence_gap": 0.12,
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "Rattle: contracts + proofs, a research preview.",
+   "kind": "rt_contract",
+   "tout": "push",
+   "focus_out": [
+    540,
+    900
+   ],
+   "objective": "Vec::at card typed in (Rust-like); requires highlighted on 'needs', ensures on 'promises'; the card shrinks and the proof chain draws on: Rattle source (trusted, not proved, amber) -> MIR -> x86 machine code -> CPU, a green check travels down; AnTT proof checker chip; footnote on the x86/Linux model",
+   "beats": {
+    "code": {
+     "word": "Here's",
+     "offset": 0.0,
+     "occurrence": 1
+    },
+    "rust": {
+     "word": "Rust.",
+     "offset": -0.05,
+     "occurrence": 1
+    },
+    "contract": {
+     "word": "contract:",
+     "offset": -0.05,
+     "occurrence": 1
+    },
+    "needs": {
+     "word": "needs,",
+     "offset": -0.05,
+     "occurrence": 1
+    },
+    "promises": {
+     "word": "promises.",
+     "offset": -0.05,
+     "occurrence": 1
+    },
+    "proof": {
+     "word": "proof",
+     "offset": 0.0,
+     "occurrence": 1
+    },
+    "checker": {
+     "word": "checker",
+     "offset": -0.05,
+     "occurrence": 1
+    },
+    "verify": {
+     "word": "verifies",
+     "offset": -0.05,
+     "occurrence": 1
+    },
+    "mir": {
+     "word": "promise.",
+     "offset": -0.05,
+     "occurrence": 1
+    },
+    "down": {
+     "word": "down",
+     "offset": -0.05,
+     "occurrence": 1
+    },
+    "x86": {
+     "word": "x",
+     "offset": -0.05,
+     "occurrence": 1
+    },
+    "cpu": {
+     "word": "processor",
+     "offset": -0.05,
+     "occurrence": 1
+    }
+   },
+   "cues": [
+    {
+     "at": {
+      "word": "Here's",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "type"
+    },
+    {
+     "at": {
+      "word": "Rust.",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "soft"
+    },
+    {
+     "at": {
+      "word": "contract:",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "highlight"
+    },
+    {
+     "at": {
+      "word": "needs,",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "highlight"
+    },
+    {
+     "at": {
+      "word": "promises.",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "highlight"
+    },
+    {
+     "at": {
+      "word": "proof",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "whoosh_soft"
+    },
+    {
+     "at": {
+      "word": "checker",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "soft"
+    },
+    {
+     "at": {
+      "word": "verifies",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "ding"
+    },
+    {
+     "at": {
+      "word": "promise.",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "ding"
+    },
+    {
+     "at": {
+      "word": "x",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "ding"
+    },
+    {
+     "at": {
+      "word": "processor",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "chime"
+    },
+    {
+     "at": {
+      "word": "Here's",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "score:sec:build"
+    }
+   ],
+   "push": [
+    {
+     "at": {
+      "word": "needs,",
+      "offset": -0.35,
+      "occurrence": 1
+     },
+     "x": 540,
+     "y": 800,
+     "z": 1.05,
+     "hold": 1.3
+    },
+    {
+     "at": {
+      "word": "down",
+      "offset": -0.25,
+      "occurrence": 1
+     },
+     "x": 540,
+     "y": 1050,
+     "z": 1.06,
+     "hold": 2.4
+    }
+   ],
+   "audio_lead": 0.12
+  },
+  {
+   "id": "s4",
+   "title": "Why AI",
+   "treatment": "motion",
+   "effect": "dev_scene",
+   "transition": "cut",
+   "theme": "claude-orange-dark",
+   "pad_start": 0.0,
+   "pad_end": 0.34,
+   "sentence_gap": 0.12,
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "Rattle: contracts + proofs, a research preview.",
+   "kind": "rt_ai",
+   "tout": "whip",
+   "objective": "An AI chip pours code cards; two Agent Skills cards (rattle, antt) connect to it; it helps write code and proof (proof gets a check)",
+   "beats": {
+    "ai": {
+     "word": "AI",
+     "offset": -0.05,
+     "occurrence": 1
+    },
+    "writes": {
+     "word": "writes",
+     "offset": -0.05,
+     "occurrence": 1
+    },
+    "most": {
+     "word": "most",
+     "offset": -0.05,
+     "occurrence": 1
+    },
+    "ships": {
+     "word": "ships",
+     "offset": -0.05,
+     "occurrence": 1
+    },
+    "skill0": {
+     "word": "skills,",
+     "offset": -0.05,
+     "occurrence": 1
+    },
+    "skill1": {
+     "word": "skills,",
+     "offset": 0.05,
+     "occurrence": 1
+    },
+    "help": {
+     "word": "help",
+     "offset": -0.05,
+     "occurrence": 1
+    },
+    "code": {
+     "word": "code",
+     "offset": -0.05,
+     "occurrence": 2
+    },
+    "proof": {
+     "word": "proofs.",
+     "offset": -0.05,
+     "occurrence": 1
+    }
+   },
+   "cues": [
+    {
+     "at": {
+      "word": "AI",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "writes",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "whoosh_soft"
+    },
+    {
+     "at": {
+      "word": "most",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "soft"
+    },
+    {
+     "at": {
+      "word": "ships",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "soft"
+    },
+    {
+     "at": {
+      "word": "skills,",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "skills,",
+      "offset": 0.05,
+      "occurrence": 1
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "help",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "soft"
+    },
+    {
+     "at": {
+      "word": "code",
+      "offset": -0.05,
+      "occurrence": 2
+     },
+     "action": "type"
+    },
+    {
+     "at": {
+      "word": "proofs.",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "ding"
+    },
+    {
+     "at": {
+      "word": "AI",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "score:sec:pulse"
+    }
+   ],
+   "push": [
+    {
+     "at": {
+      "word": "skills,",
+      "offset": -0.35,
+      "occurrence": 1
+     },
+     "x": 540,
+     "y": 1000,
+     "z": 1.05,
+     "hold": 1.5
+    }
+   ],
+   "audio_lead": 0.12
+  },
+  {
+   "id": "s5",
+   "title": "Speed",
+   "treatment": "motion",
+   "effect": "dev_scene",
+   "transition": "cut",
+   "theme": "claude-orange-dark",
+   "pad_start": 0.0,
+   "pad_end": 0.34,
+   "sentence_gap": 0.12,
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "Rattle: contracts + proofs, a research preview.",
+   "kind": "rt_speed",
+   "tout": "zoom",
+   "focus_out": [
+    540,
+    1050
+   ],
+   "objective": "edit -> binary, a stopwatch hand races then snaps to 0.1 s; 'goal: <100 ms (incremental)' tag",
+   "beats": {
+    "edit": {
+     "word": "rebuild",
+     "offset": -0.05,
+     "occurrence": 1
+    },
+    "watch": {
+     "word": "your",
+     "offset": -0.05,
+     "occurrence": 1
+    },
+    "run": {
+     "word": "code",
+     "offset": 0.0,
+     "occurrence": 1
+    },
+    "goal": {
+     "word": "under",
+     "offset": -0.05,
+     "occurrence": 1
+    },
+    "tenth": {
+     "word": "tenth",
+     "offset": -0.05,
+     "occurrence": 1
+    }
+   },
+   "cues": [
+    {
+     "at": {
+      "word": "rebuild",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "your",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "whoosh_soft"
+    },
+    {
+     "at": {
+      "word": "code",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "ticks"
+    },
+    {
+     "at": {
+      "word": "under",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "soft"
+    },
+    {
+     "at": {
+      "word": "tenth",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "clunk"
+    },
+    {
+     "at": {
+      "word": "tenth",
+      "offset": 0.0,
+      "occurrence": 1
+     },
+     "action": "ding"
+    }
+   ],
+   "push": [
+    {
+     "at": {
+      "word": "your",
+      "offset": -0.15000000000000002,
+      "occurrence": 1
+     },
+     "x": 540,
+     "y": 1050,
+     "z": 1.07,
+     "hold": 1.5
+    }
+   ],
+   "audio_lead": 0.12
+  },
+  {
+   "id": "s6",
+   "title": "The catch",
+   "treatment": "motion",
+   "effect": "dev_scene",
+   "transition": "cut",
+   "theme": "claude-orange-dark",
+   "pad_start": 0.0,
+   "pad_end": 0.4,
+   "sentence_gap": 0.12,
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "Rattle: contracts + proofs, a research preview.",
+   "kind": "rt_catch",
+   "tout": "push",
+   "objective": "THE CATCH, five stamps land one by one: RESEARCH PREVIEW, NOT MAINTAINED, NOT AUDITED, x86 LINUX ONLY, NOT FOR PRODUCTION",
+   "beats": {
+    "catch": {
+     "word": "catch:",
+     "offset": -0.05,
+     "occurrence": 1
+    },
+    "st0": {
+     "word": "research",
+     "offset": -0.05,
+     "occurrence": 1
+    },
+    "st1": {
+     "word": "maintained,",
+     "offset": -0.05,
+     "occurrence": 1
+    },
+    "st2": {
+     "word": "audited,",
+     "offset": -0.05,
+     "occurrence": 1
+    },
+    "st3": {
+     "word": "x",
+     "offset": -0.05,
+     "occurrence": 1
+    },
+    "st4": {
+     "word": "production.",
+     "offset": -0.05,
+     "occurrence": 1
+    }
+   },
+   "cues": [
+    {
+     "at": {
+      "word": "catch:",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "thud"
+    },
+    {
+     "at": {
+      "word": "research",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "stamp"
+    },
+    {
+     "at": {
+      "word": "maintained,",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "stamp"
+    },
+    {
+     "at": {
+      "word": "audited,",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "stamp"
+    },
+    {
+     "at": {
+      "word": "x",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "stamp"
+    },
+    {
+     "at": {
+      "word": "production.",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "stamp"
+    },
+    {
+     "at": {
+      "word": "catch:",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "score:sec:dark"
+    }
+   ],
+   "push": [
+    {
+     "at": {
+      "word": "audited,",
+      "offset": -0.35,
+      "occurrence": 1
+     },
+     "x": 540,
+     "y": 1000,
+     "z": 1.04,
+     "hold": 1.5
+    }
+   ],
+   "audio_lead": 0.12
+  },
+  {
+   "id": "s7",
+   "title": "Question",
+   "treatment": "motion",
+   "effect": "dev_scene",
+   "transition": "cut",
+   "theme": "claude-orange-dark",
+   "pad_start": 0.0,
+   "pad_end": 0.5,
+   "sentence_gap": 0.12,
+   "tier": "hypothesis",
+   "recipes": [],
+   "reason": "Rattle: contracts + proofs, a research preview.",
+   "kind": "rt_question",
+   "objective": "An 'AI-written code' card gets a PROVED seal on 'proof?'; YES / NO buttons",
+   "beats": {
+    "card": {
+     "word": "AI-written",
+     "offset": -0.05,
+     "occurrence": 1
+    },
+    "seal": {
+     "word": "proof?",
+     "offset": -0.05,
+     "occurrence": 1
+    },
+    "yes": {
+     "word": "Yes",
+     "offset": -0.05,
+     "occurrence": 1
+    },
+    "no": {
+     "word": "no?",
+     "offset": -0.05,
+     "occurrence": 1
+    }
+   },
+   "cues": [
+    {
+     "at": {
+      "word": "AI-written",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "proof?",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "ding"
+    },
+    {
+     "at": {
+      "word": "Yes",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "no?",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "pop"
+    },
+    {
+     "at": {
+      "word": "proof?",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "chime"
+    },
+    {
+     "at": {
+      "word": "AI-written",
+      "offset": -0.05,
+      "occurrence": 1
+     },
+     "action": "score:sec:resolve"
+    }
+   ],
+   "push": [
+    {
+     "at": {
+      "word": "proof?",
+      "offset": -0.35,
+      "occurrence": 1
+     },
+     "x": 600,
+     "y": 880,
+     "z": 1.05,
+     "hold": 1.2
+    }
+   ],
+   "audio_lead": 0.12
+  }
+ ]
+}

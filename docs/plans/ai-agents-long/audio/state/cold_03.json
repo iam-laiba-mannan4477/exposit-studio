@@ -1,0 +1,13 @@
+{
+ "fp": "3a340970559b",
+ "status": "done",
+ "takes": 1,
+ "score": 0.437,
+ "heard": "That's not just an AI problem, it's an engineering problem.",
+ "rise_st": null,
+ "cut": 3.33,
+ "duration_raw": 3.33,
+ "end_source": "ctc",
+ "why": "",
+ "text": "That's not just an AI problem. It's an engineering problem."
+}

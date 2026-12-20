@@ -1,6 +1,6 @@
 [
  {
-  "text": "That's not just an A I problem. It's an engineering problem.",
+  "text": "That's not just an ay eye problem. It's an engineering problem.",
   "out": "/app/docs/plans/ai-agents-long/audio/takes/cold_03_t0.wav",
   "ref": "/app/docs/plans/voice-samples/ref_voice.wav",
   "exaggeration": 0.6,
@@ -10,6 +10,6 @@
    "",
    0.25
   ],
-  "pause_at": 31
+  "pause_at": 34
  }
 ]

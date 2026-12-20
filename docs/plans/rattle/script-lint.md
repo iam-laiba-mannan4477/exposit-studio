@@ -17,3 +17,5 @@ Reviewer (independent, 2026-12-20): PASS with 2 fixes, both applied: s4 'help wr
 G1 approved by Laiba with 2 edits (2026-12-20): s3 split after 'keeps that promise.'; s5 'And it aims to rebuild your code in under a tenth of a second.' (drops 'incremental' by owner decision; on-screen stopwatch keeps 'goal: <100 ms (incremental)'). Lint re-run: ok=True, {'lines': 14, 'words': 143, 'seconds': 58.9, 'you_share': 0.21, 'mean_grade': 3.6}
 
 Owner edit: s7 adds 'Yes or no?' after the question. Lint re-run: ok=True, {'lines': 15, 'words': 146, 'seconds': 60.4, 'you_share': 0.2, 'mean_grade': 3.2}
+
+Owner edit: s4 'coding models' -> 'AI models' (Chatterbox said 'coating'/'Kodi'). Lint ok=True {'lines': 15, 'words': 146, 'seconds': 60.4, 'you_share': 0.2, 'mean_grade': 3.0}

@@ -1,168 +1,6 @@
 [
  {
-  "text": "Anthropic just released its own programming language.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\cb\\takes\\s1_0_take0.wav",
-  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
-  "emotion": "explain",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.5,
-  "temperature": 0.7
- },
- {
-  "text": "Anthropic just released its own programming language.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\cb\\takes\\s1_0_take1.wav",
-  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
-  "emotion": "explain",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.5,
-  "temperature": 0.7
- },
- {
-  "text": "It's called Rattle.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\cb\\takes\\s1_1_take0.wav",
-  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
-  "emotion": "explain",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.5,
-  "temperature": 0.7
- },
- {
-  "text": "It's called Rattle.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\cb\\takes\\s1_1_take1.wav",
-  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
-  "emotion": "explain",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.5,
-  "temperature": 0.7
- },
- {
-  "text": "AI writes more and more of our code.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\cb\\takes\\s2_0_take0.wav",
-  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
-  "emotion": "explain",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.5,
-  "temperature": 0.7
- },
- {
-  "text": "AI writes more and more of our code.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\cb\\takes\\s2_0_take1.wav",
-  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
-  "emotion": "explain",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.5,
-  "temperature": 0.7
- },
- {
-  "text": "So who checks it?",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\cb\\takes\\s2_1_take0.wav",
-  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
-  "emotion": "question",
-  "exaggeration": 0.7,
-  "cfg_weight": 0.35,
-  "temperature": 0.8
- },
- {
-  "text": "So who checks it?",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\cb\\takes\\s2_1_take1.wav",
-  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
-  "emotion": "question",
-  "exaggeration": 0.7,
-  "cfg_weight": 0.35,
-  "temperature": 0.8
- },
- {
-  "text": "Reading all of it by hand doesn't scale.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\cb\\takes\\s2_2_take0.wav",
-  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
-  "emotion": "explain",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.5,
-  "temperature": 0.7
- },
- {
-  "text": "Reading all of it by hand doesn't scale.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\cb\\takes\\s2_2_take1.wav",
-  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
-  "emotion": "explain",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.5,
-  "temperature": 0.7
- },
- {
-  "text": "Here's how it works: Rattle looks like Rust.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\cb\\takes\\s3_0_take0.wav",
-  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
-  "emotion": "explain",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.5,
-  "temperature": 0.7
- },
- {
-  "text": "Here's how it works: Rattle looks like Rust.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\cb\\takes\\s3_0_take1.wav",
-  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
-  "emotion": "explain",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.5,
-  "temperature": 0.7
- },
- {
-  "text": "But every function carries a contract: what it needs, and what it promises.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\cb\\takes\\s3_1_take0.wav",
-  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
-  "emotion": "explain",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.5,
-  "temperature": 0.7
- },
- {
-  "text": "But every function carries a contract: what it needs, and what it promises.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\cb\\takes\\s3_1_take1.wav",
-  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
-  "emotion": "explain",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.5,
-  "temperature": 0.7
- },
- {
-  "text": "A proof checker then verifies the code keeps that promise. All the way down to the x eighty-six machine code your processor runs.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\cb\\takes\\s3_2_take0.wav",
-  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
-  "emotion": "explain",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.5,
-  "temperature": 0.7
- },
- {
-  "text": "A proof checker then verifies the code keeps that promise. All the way down to the x eighty-six machine code your processor runs.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\cb\\takes\\s3_2_take1.wav",
-  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
-  "emotion": "explain",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.5,
-  "temperature": 0.7
- },
- {
-  "text": "It's built for a world where AI writes most code.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\cb\\takes\\s4_0_take0.wav",
-  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
-  "emotion": "explain",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.5,
-  "temperature": 0.7
- },
- {
-  "text": "It's built for a world where AI writes most code.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\cb\\takes\\s4_0_take1.wav",
-  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
-  "emotion": "explain",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.5,
-  "temperature": 0.7
- },
- {
-  "text": "It even ships skills, so coding models can help write the code and its proofs.",
+  "text": "It even ships skills, so AI models can help write the code and its proofs.",
   "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\cb\\takes\\s4_1_take0.wav",
   "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
   "emotion": "explain",
@@ -171,7 +9,7 @@
   "temperature": 0.7
  },
  {
-  "text": "It even ships skills, so coding models can help write the code and its proofs.",
+  "text": "It even ships skills, so AI models can help write the code and its proofs.",
   "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\cb\\takes\\s4_1_take1.wav",
   "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
   "emotion": "explain",
@@ -180,8 +18,8 @@
   "temperature": 0.7
  },
  {
-  "text": "And it aims to rebuild your code in under a tenth of a second.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\cb\\takes\\s5_0_take0.wav",
+  "text": "It even ships skills, so AI models can help write the code and its proofs.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\cb\\takes\\s4_1_take2.wav",
   "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
   "emotion": "explain",
   "exaggeration": 0.4,
@@ -189,84 +27,12 @@
   "temperature": 0.7
  },
  {
-  "text": "And it aims to rebuild your code in under a tenth of a second.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\cb\\takes\\s5_0_take1.wav",
+  "text": "It even ships skills, so AI models can help write the code and its proofs.",
+  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\cb\\takes\\s4_1_take3.wav",
   "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
   "emotion": "explain",
   "exaggeration": 0.4,
   "cfg_weight": 0.5,
   "temperature": 0.7
- },
- {
-  "text": "The catch: it's a research preview.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\cb\\takes\\s6_0_take0.wav",
-  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
-  "emotion": "explain",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.5,
-  "temperature": 0.7
- },
- {
-  "text": "The catch: it's a research preview.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\cb\\takes\\s6_0_take1.wav",
-  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
-  "emotion": "explain",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.5,
-  "temperature": 0.7
- },
- {
-  "text": "Not maintained, not security audited, x eighty-six Linux only, and not for production.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\cb\\takes\\s6_1_take0.wav",
-  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
-  "emotion": "explain",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.5,
-  "temperature": 0.7
- },
- {
-  "text": "Not maintained, not security audited, x eighty-six Linux only, and not for production.",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\cb\\takes\\s6_1_take1.wav",
-  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
-  "emotion": "explain",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.5,
-  "temperature": 0.7
- },
- {
-  "text": "Would you trust AI-written code if it came with a proof?",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\cb\\takes\\s7_0_take0.wav",
-  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
-  "emotion": "question",
-  "exaggeration": 0.7,
-  "cfg_weight": 0.35,
-  "temperature": 0.8
- },
- {
-  "text": "Would you trust AI-written code if it came with a proof?",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\cb\\takes\\s7_0_take1.wav",
-  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
-  "emotion": "question",
-  "exaggeration": 0.7,
-  "cfg_weight": 0.35,
-  "temperature": 0.8
- },
- {
-  "text": "Yes or no?",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\cb\\takes\\s7_1_take0.wav",
-  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
-  "emotion": "question",
-  "exaggeration": 0.7,
-  "cfg_weight": 0.35,
-  "temperature": 0.8
- },
- {
-  "text": "Yes or no?",
-  "out": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\cb\\takes\\s7_1_take1.wav",
-  "ref": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\voice-samples\\ref_voice.wav",
-  "emotion": "question",
-  "exaggeration": 0.7,
-  "cfg_weight": 0.35,
-  "temperature": 0.8
  }
 ]

@@ -6,7 +6,7 @@ LINES = [
                        ("But every function carries a contract: what it needs, and what it promises.", ["c3"]),
                        ("A proof checker then verifies the code keeps that promise. All the way down to the x eighty-six machine code your processor runs.", ["c4"])]),
  ("s4", "Why AI", [("It's built for a world where AI writes most code.", ["c5"]),
-                   ("It even ships skills, so coding models can help write the code and its proofs.", ["c6"])]),
+                   ("It even ships skills, so AI models can help write the code and its proofs.", ["c6"])]),
  ("s5", "Speed", [("And it aims to rebuild your code in under a tenth of a second.", ["c7"])]),
  ("s6", "The catch", [("The catch: it's a research preview.", ["c8"]),
                       ("Not maintained, not security audited, x eighty-six Linux only, and not for production.", ["c8"])]),

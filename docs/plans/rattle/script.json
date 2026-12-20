@@ -1,0 +1,135 @@
+{
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook",
+   "sentences": [
+    {
+     "text": "Anthropic just released its own programming language.",
+     "claims": [
+      "c1"
+     ]
+    },
+    {
+     "text": "It's called Rattle.",
+     "claims": [
+      "c1"
+     ]
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s2",
+   "title": "Problem",
+   "sentences": [
+    {
+     "text": "AI writes more and more of our code.",
+     "claims": [
+      "c5"
+     ]
+    },
+    {
+     "text": "So who checks it?",
+     "claims": []
+    },
+    {
+     "text": "Reading all of it by hand doesn't scale.",
+     "claims": []
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s3",
+   "title": "What it is",
+   "sentences": [
+    {
+     "text": "Here's how it works: Rattle looks like Rust.",
+     "claims": [
+      "c2"
+     ]
+    },
+    {
+     "text": "But every function carries a contract: what it needs, and what it promises.",
+     "claims": [
+      "c3"
+     ]
+    },
+    {
+     "text": "A proof checker then verifies the code keeps that promise. All the way down to the x eighty-six machine code your processor runs.",
+     "claims": [
+      "c4"
+     ]
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s4",
+   "title": "Why AI",
+   "sentences": [
+    {
+     "text": "It's built for a world where AI writes most code.",
+     "claims": [
+      "c5"
+     ]
+    },
+    {
+     "text": "It even ships skills, so AI models can help write the code and its proofs.",
+     "claims": [
+      "c6"
+     ]
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s5",
+   "title": "Speed",
+   "sentences": [
+    {
+     "text": "And it aims to rebuild your code in under a tenth of a second.",
+     "claims": [
+      "c7"
+     ]
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s6",
+   "title": "The catch",
+   "sentences": [
+    {
+     "text": "The catch: it's a research preview.",
+     "claims": [
+      "c8"
+     ]
+    },
+    {
+     "text": "Not maintained, not security audited, x eighty-six Linux only, and not for production.",
+     "claims": [
+      "c8"
+     ]
+    }
+   ],
+   "terms": []
+  },
+  {
+   "id": "s7",
+   "title": "Question",
+   "sentences": [
+    {
+     "text": "Would you trust AI-written code if it came with a proof?",
+     "claims": []
+    },
+    {
+     "text": "Yes or no?",
+     "claims": []
+    }
+   ],
+   "terms": []
+  }
+ ]
+}

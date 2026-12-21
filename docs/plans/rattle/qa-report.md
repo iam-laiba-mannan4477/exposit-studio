@@ -1,24 +1,40 @@
-# QA report: Rattle short (G3, 2026-12-21)
+# QA report: Rattle short (G3 + pro polish pass, 2026-12-21)
 
-Material: out/stills_sheet.png (11 stills), out/preview_rattle_540x960.mp4 (52.7 s, scenes only; end slides join at G4),
-out/qa/sync.md (full table).
+Material: out/stills_sheet.png (15 stills), out/preview_rattle_540x960.mp4 (52.7 s, scenes only; end slides join at G4),
+out/qa/sync.md (full table), motion_check.py (quiet-window finder).
 
 ## Script
-- Lint (script-lint.md): PASS, 0 errors. Reviewer fixes and owner edits applied; "AI models" replaces "coding models" (Chatterbox said "coating").
-- Narration: Chatterbox best-of-N takes, CTC aligned (all words measured), 49.83 s total.
+- Lint (script-lint.md): PASS, 0 errors. Narration: Chatterbox best-of-N takes, CTC aligned (all words measured), 49.83 s.
 
-## Sync (sync_check.py): 106 cues, 0 failures
-Every beat, sound effect and score marker lands 0.10 s before .. 0.05 s after its measured word. Camera pushes ease in over 0.7 s and
-lead their word on purpose (exempt, listed in the table). J-cut 0.12 s.
+## Sync (sync_check.py): 158 cues, 0 failures
+Every beat, sound effect, camera shake and score marker lands 0.10 s before .. 0.05 s after its measured word. Exempt and listed in the
+table: camera pushes (they ease in over 0.7 s and lead their word on purpose) and the whoosh on each outgoing transition (structure,
+fixed time). The riser before the title is checked by where it ENDS (it ends on the "Rattle." beat). J-cut 0.12 s.
 
-## Found and fixed during the visual pass
-- AnTT chip overlapped the first chain node and the travelling check touched the node border: nodes moved down, chip centred above, check moved out.
-- Stopwatch readout overlapped the goal tag: watch moved up, tag and readout separated.
-- Reviewer's pile was a hard-edged block: now a smooth hill with an accent edge. Code cards in the AI scene were too small and sparse: larger, more of them.
-- "code"/"proof" connectors crossed the skill cards: replaced by short arrows.
-- Hook window was small and empty for the first 1.5 s: bigger window, typing starts earlier.
+## Pro polish pass: what changed
+1. Motion: every reveal is a spring with anticipation and overshoot (0.85 -> 1.06 -> 1.0), custom ease-out / in-out curves for moves.
+2. Stagger 40-80 ms: subtitle words, "Rust-like / dependently typed" chips, AGENT / SKILLS, edit / binary, stopwatch ticks, code-card lines, THE CATCH letters.
+3. Motion blur: ghost copies on the ANTHROPIC / RATTLE slam, the stamps, the falling code flood and cards, the stopwatch hand; 8-copy whip blur and a radial ghost blur on zoom/push transitions.
+4. Secondary motion: landing wobble, one glow pulse on every landing, sparks and shock rings on slams, stamps, seal, snap of the stopwatch.
+5. Depth: three parallax layers in every scene (dotted grid + embers far, content, dust and bokeh near), drifting constantly.
+6. Camera: handheld float, settle on arrival, key-word push-ins, a shake after every slam and stamp (amplitude 6-18 px) with an impact flash.
+7. Transitions: no plain fades (the template's 0.3 s fade is off). Whip pans with blur (2->3, 4->5), zoom-throughs (1->2, 3->4 into the CPU, 5->6 into the stopwatch), push (6->7); the code card morphs into the head of the proof chain.
+8. Kinetic type on the spoken words: "who / checks / it?", "what it NEEDS / what it PROMISES", "down to the x86 machine code", THE CATCH.
+9. Light: a light sweep across RATTLE and across the PROVED seal, additive bloom on glows, vignette, warm soft-light grade, template grain.
+10. Hook: ANTHROPIC slams on frame 1 (the title word is not spoken until 3.9 s, so the RATTLE slam stays on its word): bass hit, shock ring, sparks, flash, shake in the first 0.3 s.
+11. Sound: riser that ends on the RATTLE slam, bass hit + music hit + thud + glitch on it, whoosh on every transition, typing ticks, stopwatch ticks, stamp + thud + music hit on the catch stamps, shimmer and chime on glows and the seal, music hit on "needs" and on the CPU check; -14 LUFS, effects 23 dB under the voice, music 29 dB under it.
+12. Motion check (motion_check.py, frame difference at 10 fps): no quiet window of 1 s or more. It found four (s3 typing, s4 opening, s7 card) and they were fixed: a scan light on the code and result card, a ring of orbiting code in the s4 opening, a push-in on the code card.
 
-## Open / to decide at G3
-- Five stamps in the catch scene (the brief says four): "NOT MAINTAINED" is spoken, so it gets its own stamp.
-- Blender shots are NOT built (see the G3 message): 2D versions carry the proof chain and the stack idea.
-- Final QC suite (qc_final), e2e sync on the decoded export and end slides: G4.
+## Found and fixed
+- Kinetic words overlapped when the emphasised word scaled up ("whochecks", "what itpromises"): wider word gap, smaller emphasis.
+- Earlier layout fixes (AnTT chip over the first node, stopwatch readout over the goal tag, pile shape, card density) still hold.
+
+## Open
+- Five stamps in the catch scene (NOT MAINTAINED is spoken), as agreed. Blender skipped as agreed.
+- I cannot listen: the pronunciations of "x eighty-six" and "Rattle", and the balance of the new sound effects, need Laiba's ears.
+- Final QC suite (qc_final), e2e sync on the decoded export and the end slides: G4. Rendering is slower now (about 5.5 min for the 540p preview), so the 1080p render needs a long run in Laiba's window.
+
+## G4 prep (2026-12-21): end-to-end sync on the decoded preview
+- Finding: the board-level sync check passed, but decoding the mixed MP4 and timing its words showed every scene from s2 on landed 0.07-0.13 s LATE (the J-cut moves the voice 0.12 s ahead of the picture clock; the cue clock did not follow). Fix in board.py: every beat, sound and push offset in a J-cut scene moves 0.12 s earlier; sync_check.py now compares against the voice as exported; s3 and s6 get 0.31 s / 0.22 s lead-in padding so nothing lands before the picture starts (total +0.53 s).
+- Result (final_qa.py preview, decoded audio, CTC): 146/146 words measured, 140 cues 0 failures (-0.10..+0.05 s), 13 slams show their impact frame within -0.10..+0.20 s. Board sync check: 158 cues 0 failures. Preview 53.3 s.
+- Subtitle on the title card made smaller (46 px) so it keeps a 90 px margin on both sides.

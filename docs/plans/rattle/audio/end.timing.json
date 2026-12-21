@@ -1,0 +1,155 @@
+{
+ "duration": 5.96,
+ "sentences": [
+  {
+   "text": "If you want tech to make sense to you,",
+   "s": 0.0,
+   "e": 1.845
+  },
+  {
+   "text": "Like.",
+   "s": 2.395,
+   "e": 3.019
+  },
+  {
+   "text": "Share.",
+   "s": 3.569,
+   "e": 4.186
+  },
+  {
+   "text": "And follow Tech Hub.",
+   "s": 4.736,
+   "e": 5.96
+  }
+ ],
+ "words": [
+  {
+   "w": "If",
+   "s": 0.04,
+   "e": 0.081,
+   "si": 0,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "you",
+   "s": 0.141,
+   "e": 0.222,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.987
+  },
+  {
+   "w": "want",
+   "s": 0.302,
+   "e": 0.484,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.972
+  },
+  {
+   "w": "tech",
+   "s": 0.544,
+   "e": 0.726,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.761
+  },
+  {
+   "w": "to",
+   "s": 0.786,
+   "e": 0.847,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.9
+  },
+  {
+   "w": "make",
+   "s": 0.907,
+   "e": 1.028,
+   "si": 0,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "sense",
+   "s": 1.109,
+   "e": 1.371,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.946
+  },
+  {
+   "w": "to",
+   "s": 1.411,
+   "e": 1.492,
+   "si": 0,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "you,",
+   "s": 1.552,
+   "e": 1.653,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "Like.",
+   "s": 2.49,
+   "e": 2.759,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "Share.",
+   "s": 3.683,
+   "e": 3.97,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.884
+  },
+  {
+   "w": "And",
+   "s": 4.767,
+   "e": 4.848,
+   "si": 3,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "follow",
+   "s": 4.929,
+   "e": 5.192,
+   "si": 3,
+   "src": "measured",
+   "conf": 0.995
+  },
+  {
+   "w": "Tech",
+   "s": 5.293,
+   "e": 5.475,
+   "si": 3,
+   "src": "measured",
+   "conf": 0.796
+  },
+  {
+   "w": "Hub.",
+   "s": 5.556,
+   "e": 5.778,
+   "si": 3,
+   "src": "measured",
+   "conf": 0.998
+  }
+ ],
+ "alignment": {
+  "engine": "wav2vec2 CTC forced alignment (known script)",
+  "measured": 15,
+  "words": 15
+ },
+ "voice": "am_michael",
+ "speed": 1.1,
+ "wav": "C:\\Users\\PMLS\\Desktop\\studio\\exposit-studio\\exposit-studio\\docs\\plans\\rattle\\audio\\end.wav"
+}

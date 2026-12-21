@@ -33,3 +33,8 @@ fixed time). The riser before the title is checked by where it ENDS (it ends on 
 - Five stamps in the catch scene (NOT MAINTAINED is spoken), as agreed. Blender skipped as agreed.
 - I cannot listen: the pronunciations of "x eighty-six" and "Rattle", and the balance of the new sound effects, need Laiba's ears.
 - Final QC suite (qc_final), e2e sync on the decoded export and the end slides: G4. Rendering is slower now (about 5.5 min for the 540p preview), so the 1080p render needs a long run in Laiba's window.
+
+## G4 prep (2026-12-21): end-to-end sync on the decoded preview
+- Finding: the board-level sync check passed, but decoding the mixed MP4 and timing its words showed every scene from s2 on landed 0.07-0.13 s LATE (the J-cut moves the voice 0.12 s ahead of the picture clock; the cue clock did not follow). Fix in board.py: every beat, sound and push offset in a J-cut scene moves 0.12 s earlier; sync_check.py now compares against the voice as exported; s3 and s6 get 0.31 s / 0.22 s lead-in padding so nothing lands before the picture starts (total +0.53 s).
+- Result (final_qa.py preview, decoded audio, CTC): 146/146 words measured, 140 cues 0 failures (-0.10..+0.05 s), 13 slams show their impact frame within -0.10..+0.20 s. Board sync check: 158 cues 0 failures. Preview 53.3 s.
+- Subtitle on the title card made smaller (46 px) so it keeps a 90 px margin on both sides.

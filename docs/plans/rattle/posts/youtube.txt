@@ -1,0 +1,19 @@
+Title: Anthropic Just Created a New Programming Language: Rattle #Shorts
+
+Description:
+Anthropic released Rattle, an open-source (Apache 2.0) programming language that is Rust-like and dependently typed.
+Every function carries a contract, and the proofs are checked down to the x86 machine code (the proofs end at a formal model of x86 and Linux).
+It aims to rebuild your code in under 100 ms (incremental builds), but it is a research preview: not maintained, not security audited, x86-64 Linux only, not for production.
+Repo: https://github.com/anthropics/rattle
+
+Sources:
+- Rattle repository (README, rattle/docs/GUIDE.md): https://github.com/anthropics/rattle
+
+Disclaimers:
+- Statuses as published in the repository on 2026-12-20; check it for updates.
+- Product names belong to their owners. Not affiliated with or endorsed by them.
+
+Hashtags: #Shorts #Anthropic #AI #Programming #Rust
+
+Pinned comment:
+Would you trust AI-written code if it came with a mathematical proof? Yes or no?

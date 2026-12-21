@@ -396,12 +396,12 @@ def rt_hook(self, c, t):
             sweep_in(c, path, (CX - wd / 2, 760, CX + wd / 2, 960), t, slam_k + 0.25, 0.8)
     # 4) the subtitle word by word (70 ms apart), then the licence pill
     words = ["a", "new", "language", "from", "Anthropic"]
-    x = CX - (sum(nun_w(w, 54) for w in words) + 54 * 0.3 * 4) / 2
+    x = CX - (sum(nun_w(w, 46) for w in words) + 46 * 0.3 * 4) / 2
     for i, w in enumerate(words):
         k = pr(self, t, "sub", 0.28, i * 0.07)
         if k > 0:
-            nun(c, w, x, 1095 + (1 - ease_o(k)) * 38, 54, P["bright"], pop_a(k))
-        x += nun_w(w, 54) + 54 * 0.3
+            nun(c, w, x, 1095 + (1 - ease_o(k)) * 38, 46, P["bright"], pop_a(k))
+        x += nun_w(w, 46) + 46 * 0.3
     sk = pr(self, t, "sub", 0.3, 0.42)
     if sk > 0:
         begin_pop(c, CX, 1250, sk)

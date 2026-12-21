@@ -217,32 +217,32 @@
    "beats": {
     "who": {
      "word": "who",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     },
     "checks": {
      "word": "checks",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     },
     "it": {
      "word": "it",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     },
     "meter": {
      "word": "Reading",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     },
     "race": {
      "word": "all",
-     "offset": 0.0,
+     "offset": -0.12,
      "occurrence": 1
     },
     "scale": {
      "word": "scale.",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     }
    },
@@ -250,7 +250,7 @@
     {
      "at": {
       "word": "who",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "stamp"
@@ -258,7 +258,7 @@
     {
      "at": {
       "word": "checks",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "pop"
@@ -266,7 +266,7 @@
     {
      "at": {
       "word": "it",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "pop"
@@ -274,7 +274,7 @@
     {
      "at": {
       "word": "Reading",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "soft"
@@ -282,7 +282,7 @@
     {
      "at": {
       "word": "all",
-      "offset": 0.0,
+      "offset": -0.12,
       "occurrence": 1
      },
      "action": "ticks"
@@ -290,7 +290,7 @@
     {
      "at": {
       "word": "scale.",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "buzz"
@@ -298,7 +298,7 @@
     {
      "at": {
       "word": "scale.",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "thud"
@@ -306,7 +306,7 @@
     {
      "at": {
       "word": "who",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "bass_hit"
@@ -314,7 +314,7 @@
     {
      "at": {
       "word": "who",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "score:sec:dark"
@@ -341,7 +341,7 @@
     {
      "at": {
       "word": "who",
-      "offset": -0.25,
+      "offset": -0.37,
       "occurrence": 1
      },
      "x": 540,
@@ -360,7 +360,7 @@
    "transition": "cut",
    "theme": "claude-orange-dark",
    "no_fade": true,
-   "pad_start": 0.0,
+   "pad_start": 0.31,
    "pad_end": 0.34,
    "sentence_gap": 0.12,
    "tier": "hypothesis",
@@ -376,107 +376,107 @@
    "beats": {
     "code": {
      "word": "Here's",
-     "offset": 0.0,
+     "offset": -0.12,
      "occurrence": 1
     },
     "rust": {
      "word": "Rust.",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     },
     "contract": {
      "word": "contract:",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     },
     "what0": {
      "word": "what",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     },
     "it0": {
      "word": "it",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 2
     },
     "needs": {
      "word": "needs,",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     },
     "what1": {
      "word": "what",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 2
     },
     "it1": {
      "word": "it",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 3
     },
     "promises": {
      "word": "promises.",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     },
     "proof": {
      "word": "proof",
-     "offset": 0.0,
+     "offset": -0.12,
      "occurrence": 1
     },
     "checker": {
      "word": "checker",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     },
     "verify": {
      "word": "verifies",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     },
     "mir": {
      "word": "promise.",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     },
     "down": {
      "word": "down",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     },
     "to": {
      "word": "to",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     },
     "the": {
      "word": "the",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 2
     },
     "x86": {
      "word": "x",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     },
     "machine": {
      "word": "machine",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     },
     "code2": {
      "word": "code",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 2
     },
     "cpu": {
      "word": "processor",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     },
     "runs": {
      "word": "runs.",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     }
    },
@@ -484,7 +484,7 @@
     {
      "at": {
       "word": "Here's",
-      "offset": 0.0,
+      "offset": -0.12,
       "occurrence": 1
      },
      "action": "type"
@@ -492,7 +492,7 @@
     {
      "at": {
       "word": "Rust.",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "soft"
@@ -500,7 +500,7 @@
     {
      "at": {
       "word": "contract:",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "highlight"
@@ -508,7 +508,7 @@
     {
      "at": {
       "word": "what",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "pop"
@@ -516,7 +516,7 @@
     {
      "at": {
       "word": "needs,",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "highlight"
@@ -524,7 +524,7 @@
     {
      "at": {
       "word": "what",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 2
      },
      "action": "pop"
@@ -532,7 +532,7 @@
     {
      "at": {
       "word": "promises.",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "highlight"
@@ -540,7 +540,7 @@
     {
      "at": {
       "word": "proof",
-      "offset": 0.0,
+      "offset": -0.12,
       "occurrence": 1
      },
      "action": "whoosh_soft"
@@ -548,7 +548,7 @@
     {
      "at": {
       "word": "checker",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "soft"
@@ -556,7 +556,7 @@
     {
      "at": {
       "word": "verifies",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "ding"
@@ -564,7 +564,7 @@
     {
      "at": {
       "word": "promise.",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "ding"
@@ -572,7 +572,7 @@
     {
      "at": {
       "word": "x",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "ding"
@@ -580,7 +580,7 @@
     {
      "at": {
       "word": "processor",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "chime"
@@ -588,7 +588,7 @@
     {
      "at": {
       "word": "runs.",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "shimmer"
@@ -596,7 +596,7 @@
     {
      "at": {
       "word": "needs,",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "music_hit"
@@ -604,7 +604,7 @@
     {
      "at": {
       "word": "processor",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "music_hit"
@@ -612,7 +612,7 @@
     {
      "at": {
       "word": "down",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "whoosh_soft"
@@ -620,7 +620,7 @@
     {
      "at": {
       "word": "runs.",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "bass_hit"
@@ -628,14 +628,14 @@
     {
      "at": {
       "word": "Here's",
-      "offset": 0.0,
+      "offset": -0.12,
       "occurrence": 1
      },
      "action": "score:sec:build"
     },
     {
      "at": {
-      "t": 14.681,
+      "t": 14.991,
       "struct": "outgoing transition (0.36 s)"
      },
      "action": "transition"
@@ -655,7 +655,7 @@
     {
      "at": {
       "word": "Here's",
-      "offset": 0.0,
+      "offset": -0.12,
       "occurrence": 1
      },
      "x": 540,
@@ -666,7 +666,7 @@
     {
      "at": {
       "word": "needs,",
-      "offset": -0.35,
+      "offset": -0.47,
       "occurrence": 1
      },
      "x": 540,
@@ -677,7 +677,7 @@
     {
      "at": {
       "word": "down",
-      "offset": -0.25,
+      "offset": -0.37,
       "occurrence": 1
      },
      "x": 540,
@@ -708,52 +708,52 @@
    "beats": {
     "built": {
      "word": "built",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     },
     "ai": {
      "word": "AI",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     },
     "writes": {
      "word": "writes",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     },
     "most": {
      "word": "most",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     },
     "ships": {
      "word": "ships",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     },
     "skill0": {
      "word": "skills,",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     },
     "skill1": {
      "word": "skills,",
-     "offset": 0.05,
+     "offset": -0.07,
      "occurrence": 1
     },
     "help": {
      "word": "help",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     },
     "code": {
      "word": "code",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 2
     },
     "proof": {
      "word": "proofs.",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     }
    },
@@ -761,7 +761,7 @@
     {
      "at": {
       "word": "built",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "soft"
@@ -769,7 +769,7 @@
     {
      "at": {
       "word": "AI",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "pop"
@@ -777,7 +777,7 @@
     {
      "at": {
       "word": "writes",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "whoosh_soft"
@@ -785,7 +785,7 @@
     {
      "at": {
       "word": "most",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "soft"
@@ -793,7 +793,7 @@
     {
      "at": {
       "word": "ships",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "soft"
@@ -801,7 +801,7 @@
     {
      "at": {
       "word": "skills,",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "pop"
@@ -809,7 +809,7 @@
     {
      "at": {
       "word": "skills,",
-      "offset": 0.05,
+      "offset": -0.07,
       "occurrence": 1
      },
      "action": "pop"
@@ -817,7 +817,7 @@
     {
      "at": {
       "word": "help",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "soft"
@@ -825,7 +825,7 @@
     {
      "at": {
       "word": "code",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 2
      },
      "action": "type"
@@ -833,7 +833,7 @@
     {
      "at": {
       "word": "proofs.",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "ding"
@@ -841,7 +841,7 @@
     {
      "at": {
       "word": "AI",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "score:sec:pulse"
@@ -859,7 +859,7 @@
     {
      "at": {
       "word": "built",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "x": 540,
@@ -870,7 +870,7 @@
     {
      "at": {
       "word": "skills,",
-      "offset": -0.35,
+      "offset": -0.47,
       "occurrence": 1
      },
      "x": 540,
@@ -905,27 +905,27 @@
    "beats": {
     "edit": {
      "word": "rebuild",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     },
     "watch": {
      "word": "your",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     },
     "run": {
      "word": "code",
-     "offset": 0.0,
+     "offset": -0.12,
      "occurrence": 1
     },
     "goal": {
      "word": "under",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     },
     "tenth": {
      "word": "tenth",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     }
    },
@@ -933,7 +933,7 @@
     {
      "at": {
       "word": "rebuild",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "pop"
@@ -941,7 +941,7 @@
     {
      "at": {
       "word": "your",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "whoosh_soft"
@@ -949,7 +949,7 @@
     {
      "at": {
       "word": "code",
-      "offset": 0.0,
+      "offset": -0.12,
       "occurrence": 1
      },
      "action": "ticks"
@@ -957,7 +957,7 @@
     {
      "at": {
       "word": "under",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "soft"
@@ -965,7 +965,7 @@
     {
      "at": {
       "word": "tenth",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "clunk"
@@ -973,7 +973,7 @@
     {
      "at": {
       "word": "tenth",
-      "offset": 0.0,
+      "offset": -0.12,
       "occurrence": 1
      },
      "action": "ding"
@@ -981,7 +981,7 @@
     {
      "at": {
       "word": "tenth",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "shimmer"
@@ -989,7 +989,7 @@
     {
      "at": {
       "word": "your",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "ticks"
@@ -1012,7 +1012,7 @@
     {
      "at": {
       "word": "your",
-      "offset": -0.15000000000000002,
+      "offset": -0.27,
       "occurrence": 1
      },
      "x": 540,
@@ -1031,7 +1031,7 @@
    "transition": "cut",
    "theme": "claude-orange-dark",
    "no_fade": true,
-   "pad_start": 0.0,
+   "pad_start": 0.22,
    "pad_end": 0.4,
    "sentence_gap": 0.12,
    "tier": "hypothesis",
@@ -1043,32 +1043,32 @@
    "beats": {
     "catch": {
      "word": "catch:",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     },
     "st0": {
      "word": "research",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     },
     "st1": {
      "word": "maintained,",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     },
     "st2": {
      "word": "audited,",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     },
     "st3": {
      "word": "x",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     },
     "st4": {
      "word": "production.",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     }
    },
@@ -1076,7 +1076,7 @@
     {
      "at": {
       "word": "catch:",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "thud"
@@ -1084,7 +1084,7 @@
     {
      "at": {
       "word": "research",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "stamp"
@@ -1092,7 +1092,7 @@
     {
      "at": {
       "word": "maintained,",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "stamp"
@@ -1100,7 +1100,7 @@
     {
      "at": {
       "word": "audited,",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "stamp"
@@ -1108,7 +1108,7 @@
     {
      "at": {
       "word": "x",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "stamp"
@@ -1116,7 +1116,7 @@
     {
      "at": {
       "word": "production.",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "stamp"
@@ -1124,7 +1124,7 @@
     {
      "at": {
       "word": "research",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "thud"
@@ -1132,7 +1132,7 @@
     {
      "at": {
       "word": "maintained,",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "thud"
@@ -1140,7 +1140,7 @@
     {
      "at": {
       "word": "audited,",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "thud"
@@ -1148,7 +1148,7 @@
     {
      "at": {
       "word": "x",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "thud"
@@ -1156,7 +1156,7 @@
     {
      "at": {
       "word": "production.",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "thud"
@@ -1164,7 +1164,7 @@
     {
      "at": {
       "word": "research",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "music_hit"
@@ -1172,7 +1172,7 @@
     {
      "at": {
       "word": "audited,",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "music_hit"
@@ -1180,7 +1180,7 @@
     {
      "at": {
       "word": "production.",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "music_hit"
@@ -1188,14 +1188,14 @@
     {
      "at": {
       "word": "catch:",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "score:sec:dark"
     },
     {
      "at": {
-      "t": 8.012,
+      "t": 8.232,
       "struct": "outgoing transition (0.36 s)"
      },
      "action": "transition"
@@ -1227,7 +1227,7 @@
     {
      "at": {
       "word": "audited,",
-      "offset": -0.35,
+      "offset": -0.47,
       "occurrence": 1
      },
      "x": 540,
@@ -1257,22 +1257,22 @@
    "beats": {
     "card": {
      "word": "AI-written",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     },
     "seal": {
      "word": "proof?",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     },
     "yes": {
      "word": "Yes",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     },
     "no": {
      "word": "no?",
-     "offset": -0.05,
+     "offset": -0.17,
      "occurrence": 1
     }
    },
@@ -1280,7 +1280,7 @@
     {
      "at": {
       "word": "AI-written",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "pop"
@@ -1288,7 +1288,7 @@
     {
      "at": {
       "word": "proof?",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "ding"
@@ -1296,7 +1296,7 @@
     {
      "at": {
       "word": "Yes",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "pop"
@@ -1304,7 +1304,7 @@
     {
      "at": {
       "word": "no?",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "pop"
@@ -1312,7 +1312,7 @@
     {
      "at": {
       "word": "proof?",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "chime"
@@ -1320,7 +1320,7 @@
     {
      "at": {
       "word": "proof?",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "shimmer"
@@ -1328,7 +1328,7 @@
     {
      "at": {
       "word": "proof?",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "music_hit"
@@ -1336,7 +1336,7 @@
     {
      "at": {
       "word": "AI-written",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "action": "score:sec:resolve"
@@ -1352,7 +1352,7 @@
     {
      "at": {
       "word": "AI-written",
-      "offset": -0.05,
+      "offset": -0.17,
       "occurrence": 1
      },
      "x": 540,
@@ -1363,7 +1363,7 @@
     {
      "at": {
       "word": "proof?",
-      "offset": -0.35,
+      "offset": -0.47,
       "occurrence": 1
      },
      "x": 600,

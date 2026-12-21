@@ -11,6 +11,7 @@ sys.path.insert(0, str(R))
 script = json.loads((H / "script.json").read_text(encoding="utf-8"))
 TIT = "claude-orange-dark"
 LEAD, GAP = 0.12, 0.12
+engine_norm = lambda x: "".join(ch for ch in x.lower() if ch.isalnum())
 b = lambda word, off=-0.05, occ=1: {"word": word, "offset": off, "occurrence": occ}
 
 # name -> beat, and the sound it triggers (None: silent)
@@ -93,7 +94,23 @@ for s in script["scenes"]:
 for prev, sp in zip(scenes, scenes[1:]):                       # J-cuts: the voice leads the picture by 0.12 s
     sp["audio_lead"] = LEAD
     prev["pad_end"] = max(float(prev["pad_end"]), LEAD + 0.22)
+    # the voice starts LEAD s before the picture's clock, so every visual/sound land moves LEAD s earlier on the scene clock:
+    # the word is then heard exactly where the picture lands (found by the decoded-export sync check, 2026-12-21)
+    own = {id(v) for v in sp["beats"].values()}
+    for v in sp["beats"].values():
+        v["offset"] = round(v["offset"] - LEAD, 3)
+    for q in sp["cues"]:
+        if "word" in q["at"] and id(q["at"]) not in own:
+            q["at"]["offset"] = round(q["at"]["offset"] - LEAD, 3)
+    for q in sp["push"]:
+        q["at"]["offset"] = round(q["at"]["offset"] - LEAD, 3)
 TM = {s["id"]: json.loads((H / "audio" / f"{s['id']}.timing.json").read_text(encoding="utf-8")) for s in script["scenes"]}
+for sp in scenes[1:]:                                           # nothing may land before the picture has started: lead-in padding
+    first = min(float(sp["pad_start"]) + next(w["s"] for w in TM[sp["id"]]["words"] if engine_norm(w["w"]) == engine_norm(v["word"])) + v["offset"]
+                for v in sp["beats"].values())
+    if first < 0.25:
+        sp["pad_start"] = round(float(sp["pad_start"]) + (0.25 - first) + 0.004, 2)
+        print(sp["id"], "pad_start ->", sp["pad_start"])
 for sp in scenes:                                               # a whoosh on every outgoing transition (structure: fixed time, exempt in the sync check)
     if sp.get("tout"):
         dur = float(sp["pad_start"]) + float(TM[sp["id"]]["duration"]) + float(sp["pad_end"])

@@ -1,5 +1,7 @@
 # QA report: Rattle short (G3 + pro polish pass, 2026-12-21)
 
+**Status: APPROVED by Laiba (2026-12-22); posted. Final QC and e2e sync passed on the exported MP4s (see "G4 final" below).**
+
 Material: out/stills_sheet.png (15 stills), out/preview_rattle_540x960.mp4 (52.7 s, scenes only; end slides join at G4),
 out/qa/sync.md (full table), motion_check.py (quiet-window finder).
 

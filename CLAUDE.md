@@ -4,6 +4,7 @@ Read and follow AGENTS.md in this folder. It explains how to answer Exposit role
 
 ## Standing rule: commit and push after every change
 
+`docker` is the main working branch: commit there and push to `origin/docker`.
 See "Commit and push after every change" in AGENTS.md. It applies in every session.
 
 ## Standing rule: two exports per production

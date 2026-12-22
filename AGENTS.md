@@ -45,7 +45,8 @@ true, at most 2-3 shots per 60 s, and never put readable text in the 3D scene.
 
 ## 3. Commit and push after every change (standing rule from the channel owner)
 
-- After EVERY change, commit and push to `origin/pro-visuals`, whether the owner has approved it yet or not. The
+- `docker` is the main working branch: work on it, not on `pro-visuals` or `main`.
+- After EVERY change, commit and push to `origin/docker`, whether the owner has approved it yet or not. The
   commit message says plainly whether the work is "approved" or "pending review".
 - Never commit secrets (`.env`), the render cache, `data/` (productions and their media), or large MP4/WAV/PNG render
   outputs (`docs/plans/*/out/`, `*.mp4`, `*.wav` are in `.gitignore`). Source code, specs, prompts, docs, tests and

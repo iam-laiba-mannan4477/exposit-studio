@@ -30,10 +30,10 @@ run() {
 
 say "run_all start. Total so far: 0 min. $(nproc) CPUs, $(free -g | awk '/Mem/{print $2}') GB RAM"
 export AGENTS_FULL=
-run 0 "preflight (audio, Blender)" 00_preflight $PY $D/full.py check-early
 
-# 1 measure word times (skips lines that are up to date)
+# 1 measure word times (skips lines that are up to date), BEFORE the preflight: check-early needs the .timing.json files
 run 1 "measure word times" 01_measure $PY $D/measure.py
+run 0 "preflight (audio, Blender)" 00_preflight $PY $D/full.py check-early
 
 # 2 G3 preview: calibrate (verify), mix, render in two halves, mux -> preview-g3.mp4
 run 2 "sync fit for the preview (cold_03 was re-recorded)" 02_prefit sh $D/sync_settle.sh

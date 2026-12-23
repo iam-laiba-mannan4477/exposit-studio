@@ -153,18 +153,10 @@ PRON = {"LLM": "L L M", "LLMs": "L L Ms", "RAG": "rag", "MCP": "M C P", "PII": "
         "vLLM": "V L L M", "AI": "ay eye", "OWASP": "Oh-wasp", "GPUs": "G P Use", "GPU": "G P U", "ID": "I D"}
 
 
-# cold_01 and ch4_06 were recorded (and approved) with the library reading AI = "eh eye"; the aligner heard "AI" in both.
-# They keep that spoken text, so their state stays valid. Only cold_03 is re-recorded: "A I" still came out as "eii", so AI = "ay eye" now (try "ay, eye" if that is not clear).
-# To redo one of them too: delete it from this set and run narrate.py --redo <id>.
-AI_AS_RECORDED = {"cold_01", "ch4_06"}
-
-
+# AI = "ay eye" on every line (owner, 2026-12-23): "eh eye" and "A I" were tried earlier.
 def tts_spoken(text, uid=None):
     from exposit import tts
-    if uid in AI_AS_RECORDED:
-        return tts.spoken(text, {k: v for k, v in PRON.items() if k != "AI"})
     return tts.spoken(text, PRON)
-
 
 END_PAUSE = 0.55
 # the outro end line is NEVER recorded: the approved audio is used whole (owner, 2026-12-16); times in end-yt.timing.json

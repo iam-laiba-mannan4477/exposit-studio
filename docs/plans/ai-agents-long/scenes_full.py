@@ -175,6 +175,52 @@ class Full(Preview):
         self.hls = getattr(self, "hls", [])
         self.hls.append((n, cu))
 
+    # ------------------------------------------------------------------ sound
+    def events(self):
+        """(time, kind, name) for audio_mix: the approved ch1-2 effects (audio_mix.events) plus one per cue of chapters 3-10."""
+        import audio_mix
+        ev = audio_mix.events(self)
+        at = lambda cu: cu.word_t - 0.025 if hasattr(cu, "word_t") else cu.t0 + 0.5 * cu.dur
+        new = []                                                      # in priority order: see the spacing rule below
+        add = lambda cu, name: new.append((at(cu), "sfx", name))
+        for *_, card_, _shrink, _out in self.chcards:                 # chapter cards: sting + chime, like cards 1 and 2
+            ev += [(card_.t0, "sting", ""), (card_.t0 + 0.05, "sfx", "chime")]
+        for _key, inn, _out in self.anss:
+            add(inn, "ding")
+        for s in self.stamps:
+            add(s["inn"], "stamp")
+        for s in self.shots:
+            add(s["inn"], "enter")
+        for q in self.qs:
+            add(q["inn"], "pop")
+        for cd in self.codes:
+            add(cd["inn"], "type")
+            for cu, _lines, _call in cd["focus"]:
+                add(cu, "highlight")
+        for b in self.boards:
+            add(b["inn"], "flip")
+            for it in b["items"]:
+                for k in ("cu", "cu2"):
+                    if k in it and it[k] is not b["inn"]:
+                        add(it[k], "pop")
+        for _n, cu in getattr(self, "hls", []):
+            add(cu, "highlight")
+        for f in getattr(self, "focuses", []):
+            add(f["inn"], "highlight")
+        for ln in getattr(self, "outro_lines", []) + getattr(self, "outro_t", []):
+            add(ln["cu"], "pop")
+        for n in self.nin:                                            # boxes added to the diagram in chapters 3-10
+            for cu in self.nin[n]:
+                if cu.name.startswith(("node ", "recap group")):
+                    add(cu, "soft")
+        for ch in self.chips:
+            add(ch["inn"], "soft")
+        taken = [t for t, *_ in ev]
+        for t, kind, name in new:                                     # never two effects within 0.25 s: the first listed wins
+            if all(abs(t - u) >= 0.25 for u in taken):
+                ev.append((t, kind, name)); taken.append(t)
+        return sorted(ev)
+
     # ------------------------------------------------------------------ overlay ops
     def q(self, text, line, word, out, occ=1):
         self.qs.append(dict(text=text, inn=self.c("question card", line, word, occ, 0.5), out=self.until(out, "question out")))
@@ -305,6 +351,9 @@ class Full(Preview):
                 c.drawCircle(px, py, 18 * lit, paint(col, 0.4 * al * a * lit, blur=6))
 
     def draw_overlays(self, c, t):
+        k = clamp((t - (self.tl.end - 20.8)) / 0.6)                 # last 20 s: the corner for YouTube's end-screen cards is calm
+        if k > 0:
+            c.drawRect(skia.Rect.MakeLTRB(W * 0.52, H * 0.52, W + 80, H + 80), paint(BG, k, blur=14))
         super().draw_overlays(c, t)
         for b in self.boards:
             self.draw_board(c, t, b)

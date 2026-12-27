@@ -340,5 +340,6 @@ def missing():
 
 
 def build(f):
+    f.shot(1, "ch1_12", "which", ("e", "ch1_12", -0.35))          # the agent-loop orbit that closes chapter 1
     for fn in CHAPTERS:
         fn(f)

@@ -5,7 +5,7 @@ kept and flagged. Pitch never triggers a retake; flat yes/no questions are only 
 The outro end line is never recorded: end-yt.wav (approved) is copied whole.
 Resumable: run the same command again. Changed lines are re-recorded, finished ones are skipped.
 Run in the container from /app:
-  /opt/venv/bin/python docs/plans/ai-agents-long/narrate.py            (--status, --redo ch8_04,ch1_02)
+  /opt/venv/bin/python docs/plans/ai-agents-long/narrate.py            (--status, --redo ch8_04,ch1_02, --takes 3)
 Out: audio/lines/<id>.wav, audio/takes/, audio/state/<id>.json, audio/report.md."""
 from __future__ import annotations
 import gc, hashlib, json, shutil, subprocess, sys
@@ -102,7 +102,7 @@ def check(best):
     return ""
 
 
-def record(chapter, us):
+def record(chapter, us, n=1):
     open_ = [u for u in us if not done(u)]
     print(f"\n=== {chapter}: {len(us)} lines, {len(us) - len(open_)} done, {len(open_)} to record ===", flush=True)
     for u in open_:
@@ -116,7 +116,9 @@ def record(chapter, us):
             break
         for u in open_:
             save(u, {"fp": fingerprint(u), "status": "open"})
-        todo = [(u, A / "takes" / f"{u['uid']}_t{len(takes(u))}.wav") for u in open_ if len(takes(u)) <= rnd]
+        want = n if rnd == 0 else 2                      # round 0: n takes per line; the retake only if there was just one
+        todo = [(u, A / "takes" / f"{u['uid']}_t{k}.wav") for u in open_
+                for k in range(len(takes(u)), want if rnd == 0 or n == 1 else 0)]
         if todo:
             print(f"-- {'take' if rnd == 0 else 'retake'}: {len(todo)} line(s)", flush=True)
             generate(todo, rnd > 0)
@@ -174,6 +176,7 @@ if __name__ == "__main__":
     if not align_ctc.available():
         sys.exit(f"CTC aligner weights missing under {align_ctc.TORCH_HOME}: the tail trim would clip word endings")
     redo = set(sys.argv[sys.argv.index("--redo") + 1].split(",")) if "--redo" in sys.argv else set()
+    n = int(sys.argv[sys.argv.index("--takes") + 1]) if "--takes" in sys.argv else 1
     for u in us:
         if u["uid"] in redo:
             for f in takes(u):
@@ -185,7 +188,7 @@ if __name__ == "__main__":
             shutil.copyfile(END, line_wav(u))
             save(u, {"fp": fingerprint(u), "status": "approved", "text": u["text"]})
     for cid, *_ in LL.CHAPTERS:
-        record(cid, [u for u in us if u["chapter"] == cid and not u["end"]])
+        record(cid, [u for u in us if u["chapter"] == cid and not u["end"]], n)
         report(us)
     listen, missing = report(us)
     print(f"\nNarration {'complete' if not missing else 'INCOMPLETE'}. Listen to: {', '.join(listen) or 'none'}. "

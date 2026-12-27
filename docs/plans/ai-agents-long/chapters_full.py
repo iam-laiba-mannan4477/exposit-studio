@@ -272,7 +272,7 @@ def ch9(f):
                                         dict(label="Review evals weekly", icon="flask-conical", layer="obs", line="ch9_06", word="weekly"),
                                         dict(label="Add every new failure to the golden set", icon="list", layer="obs", line="ch9_06", word="failure")],
             "ch9_06", "Set", ("e", "ch9_06", 0.1), y0=400)
-    f.ans("ch9", ("s", "ch9_07", 0.0), ("e", "ch9_07", 1.8))
+    f.ans("ch9", ("s", "ch9_07", 0.0), ("e", "ch9_07", 0.45))   # gone when shot 4 arrives
     f.camera(("e", "ch9_07", 0.0), 1150, 600, 0.78)
     f.shot(4, "ch9_08", "whole", ("e", "ch9_08", 0.1))
 
@@ -340,5 +340,6 @@ def missing():
 
 
 def build(f):
+    f.shot(1, "ch1_12", "which", ("e", "ch1_12", -0.35))          # the agent-loop orbit that closes chapter 1
     for fn in CHAPTERS:
         fn(f)

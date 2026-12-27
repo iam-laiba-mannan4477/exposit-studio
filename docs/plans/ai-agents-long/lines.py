@@ -154,9 +154,13 @@ PRON = {"LLM": "L L M", "LLMs": "L L Ms", "RAG": "rag", "MCP": "M C P", "PII": "
 
 
 # AI = "ay eye" on every line (owner, 2026-12-23): "eh eye" and "A I" were tried earlier.
+# per-line exceptions (owner, 2026-12-24): ch4_06 came out as "ey eye eye app" with "ay eye".
+AI_BY_LINE = {"ch4_06": "A.I."}          # if the checker still mishears it, try "ay-eye"
+
+
 def tts_spoken(text, uid=None):
     from exposit import tts
-    return tts.spoken(text, PRON)
+    return tts.spoken(text, dict(PRON, AI=AI_BY_LINE[uid]) if uid in AI_BY_LINE else PRON)
 
 END_PAUSE = 0.55
 # the outro end line is NEVER recorded: the approved audio is used whole (owner, 2026-12-16); times in end-yt.timing.json

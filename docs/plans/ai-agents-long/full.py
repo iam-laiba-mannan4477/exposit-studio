@@ -160,6 +160,8 @@ def cmd_qc():
     thumbs = [str(p) for p in (EXPORT / "thumbnail-a.png", EXPORT / "thumbnail-b.png") if p.exists()]
     ch = qc_final.run(str(src), expect=dict(w=1920, h=1080, fps=30, duration=tl.end), long_form=True, thumbnails=thumbs)
     rep = qc_final.report_md(ch)
+    flat = [f.stem for f in sorted((P / "out" / "blender").glob("shot*.json")) if not json.loads(f.read_text())["dir"]]
+    rep += "\n\n3D shots: " + (f"used 2D fallback for {', '.join(flat)}." if flat else "all rendered in Blender.") + "\n"
     (P / "out" / "qc-report-full.md").write_text(rep, encoding="utf-8")
     print(rep)
     bad = [c for c in ch if c["level"] == "error" and not c["ok"]]

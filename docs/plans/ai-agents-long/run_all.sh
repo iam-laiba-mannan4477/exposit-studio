@@ -43,6 +43,8 @@ run 2 "G3 preview" 02_preview sh $D/render_g3.sh
 # 3 Blender shots, one at a time
 for k in 1 2 3 4 5; do run 3 "Blender shot $k/5" 03_blender_$k $PY $D/blender_shots.py $k; done
 
+grep -h "used 2D fallback" $LOGD/03_blender_*.log 2>/dev/null
+
 export AGENTS_FULL=1
 # 4 full render. The scenes of every chapter must exist (fail HERE, before hours of rendering): audio, sync fit (cues of the new chapters), then one chunk per chapter, each in two halves (2 CPUs)
 [ -f "$M/04_gate.done" ] || { $PY $D/full.py check > $LOGD/04_gate.log 2>&1 || fail "STEP 4/$N scene check" "scenes.Full is missing or incomplete" 04_gate; touch "$M/04_gate.done"; }

@@ -32,6 +32,9 @@ from scenes import Preview, pill, arrow_between
 
 P = Path(__file__).parent
 SHOT_DIR = P / "out" / "blender"
+SHOTS_2D = {1: ("GOAL", "THINK", "TOOL", "RESULT"), 2: ("GATEWAY", "GPU", "GPU", "GPU"),   # stand-ins, by shot number
+            3: ("APP", "GATEWAY", "TOOLS", "DATA", "INFRA"), 4: ("USER", "GATEWAY", "AGENT", "TOOLS", "KNOWLEDGE"),
+            5: ("REQUEST", "CHECKS", "AGENT", "ANSWER")}
 
 
 class Full(Preview):
@@ -213,7 +216,8 @@ class Full(Preview):
         f = SHOT_DIR / f"shot{n}.json"
         d = None
         if f.exists():
-            d = Path(json.loads(f.read_text())["dir"])
+            found = json.loads(f.read_text())["dir"]           # null: the render failed, draw the 2D stand-in
+            d = Path(found) if found else None
         else:
             self.missing_shots.append(n)
         self.shots.append(dict(n=n, dir=d, inn=self.c(f"3D shot {n}", line, word, occ, 0.5, e_io), out=self.until(out, f"3D shot {n} out"), cache={}))
@@ -359,13 +363,7 @@ class Full(Preview):
                 self.kword(c, ln["text"], 140, ln["y"], ln["size"], ln["color"], k, "Bold")
 
     def ov_orbit(self, c, t):
-        a = self.orbit_in.p(t) * (1 - self.orbit_out.p(t))
-        if a <= 0.01:
-            return
-        sh = next((s for s in self.shots if s["n"] == 1), None)
-        if sh is not None and sh["dir"] is not None:
-            return                                           # the real Blender orbit is drawn by draw_shot
-        super().ov_orbit(c, t)
+        """The preview's labelled stand-in never shows in the full video: shot 1 (chapters_full) takes its place."""
 
     # ---- question / stamp
     def draw_q(self, c, t, q):
@@ -434,7 +432,7 @@ class Full(Preview):
             return
         c.drawRect(FULL, paint(BG, 0.97 * a))
         if s["dir"] is None:
-            pill(c, W / 2, H / 2, f"3D SHOT {s['n']} (not rendered yet)", LAYER["warn"], a, 40)
+            self.draw_shot_2d(c, t, s, a)
             return
         n = int(json.loads((s["dir"] / "anchors.json").read_text())["frames"]) if "n" not in s["cache"] else s["cache"]["n"]
         s["cache"]["n"] = n
@@ -443,6 +441,19 @@ class Full(Preview):
         if s["cache"].get("f") != f:
             s["cache"] = {"n": n, "f": f, "img": skia.Image.open(str(s["dir"] / f"f_{f:04d}.png"))}
         c.drawImageRect(s["cache"]["img"], skia.Rect.MakeXYWH(0, 0, W, H), skia.SamplingOptions(skia.FilterMode.kLinear), skia.Paint(Alphaf=a))
+
+    def draw_shot_2d(self, c, t, s, a):
+        """The 2D stand-in for a shot Blender could not render: its parts in a row, a dot travelling through them."""
+        labels = SHOTS_2D[s["n"]]
+        k = clamp((t - s["inn"].t0) / max(0.5, s["out"].t0 - s["inn"].t0))
+        xs = [W / 2 + (i - (len(labels) - 1) / 2) * 340 for i in range(len(labels))]
+        c.drawLine(xs[0], H / 2, xs[-1], H / 2, paint(LAYER["core"], 0.6 * a, 4))
+        for i, (x, label) in enumerate(zip(xs, labels)):
+            lit = clamp(1 - abs(k * (len(labels) - 1) - i))
+            card(c, x - 140, H / 2 - 80, 280, 160, a, LAYER["core"], PANEL, 26, 3 + 3 * lit, glow=0.4 * lit,
+                 glow_color=LAYER["core"], idle=False)
+            text(c, label, x, H / 2 + 12, 34, TEXT, "SemiBold", "center", a)
+        c.drawCircle(xs[0] + (xs[-1] - xs[0]) * k, H / 2 + 130, 14, paint(LAYER["knowledge"], a))
 
     # ------------------------------------------------------------------ boards
     def draw_board(self, c, t, b):

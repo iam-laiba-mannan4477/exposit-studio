@@ -10,8 +10,9 @@ from exposit.render import blender3d as B
 
 SHOTS = [  # (name, end of chapter it follows, spec)
     ("agent-loop orbit", "ch1", {"shot": "path3d", "seconds": 4.5, "params": {}}),
-    ("inference rack with GPUs", "ch8", {"shot": "cluster3d", "seconds": 4.5, "params": {}}),
-    ("layered production stack", "ch8", {"shot": "layers3d", "seconds": 5.0, "params": {}}),
+    ("inference rack with GPUs", "ch8", {"shot": "cluster3d", "seconds": 4.5, "params": {},   # the preset camera is for 9:16
+                                        "camera": {"distance": 11.0, "target": (0, 0, 0.3)}}),
+    ("layered production stack", "ch8", {"shot": "layers3d", "seconds": 5.0, "params": {}, "camera": {"distance": 11.0}}),
     ("the full diagram in 3D", "ch9", {"shot": "network3d", "seconds": 5.0, "params": {}}),
     ("data-flow tunnel", "ch5", {"shot": "path3d", "seconds": 4.0, "params": {}, "camera": {"orbit": 8, "elevation": 20}}),
 ]
@@ -22,6 +23,29 @@ SIZE = {3: (640, 360, 10)}
 DEFAULT_SIZE = (960, 540, 15)
 LIMIT = 1500                                            # seconds per Blender call (25 min)
 B.timeout_for = lambda *a, **k: LIMIT                   # set here: exposit/ is baked into the image, only docs/ is mounted
+# The builders use fixed frame counts written for 30 fps, so the scene is still animated at 30 fps and only every 2nd
+# (15 fps) or 3rd (10 fps) frame is rendered: the timing stays as designed.
+_script_for = B.script_for
+step = 1                                                # set per shot: 30 // fps
+
+
+def script_every_nth(spec):
+    s = _script_for(spec)
+    render = "bpy.ops.render.render(animation=True)"
+    assert render in s and s.count('F = A["frames"]') == 1, "blender3d.py changed: update script_every_nth"
+    s = s.replace('F = A["frames"]', f'F = A["frames"] * {step}')
+    return s.replace(render, f"""keep = list(range(1, F + 1, {step}))
+out["frames"], out["progress"] = len(keep), [out["progress"][f - 1] for f in keep]
+for part in ("anchors", "bounds"):
+    out[part] = {{k: [v[f - 1] for f in keep] if v else v for k, v in out[part].items()}}
+json.dump(out, open(A["out"] + "/anchors.json", "w"))
+for i, f in enumerate(keep):
+    scn.frame_set(f)
+    scn.render.filepath = A["out"] + "/f_%04d.png" % (i + 1)
+    bpy.ops.render.render(write_still=True)""")
+
+
+B.script_for = script_every_nth
 
 if __name__ == "__main__":
     n = int(sys.argv[1])
@@ -30,6 +54,7 @@ if __name__ == "__main__":
     os.environ["EXPOSIT_BLENDER_CYCLES_FALLBACK"] = "0"  # Cycles on this CPU is about twice as slow as EEVEE: it cannot help
     t0 = time.time()
     w, h, fps = SIZE.get(n, DEFAULT_SIZE)
+    step = 30 // fps
     try:
         d = B.render_shot(spec, CACHE, w, h, fps, log=lambda m: print(m, flush=True))
     except Exception as e:                               # noqa: BLE001  any 3D failure falls back to 2D

@@ -661,9 +661,8 @@ def _run_export(pid: str, ctx: Ctx) -> bool:
 
 
 def write_cover(pid: str, rs: dict, man: dict, variant: str = "instagram") -> Path:
-    """export/cover.png (or thumbnail-youtube.png): the click-worthy design of render/thumbs.py (AGENTS.md section 7),
-    from brief["thumbnail"] and the cover headline. Without Blender (or EXPOSIT_THUMBS=0) or when its render fails,
-    the plain template cover is written instead: the brand, the headline and the first iconflow or cards scene."""
+    """export/cover.png (or thumbnail-youtube.png): the design of render/thumbs.py (AGENTS.md section 7), when the
+    brief has a "thumbnail". Without one, without Blender (or EXPOSIT_THUMBS=0) or when the render fails, the plain template cover is written instead: the brand, the headline and the first iconflow or cards scene."""
     d = store.pdir(pid)
     p = store.get_production(pid)
     out = d / "export" / ("thumbnail-youtube.png" if variant == "youtube_short" else "cover.png")
@@ -673,8 +672,9 @@ def write_cover(pid: str, rs: dict, man: dict, variant: str = "instagram") -> Pa
     from .render import blender3d, thumbs
     checkfile = d / "thumbnails" / f"{out.stem}.check.json"
     checkfile.unlink(missing_ok=True)
-    problem = "Blender is not available"
-    if config.env("EXPOSIT_THUMBS", "1") != "0" and blender3d.available():
+    problem = "Blender is not available" if brief.get("thumbnail") else "brief.thumbnail is not set (AGENTS.md section 7)"
+    # the hardware objects and screens say what the video is about, so they are never picked automatically
+    if config.env("EXPOSIT_THUMBS", "1") != "0" and brief.get("thumbnail") and blender3d.available():
         try:
             st = store.get_settings()                          # the brand follows the target (AGENTS.md section 7)
             if variant == "youtube_short":
@@ -686,9 +686,7 @@ def write_cover(pid: str, rs: dict, man: dict, variant: str = "instagram") -> Pa
             (d / "thumbnails").mkdir(parents=True, exist_ok=True)
             meta = thumbs.render(spec, out, d / "thumbnails", log=log.info, meta_out=d / "thumbnails" / f"{out.stem}.json")
             q = qc_final.thumbnail_click(out, meta)
-            checkfile.write_text(json.dumps({"passed": bool(q["ok"]), "detail": json.dumps(q["value"]) +
-                                             ("" if brief.get("thumbnail") else " Automatic headline, no labels: set brief.thumbnail "
-                                              "(AGENTS.md section 7).")}), encoding="utf-8")
+            checkfile.write_text(json.dumps({"passed": bool(q["ok"]), "detail": json.dumps(q["value"])}), encoding="utf-8")
             return out
         except Exception as e:                               # noqa: BLE001  a cover never blocks an export
             problem = f"{type(e).__name__}: {e}"

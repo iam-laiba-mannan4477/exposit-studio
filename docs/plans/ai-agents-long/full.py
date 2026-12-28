@@ -157,7 +157,7 @@ def cmd_qc():
     from exposit import qc_final
     tl, _ = build()
     src = MP4 if MP4.exists() else OUT / "joined.mp4"
-    thumbs = [str(p) for p in (EXPORT / "thumbnail-a.png", EXPORT / "thumbnail-b.png", EXPORT / "thumbnail-c.png") if p.exists()]
+    thumbs = [str(p) for p in (EXPORT / "thumbnail-a.png", EXPORT / "thumbnail-b.png") if p.exists()]
     ch = qc_final.run(str(src), expect=dict(w=1920, h=1080, fps=30, duration=tl.end), long_form=True, thumbnails=thumbs)
     rep = qc_final.report_md(ch)
     flat = [f.stem for f in sorted((P / "out" / "blender").glob("shot*.json")) if not json.loads(f.read_text())["dir"]]
@@ -193,7 +193,7 @@ def cmd_srt():
 
 
 def cmd_thumbs():
-    """The three variants of thumbnails.json (AGENTS.md section 7), their 160 px preview sheet and their checks."""
+    """The two variants of thumbnails.json (AGENTS.md section 7), their 160 px preview sheet and their checks."""
     from exposit import qc_final
     from exposit.render import thumbs
     specs = json.loads((P / "thumbnails.json").read_text(encoding="utf-8"))

@@ -160,36 +160,40 @@ Every production uses these by default; do not turn them off without the owner's
 
 ## 7. Thumbnails and covers (standing rule from the channel owner, 2026-12-28)
 
-Applies to EVERY video: long-form thumbnails, Shorts covers and Instagram covers. They must be extraordinary and
-click-worthy. Follow these principles only; never copy another creator's layout or branding, and use no company logos
-and no real faces.
+Applies to EVERY video: long-form thumbnails, Shorts covers and Instagram covers. The look is professional, realistic
+tech: **realistic hardware, condensed font, no cartoon objects/outlines.** Follow principles only; never copy another
+creator's layout or branding, and use no company logos and no real faces.
 
-- Headline of 1-3 words, HUGE heavy ALL-CAPS, top third: white, with one word as a glowing orange/amber gradient, thick
-  dark outline and drop shadow. It must read when the image is 160 px wide. A small subline is allowed.
-- 2-4 glossy 3D objects rendered in Blender (rim light, glow, reflective materials), one large brightest "hero",
-  joined by thick glowing orange arrows that tell the story left to right (top to bottom on 9:16). Add more objects
-  only when the owner asks for them.
-- A one-word ALL-CAPS label under each object.
-- Dark navy/blue background, subtle grid and depth glow, strong blue/orange contrast.
+- Objects are realistic hardware and UI with PBR materials: a glass browser window with a real chat UI (APP), an AI
+  processor on a circuit board with heatsink fins and a glowing orange core, etched "AI" only (AGENT, the hero: biggest
+  and brightest), rack servers with a terminal/API panel (TOOLS), a metal database cylinder with documents (DATA).
+  No toy shapes, clip art or plastic.
+- Cycles lighting: orange key, blue rim, glossy dark floor, subtle depth of field, bloom, soft haze.
+- Straight glowing orange arrows left to right (APP -> AGENT -> TOOLS; top to bottom on 9:16), a thin blue line
+  AGENT -> DATA.
+- Headline of 1-3 words in Anton (condensed heavy, ALL CAPS): white plus one orange-amber gradient word, thin dark edge,
+  outer glow, slight bevel. No thick outline. It must read when the image is 160 px wide.
+- Labels: condensed white ALL CAPS, one word, small, light shadow only, no stroke.
 - Branding follows the target, never the brief: Instagram covers (`cover.png`) keep the **TechHub** badge; only YouTube
   thumbnails (long-form and Shorts) use the small **"Tech with Laiba"** mark. Never bottom-right (YouTube draws the
   duration there). In the tool: `spec["target"]` = `"instagram"` or `"youtube"` (default).
 - 1280x720 PNG under 2 MB (long-form); 1080x1920 cover for Shorts and Reels.
-- QC: `qc_final.thumbnail_click` (size, readable and contrasted at 160 px, bottom-right clear, no text on text) must
-  pass. Then LOOK at the image and at a 160 px preview (`thumbs.preview_sheet`): passing checks does not make it striking.
+- QC: `qc_final.thumbnail_click` (size, readable and contrasted at 160 px, bottom-right clear, no text on text, headline
+  clear of the objects) must pass. Then LOOK at the image at full size and at 160 px (`thumbs.preview_sheet`): passing
+  checks does not make it professional.
 
-Tooling: `exposit/render/thumbs.py` (one Blender frame from `thumb_scene.py`, text and arrows in PIL; about 30-60 s).
-Object kinds: chat, core, tools, db, shield, approve, think, result (add new ones in `thumb_scene.py`). Layouts: flow,
-guarded, ring. Set the production's design in its brief BEFORE the export; the fallback without it has no labels:
+Tooling: `exposit/render/thumbs.py` (one 144-sample Cycles frame from `thumb_scene.py`, text in PIL; a few minutes on 2
+CPUs). Object kinds: app, agent (required), tools, data. Variants: front, angled. These objects show an AI-agent system:
+**a video on another subject needs its own hardware modelled in `thumb_scene.py` first**. Set the production's design in
+its brief BEFORE the export:
 
 ```json
-"thumbnail": {"words": [["AI", "white"], ["AGENTS", "orange"]], "layout": "flow",
-  "objects": [{"slot": "left", "kind": "chat", "label": "CHAT"}, {"slot": "hero", "kind": "core", "label": "AGENT"},
-              {"slot": "right", "kind": "tools", "label": "TOOLS"}],
-  "links": [["left", "hero"], ["hero", "right"]]}
+"thumbnail": {"words": [["AI", "white"], ["AGENTS", "orange"]], "variant": "front",
+  "objects": [{"kind": "app", "label": "APP"}, {"kind": "agent", "label": "AGENT"}, {"kind": "tools", "label": "TOOLS"}],
+  "chat": [["user", "Where is my order?"], ["agent", "It arrives Friday."]], "terminal": ["POST /tools/get_order", "200 OK"]}
 ```
 
-`director.write_cover` uses it for `cover.png` and `thumbnail-youtube.png`, runs the QC and adds the result to the
-final checks. Long-form productions keep their variants in
-`docs/plans/<video>/thumbnails.json` (example: `docs/plans/ai-agents-long/`). Without Blender the plain template cover
-is written and a warning is logged: that does not meet this rule, so say so at the gate.
+`director.write_cover` uses it for `cover.png` and `thumbnail-youtube.png`, runs the QC and adds the result to the final
+checks. Without `brief.thumbnail`, without Blender or when the render fails, the plain template cover is written and the
+final check says the rule is not met. Long-form productions keep their variants in `docs/plans/<video>/thumbnails.json`
+(example: `docs/plans/ai-agents-long/`).

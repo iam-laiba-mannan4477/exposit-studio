@@ -1,15 +1,8 @@
 {
- "a": {"words": [["AI", "white"], ["AGENTS", "orange"]], "layout": "flow",
-       "objects": [{"slot": "left", "kind": "chat", "label": "CHAT"}, {"slot": "hero", "kind": "core", "label": "AGENT"},
-                   {"slot": "right", "kind": "tools", "label": "TOOLS"}, {"slot": "below", "kind": "db", "label": "DATA"}],
-       "links": [["left", "hero"], ["hero", "right"], ["hero", "below"]]},
- "b": {"words": [["AI", "white"], ["AGENTS", "orange"]], "subline": "How companies build them", "layout": "guarded",
-       "objects": [{"slot": "left", "kind": "chat", "label": "CHAT"}, {"slot": "guard", "kind": "shield", "label": "GUARD"},
-                   {"slot": "hero", "kind": "core", "label": "AGENT"}, {"slot": "right", "kind": "tools", "label": "TOOLS"},
-                   {"slot": "check", "kind": "approve", "label": "APPROVE"}, {"slot": "below", "kind": "db", "label": "DATA"}],
-       "links": [["left", "guard"], ["guard", "hero"], ["hero", "right"], ["right", "check"], ["hero", "below"]]},
- "c": {"words": [["BUILD AI", "white"], ["AGENTS", "orange"]], "layout": "ring",
-       "objects": [{"slot": "n1", "kind": "think", "label": "THINK"}, {"slot": "hero", "kind": "core", "label": ""},
-                   {"slot": "n2", "kind": "tools", "label": "TOOL"}, {"slot": "n3", "kind": "result", "label": "RESULT"}],
-       "links": [["n1", "n2"], ["n2", "n3"], ["n3", "n1"]]}
+ "a": {"words": [["AI", "white"], ["AGENTS", "orange"]], "variant": "front",
+       "objects": [{"kind": "app", "label": "APP"}, {"kind": "agent", "label": "AGENT"},
+                   {"kind": "tools", "label": "TOOLS"}, {"kind": "data", "label": "DATA"}]},
+ "b": {"words": [["AI", "white"], ["AGENTS", "orange"]], "variant": "angled",
+       "objects": [{"kind": "app", "label": "APP"}, {"kind": "agent", "label": "AGENT"},
+                   {"kind": "tools", "label": "TOOLS"}, {"kind": "data", "label": "DATA"}]}
 }

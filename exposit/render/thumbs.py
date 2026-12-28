@@ -212,6 +212,14 @@ def arrow_light(img, links, unit):
             light = Image.new("RGB", img.size)
             light.paste((255, 120, 10), mask=m.filter(ImageFilter.GaussianBlur(blur * unit)))
             img = ImageChops.screen(img, light)
+        body = Image.new("L", img.size)                    # the arrow itself: only its orange pixels, along its line
+        ImageDraw.Draw(body).line([tuple(ln["a"]), tuple(ln["b"])], fill=255, width=int(64 * unit))
+        hue, sat, val = img.convert("HSV").split()
+        orange = ImageChops.multiply(ImageChops.multiply(hue.point(lambda v: 255 if 10 <= v <= 32 else 0),
+                                                         sat.point(lambda v: 255 if v > 110 else 0)),
+                                     val.point(lambda v: 255 if v > 170 else 0))
+        brighter = Image.merge("HSV", (hue, sat, val.point(lambda v: min(255, int(v * 1.12))))).convert("RGB")
+        img = Image.composite(brighter, img, ImageChops.multiply(body, orange))
     return img
 
 
@@ -286,23 +294,28 @@ def headline(img, spec, unit):
     return boxes
 
 
-def labels(img, spec, objects, unit):
-    """A small label under each object (its box in the render); beside it when it would leave the frame."""
+def labels(img, spec, scene, unit):
+    """A label centred under each object (its box in the render); the database is centred on its cylinder, not on the
+    box that includes the documents. In the duration corner a label sits higher instead of moving sideways."""
     W, H = img.size
     portrait = H > W
     out = []
     for o in spec["objects"]:
         if not o["label"]:
             continue
-        x0, y0, x1, y1 = objects[o["kind"]]
-        f = font(44 if portrait else 32)
+        x0, y0, x1, y1 = scene["boxes"][o["kind"]]
+        f = font(44 if portrait else 38)
         w = f.getlength(o["label"])
         cx = (x0 + x1) / 2
         base = min(y1 + f.size * 1.15, (1660 if portrait else H - 22))
+        if o["kind"] == "data":                              # the blue line ends on the cylinder's axis
+            cx = next((ln["b"][0] for ln in scene.get("links", []) if ln["color"] == "blue"), cx)
         if portrait and o["kind"] == "app":                  # the hero sits close below: the label goes beside
             cx, base = x1 + 24 + w / 2, (y0 + y1) / 2 + f.size * 0.4
-        if o["kind"] == "tools":                             # keep clear of the duration corner
+        if portrait and o["kind"] == "tools":                # keep clear of the duration corner
             cx = min(cx, W * 0.80 - w / 2 - 6)
+        elif not portrait and cx + w / 2 > W * 0.80:
+            base = min(base, H * 0.84 - 3)
         x = min(max(cx - w / 2, 20), W - 20 - w)
         box = small_text(img, o["label"], f, (x, base), (236, 242, 255, 255), unit)
         out.append({"text": o["label"], "box": box, "cap": box[3] - box[1]})
@@ -337,7 +350,7 @@ def compose(spec: dict, render: Image.Image, scene: dict) -> tuple[Image.Image, 
     objects = scene["boxes"]
     img = arrow_light(grade(render.convert("RGB"), unit).convert("RGB"), scene.get("links", []), unit).convert("RGBA")
     head = headline(img, spec, unit)
-    lab = labels(img, spec, objects, unit)
+    lab = labels(img, spec, scene, unit)
     brand = brand_mark(img, spec, unit)
     meta = {"size": [W, H], "headline": head, "labels": lab, "brand": brand,
             "objects": [objects[o["kind"]] for o in spec["objects"]]}

@@ -62,8 +62,8 @@ run 7 "QA stills" 07_stills $PY $D/full.py stills
 # 9 export (1080p, CRF 23), captions, thumbnails, YouTube text; 8 QC runs on the export and the thumbnails
 run 9 "export video-youtube-long.mp4 (1080p, CRF 23)" 09_export $PY $D/full.py export
 run 9 "subtitles.srt" 09_srt $PY $D/full.py srt
-run 10 "thumbnail-a.png + thumbnail-b.png" 10_thumbs $PY $D/full.py thumbs
+run 10 "thumbnails A/B/C + 160 px sheet" 10_thumbs $PY $D/full.py thumbs
 run 10 "youtube-long.txt (real chapter times)" 10_meta $PY $D/full.py meta
 run 8 "full QC suite (loudness, banding, VMAF, safe zones, thumbnails)" 08_qc $PY $D/full.py qc
 
-say "ALL DONE in $(( ($(date +%s) - T0) / 60 )) min. Output: $D/export/ (video-youtube-long.mp4, subtitles.srt, thumbnail-a.png, thumbnail-b.png, youtube-long.txt), QC: $D/out/qc-report-full.md"
+say "ALL DONE in $(( ($(date +%s) - T0) / 60 )) min. Output: $D/export/ (video-youtube-long.mp4, subtitles.srt, thumbnail-a/b/c.png, youtube-long.txt), QC: $D/out/qc-report-full.md"

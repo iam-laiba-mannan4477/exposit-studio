@@ -215,7 +215,7 @@ async def put_brief(pid: str, req: Request):
     need(pid)
     b = await req.json()
     brief = store.read_json(pid, "brief.json", {})
-    for k in ("quality", "theme", "voice", "voice_speed", "review_mode", "title", "format", "engine_version", "cover_headline",
+    for k in ("quality", "theme", "voice", "voice_speed", "review_mode", "title", "format", "engine_version", "cover_headline", "thumbnail",
               "three_d", "music", "duration", "score",
               "caption_instagram", "youtube_title", "youtube_description", "disclaimers", "hashtags"):
         if k in b:

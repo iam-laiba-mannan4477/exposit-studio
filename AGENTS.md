@@ -59,7 +59,7 @@ rendered once; only the end slide is rendered twice, and each video is joined fr
 (`director.VARIANTS`, `director.youtube_end`, `director.assemble`).
 
 1. **Instagram Reel** -> `export/video-instagram.mp4` (the TechHub end slide, from the `end_slide_*` settings;
-   also copied to `video.mp4` for the studio's player) + `cover.png` (TechHub badge) + `caption-instagram.txt`.
+   also copied to `video.mp4` for the studio's player) + `cover.png` (section 7) + `caption-instagram.txt`.
 2. **YouTube Short** -> `export/video-youtube-short.mp4`:
    - end slide narrated (same voice, 0.55 s pauses): "If you want tech to make sense to you," / "Like." / "Share." /
      "And subscribe to Tech with Laiba." On screen, line by line as spoken: "If you want tech" / "to make sense to
@@ -67,7 +67,7 @@ rendered once; only the end slide is rendered twice, and each video is joined fr
    - "Laiba" is pronounced LAI-bah (pronunciation table: "Lye-bah");
    - 9:16, 1080x1920, under 3 minutes; end-slide text inside `youtube_safe_area` (clear of the right-side buttons
      and the bottom title area);
-   - `thumbnail-youtube.png` with "Tech with Laiba" branding instead of the TechHub badge;
+   - `thumbnail-youtube.png` (section 7);
    - `youtube.txt`: title under 70 characters, description, sources, disclaimers, 3-5 hashtags including #Shorts.
      A brief may set `youtube_title`, `youtube_description`, `caption_instagram`, `disclaimers`, `hashtags`.
 
@@ -157,3 +157,36 @@ Every production uses these by default; do not turn them off without the owner's
 - **Chapters and timeline:** long-form exports carry MP4 chapters (`compose.add_chapters`), pass
   `compose.check_chapters`, and use the same times for the description (`compose.youtube_timestamps`). Every
   production also writes `<production>.otio` (`otio_export.write`) next to the export so the owner can edit it.
+
+## 7. Thumbnails and covers (standing rule from the channel owner, 2026-12-28)
+
+Applies to EVERY video: long-form thumbnails, Shorts covers and Instagram covers. They must be extraordinary and
+click-worthy. Follow these principles only; never copy another creator's layout or branding, and use no company logos
+and no real faces.
+
+- Headline of 1-3 words, HUGE heavy ALL-CAPS, top third: white, with one word as a glowing orange/amber gradient, thick
+  dark outline and drop shadow. It must read when the image is 160 px wide. A small subline is allowed.
+- 2-4 glossy 3D objects rendered in Blender (rim light, glow, reflective materials), one large brightest "hero",
+  joined by thick glowing orange arrows that tell the story left to right (top to bottom on 9:16). Add more objects
+  only when the owner asks for them.
+- A one-word ALL-CAPS label under each object.
+- Dark navy/blue background, subtle grid and depth glow, strong blue/orange contrast.
+- A small "Tech with Laiba" mark, never bottom-right (YouTube draws the duration there).
+- 1280x720 PNG under 2 MB (long-form); 1080x1920 cover for Shorts and Reels.
+- QC: `qc_final.thumbnail_click` (size, readable and contrasted at 160 px, bottom-right clear, no text on text) must
+  pass. Then LOOK at the image and at a 160 px preview (`thumbs.preview_sheet`): passing checks does not make it striking.
+
+Tooling: `exposit/render/thumbs.py` (one Blender frame from `thumb_scene.py`, text and arrows in PIL; about 30-60 s).
+Object kinds: chat, core, tools, db, shield, approve, think, result (add new ones in `thumb_scene.py`). Layouts: flow,
+guarded, ring. Set the production's design in its brief BEFORE the export; the fallback without it has no labels:
+
+```json
+"thumbnail": {"words": [["AI", "white"], ["AGENTS", "orange"]], "layout": "flow",
+  "objects": [{"slot": "left", "kind": "chat", "label": "CHAT"}, {"slot": "hero", "kind": "core", "label": "AGENT"},
+              {"slot": "right", "kind": "tools", "label": "TOOLS"}],
+  "links": [["left", "hero"], ["hero", "right"]]}
+```
+
+`director.write_cover` uses it for `cover.png` and `thumbnail-youtube.png`. Long-form productions keep their variants in
+`docs/plans/<video>/thumbnails.json` (example: `docs/plans/ai-agents-long/`). Without Blender the plain template cover
+is written and a warning is logged: that does not meet this rule, so say so at the gate.

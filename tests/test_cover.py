@@ -1,11 +1,13 @@
 """Cover image written with every export."""
 import io
 
+import pytest
+
 from PIL import Image
 
 from conftest import example
-from exposit import cli, director, store
-from exposit.render import design, engine
+from exposit import cli, director, qc_final, store
+from exposit.render import design, engine, thumbs
 
 
 def _cover(portrait, visual=True):
@@ -67,3 +69,34 @@ def test_regenerate_cover_uses_the_cover_headline(client):
     assert r.status_code == 200 and r.json()["name"] == "cover.png"
     assert "makes sense." in texts and "HTTP request" not in texts.split("makes sense.")[0][-40:]
     assert "cover.png" in [f["name"] for f in client.get(f"/api/productions/{pid}").json()["exports"]]
+
+
+# ---------------------------------------------------------------- the click-worthy design (render/thumbs.py, no Blender)
+def _spec(size):
+    return {"words": [["AI", "white"], ["AGENTS", "orange"]], "size": size, "layout": "flow",
+            "objects": [{"slot": "left", "kind": "chat", "label": "chat"}, {"slot": "hero", "kind": "core", "label": "agent"},
+                        {"slot": "right", "kind": "tools", "label": "tools"}],
+            "links": [["left", "hero"], ["hero", "right"]]}
+
+
+@pytest.mark.parametrize("size", [[1280, 720], [1080, 1920]])
+def test_designed_thumbnail_passes_its_checks(tmp_path, size):
+    spec = thumbs.clean_spec(_spec(size))
+    img, meta = thumbs.compose(spec, Image.new("RGBA", tuple(size)))     # an empty 3D layer
+    img.save(tmp_path / "t.png", optimize=True)
+    check = qc_final.thumbnail_click(tmp_path / "t.png", meta)
+    assert check["ok"], check["value"]
+
+
+def test_thumbnail_check_fails_when_the_timestamp_corner_is_used(tmp_path):
+    img, meta = thumbs.compose(thumbs.clean_spec(_spec([1280, 720])), Image.new("RGBA", (1280, 720)))
+    img.save(tmp_path / "t.png")
+    meta["brand"]["box"] = [1100, 660, 1270, 710]
+    assert not qc_final.thumbnail_click(tmp_path / "t.png", meta)["ok"]
+
+
+def test_thumbnail_spec_rules():
+    spec = thumbs.clean_spec(thumbs.spec_for({}, "How an HTTP request works", True, "Tech with Laiba"))
+    assert [w for w, _ in spec["words"]] == ["HTTP", "REQUEST", "WORKS"] and spec["size"] == [1080, 1920]
+    with pytest.raises(ValueError):
+        thumbs.clean_spec(dict(_spec([1280, 720]), words=[["ONE TWO THREE FOUR", "white"]]))

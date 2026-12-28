@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 _tmp = tempfile.mkdtemp(prefix="exposit-test-")
 os.environ["EXPOSIT_DATA"] = _tmp
+os.environ["EXPOSIT_THUMBS"] = "0"                        # no Blender renders for covers in tests
 os.environ.pop("EXPOSIT_LLM_API_KEY", None)
 
 EX = ROOT / "examples" / "http-request-journey"

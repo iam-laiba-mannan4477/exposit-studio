@@ -4,10 +4,12 @@ It is plain code, not a model. It hands work to roles (through the provider adap
 deterministic tools (voice, renderer, ffmpeg), validates what comes back, and decides what is stale.
 """
 from __future__ import annotations
-import json, shutil, time, zipfile
+import json, logging, shutil, time, zipfile
 from pathlib import Path
 from . import config, store, roles, providers, gates, knowledge, tts, sound, compose, schemas, scout
 from .render import engine
+
+log = logging.getLogger(__name__)
 
 ORDER = store.STAGES  # research, strategy, script, storyboard, produce, export
 AUTO_GATED = ("research", "script", "storyboard")
@@ -659,10 +661,24 @@ def _run_export(pid: str, ctx: Ctx) -> bool:
 
 
 def write_cover(pid: str, rs: dict, man: dict, variant: str = "instagram") -> Path:
-    """export/cover.png in the production's template: the brand (the end slide's brand line) as the kicker, the
-    production title as the headline, and the first iconflow or cards scene as the visual."""
+    """export/cover.png (or thumbnail-youtube.png): the click-worthy design of render/thumbs.py (AGENTS.md section 7),
+    from brief["thumbnail"] and the cover headline. Without Blender (or EXPOSIT_THUMBS=0) or when its render fails,
+    the plain template cover is written instead: the brand, the headline and the first iconflow or cards scene."""
     d = store.pdir(pid)
     p = store.get_production(pid)
+    out = d / "export" / ("thumbnail-youtube.png" if variant == "youtube_short" else "cover.png")
+    brief = _brief(pid)
+    headline = (brief.get("cover_headline") or "").strip() or p["title"]
+    from .render import blender3d, thumbs
+    if config.env("EXPOSIT_THUMBS", "1") != "0" and blender3d.available():
+        try:
+            brand = store.get_settings().get("youtube_brand") or store.DEFAULT_SETTINGS["youtube_brand"]
+            spec = thumbs.spec_for(brief, headline, rs["h"] > rs["w"], brand)
+            (d / "thumbnails").mkdir(parents=True, exist_ok=True)
+            thumbs.render(spec, out, d / "thumbnails", log=log.info, meta_out=d / "thumbnails" / f"{out.stem}.json")
+            return out
+        except Exception as e:                               # noqa: BLE001  a cover never blocks an export
+            log.warning("thumbnail design failed (%s: %s); writing the plain cover", type(e).__name__, e)
     board = store.read_json(pid, "storyboard/board.json", {"scenes": []})
     vis = next((s for s in board["scenes"] if s.get("cover")), None) or         next((s for kind in ("iconflow", "cards", "compare", "sequence", "motion") for s in board["scenes"] if s.get("treatment") == kind), None)
     visual = None
@@ -680,9 +696,7 @@ def write_cover(pid: str, rs: dict, man: dict, variant: str = "instagram") -> Pa
         brand = st.get("youtube_brand") or store.DEFAULT_SETTINGS["youtube_brand"]
     else:
         brand = next((l.get("text", "") for l in st.get("end_slide_lines", []) if isinstance(l, dict) and l.get("brand")), "")
-    headline = (_brief(pid).get("cover_headline") or "").strip() or p["title"]
     png = engine.render_cover(rs["theme"], headline, brand, visual, rs["h"] > rs["w"], brand)
-    out = d / "export" / ("thumbnail-youtube.png" if variant == "youtube_short" else "cover.png")
     out.write_bytes(png)
     return out
 

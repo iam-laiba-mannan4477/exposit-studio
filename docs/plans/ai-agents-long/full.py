@@ -157,7 +157,7 @@ def cmd_qc():
     from exposit import qc_final
     tl, _ = build()
     src = MP4 if MP4.exists() else OUT / "joined.mp4"
-    thumbs = [str(p) for p in (EXPORT / "thumbnail-a.png", EXPORT / "thumbnail-b.png") if p.exists()]
+    thumbs = [str(p) for p in (EXPORT / "thumbnail-a.png", EXPORT / "thumbnail-b.png", EXPORT / "thumbnail-c.png") if p.exists()]
     ch = qc_final.run(str(src), expect=dict(w=1920, h=1080, fps=30, duration=tl.end), long_form=True, thumbnails=thumbs)
     rep = qc_final.report_md(ch)
     flat = [f.stem for f in sorted((P / "out" / "blender").glob("shot*.json")) if not json.loads(f.read_text())["dir"]]
@@ -193,35 +193,19 @@ def cmd_srt():
 
 
 def cmd_thumbs():
-    import skia
-    import kit
-    from kit import rgb, text, paint, LAYER, rrect
-    EXPORT.mkdir(exist_ok=True)
-    W, H = 1280, 720
-
-    def base():
-        s = skia.Surface(W, H); c = s.getCanvas(); c.clear(rgb("#0B0B0F"))
-        c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=skia.GradientShader.MakeRadial((W * 0.75, H * 0.3), 700,
-                   [rgb("#26264A"), rgb("#0B0B0F")])))
-        return s, c
-
-    def layers(c, x0, y0):                              # the growing diagram as stacked layer bars (one colour per layer)
-        for k, key in enumerate(["infra", "obs", "security", "tools", "knowledge", "core"]):
-            rrect(c, x0, y0 + k * 44, 430 - k * 30, 34, 10, fill=LAYER[key], a=0.92 if key != "core" else 1.0)
-
-    s, c = base()                                       # A: the promise
-    text(c, "HOW COMPANIES", 70, 215, 100, kit.TEXT, "Bold")
-    text(c, "BUILD AI AGENTS", 70, 330, 100, kit.TEXT, "Bold")
-    text(c, "from zero to production", 74, 410, 46, LAYER["knowledge"], "SemiBold")
-    layers(c, 780, 420)
-    s.makeImageSnapshot().save(str(EXPORT / "thumbnail-a.png"))
-    s, c = base()                                       # B: the hook (the cold open's failure)
-    text(c, "REFUNDED TWICE.", 70, 230, 104, LAYER["security"], "Bold")
-    text(c, "Leaked a phone number.", 70, 340, 74, kit.TEXT, "Bold")
-    text(c, "An engineering problem.", 74, 430, 48, LAYER["warn"], "SemiBold")
-    layers(c, 780, 420)
-    s.makeImageSnapshot().save(str(EXPORT / "thumbnail-b.png"))
-    print("thumbnail-a.png, thumbnail-b.png in", EXPORT)
+    """The three variants of thumbnails.json (AGENTS.md section 7), their 160 px preview sheet and their checks."""
+    from exposit import qc_final
+    from exposit.render import thumbs
+    specs = json.loads((P / "thumbnails.json").read_text(encoding="utf-8"))
+    pngs = []
+    for k, spec in specs.items():
+        pngs.append(EXPORT / f"thumbnail-{k}.png")
+        thumbs.render(spec, pngs[-1], P / "out" / "thumbs")
+    thumbs.preview_sheet(pngs, EXPORT / "thumbnail-preview-160.png")
+    rep = qc_final.report_md([qc_final.thumbnail_click(p) for p in pngs])
+    print(rep)
+    if "FAIL" in rep:
+        sys.exit("thumbnail QC FAILED")
 
 
 def stamp(t):

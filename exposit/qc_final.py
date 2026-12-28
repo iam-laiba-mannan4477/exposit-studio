@@ -16,6 +16,7 @@ from __future__ import annotations
 import json, re, subprocess, tempfile
 from pathlib import Path
 import numpy as np
+from PIL import Image
 from . import config
 
 
@@ -176,13 +177,46 @@ def thumbnail(png, min_contrast=4.5, min_edges=0.04):
               f"at 168x94: contrast >= {min_contrast}:1, edges >= {min_edges:.0%}")
 
 
+def thumbnail_click(png, meta=None):
+    """A thumbnail made by render/thumbs.py, checked against its layout data (<png>.json): exact size (and < 2 MB at
+    1280x720), 1-3 headline words, each word at least 8 px tall and 4.5:1 when the image is 160 px wide, no two texts overlapping and nothing
+    in the bottom-right corner (YouTube draws the duration there)."""
+    png = Path(png)
+    meta = meta or json.loads(png.with_suffix(".json").read_text(encoding="utf-8"))
+    im = Image.open(png).convert("RGB")
+    W, H = im.size
+    k = 160 / W
+    small = np.asarray(im.resize((160, round(H * k)), Image.LANCZOS), np.float32)
+    words = [h for h in meta["headline"] if not h.get("sub")]
+    caps, ratios = [], []
+    for h in words:
+        x0, y0, x1, y1 = (v * k for v in h["box"])
+        L = _lum(small[max(0, int(y0) - 2):int(y1) + 3, max(0, int(x0) - 2):int(x1) + 3])
+        lo, hi = np.percentile(L, 12), np.percentile(L, 88)    # the outline / background against the letter faces
+        ratios.append(round(float((hi + 0.05) / (lo + 0.05)), 2))
+        caps.append(round(h["cap"] * k, 1))
+    corner = (W * 0.80, H * 0.84)
+    boxes = [h["box"] for h in meta["headline"] + meta["labels"] + [meta["brand"]]] + meta["objects"]
+    intruders = sum(1 for b in boxes if b[2] > corner[0] and b[3] > corner[1])
+    texts = [h["box"] for h in meta["headline"] + meta["labels"] + [meta["brand"]]]
+    clashes = sum(1 for i, a in enumerate(texts) for b in texts[i + 1:]
+                  if min(a[2], b[2]) > max(a[0], b[0]) and min(a[3], b[3]) > max(a[1], b[1]))
+    n_words = sum(len(h["text"].split()) for h in words)
+    size_ok = (W, H) in ((1280, 720), (1080, 1920)) and (W < H or png.stat().st_size < 2_000_000)
+    ok = size_ok and 1 <= n_words <= 3 and bool(caps) and min(caps) >= 8 and min(ratios) >= 4.5 and not intruders and not clashes
+    return _c(f"thumbnail {png.name}", ok,
+              {"size": f"{W}x{H}", "kb": png.stat().st_size // 1000, "words": n_words, "cap_px_at_160": caps,
+               "contrast_at_160": ratios, "corner_intruders": intruders, "text_overlaps": clashes},
+              "1280x720 < 2 MB or 1080x1920; 1-3 words, >= 8 px and >= 4.5:1 at 160 px wide; bottom-right clear; no text on text")
+
+
 def run(path, expect: dict | None = None, master=None, thumbnails=(), long_form=False) -> list[dict]:
     e = expect or {}
     out = [spec(path, e.get("w", 1920), e.get("h", 1080), e.get("fps", 30)), loudness(path), *banding_vmaf(path, master),
            levels(path)]
     if long_form:
         out += [end_screen(path), bottom_text(path)]
-    out += [thumbnail(t) for t in thumbnails]
+    out += [thumbnail_click(t) if Path(t).with_suffix(".json").exists() else thumbnail(t) for t in thumbnails]
     return out
 
 

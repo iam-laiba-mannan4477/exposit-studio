@@ -11,3 +11,8 @@ See "Commit and push after every change" in AGENTS.md. It applies in every sessi
 
 See "Two exports per production" in AGENTS.md. Every production exports an Instagram Reel and a YouTube Short with
 identical content; only the end slide differs.
+
+## Standing rule: click-worthy thumbnails and covers
+
+See "Thumbnails and covers" (section 7) in AGENTS.md. Every video (long-form, Shorts, Instagram) uses
+`exposit/render/thumbs.py`.

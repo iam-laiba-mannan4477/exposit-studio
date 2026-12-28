@@ -201,13 +201,15 @@ def thumbnail_click(png, meta=None):
     texts = [h["box"] for h in meta["headline"] + meta["labels"] + [meta["brand"]]]
     clashes = sum(1 for i, a in enumerate(texts) for b in texts[i + 1:]
                   if min(a[2], b[2]) > max(a[0], b[0]) and min(a[3], b[3]) > max(a[1], b[1]))
+    covered = sum(1 for h in words for o in meta["objects"]           # 6 px of slack: the boxes are generous
+                  if min(h["box"][2], o[2]) - max(h["box"][0], o[0]) > 6 and min(h["box"][3], o[3]) - max(h["box"][1], o[1]) > 6)
     n_words = sum(len(h["text"].split()) for h in words)
     size_ok = (W, H) in ((1280, 720), (1080, 1920)) and (W < H or png.stat().st_size < 2_000_000)
-    ok = size_ok and 1 <= n_words <= 3 and bool(caps) and min(caps) >= 8 and min(ratios) >= 4.5 and not intruders and not clashes
+    ok = size_ok and 1 <= n_words <= 3 and bool(caps) and min(caps) >= 8 and min(ratios) >= 4.5 and not intruders and not clashes and not covered
     return _c(f"thumbnail {png.name}", ok,
               {"size": f"{W}x{H}", "kb": png.stat().st_size // 1000, "words": n_words, "cap_px_at_160": caps,
-               "contrast_at_160": ratios, "corner_intruders": intruders, "text_overlaps": clashes},
-              "1280x720 < 2 MB or 1080x1920; 1-3 words, >= 8 px and >= 4.5:1 at 160 px wide; bottom-right clear; no text on text")
+               "contrast_at_160": ratios, "corner_intruders": intruders, "text_overlaps": clashes, "headline_on_objects": covered},
+              "1280x720 < 2 MB or 1080x1920; 1-3 words, >= 8 px and >= 4.5:1 at 160 px wide; bottom-right clear; no text on text; headline clear of the objects")
 
 
 def run(path, expect: dict | None = None, master=None, thumbnails=(), long_form=False) -> list[dict]:

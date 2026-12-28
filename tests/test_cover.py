@@ -96,7 +96,7 @@ def test_thumbnail_check_fails_when_the_timestamp_corner_is_used(tmp_path):
 
 
 def test_thumbnail_spec_rules():
-    spec = thumbs.clean_spec(thumbs.spec_for({}, "How an HTTP request works", True, "Tech with Laiba"))
+    spec = thumbs.clean_spec(thumbs.spec_for({}, "How an HTTP request works", True, "youtube"))
     assert [w for w, _ in spec["words"]] == ["HTTP", "REQUEST", "WORKS"] and spec["size"] == [1080, 1920]
     with pytest.raises(ValueError):
         thumbs.clean_spec(dict(_spec([1280, 720]), words=[["ONE TWO THREE FOUR", "white"]]))
@@ -119,3 +119,11 @@ def test_write_cover_uses_the_design_and_records_its_check(client, monkeypatch):
     director.write_cover(pid, rs, {"scenes": []})              # the plain cover is written, and the check says so
     [c] = director.cover_criterion(pid)
     assert not c["passed"] and "no render" in c["detail"]
+
+
+def test_brand_follows_the_target():
+    for target, brand in (("instagram", "TechHub"), ("youtube", "Tech with Laiba")):
+        spec = thumbs.clean_spec(thumbs.spec_for({"thumbnail": {"brand": "Other"}}, "AI agents", True, target))
+        assert spec["brand"] == brand
+        _, meta = thumbs.compose(spec, Image.new("RGBA", (1080, 1920)))
+        assert meta["brand"]["text"] == brand and meta["brand"]["box"][3] <= 1680

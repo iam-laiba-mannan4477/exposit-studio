@@ -676,8 +676,13 @@ def write_cover(pid: str, rs: dict, man: dict, variant: str = "instagram") -> Pa
     problem = "Blender is not available"
     if config.env("EXPOSIT_THUMBS", "1") != "0" and blender3d.available():
         try:
-            brand = store.get_settings().get("youtube_brand") or store.DEFAULT_SETTINGS["youtube_brand"]
-            spec = thumbs.spec_for(brief, headline, rs["h"] > rs["w"], brand)
+            st = store.get_settings()                          # the brand follows the target (AGENTS.md section 7)
+            if variant == "youtube_short":
+                target, brand = "youtube", st.get("youtube_brand") or store.DEFAULT_SETTINGS["youtube_brand"]
+            else:
+                target = "instagram"
+                brand = next((l.get("text", "") for l in st.get("end_slide_lines", []) if isinstance(l, dict) and l.get("brand")), "")
+            spec = thumbs.spec_for(brief, headline, rs["h"] > rs["w"], target, brand)
             (d / "thumbnails").mkdir(parents=True, exist_ok=True)
             meta = thumbs.render(spec, out, d / "thumbnails", log=log.info, meta_out=d / "thumbnails" / f"{out.stem}.json")
             q = qc_final.thumbnail_click(out, meta)

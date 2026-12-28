@@ -59,7 +59,7 @@ rendered once; only the end slide is rendered twice, and each video is joined fr
 (`director.VARIANTS`, `director.youtube_end`, `director.assemble`).
 
 1. **Instagram Reel** -> `export/video-instagram.mp4` (the TechHub end slide, from the `end_slide_*` settings;
-   also copied to `video.mp4` for the studio's player) + `cover.png` (section 7) + `caption-instagram.txt`.
+   also copied to `video.mp4` for the studio's player) + `cover.png` (TechHub badge; design in section 7) + `caption-instagram.txt`.
 2. **YouTube Short** -> `export/video-youtube-short.mp4`:
    - end slide narrated (same voice, 0.55 s pauses): "If you want tech to make sense to you," / "Like." / "Share." /
      "And subscribe to Tech with Laiba." On screen, line by line as spoken: "If you want tech" / "to make sense to
@@ -67,7 +67,7 @@ rendered once; only the end slide is rendered twice, and each video is joined fr
    - "Laiba" is pronounced LAI-bah (pronunciation table: "Lye-bah");
    - 9:16, 1080x1920, under 3 minutes; end-slide text inside `youtube_safe_area` (clear of the right-side buttons
      and the bottom title area);
-   - `thumbnail-youtube.png` (section 7);
+   - `thumbnail-youtube.png` with "Tech with Laiba" branding instead of the TechHub badge (section 7);
    - `youtube.txt`: title under 70 characters, description, sources, disclaimers, 3-5 hashtags including #Shorts.
      A brief may set `youtube_title`, `youtube_description`, `caption_instagram`, `disclaimers`, `hashtags`.
 
@@ -171,7 +171,9 @@ and no real faces.
   only when the owner asks for them.
 - A one-word ALL-CAPS label under each object.
 - Dark navy/blue background, subtle grid and depth glow, strong blue/orange contrast.
-- A small "Tech with Laiba" mark, never bottom-right (YouTube draws the duration there).
+- Branding follows the target, never the brief: Instagram covers (`cover.png`) keep the **TechHub** badge; only YouTube
+  thumbnails (long-form and Shorts) use the small **"Tech with Laiba"** mark. Never bottom-right (YouTube draws the
+  duration there). In the tool: `spec["target"]` = `"instagram"` or `"youtube"` (default).
 - 1280x720 PNG under 2 MB (long-form); 1080x1920 cover for Shorts and Reels.
 - QC: `qc_final.thumbnail_click` (size, readable and contrasted at 160 px, bottom-right clear, no text on text) must
   pass. Then LOOK at the image and at a 160 px preview (`thumbs.preview_sheet`): passing checks does not make it striking.

@@ -3,10 +3,10 @@ orange), 2-4 glossy 3D objects (one frame of Blender, thumb_scene.py) with one b
 one-word labels, a navy grid background and a small brand mark away from the bottom-right corner.
 
   render(spec, out_png, cache_dir) -> meta   (also written to <out>.json for qc_final.thumbnail_click)
-  spec_for(brief, title, portrait, brand)    a production's spec (director.write_cover)
+  spec_for(brief, title, portrait, target)   a production's spec (director.write_cover)
   preview_sheet(pngs, out)                   each image 160 px wide, as a viewer's phone shows it
 spec = {"words": [["AI", "white"], ["AGENTS", "orange"]], "subline": "", "layout": "flow"|"guarded"|"ring",
-        "size": [1280, 720] | [1080, 1920], "brand": "Tech with Laiba",
+        "size": [1280, 720] | [1080, 1920], "target": "youtube"|"instagram" (picks the brand),
         "objects": [{"slot", "kind", "label"}], "links": [["slot", "slot"]]}"""
 from __future__ import annotations
 import hashlib, json, math, subprocess, time
@@ -18,6 +18,7 @@ from . import blender3d as B
 
 FONT = Path(__file__).resolve().parents[1] / "assets" / "fonts" / "ArchivoBlack-Regular.ttf"
 SCENE = Path(__file__).with_name("thumb_scene.py")
+BRANDS = {"youtube": "Tech with Laiba", "instagram": "TechHub"}   # by target; AGENTS.md section 7
 KINDS = ("chat", "core", "tools", "db", "shield", "approve", "think", "result")
 SAMPLES, LIMIT = 48, 900
 
@@ -52,7 +53,8 @@ def clean_spec(spec: dict) -> dict:
         if len(o["label"].split()) > 1:
             raise ValueError(f"labels are one word: {o['label']}")
     return dict(spec, words=words, layout=layout, objects=objs, size=list(spec.get("size", (1280, 720))),
-                brand=spec.get("brand", "Tech with Laiba"), subline=spec.get("subline", "").upper())
+                target=spec.get("target", "youtube"),
+                brand=spec.get("brand") or BRANDS[spec.get("target", "youtube")], subline=spec.get("subline", "").upper())
 
 
 def placed(spec: dict) -> list[dict]:
@@ -293,6 +295,30 @@ def labels(img, spec, objs, unit):
     return boxes
 
 
+def brand_mark(img, spec):
+    """Bottom left (16:9) or bottom centre (9:16). Instagram: the badge (outlined pill, network icon); YouTube: text."""
+    W, H = img.size
+    d = ImageDraw.Draw(img)
+    f = font(34 if H > W else 26)
+    w = f.getlength(spec["brand"])
+    badge = spec["target"] == "instagram"
+    total = w + (f.size * 2.6 if badge else 0)
+    x, base = ((W - total) / 2 if H > W else 26), (1669 if H > W else H - 26)
+    if badge:
+        mid, h = base - f.size * 0.36, f.size * 0.68
+        box = [x, mid - h, x + total, mid + h]
+        d.rounded_rectangle(box, radius=h, fill=(8, 14, 38, 255), outline=(255, 152, 26, 255), width=3)
+        nodes = [(x + f.size * 0.75, mid + f.size * 0.22), (x + f.size * 1.45, mid + f.size * 0.22), (x + f.size * 1.1, mid - f.size * 0.3)]
+        d.line(nodes + nodes[:1], fill=(255, 196, 90, 255), width=3)
+        for nx, ny in nodes:
+            d.ellipse([nx - 5, ny - 5, nx + 5, ny + 5], fill=(255, 196, 90, 255))
+        x += f.size * 1.9
+    d.text((x, base), spec["brand"], font=f, fill=(214, 226, 255, 255), anchor="ls", stroke_width=3, stroke_fill=(5, 8, 22, 255))
+    if not badge:
+        box = list(d.textbbox((x, base), spec["brand"], font=f, anchor="ls"))
+    return {"text": spec["brand"], "box": box}
+
+
 def compose(spec: dict, render: Image.Image) -> tuple[Image.Image, dict]:
     W, H = spec["size"]
     unit = 1.25 if H > W else 1.0
@@ -312,12 +338,7 @@ def compose(spec: dict, render: Image.Image) -> tuple[Image.Image, dict]:
     img = rgb.convert("RGBA")
     head = headline(img, spec, unit)
     lab = labels(img, spec, objs, unit)
-    f = font(34 if H > W else 26)
-    bw = f.getlength(spec["brand"])
-    bx, by = ((W - bw) / 2, 1665) if H > W else (26, H - 26)
-    d = ImageDraw.Draw(img)
-    d.text((bx, by), spec["brand"], font=f, fill=(214, 226, 255, 255), anchor="ls", stroke_width=3, stroke_fill=(5, 8, 22, 255))
-    brand = {"text": spec["brand"], "box": list(d.textbbox((bx, by), spec["brand"], font=f, anchor="ls"))}
+    brand = brand_mark(img, spec)
     meta = {"size": [W, H], "headline": head, "labels": lab, "brand": brand,
             "objects": [[o["x"] - o["r"], o["y"] - o["r"], o["x"] + o["r"], o["y"] + o["r"]] for o in objs]}
     return img.convert("RGB"), meta
@@ -327,7 +348,7 @@ STOP = {"a", "an", "the", "how", "what", "why", "is", "are", "do", "does", "your
         "for", "with", "it", "its", "from", "that", "this", "when", "where", "you", "we"}
 
 
-def spec_for(brief: dict, title: str, portrait: bool, brand: str) -> dict:
+def spec_for(brief: dict, title: str, portrait: bool, target: str, brand: str = "") -> dict:
     """The production's spec: brief["thumbnail"] (words, subline, layout, objects, links) when given. Without it, up to
     three words of the headline (the last one orange) and an unlabelled chat -> core -> result flow."""
     own = dict((brief or {}).get("thumbnail") or {})
@@ -339,7 +360,7 @@ def spec_for(brief: dict, title: str, portrait: bool, brand: str) -> dict:
         own.update(layout="flow", links=[["left", "hero"], ["hero", "right"]],
                    objects=[{"slot": "left", "kind": "chat"}, {"slot": "hero", "kind": "core"}, {"slot": "right", "kind": "result"}])
     own["size"] = [1080, 1920] if portrait else [1280, 720]
-    own.setdefault("brand", brand)
+    own.update(target=target, brand=brand or BRANDS[target])     # the target decides, never the brief
     return own
 
 

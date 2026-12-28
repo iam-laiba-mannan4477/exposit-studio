@@ -215,3 +215,12 @@ Method: `calibrate.py` renders the frames around each cue at 480x270 with and wi
 | front desk card out | 124.714 | card hands over to the answer card |
 | interview answer card 2 | 124.814 | end-of-chapter summary card, after the sentence |
 | interview answer card 2 out | 124.864 | card leaves before the catch |
+
+# Final video: APPROVED by the owner (2026-12-28)
+
+`export/video-youtube-long.mp4` (not in git), sha256 `6043298e6ed915a1407cc02b0c55997f92703f74751f593dfb62834808059ffc`.
+The sections above cover the G3 preview only. For the full video (from `logs/run_all/`):
+- Final QC: PASS. Loudness -14.0 LUFS, true peak -1.2 dBTP.
+- Banding check: FAIL at warn level (CAMBI mean 6.05, rule <= 5).
+- Sync: 342 word cues, 0 outside the rule.
+- 3D shots: all rendered in Blender.

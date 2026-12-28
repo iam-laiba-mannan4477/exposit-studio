@@ -1,4 +1,4 @@
-# ai-agents-long: production plan (pending review)
+# ai-agents-long: production plan (final video APPROVED)
 
 Brief: `prompts/ai-agents-longform-youtube.md`. 16:9, 1920x1080, 9-10 min, one narrator (Chatterbox, ref_voice.wav).
 YouTube long-form only: no Instagram Reel or Short (the brief overrides AGENTS.md section 4).
@@ -73,3 +73,7 @@ export (1080p, CRF 23), subtitles.srt, thumbnails A/B, youtube-long.txt (chapter
 Progress: `~/run_all.log`; per-step logs in `logs/run_all/`; markers in `out/run_all/`.
 **Blocker:** `scenes.py` has scenes only for the cold open and chapters 1-2 (`Preview`). Chapters 3-10 and the outro (about 85 of
 the 115 lines) have no scene code yet (`scenes.Full`). `full.py check` stops the run before the render with that message.
+
+## Final video: APPROVED by the owner (2026-12-28)
+`export/video-youtube-long.mp4` (not in git), sha256 `6043298e6ed915a1407cc02b0c55997f92703f74751f593dfb62834808059ffc`.
+Earlier "pending review" notes above are history.

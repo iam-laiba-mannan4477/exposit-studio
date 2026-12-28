@@ -207,19 +207,19 @@ def cmd_thumbs():
 
     def layers(c, x0, y0):                              # the growing diagram as stacked layer bars (one colour per layer)
         for k, key in enumerate(["infra", "obs", "security", "tools", "knowledge", "core"]):
-            rrect(c, x0, y0 + k * 74, 430 - k * 30, 56, 14, fill=LAYER[key], a=0.92 if key != "core" else 1.0)
+            rrect(c, x0, y0 + k * 44, 430 - k * 30, 34, 10, fill=LAYER[key], a=0.92 if key != "core" else 1.0)
 
     s, c = base()                                       # A: the promise
-    text(c, "HOW COMPANIES", 70, 215, 100, kit.TEXT, "ExtraBold")
-    text(c, "BUILD AI AGENTS", 70, 330, 100, kit.TEXT, "ExtraBold")
+    text(c, "HOW COMPANIES", 70, 215, 100, kit.TEXT, "Bold")
+    text(c, "BUILD AI AGENTS", 70, 330, 100, kit.TEXT, "Bold")
     text(c, "from zero to production", 74, 410, 46, LAYER["knowledge"], "SemiBold")
-    layers(c, 780, 160)
+    layers(c, 780, 420)
     s.makeImageSnapshot().save(str(EXPORT / "thumbnail-a.png"))
     s, c = base()                                       # B: the hook (the cold open's failure)
-    text(c, "REFUNDED TWICE.", 70, 230, 104, LAYER["security"], "ExtraBold")
-    text(c, "Leaked a phone number.", 70, 340, 74, kit.TEXT, "ExtraBold")
+    text(c, "REFUNDED TWICE.", 70, 230, 104, LAYER["security"], "Bold")
+    text(c, "Leaked a phone number.", 70, 340, 74, kit.TEXT, "Bold")
     text(c, "An engineering problem.", 74, 430, 48, LAYER["warn"], "SemiBold")
-    layers(c, 780, 400)
+    layers(c, 780, 420)
     s.makeImageSnapshot().save(str(EXPORT / "thumbnail-b.png"))
     print("thumbnail-a.png, thumbnail-b.png in", EXPORT)
 

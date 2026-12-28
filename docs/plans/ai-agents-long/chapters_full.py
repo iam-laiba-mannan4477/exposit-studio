@@ -187,7 +187,7 @@ def ch7(f):
                                     dict(label="BLOCK THE RELEASE", icon="lock", layer="security", line="ch7_07", word="block")],
             "ch7_07", "Run", ("e", "ch7_07", 0.1))
     f.chip("REAL TRAFFIC", "evals", "ch7_08", "real", "obs", "activity", out=("e", "ch7_08"), dy=-98)
-    f.shot(5, "ch7_08", "After", ("e", "ch7_08", 0.1))
+    f.shot(5, "ch7_08", "After", ("s", "ch7_08", -1.5))     # ends before "real", so the REAL TRAFFIC chip shows
     f.board("tiles", "TWO CHECKS", [dict(label="DRIVING TEST", icon="flask-conical", layer="obs", line="ch7_09", word="driving", sub="before the licence"),
                                     dict(label="DASHCAM", icon="eye", layer="obs", line="ch7_09", word="dashcam", sub="after")],
             "ch7_09", "driving", ("e", "ch7_09", 0.1))
@@ -240,7 +240,7 @@ def ch8(f):
     f.chip("TRACE: EVERY STEP", "obs", "ch8_11", "trace", "obs", "activity", out=("e", "ch8_11"), dy=-98, dx=-60)
     f.chip("TOKEN COUNTER", "obs", "ch8_12", "tokens", "obs", "list", out=("e", "ch8_12"), dy=98, dx=-60)
     f.chip("COST PER CONVERSATION", "obs", "ch8_12", "cost", "warn", "gauge", out=("e", "ch8_12"), dy=160, dx=-60, size=28)
-    f.board("bars", "LATENCY: HOW LONG DO REQUESTS WAIT?", [dict(label="p50", val=0.22, sub="0.9 s", layer="obs", line="ch8_13", word="p99"),
+    f.board("bars", "LATENCY: HOW LONG DO REQUESTS WAIT?", [dict(label="p50", val=0.22, sub="0.9 s", layer="obs", line="ch8_13", word="is"),
                                                           dict(label="p95", val=0.5, sub="2.1 s", layer="obs", line="ch8_13", word="wait"),
                                                           dict(label="p99", val=0.85, sub="3.6 s", layer="warn", line="ch8_13", word="beat")],
             "ch8_13", "latency", ("e", "ch8_13", 0.1), y0=440)

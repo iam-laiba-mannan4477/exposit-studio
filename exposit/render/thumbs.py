@@ -28,11 +28,11 @@ LAYOUTS = {
     "guarded": {False: {"left": (105, 428, 76), "guard": (318, 428, 68), "hero": (590, 420, 124), "right": (895, 428, 86),
                         "check": (1165, 428, 78), "below": (805, 628, 60)},
                 True: {"left": (230, 845, 105), "guard": (850, 845, 105), "hero": (540, 1135, 160), "right": (230, 1440, 108),
-                       "check": (850, 1440, 105), "below": (540, 1512, 70)}},
-    "ring": {False: {"hero": (640, 385, 140), "n1": (225, 395, 108), "n2": (1055, 395, 108), "n3": (640, 626, 68)},
+                       "check": (850, 1440, 105), "below": (905, 1125, 72)}},
+    "ring": {False: {"hero": (640, 372, 134), "n1": (225, 395, 108), "n2": (1055, 395, 108), "n3": (640, 590, 58)},
              True: {"hero": (540, 1100, 188), "n1": (255, 800, 130), "n2": (825, 800, 130), "n3": (540, 1425, 118)}},
 }
-SIDE_LABEL = {"below", ("ring", "n3")}
+SIDE_LABEL = {"below"}
 
 
 def font(size):
@@ -132,8 +132,8 @@ def _head(d, tip, ang, s, fill):
                (tip[0] - s * math.cos(ang + 0.62), tip[1] - s * math.sin(ang + 0.62))], fill=fill)
 
 
-def _paths(spec, objs, unit):
-    """Each link as a list of points that stops short of both objects."""
+def _paths(spec, objs, unit, avoid=()):
+    """Each link as a list of points that stops short of both objects and of the label boxes in `avoid`."""
     by = {o["slot"]: o for o in objs}
     out = []
     for a, b in spec.get("links", []):
@@ -153,6 +153,12 @@ def _paths(spec, objs, unit):
             pts = [(p["x"] + (q["x"] - p["x"]) * i / 200, p["y"] + (q["y"] - p["y"]) * i / 200) for i in range(201)]
         pts = [pt for pt in pts if math.dist(pt, (p["x"], p["y"])) > p["r"] * 1.06 + 4 * unit
                and math.dist(pt, (q["x"], q["y"])) > q["r"] * 1.06 + 4 * unit]
+        def on_label(pt, m=24 * unit):                     # the margin is about half an arrow head
+            return any(x0 - m < pt[0] < x1 + m and y0 - m < pt[1] < y1 + m for x0, y0, x1, y1 in avoid)
+        while pts and on_label(pts[0]):
+            pts.pop(0)
+        while pts and on_label(pts[-1]):
+            pts.pop()
         if len(pts) > 1:
             out.append(pts)
     return out
@@ -267,6 +273,7 @@ def headline(img, spec, unit):
 
 
 def labels(img, spec, objs, unit):
+    """Draws the one-word labels on `img`; returns their boxes."""
     boxes = []
     for o in objs:
         if not o["label"]:
@@ -275,8 +282,7 @@ def labels(img, spec, objs, unit):
         hero = o["slot"] == "hero"
         f = font((54 if hero else 44) if portrait else (46 if hero else 36))
         w = f.getlength(o["label"])
-        side = ((spec["layout"], o["slot"]) == ("flow", "left") if portrait
-                else o["slot"] in SIDE_LABEL or (spec["layout"], o["slot"]) in SIDE_LABEL)
+        side = (spec["layout"], o["slot"]) == ("flow", "left") if portrait else o["slot"] in SIDE_LABEL
         if side:
             xy = (o["x"] + o["r"] * 1.25, o["y"] + f.size * 0.35)
         else:
@@ -293,7 +299,8 @@ def compose(spec: dict, render: Image.Image) -> tuple[Image.Image, dict]:
     objs = placed(spec)
     hero = next((o for o in objs if o["slot"] == "hero"), objs[0])
     img = background(W, H, hero)
-    paths = _paths(spec, objs, unit)
+    boxes_only = labels(Image.new("RGBA", (W, H)), spec, objs, unit)
+    paths = _paths(spec, objs, unit, [b["box"] for b in boxes_only])
     img.alpha_composite(arrows((W, H), paths, unit))
     under = Image.new("L", (W, H))                         # a soft dark pool so each object separates from the grid
     d = ImageDraw.Draw(under)

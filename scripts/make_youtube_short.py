@@ -128,6 +128,7 @@ def make(pid: str, title: str = "", hashtags: list[str] | None = None, disclaime
     checks = compose.checks(str(out), {"width": rs["w"], "height": rs["h"], "fps": rs["fps"], "duration": director._target_seconds(b),
                                        "tolerance": max(3.0, 0.08 * director._target_seconds(b)), "exclude_tail": entry["duration"],
                                        "empty_skip": director.empty_skip(vman), "end_slide": [cut, cut + entry["duration"]]})
+    checks += director.cover_criterion(pid, "youtube_short")
     checks.append({"name": "Under 3 minutes", "passed": full < director.SHORTS_MAX_SECONDS, "detail": f"{full:.1f} s"})
     checks.append({"name": "Content unchanged (cut at the end slide)", "passed": abs(full - (cut + entry["duration"])) < 0.1,
                    "detail": f"content 0-{cut:.3f} s from video.mp4, end slide {entry['duration']:.3f} s"})

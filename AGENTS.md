@@ -187,6 +187,7 @@ guarded, ring. Set the production's design in its brief BEFORE the export; the f
   "links": [["left", "hero"], ["hero", "right"]]}
 ```
 
-`director.write_cover` uses it for `cover.png` and `thumbnail-youtube.png`. Long-form productions keep their variants in
+`director.write_cover` uses it for `cover.png` and `thumbnail-youtube.png`, runs the QC and adds the result to the
+final checks. Long-form productions keep their variants in
 `docs/plans/<video>/thumbnails.json` (example: `docs/plans/ai-agents-long/`). Without Blender the plain template cover
 is written and a warning is logged: that does not meet this rule, so say so at the gate.

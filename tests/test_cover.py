@@ -100,3 +100,22 @@ def test_thumbnail_spec_rules():
     assert [w for w, _ in spec["words"]] == ["HTTP", "REQUEST", "WORKS"] and spec["size"] == [1080, 1920]
     with pytest.raises(ValueError):
         thumbs.clean_spec(dict(_spec([1280, 720]), words=[["ONE TWO THREE FOUR", "white"]]))
+
+
+def test_write_cover_uses_the_design_and_records_its_check(client, monkeypatch):
+    from exposit.render import blender3d
+    monkeypatch.setenv("EXPOSIT_THUMBS", "1")
+    monkeypatch.setattr(blender3d, "available", lambda: True)
+    monkeypatch.setattr(thumbs, "render_objects", lambda spec, cache, log=print: Image.new("RGBA", tuple(spec["size"])))
+    pid = cli.create_from_example(fmt="9:16")
+    rs = director.render_settings(pid)
+    assert Image.open(director.write_cover(pid, rs, {"scenes": []})).size == (1080, 1920)
+    [c] = director.cover_criterion(pid)
+    assert c["passed"], c["detail"]
+
+    def broken(*a, **k):
+        raise RuntimeError("no render")
+    monkeypatch.setattr(thumbs, "render_objects", broken)
+    director.write_cover(pid, rs, {"scenes": []})              # the plain cover is written, and the check says so
+    [c] = director.cover_criterion(pid)
+    assert not c["passed"] and "no render" in c["detail"]

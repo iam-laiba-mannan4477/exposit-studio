@@ -640,7 +640,7 @@ def _run_export(pid: str, ctx: Ctx) -> bool:
             cs.append({"name": "Same content as the Instagram Reel", "passed": [s["clip_hash"] for s in vman["scenes"] if not s.get("end_slide")] ==
                        [s["clip_hash"] for s in man["scenes"] if not s.get("end_slide")], "detail": "Only the end slide differs"})
             cs = [dict(c, name="YouTube Short: " + c["name"]) for c in cs]
-        checks += cs
+        checks += cs + cover_criterion(pid, key)
     treatments = sorted({s["treatment"] for s in man["scenes"] if not s.get("end_slide")})
     checks.append({"name": "No paid service was used", "passed": not any(j["paid"] for j in store.list_jobs(500, pid)), "detail": "Job log shows local tools only"})
     gate = {"gate": "final", "passed": all(c["passed"] for c in checks), "criteria": checks, "treatments": treatments, "mix": mixinfo}
@@ -669,16 +669,29 @@ def write_cover(pid: str, rs: dict, man: dict, variant: str = "instagram") -> Pa
     out = d / "export" / ("thumbnail-youtube.png" if variant == "youtube_short" else "cover.png")
     brief = _brief(pid)
     headline = (brief.get("cover_headline") or "").strip() or p["title"]
+    from . import qc_final
     from .render import blender3d, thumbs
+    checkfile = d / "thumbnails" / f"{out.stem}.check.json"
+    checkfile.unlink(missing_ok=True)
+    problem = "Blender is not available"
     if config.env("EXPOSIT_THUMBS", "1") != "0" and blender3d.available():
         try:
             brand = store.get_settings().get("youtube_brand") or store.DEFAULT_SETTINGS["youtube_brand"]
             spec = thumbs.spec_for(brief, headline, rs["h"] > rs["w"], brand)
             (d / "thumbnails").mkdir(parents=True, exist_ok=True)
-            thumbs.render(spec, out, d / "thumbnails", log=log.info, meta_out=d / "thumbnails" / f"{out.stem}.json")
+            meta = thumbs.render(spec, out, d / "thumbnails", log=log.info, meta_out=d / "thumbnails" / f"{out.stem}.json")
+            q = qc_final.thumbnail_click(out, meta)
+            checkfile.write_text(json.dumps({"passed": bool(q["ok"]), "detail": json.dumps(q["value"]) +
+                                             ("" if brief.get("thumbnail") else " Automatic headline, no labels: set brief.thumbnail "
+                                              "(AGENTS.md section 7).")}), encoding="utf-8")
             return out
         except Exception as e:                               # noqa: BLE001  a cover never blocks an export
-            log.warning("thumbnail design failed (%s: %s); writing the plain cover", type(e).__name__, e)
+            problem = f"{type(e).__name__}: {e}"
+            log.warning("thumbnail design failed (%s); writing the plain cover", problem)
+    if config.env("EXPOSIT_THUMBS", "1") != "0":             # the owner sees it in the final checks
+        checkfile.parent.mkdir(parents=True, exist_ok=True)
+        checkfile.write_text(json.dumps({"passed": False, "detail": f"Plain cover only, the thumbnail rule is not met: {problem}"}),
+                             encoding="utf-8")
     board = store.read_json(pid, "storyboard/board.json", {"scenes": []})
     vis = next((s for s in board["scenes"] if s.get("cover")), None) or         next((s for kind in ("iconflow", "cards", "compare", "sequence", "motion") for s in board["scenes"] if s.get("treatment") == kind), None)
     visual = None
@@ -699,6 +712,13 @@ def write_cover(pid: str, rs: dict, man: dict, variant: str = "instagram") -> Pa
     png = engine.render_cover(rs["theme"], headline, brand, visual, rs["h"] > rs["w"], brand)
     out.write_bytes(png)
     return out
+
+
+def cover_criterion(pid: str, variant: str = "instagram") -> list[dict]:
+    """The last write_cover result as a final-gate criterion ([] when the design is switched off)."""
+    stem, name = ("thumbnail-youtube", "YouTube Short: thumbnail") if variant == "youtube_short" else ("cover", "Cover")
+    r = store.read_json(pid, f"thumbnails/{stem}.check.json", None)
+    return [{"name": f"{name} meets the thumbnail rule", "passed": r["passed"], "detail": r["detail"]}] if r else []
 
 
 YOUTUBE_TITLE_MAX = 70

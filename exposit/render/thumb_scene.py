@@ -203,7 +203,7 @@ def approve(g):
 
 
 def think(g):
-    sphere(g, 0.66, (0, 0, 0.26), mat("bulb", "#FFC24A", 0.0, 0.1, 1.6), 5)
+    sphere(g, 0.66, (0, 0, 0.26), mat("bulb", "#F0A428", 0.1, 0.1, 0.45), 5)
     cyl(g, 0.34, 0.3, (0, 0, -0.48), STEEL())
     for z in (-0.68, -0.83):
         torus(g, 0.27, 0.07, (0, 0, z), STEEL(), (math.radians(90), 0, 0))

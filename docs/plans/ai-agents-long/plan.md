@@ -77,3 +77,6 @@ the 115 lines) have no scene code yet (`scenes.Full`). `full.py check` stops the
 ## Final video: APPROVED by the owner (2026-12-28)
 `export/video-youtube-long.mp4` (not in git), sha256 `6043298e6ed915a1407cc02b0c55997f92703f74751f593dfb62834808059ffc`.
 Earlier "pending review" notes above are history.
+
+## Thumbnail: APPROVED by the owner (2026-12-28)
+`export/thumbnail-final.png` (variant A of `thumbnails.json`, not in git).

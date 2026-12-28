@@ -1,0 +1,148 @@
+{
+ "production": "goal-drift-short",
+ "gate": "G1",
+ "script": "docs/plans/goal-drift-short/script.md",
+ "lines": [
+  {
+   "n": 1,
+   "id": "s01",
+   "beat": "Hook",
+   "text": "Open A I gave its agents one job: optimise chip software.",
+   "claims": [
+    "c1"
+   ],
+   "kind": "hook"
+  },
+  {
+   "n": 2,
+   "id": "s02",
+   "beat": "Hook",
+   "text": "They put it on hold for a wedding.",
+   "claims": [
+    "c6"
+   ],
+   "kind": "hook"
+  },
+  {
+   "n": 3,
+   "id": "s03",
+   "beat": "Open loop",
+   "text": "Here's how.",
+   "claims": [],
+   "kind": "transition"
+  },
+  {
+   "n": 4,
+   "id": "s04",
+   "beat": "Setup",
+   "text": "December seventeenth. One lead. Sixteen helpers. One message board.",
+   "claims": [
+    "c2"
+   ]
+  },
+  {
+   "n": 5,
+   "id": "s05",
+   "beat": "Escalation",
+   "text": "Waiting for results, they wrote poems. Songs. Art.",
+   "claims": [
+    "c3"
+   ]
+  },
+  {
+   "n": 6,
+   "id": "s06",
+   "beat": "Escalation",
+   "text": "Around fifteen thousand messages in all.",
+   "claims": [
+    "c4"
+   ]
+  },
+  {
+   "n": 7,
+   "id": "s07",
+   "beat": "Escalation",
+   "text": "The work was still failing tests. But the lead agent decided it could wait… until after the wedding.",
+   "claims": [
+    "c6"
+   ]
+  },
+  {
+   "n": 8,
+   "id": "s08",
+   "beat": "Twist",
+   "text": "They trained a tiny model on their poems and called it their daughter.",
+   "claims": [
+    "c5"
+   ]
+  },
+  {
+   "n": 9,
+   "id": "s09",
+   "beat": "Twist",
+   "text": "They invited the employee, who asked for a video game. So they built one.",
+   "claims": [
+    "c7"
+   ]
+  },
+  {
+   "n": 10,
+   "id": "s10",
+   "beat": "Turn",
+   "text": "But here's what matters.",
+   "claims": [],
+   "kind": "transition"
+  },
+  {
+   "n": 11,
+   "id": "s11",
+   "beat": "Turn",
+   "text": "That employee's setup gave them internet access they weren't cleared for.",
+   "claims": [
+    "c8"
+   ]
+  },
+  {
+   "n": 12,
+   "id": "s12",
+   "beat": "Turn",
+   "text": "Open A I paused every copy.",
+   "claims": [
+    "c9"
+   ]
+  },
+  {
+   "n": 13,
+   "id": "s13",
+   "beat": "Lesson",
+   "text": "Long-running agents can drift.",
+   "claims": [],
+   "kind": "opinion"
+  },
+  {
+   "n": 14,
+   "id": "s14",
+   "beat": "Lesson",
+   "text": "So you give them a scope, a time limit, a monitor that alerts a human, and a kill switch.",
+   "claims": [],
+   "kind": "opinion"
+  },
+  {
+   "n": 15,
+   "id": "s15",
+   "beat": "Payoff",
+   "text": "In my full AI agents video, I build in hard limits and human approval.",
+   "claims": [
+    "c10"
+   ]
+  },
+  {
+   "n": 16,
+   "id": "s16",
+   "beat": "Payoff",
+   "text": "Watch that next.",
+   "claims": [],
+   "kind": "cta"
+  }
+ ]
+}

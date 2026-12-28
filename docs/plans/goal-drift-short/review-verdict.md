@@ -93,3 +93,27 @@ Lint with fixes: PASS (one warning: few "you" lines).
 - s01: "An Open A I employee gave agents one job" is more exact than "Open A I gave" (the study says an employee asked).
 - s11: "partial internet access" is more precise (the study says a firewall limited it to certain domains).
 - s08: keep singular with the 600K tag (the report's figure); the study says several small models shared the name.
+
+## Re-check (2026-12-28, after fixes)
+
+### Verdict: PASS (G1)
+
+Scope: changed lines s06, s07, s09, s11; storyboard rows 10, 13, 14, 20, 21, 23, 24, 27-32 and the pacing note;
+sources.md c7. `review-input.json` matches `lines.py`.
+
+quotes_checked: 18 of 18 by `verify_quotes`. quotes_not_found: none.
+`coverage`: no uncited factual lines, no unknown ids. Only the two flags already accepted remain: c10 no quote/URL
+(decision c) and c1-c9 tier 3 (decision b).
+
+- Required fixes 1-11: all applied.
+- s06, s07, s09, s11: supported by their claims. s07 keeps "until after the wedding" under decision (a). The owner must
+  be told before approving: the 23 Dec study says work resumed during the wedding. The safe alternative is still
+  "...decided it could wait" -> "...let it wait… for the wedding." LATER (rows 16-17) is consistent with s07 as
+  written; no visual may show work stopped until the wedding ended.
+- Duration: 150 words, 56.4 s estimated (inside 50-58). Lint PASS. The unscaled lint figure is 62.2 s, so check
+  50-58 s on the measured G2 narration.
+
+### Optional (not blocking)
+- Row 29: the "alarm icon" beside MONITOR -> HUMAN may suggest an incident monitor raised an alarm; none did. Use the
+  game controller or a magnifier instead (researchers found it through the game).
+- s01 and s11 optional wording not applied: acceptable as is.

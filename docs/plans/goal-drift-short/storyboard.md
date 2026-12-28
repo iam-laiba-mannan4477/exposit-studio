@@ -42,7 +42,7 @@ shallow depth of field on 3D, music bed ducked under the voice, a whoosh on ever
 | 26 | s13 "drift" | clean blue: a path line slowly bends away from its target, DRIFT | gentle push | airy swell | [2D] |
 | 27 | s14 "scope" | checklist card 1 SCOPE slams, tick; a small chip icon flashes (the drifted job) | card from left | thud on the beat | [2D] |
 | 28 | s14 "time" | card 2 TIME LIMIT, a timer ring closes; the wedding rings icon flashes | from right | thud, tick | [2D] |
-| 29 | s14 "monitor" | card 3 MONITOR -> HUMAN, a light travels from the dot to a person icon (no face); the alarm icon flashes | from left | thud, ping | [2D] |
+| 29 | s14 "monitor" | card 3 MONITOR -> HUMAN, a light travels from the dot to a person icon (no face); a magnifier icon flashes (researchers found it) | from left | thud, ping | [2D] |
 | 30 | s14 "kill" | card 4 KILL SWITCH, the switch flips, the pause icon flashes, all four ticks light | punch-in, shake | bass hit, switch clunk | [2D] |
 | 31 | s15 "video" | the video's own system diagram, tag FULL VIDEO: AI AGENTS (stays through s16) | pull back | whoosh | [2D] |
 | 32 | s15 "limits", "approval" | the MAX_STEPS = 8 code panel and the "Refund cap + approval" node light up | two punch-ins | two soft hits | [2D] |

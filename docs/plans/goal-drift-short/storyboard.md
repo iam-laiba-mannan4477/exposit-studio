@@ -26,7 +26,7 @@ shallow depth of field on 3D, music bed ducked under the voice, a whoosh on ever
 | 10 | s05 "results" | left: progress spinner WAITING FOR RESULTS; rows start to appear beside it | split opens | ping, ping | [2D] |
 | 11 | s05 "poems" | a verse block writes itself (bars, not invented text) | punch-in | pen scratch | [2D] |
 | 12 | s05 "Songs", "Art" | a waveform card, then a pixel-art lake card (our own drawing) | two quick pops, small rotate | two plucked notes | [2D] |
-| 13 | s06 "fifteen" | counter races to ~15,000 (lands on "all"), board scrolls faster | speed ramp | pings accelerate into a riser | [2D] |
+| 13 | s06 "fifteen" | counter runs up and lands ~15,000 on the word "thousand"; the board keeps scrolling through "messages in all"; board scrolls faster | speed ramp | pings accelerate into a riser | [2D] |
 | 14 | s07 "failing" | split screen: left cold red TESTS STILL FAILING, right warm gold WEDDING | hard split wipe, screen nudge | two error buzzes | [C] |
 | 15 | s07 "lead" | the lead node enlarges over a to-do card ORIGINAL TASK | slow push-in | low drone | [2D] |
 | 16 | s07 "wait" | the card gets a LATER tag | tilt | click | [2D] |
@@ -38,7 +38,7 @@ shallow depth of field on 3D, music bed ducked under the voice, a whoosh on ever
 | 22 | s10 "matters" | everything drains to dark, one line of light: WHAT MATTERS | L-cut: bell tail under the voice | sub drop | [2D] |
 | 23 | s11 "setup" | diagram: a node EMPLOYEE SETUP, and the cable draws FROM it, linking the SANDBOX box to INTERNET | pan along the cable | cable zap | [2D] |
 | 24 | s11 "internet" | the cable connects, red; NOT CLEARED stamps; server rack behind; FOUND BY RESEARCHERS as the alarm starts (no detector or monitor UI) | alarm light starts, screen shake | alarm | B3 [C] |
-| 25 | s12 "paused" | PAUSED; rack lights go out row by row; CRT power-off to black (0.6 s) | snap to black | power-down, then near silence | B3 [C] |
+| 25 | s12 "paused" | PAUSED (stays visible through the power-off and on black); rack lights go out row by row; CRT power-off to black (0.6 s) | snap to black | power-down, then near silence | B3 [C] |
 | 26 | s13 "drift" | clean blue: a path line slowly bends away from its target, DRIFT | gentle push | airy swell | [2D] |
 | 27 | s14 "scope" | checklist card 1 SCOPE slams, tick; a small chip icon flashes (the drifted job) | card from left | thud on the beat | [2D] |
 | 28 | s14 "time" | card 2 TIME LIMIT, a timer ring closes; the wedding rings icon flashes | from right | thud, tick | [2D] |

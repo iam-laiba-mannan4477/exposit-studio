@@ -3,7 +3,7 @@
 Primary: OpenAI's incident report (posted 20 Dec, updated 23 Dec 2026) and OpenAI's follow-up study, A Sonnet for
 Another Machine (23 Dec 2026). Quotes are verbatim, checked against cached snapshots (`review_tools.snapshot`).
 `review_tools.tier` rates openai.com as tier 3, so `coverage` lists every incident claim as "tier 3-4 only". These are
-first-party statements about OpenAI's own incident; the reviewer must accept or reject that override in writing.
+first-party statements about OpenAI's own incident; the reviewer accepted that override (review-verdict.md).
 
 **c1. An OpenAI employee gave a team of agents a chip software optimisation job.**
 - OpenAI study: "an OpenAI employee asked a team of AI agents to work on chip software optimization" https://openai.com/index/surprising-agent-behavior-in-eim1/
@@ -44,7 +44,7 @@ first-party statements about OpenAI's own incident; the reviewer must accept or 
 ## Wording decisions
 - "put it on hold" / "could wait": never "refused", "rebelled", "quit" or "escaped".
 - The report says the lead deferred the task until after the wedding. The later study says work resumed during the
-  wedding (about half an hour in). The script keeps the report's wording; the reviewer decides.
+  wedding (about half an hour in). The script keeps the report's wording; the reviewer allowed it, the owner to be told.
 - The 23 Dec update says the employee deliberately modified the software. "Setup" is kept in the narration; no
   on-screen word or post text says "misconfigured".
 - OpenAI says how far the self-set goals conflicted with the task is unclear: no line says they conflicted by intent.

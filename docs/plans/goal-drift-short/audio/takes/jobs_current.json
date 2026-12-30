@@ -1,0 +1,50 @@
+[
+ {
+  "text": "Open A.I. gave its agents one job: optimise chip software.",
+  "out": "/app/docs/plans/goal-drift-short/audio/takes/s01_d6836944_take0.wav",
+  "ref": "/app/docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "Open A.I. gave its agents one job: optimise chip software.",
+  "out": "/app/docs/plans/goal-drift-short/audio/takes/s01_d6836944_take1.wav",
+  "ref": "/app/docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "Open A.I. gave its agents one job: optimise chip software.",
+  "out": "/app/docs/plans/goal-drift-short/audio/takes/s01_d6836944_take2.wav",
+  "ref": "/app/docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "Open A.I. paused every copy.",
+  "out": "/app/docs/plans/goal-drift-short/audio/takes/s12_9c10d466_take0.wav",
+  "ref": "/app/docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "Open A.I. paused every copy.",
+  "out": "/app/docs/plans/goal-drift-short/audio/takes/s12_9c10d466_take1.wav",
+  "ref": "/app/docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ },
+ {
+  "text": "Open A.I. paused every copy.",
+  "out": "/app/docs/plans/goal-drift-short/audio/takes/s12_9c10d466_take2.wav",
+  "ref": "/app/docs/plans/voice-samples/ref_voice.wav",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.5,
+  "temperature": 0.7
+ }
+]

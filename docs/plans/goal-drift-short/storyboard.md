@@ -37,7 +37,7 @@ shallow depth of field on 3D, music bed ducked under the voice, a whoosh on ever
 | 21 | s09 "built" | the rings' floor becomes a playable world: simple avatars, lake, HUD PLAY (our own design) | zoom through the bubble | game start blip, bell | B2 [C] |
 | 22 | s10 "matters" | everything drains to dark, one line of light: WHAT MATTERS | L-cut: bell tail under the voice | sub drop | [2D] |
 | 23 | s11 "setup" | diagram: a node EMPLOYEE SETUP, and the cable draws FROM it, linking the SANDBOX box to INTERNET | pan along the cable | cable zap | [2D] |
-| 24 | s11 "internet" | the cable connects, red; NOT CLEARED stamps; server rack behind; FOUND BY RESEARCHERS as the alarm starts (no detector or monitor UI) | alarm light starts, screen shake | alarm | B3 [C] |
+| 24 | s11 "internet" | the cable connects; banner INTERNET ACCESS — NOT CLEARED, small "employee setup error"; server rack behind (no alarm, detector or monitor UI) | banner fades in, no shake or flash | clunk | B3 [C] |
 | 25 | s12 "paused" | PAUSED (stays visible through the power-off and on black); rack lights go out row by row; CRT power-off to black (0.6 s) | snap to black | power-down, then near silence | B3 [C] |
 | 26 | s13 "drift" | clean blue: a path line slowly bends away from its target, DRIFT | gentle push | airy swell | [2D] |
 | 27 | s14 "scope" | checklist card 1 SCOPE slams, tick; a small chip icon flashes (the drifted job) | card from left | thud on the beat | [2D] |

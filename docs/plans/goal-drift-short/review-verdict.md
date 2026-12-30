@@ -122,3 +122,13 @@ quotes_checked: 18 of 18 by `verify_quotes`. quotes_not_found: none.
 
 G1 approved with the reviewer's safe s07: "The work was still failing tests. But the lead agent let it wait… for the
 wedding." If the measured narration runs over 58 s, drop s03 first.
+
+## G2 approval (2026-12-30)
+
+The owner approved G2 and asked for the full render in one run (no separate G3 stop). Narration used: the run of
+2026-12-30 13:46, s01 and s12 both "Open A.I." and both letters PASS, 57.16 s. Owner's additions at this step include
+an "ACCESS GRANTED → ALERT" banner, which replaces the G1 "no ALERT text" rule; "FOUND BY RESEARCHERS" stays on screen.
+
+Later on 2026-12-30 the owner replaced the "ACCESS GRANTED → ALERT" banner with "INTERNET ACCESS — NOT CLEARED /
+employee setup error" (no alarm, flash or shake), and asked for J cuts of 0.2-0.4 s (this overrides the 0.15 s limit in
+AGENTS.md section 5 for this video).

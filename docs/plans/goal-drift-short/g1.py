@@ -26,7 +26,7 @@ for x in lines:
     t += d + 0.3 * 0.88 + HOLD.get(x["id"], 0)
 words = sum(len(x["text"].split()) for x in lines)
 (H / "script.md").write_text("\n".join([
-    "# goal-drift-short: script (G1, pending review)", "",
+    "# goal-drift-short: script (G1 approved by the owner 2026-12-30)", "",
     f"{words} words. Estimated narration {t:.1f} s, without the end slide (about 8-9 s more). Times are ESTIMATES until the",
     "narration is measured at G2; cues are then anchored to measured words, not to these numbers.", "",
     "| id | est. s | beat | line | claims |", "|---|---|---|---|---|", *rows,

@@ -1,4 +1,4 @@
-# goal-drift-short: storyboard (G1, pending review)
+# goal-drift-short: storyboard (G1 approved by the owner 2026-12-30)
 
 9:16, 1080x1920, 30 fps. One render of the content, two end slides. Cues are WORD ANCHORS (sync -0.10 / +0.05 s on the
 measured word). Something changes every 1.5-3 s. No captions: only the KEY WORDS below. No emojis, logos or faces.

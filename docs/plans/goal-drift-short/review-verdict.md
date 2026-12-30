@@ -117,3 +117,8 @@ quotes_checked: 18 of 18 by `verify_quotes`. quotes_not_found: none.
 - Row 29: the "alarm icon" beside MONITOR -> HUMAN may suggest an incident monitor raised an alarm; none did. Use the
   game controller or a magnifier instead (researchers found it through the game).
 - s01 and s11 optional wording not applied: acceptable as is.
+
+## Owner approval (2026-12-30)
+
+G1 approved with the reviewer's safe s07: "The work was still failing tests. But the lead agent let it wait… for the
+wedding." If the measured narration runs over 58 s, drop s03 first.

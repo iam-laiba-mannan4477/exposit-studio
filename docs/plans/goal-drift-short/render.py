@@ -24,7 +24,15 @@ S.PL = O / "plates"
 for d in (O, EX):
     d.mkdir(parents=True, exist_ok=True)
 NAMES = {"youtube": "video-youtube-short.mp4", "instagram": "video-instagram.mp4"}
-GRAIN = [np.random.default_rng(i).integers(-2, 3, (S.H, S.W, 1), dtype=np.int16) for i in range(5)]   # against banding
+def _grain(i):
+    """2 px film grain (sigma 2 levels) plus the rounding dither, for the 16-bit -> 8-bit step. Measured: CAMBI 13.7 -> 0.3."""
+    r = np.random.default_rng(i)
+    g = r.standard_normal((S.H // 2, S.W // 2, 1)).astype(np.float32).repeat(2, 0).repeat(2, 1) * 2.0
+    return g + r.random((S.H, S.W, 1), dtype=np.float32)
+
+
+GRAIN = [_grain(i) for i in range(7)]
+GRAIN_X264 = ["-tune", "grain", "-x264-params", "aq-mode=3:aq-strength=1.3:deblock=-3,-3"]
 ENDS = {"youtube": ("youtube_short", "end-yt"), "instagram": ("instagram", "end")}
 
 
@@ -88,16 +96,19 @@ def video(part):
     pv = S.Preview()
     total = round(pv.dur * S.FPS)
     lo, hi = (i - 1) * total // n, i * total // n
-    surf = skia.Surface(S.W, S.H)
+    surf = skia.Surface.MakeRaster(skia.ImageInfo.Make(S.W, S.H, skia.kRGBA_F16_ColorType, skia.kPremul_AlphaType))
+    out = np.full((S.H, S.W, 4), 255, np.uint8)
     dst = O / f"content{i}.mp4"
     p = subprocess.Popen([config.ffmpeg_exe(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{S.W}x{S.H}",
-                          "-r", str(S.FPS), "-i", "-", "-an", "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p",
+                          "-r", str(S.FPS), "-i", "-", "-an", "-c:v", "libx264", "-preset", "fast", "-crf", "12", "-pix_fmt", "yuv420p",
                           str(dst)], stdin=subprocess.PIPE)
     t0 = time.time()
     for f in (range(lo, lo + 8) if DRY and not FULL else range(lo, hi)):
-        px = frame(pv, surf, f / S.FPS)
-        px[..., :3] = np.clip(px[..., :3].astype(np.int16) + GRAIN[f % 5], 0, 255).astype(np.uint8)
-        p.stdin.write(px.tobytes())
+        c = surf.getCanvas()
+        c.save(); c.clear(0xFF000000); pv.draw(c, f / S.FPS); c.restore()
+        px = surf.makeImageSnapshot().toarray(colorType=skia.kRGBA_F16_ColorType)
+        out[..., :3] = np.clip(px[..., 2::-1].astype(np.float32) * 255.0 + GRAIN[f % 7], 0, 255)      # BGR
+        p.stdin.write(out.tobytes())
         if (f - lo) % 90 == 0:
             el = time.time() - t0
             print(f"part {i}: frame {f - lo}/{hi - lo}, {el:.0f}s elapsed, {el / max(1, f - lo + 1) * (hi - f):.0f}s left", flush=True)
@@ -195,7 +206,7 @@ def join():
         dst = EX / NAMES[key]
         tmp = dst.with_suffix(".part.mp4")
         ff("-i", str(O / "content1.mp4"), "-i", str(O / "content2.mp4"), "-i", str(O / f"{endid}.mp4"), "-i", str(O / f"mix-{key}.wav"),
-           "-filter_complex", "[0:v][1:v][2:v]concat=n=3:v=1:a=0[v]", "-map", "[v]", "-map", "3:a", *compose.EXPORT_VIDEO, "-x264-params", "aq-mode=3:deblock=-1,-1",
+           "-filter_complex", "[2:v]noise=c0s=8:c0f=t+u[e];[0:v][1:v][e]concat=n=3:v=1:a=0[v]", "-map", "[v]", "-map", "3:a", *compose.EXPORT_VIDEO, *GRAIN_X264,
            "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", str(tmp))
         tmp.replace(dst)
         print(f"{dst.name}: {dst.stat().st_size / 1e6:.1f} MB", flush=True)
@@ -226,6 +237,8 @@ def qc():
         base = compose.checks(str(path), dict(width=S.W, height=S.H, fps=S.FPS, duration=content, tolerance=1.0,
                                               exclude_tail=end, end_slide=(content, content + end)))
         final = qc_final.run(str(path), dict(w=S.W, h=S.H, fps=S.FPS))
+        dark = qc_final.banding_vmaf(str(path), windows=[(t, 1.0) for t in (16.8, 34.6, 43.6, 49.0, content + 2.0)])
+        rep += [f"Banding on the darkest scenes and the end slide ({name}): CAMBI {dark[0]['value']['cambi_mean']} (limit 5)."]
         rep += [f"## {name}", "", "| Check | Result | Detail |", "|---|---|---|",
                 *[f"| {c['name']} | {'ok' if c['passed'] else 'FAIL'} | {c['detail']} |" for c in base], "", qc_final.report_md(final)]
         fails += [f"{name}: {c['name']}" for c in base if not c["passed"]]
@@ -241,8 +254,9 @@ def qc():
         rep.append(f"- {key}: 0.3 s before s13 measures {db} dB")
         if db > -45:
             fails.append(f"{key}: no silence before s13")
-    rep.append("- Banding warning, if listed: the dark gradient backgrounds. Grain and aq-mode=3 are applied, but CRF 23 keeps only part of "
-               "the grain. It is a warning, not a gate; check the dark scenes by eye.")
+    rep += ["", "## J and L cuts", "", *[f"- J cut: the voice of {line} starts at {v:.2f} s, the picture cuts at {cut:.2f} s ({cut - v:.2f} s early)."
+                                       for line, v, cut in pv.jcuts],
+            f"- L cut: the game bell starts at {pv.lcut[0]:.2f} s and rings on about {1.4 - (pv.lcut[1] - pv.lcut[0]):.1f} s past the cut at {pv.lcut[1]:.2f} s."]
     safe = (O / "safe-area.md").read_text(encoding="utf-8")
     if "No text outside" not in safe:
         fails.append("text outside the safe area")

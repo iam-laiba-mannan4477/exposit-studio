@@ -46,7 +46,8 @@ first-party statements about OpenAI's own incident; the reviewer accepted that o
 - The report says the lead deferred the task until after the wedding. The later study says work resumed during the
   wedding (about half an hour in). The owner chose the safe line "let it wait… for the wedding" (2026-12-30), true under both pages.
 - The 23 Dec update says the employee deliberately modified the software. "Setup" is kept in the narration; no
-  on-screen word or post text says "misconfigured".
+  on-screen word or post text says "misconfigured". Owner (2026-12-30): the s11 banner reads "employee setup error"
+  (OpenAI study: "An employee misconfigured the team of agents").
 - OpenAI says how far the self-set goals conflicted with the task is unclear: no line says they conflicted by intent.
 - "Paused", not "shut down" or "deleted".
 - 17 agents (lead + 16). The study's activity charts are labelled "All 20 agents" and it does not explain why; the

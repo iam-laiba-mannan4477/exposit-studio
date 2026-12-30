@@ -293,20 +293,26 @@ class Preview:
             k[name] = q(name, line, word, *rest)
         s = lambda line: ws[line][0][1]                     # first word of a line
         e = lambda line: ws[line][-1][2]
+        self.jcuts = []                                     # (line, voice starts, picture cuts)
+
+        def j(line, lead):
+            self.jcuts.append((line, s(line), s(line) + lead))
+            return s(line) + lead
         self.freeze = e("s07") + 0.05
         self.off = e("s12") + 0.10
         self.hush = s("s13") - 0.02                       # silence from the power-off to the next line                          # CRT power-off
         # (start time, draw function): scene structure, fixed to line edges
         self.scenes = [
             (0.0, self.hook), (k["hold"].t0 - 0.25, self.hold), (k["wed"].t0 - 0.05, self.wedding),
-            (s("s03") - 0.12, self.board), (s("s05") - 0.12, self.creative), (s("s06") - 0.10, self.counter),
+            (s("s03") - 0.12, self.board), (j("s05", 0.27), self.creative), (s("s06") - 0.10, self.counter),
             (k["failing"].t0 - 0.25, self.split), (s("s07") + 2.35, self.later),
-            (s("s08") - 0.12, self.daughter), (s("s09") - 0.10, self.invite), (k["built"].t0, self.world),
-            (s("s10") - 0.08, self.matters), (s("s11") - 0.08, self.bridge), (k["paused"].t0 - 0.2, self.paused),
-            (s("s13") - 0.10, self.drift), (s("s14") - 0.10, self.cards), (s("s15") - 0.12, self.diagram),
+            (s("s08") - 0.12, self.daughter), (j("s09", 0.30), self.invite), (k["built"].t0, self.world),
+            (s("s10") - 0.08, self.matters), (j("s11", 0.30), self.bridge), (k["paused"].t0 - 0.2, self.paused),
+            (s("s13") - 0.10, self.drift), (s("s14") - 0.10, self.cards), (j("s15", 0.30), self.diagram),
             (k["watch"].t0, self.loop)]
         self.hard = {self.later, self.paused, self.loop, self.world, self.hook, self.drift}   # cuts that must not slide
         # effects: (time, sfx name)
+        j_at = {line: cut for line, _, cut in self.jcuts}
         ev = [(0.0, "bass_hit"), (0.05, "buzz")]
         hit = lambda name, *fx: ev.extend((k[name].word_t - 0.03, f) for f in fx)
         hit("one", "thud"); hit("chip", "buzz"); hit("hold", "tape_stop"); hit("wed", "bell"); hit("how", "glitch")
@@ -317,14 +323,16 @@ class Preview:
         hit("fifteen", "riser_short"); hit("failing", "buzz"); ev.append((k["failing"].word_t + 0.3, "buzz"))
         hit("wait", "keyclick"); ev.append((self.freeze, "scratch"))
         hit("trained", "rise"); hit("daughter", "chime", "bass_hit"); hit("asked", "ping"); hit("built", "game", "bell")
-        hit("matters", "sub_drop"); hit("setup", "zap"); hit("internet", "alarm"); ev.append((k["paused"].word_t, "power_down"))
+        hit("matters", "sub_drop"); hit("setup", "zap"); hit("internet", "clunk"); ev.append((k["paused"].word_t, "power_down"))
         hit("drift", "shimmer"); hit("scope", "thud"); hit("time", "thud", "type"); hit("monitor", "thud", "ping")
         hit("kill", "bass_hit", "clunk"); hit("video", "transition"); hit("limits", "soft"); hit("approval", "soft")
         ev += [(k["failing"].word_t + 0.3 * i - 0.05, "buzz") for i in (1, 2)]
-        ev += [(s("s09") - 0.08, "pop"), (s("s09") + 0.05, "ping"), (s("s08") - 0.9, "riser_short"), (s("s11") - 0.1, "glitch"),
-               (k["internet"].word_t + 0.55, "buzz"), (k["paused"].word_t + 0.8, "clunk")]
+        ev += [(j_at["s09"], "pop"), (j_at["s09"] + 0.13, "ping"), (s("s08") - 0.9, "riser_short"), (j_at["s11"] - 0.02, "glitch"),
+               (k["paused"].word_t + 0.8, "clunk")]
         ev += [(k["watch"].word_t - 0.02, "heartbeat"), (k["watch"].word_t + 0.45, "riser_short")]
         ev += [(t0, "whoosh_soft") for t0, fn in self.scenes[1:] if fn not in self.hard]
+        self.lcut = (self.scenes[11][0] - 0.5, self.scenes[11][0])     # the game bell starts here, rings 1.4 s, past the cut
+        ev.append((self.lcut[0], "bell"))
         self.events = sorted(ev)
 
     # ------------------------------------------------------------ frame
@@ -674,36 +682,26 @@ class Preview:
     def bridge(self, c, t):
         k = self.k
         s, i = k["setup"].p(t), k["internet"].p(t)
-        self.grade(c, t, BG, RED if i > 0 else BLUE)
+        self.grade(c, t, BG, BLUE)
         plate(c, "b3", t, 1.05, 30 * clamp(t - k["setup"].t0), 0, 0.62, blur=14 * (1 - clamp((t - k["internet"].word_t) / 0.8)))
-        sh = 14 * math.sin(t * 55) * clamp(1 - (t - k["internet"].word_t) * 2.2) if t > k["internet"].word_t else 0
-        c.save(); c.translate(sh, 0)
-        if i > 0:
-            c.drawRect(skia.Rect.MakeWH(W, H), paint(RED, 0.07 + 0.09 * max(0, math.sin(t * 10))))
-        col = RED if i > 0 else BLUE
+        col = GOLD if i > 0 else BLUE
         path = skia.Path(); path.moveTo(CX - 200, 582); path.lineTo(CX - 200, 1000); path.lineTo(CX + 170, 1000)    # from EMPLOYEE SETUP
         g = e_io((t - k["setup"].t0) / 0.8)
         c.drawPath(M.draw_on(path, g), paint(col, 1.0, stroke=10, dash=(30, 20, -t * 90)))
-        glitch(c, t, (t - k["setup"].t0) / 0.35)
+        glitch(c, t, (t - self.scenes[12][0]) / 0.35)
         self.node(c, CX - 140, 520, 500, "EMPLOYEE SETUP", BLUE, clamp(s * 2))
         self.node(c, CX - 200, 1000, 300, "SANDBOX", GOLD, clamp(g * 2 - 0.4))
         self.node(c, CX + 210, 1000, 330, "INTERNET", col, clamp(g * 2 - 1))
         if i > 0:
-            flip = clamp((t - k["internet"].word_t - 0.55) / 0.2)
-            y = 750
-            with scaled(c, CX, y, 1 + 0.5 * (1 - clamp(i))):
-                bad = flip > 0.5
-                with scaled(c, CX, y, max(0.05, abs(1 - 2 * flip))):
-                    box(c, CX - 370, y - 95, 740, 190, 28, "#2A0B0B" if bad else "#0B2418", RED if bad else GREEN, clamp(i * 2), 7, RED if bad else GREEN)
-                    if bad:
-                        T(c, "ALERT", CX, y - 42, 56, RED, maxw=660)
-                        T(c, "NOT CLEARED", CX, y + 36, 78, TEXT, maxw=680)
-                    else:
-                        T(c, "ACCESS GRANTED", CX, y, 68, GREEN, clamp(i * 2), maxw=680, check=i > 0.95)
+            with scaled(c, CX, 770, 1 + 0.35 * (1 - clamp(i))):
+                a = clamp(i * 2)
+                box(c, CX - 390, 640, 780, 260, 30, "#0A0E17", GOLD, a, 5)
+                T(c, "INTERNET ACCESS —", CX, 705, 60, TEXT, a, maxw=720, check=i > 0.95)
+                T(c, "NOT CLEARED", CX, 782, 76, GOLD, a, maxw=720, check=i > 0.95)
+                T(c, "employee setup error", CX, 858, 38, TEXT2, a, weight="SemiBold", maxw=700, check=i > 0.95)
             tag = clamp((t - k["internet"].word_t - 0.45) / 0.3)
             box(c, CX - 320, 1150, 640, 96, 48, "#0A0E17", TEXT, tag)
             T(c, "FOUND BY RESEARCHERS", CX, 1198, 44, TEXT, tag, maxw=590)
-        c.restore()
 
     def paused(self, c, t):
         k = self.k

@@ -128,3 +128,7 @@ wedding." If the measured narration runs over 58 s, drop s03 first.
 The owner approved G2 and asked for the full render in one run (no separate G3 stop). Narration used: the run of
 2026-12-30 13:46, s01 and s12 both "Open A.I." and both letters PASS, 57.16 s. Owner's additions at this step include
 an "ACCESS GRANTED → ALERT" banner, which replaces the G1 "no ALERT text" rule; "FOUND BY RESEARCHERS" stays on screen.
+
+Later on 2026-12-30 the owner replaced the "ACCESS GRANTED → ALERT" banner with "INTERNET ACCESS — NOT CLEARED /
+employee setup error" (no alarm, flash or shake), and asked for J cuts of 0.2-0.4 s (this overrides the 0.15 s limit in
+AGENTS.md section 5 for this video).

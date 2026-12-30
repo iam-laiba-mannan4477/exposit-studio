@@ -294,7 +294,8 @@ class Preview:
         s = lambda line: ws[line][0][1]                     # first word of a line
         e = lambda line: ws[line][-1][2]
         self.freeze = e("s07") + 0.05
-        self.off = e("s12") + 0.10                          # CRT power-off
+        self.off = e("s12") + 0.10
+        self.hush = s("s13") - 0.02                       # silence from the power-off to the next line                          # CRT power-off
         # (start time, draw function): scene structure, fixed to line edges
         self.scenes = [
             (0.0, self.hook), (k["hold"].t0 - 0.25, self.hold), (k["wed"].t0 - 0.05, self.wedding),
@@ -302,9 +303,9 @@ class Preview:
             (k["failing"].t0 - 0.25, self.split), (s("s07") + 2.35, self.later),
             (s("s08") - 0.12, self.daughter), (s("s09") - 0.10, self.invite), (k["built"].t0, self.world),
             (s("s10") - 0.08, self.matters), (s("s11") - 0.08, self.bridge), (k["paused"].t0 - 0.2, self.paused),
-            (s("s13") - 0.30, self.drift), (s("s14") - 0.10, self.cards), (s("s15") - 0.12, self.diagram),
+            (s("s13") - 0.10, self.drift), (s("s14") - 0.10, self.cards), (s("s15") - 0.12, self.diagram),
             (k["watch"].t0, self.loop)]
-        self.hard = {self.later, self.paused, self.loop, self.world, self.hook}   # cuts that must not slide
+        self.hard = {self.later, self.paused, self.loop, self.world, self.hook, self.drift}   # cuts that must not slide
         # effects: (time, sfx name)
         ev = [(0.0, "bass_hit"), (0.05, "buzz")]
         hit = lambda name, *fx: ev.extend((k[name].word_t - 0.03, f) for f in fx)
@@ -358,7 +359,7 @@ class Preview:
 
     # ------------------------------------------------------------ rows 1-5: the hook
     def chip_picture(self, c, t, alarm=True, label=True):
-        m = plate(c, "b1", t, 1.0 + 0.012 * min(max(t, 0.0), 5.0))
+        m = plate(c, "b1", t, 1.0 + 0.012 * min(max(t, 0.0), 5.0), 0, 80)
         if m is None:
             self.grade(c, t, BG, RED)
             box(c, CX - 220, 700, 440, 440, 40, "#1A1F2A", RED, glow=RED)
@@ -379,8 +380,8 @@ class Preview:
         p = k["chip"].raw(t)
         if 0 < p:
             c.drawCircle(CX, 860, 120 + 520 * e_out(p), paint(RED, 0.8 * (1 - p), stroke=14))
-        slam(c, "ONE JOB", CX, 390, k["one"].p(t), 104, TEXT, col=ORANGE)
-        slam(c, "CHIP SOFTWARE", CX, 862, k["chip"].p(t), 60, ORANGE)
+        slam(c, "ONE JOB", CX, 374, k["one"].p(t), 104, TEXT, col=ORANGE)
+        slam(c, "CHIP SOFTWARE", CX, 935, k["chip"].p(t), 60, ORANGE)
 
     def hold(self, c, t):
         self.grade(c, t, BG, BLUE)
@@ -656,7 +657,9 @@ class Preview:
         light_leak(c, (t - self.k["built"].t0) / 0.8 + 0.15)
 
     def matters(self, c, t):
-        self.grade(c, t, "#030406", "#27304A")
+        self.grade(c, t, "#0B1528", BLUE)
+        plate(c, "b3", t, 1.12, 0, 0, 0.55, blur=16)
+        c.drawCircle(W / 2, 760, 520, paint(BLUE, 0.16 + 0.05 * math.sin(t * 4), blur=190))
         p = self.k["matters"].p(t)
         q = e_out((t - self.scenes[11][0]) / 0.9)
         c.drawLine(CX - 360 * q, 800, CX + 360 * q, 800, paint(TEXT, 0.9, stroke=5))

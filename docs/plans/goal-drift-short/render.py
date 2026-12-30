@@ -12,10 +12,11 @@ H = Path(__file__).parent
 R = H.parents[2]
 sys.path.insert(0, str(R)); sys.path.insert(0, str(H))
 import scene as S
-from exposit import compose, config, director, qc_final, sound
+from exposit import compose, config, director, otio_export, qc_final, sound
 from exposit.render import engine, music
 
 DRY = os.environ.get("DRY") == "1"
+FULL = os.environ.get("FULL") == "1"             # with DRY: tiny 3D plates, but every frame (a full-length test)
 O = H / "out" / "dry" if DRY else H / "out"
 EX = O / "export" if DRY else H / "export"
 A = H / "audio"
@@ -93,7 +94,7 @@ def video(part):
                           "-r", str(S.FPS), "-i", "-", "-an", "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p",
                           str(dst)], stdin=subprocess.PIPE)
     t0 = time.time()
-    for f in (range(lo, lo + 8) if DRY else range(lo, hi)):
+    for f in (range(lo, lo + 8) if DRY and not FULL else range(lo, hi)):
         px = frame(pv, surf, f / S.FPS)
         px[..., :3] = np.clip(px[..., :3].astype(np.int16) + GRAIN[f % 5], 0, 255).astype(np.uint8)
         p.stdin.write(px.tobytes())
@@ -177,11 +178,15 @@ def audio():
         total = content + round(sc.dur * S.FPS) / S.FPS
         marks = [(0.0, "thin"), (7.0, "build"), (24.2, "swell"), (34.0, "thin"), (42.4, "build"), (55.0, "resolve")]
         score = np.array(music.score(total, marks, "suspense"), dtype=np.float32)
-        for a, b in ((pv.freeze, pv.scenes[8][0]), (pv.off, pv.off + 0.7)):          # the music stops at the two freezes
-            score[int(a * sound.SR):int(b * sound.SR)] *= 0.04
+        score[int(pv.freeze * sound.SR):int(pv.scenes[8][0] * sound.SR)] *= 0.04     # the music stops at the freeze
+        score[int(pv.off * sound.SR):int(pv.hush * sound.SR)] = 0.0                   # and is silent after the power-off
         m = sound.mix([(0.0, str(A / "narration.wav")), (content + sc.pad0, str(A / f"{endid}.wav"))],
                       pv.events + [(content, "transition")], total, str(O / f"mix-{key}.wav"), True, True, score=score)
-        print(f"mix {key}: {total:.2f}s {json.dumps(m)}", flush=True)
+        x, sr = sf.read(str(O / f"mix-{key}.wav"), dtype="float32")
+        gap = x[int((pv.hush - 0.45) * sr):int((pv.hush - 0.15) * sr)]   # ends before the next line's onset
+        db = 20 * np.log10(float(np.sqrt(np.mean(gap ** 2))) + 1e-9)
+        (O / f"silence-{key}.txt").write_text(f"{db:.1f}")
+        print(f"mix {key}: {total:.2f}s {json.dumps(m)}; 0.3 s before s13: {db:.1f} dB", flush=True)
 
 
 def join():
@@ -195,6 +200,13 @@ def join():
         tmp.replace(dst)
         print(f"{dst.name}: {dst.stat().st_size / 1e6:.1f} MB", flush=True)
     shutil.copyfile(EX / NAMES["instagram"], EX / "video.mp4")
+    pv = S.Preview()
+    content = round(pv.dur * S.FPS) / S.FPS
+    for key, (_, endid) in ENDS.items():                                    # an editable timeline next to each export
+        d = round(end_info(key)[3].dur * S.FPS) / S.FPS
+        otio_export.write(EX / (Path(NAMES[key]).stem + ".otio"), S.FPS,
+                          [(str(O / "content1.mp4"), content / 2), (str(O / "content2.mp4"), content / 2), (str(O / f"{endid}.mp4"), d)],
+                          {"Mix": [(str(O / f"mix-{key}.wav"), 0.0, content + d)]}, name=f"goal-drift-short {key}")
 
 
 def covers():
@@ -224,6 +236,13 @@ def qc():
         rep.append(f"- {png}: {'ok' if c['ok'] else 'FAIL'} ({json.dumps(c['value'])})")
         if not c["ok"] and c["level"] == "error":
             fails.append(png)
+    for key in ENDS:
+        db = float((O / f"silence-{key}.txt").read_text())
+        rep.append(f"- {key}: 0.3 s before s13 measures {db} dB")
+        if db > -45:
+            fails.append(f"{key}: no silence before s13")
+    rep.append("- Banding warning, if listed: the dark gradient backgrounds. Grain and aq-mode=3 are applied, but CRF 23 keeps only part of "
+               "the grain. It is a warning, not a gate; check the dark scenes by eye.")
     safe = (O / "safe-area.md").read_text(encoding="utf-8")
     if "No text outside" not in safe:
         fails.append("text outside the safe area")
@@ -233,7 +252,7 @@ def qc():
             "Still needs a human look: the contact sheets (out/sheet*.png) and listening to both exports."]
     (O / "qa-report.md" if DRY else H / "qa-report.md").write_text("\n".join(rep) + "\n", encoding="utf-8")
     print("QC:", "FAIL: " + "; ".join(fails) if fails else "PASS", flush=True)
-    if fails and not DRY:
+    if fails and (FULL or not DRY):
         sys.exit(1)
 
 

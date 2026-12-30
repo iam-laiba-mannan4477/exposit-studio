@@ -125,6 +125,6 @@ wedding." If the measured narration runs over 58 s, drop s03 first.
 
 ## G2 approval (2026-12-30)
 
-The owner approved G2 with s01 and s12 redone and asked for the full render in one run (no separate G3 stop). The
-redo log marked s12 ("Open ay-eye") LISTEN; the approval covers that take. Owner's additions at this step include an
-"ACCESS GRANTED → ALERT" banner, which replaces the G1 "no ALERT text" rule; "FOUND BY RESEARCHERS" stays on screen.
+The owner approved G2 and asked for the full render in one run (no separate G3 stop). Narration used: the run of
+2026-12-30 13:46, s01 and s12 both "Open A.I." and both letters PASS, 57.16 s. Owner's additions at this step include
+an "ACCESS GRANTED → ALERT" banner, which replaces the G1 "no ALERT text" rule; "FOUND BY RESEARCHERS" stays on screen.

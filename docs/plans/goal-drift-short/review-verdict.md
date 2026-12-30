@@ -122,3 +122,9 @@ quotes_checked: 18 of 18 by `verify_quotes`. quotes_not_found: none.
 
 G1 approved with the reviewer's safe s07: "The work was still failing tests. But the lead agent let it wait… for the
 wedding." If the measured narration runs over 58 s, drop s03 first.
+
+## G2 approval (2026-12-30)
+
+The owner approved G2 with s01 and s12 redone and asked for the full render in one run (no separate G3 stop). The
+redo log marked s12 ("Open ay-eye") LISTEN; the approval covers that take. Owner's additions at this step include an
+"ACCESS GRANTED → ALERT" banner, which replaces the G1 "no ALERT text" rule; "FOUND BY RESEARCHERS" stays on screen.

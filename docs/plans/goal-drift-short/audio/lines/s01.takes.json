@@ -1,0 +1,32 @@
+{
+ "text": "Open A I gave its agents one job: optimise chip software.",
+ "emotion": "",
+ "picked": "/app/docs/plans/goal-drift-short/audio/takes/trim/s01_d6836944_take1.wav",
+ "ok": true,
+ "takes": [
+  {
+   "wav": "/app/docs/plans/goal-drift-short/audio/takes/trim/s01_d6836944_take1.wav",
+   "heard": "OpenAI gave its agents one job, optimized chip software. where?",
+   "words": 0.091,
+   "missing": 0,
+   "extra": 1,
+   "trail_extra": 1,
+   "hallucinated": 0,
+   "rejected": false,
+   "tail": 0.0,
+   "clip": 0.0,
+   "gaps": 0.0,
+   "length": 0.005,
+   "rise_st": null,
+   "range_st": null,
+   "score": 25.919,
+   "raw": "/app/docs/plans/goal-drift-short/audio/takes/s01_d6836944_take1.wav",
+   "cut": 4.649,
+   "duration_raw": 4.78,
+   "junk_start": null,
+   "end_source": "ctc",
+   "widened": 0,
+   "raw_heard": "OpenAI gave its agents one job, optimized chip software."
+  }
+ ]
+}

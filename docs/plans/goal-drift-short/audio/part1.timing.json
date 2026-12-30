@@ -1,0 +1,524 @@
+{
+ "duration": 23.637,
+ "sentences": [
+  {
+   "text": "Open A.I. gave its agents one job: optimise chip software.",
+   "s": 0.0,
+   "e": 4.498
+  },
+  {
+   "text": "They put it on hold for a wedding.",
+   "s": 4.798,
+   "e": 6.445
+  },
+  {
+   "text": "Here's how.",
+   "s": 6.745,
+   "e": 7.335
+  },
+  {
+   "text": "December seventeenth. One lead. Sixteen helpers. One message board.",
+   "s": 7.635,
+   "e": 11.984
+  },
+  {
+   "text": "Waiting for results, they wrote poems. Songs. Art.",
+   "s": 12.284,
+   "e": 15.906
+  },
+  {
+   "text": "Around fifteen thousand messages in all.",
+   "s": 16.206,
+   "e": 18.355
+  },
+  {
+   "text": "The work was still failing tests. But the lead agent let it wait\u2026 for the wedding.",
+   "s": 18.655,
+   "e": 23.637
+  }
+ ],
+ "words": [
+  {
+   "w": "Open",
+   "s": 0.441,
+   "e": 0.641,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.928
+  },
+  {
+   "w": "A.I.",
+   "s": 0.801,
+   "e": 1.042,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.904
+  },
+  {
+   "w": "gave",
+   "s": 1.182,
+   "e": 1.342,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.993
+  },
+  {
+   "w": "its",
+   "s": 1.382,
+   "e": 1.483,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.909
+  },
+  {
+   "w": "agents",
+   "s": 1.603,
+   "e": 1.863,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.995
+  },
+  {
+   "w": "one",
+   "s": 2.104,
+   "e": 2.204,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.983
+  },
+  {
+   "w": "job:",
+   "s": 2.284,
+   "e": 2.524,
+   "si": 0,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "optimise",
+   "s": 3.125,
+   "e": 3.546,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.872
+  },
+  {
+   "w": "chip",
+   "s": 3.666,
+   "e": 3.847,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.917
+  },
+  {
+   "w": "software.",
+   "s": 3.887,
+   "e": 4.348,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.943
+  },
+  {
+   "w": "They",
+   "s": 4.848,
+   "e": 4.969,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.954
+  },
+  {
+   "w": "put",
+   "s": 5.049,
+   "e": 5.19,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.998
+  },
+  {
+   "w": "it",
+   "s": 5.25,
+   "e": 5.29,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "on",
+   "s": 5.37,
+   "e": 5.411,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.985
+  },
+  {
+   "w": "hold",
+   "s": 5.491,
+   "e": 5.712,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.985
+  },
+  {
+   "w": "for",
+   "s": 5.812,
+   "e": 5.933,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.987
+  },
+  {
+   "w": "a",
+   "s": 5.993,
+   "e": 6.013,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.987
+  },
+  {
+   "w": "wedding.",
+   "s": 6.053,
+   "e": 6.314,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.947
+  },
+  {
+   "w": "Here's",
+   "s": 6.756,
+   "e": 6.999,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.916
+  },
+  {
+   "w": "how.",
+   "s": 7.04,
+   "e": 7.182,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.998
+  },
+  {
+   "w": "December",
+   "s": 7.665,
+   "e": 8.006,
+   "si": 3,
+   "src": "measured",
+   "conf": 0.984
+  },
+  {
+   "w": "seventeenth.",
+   "s": 8.086,
+   "e": 8.587,
+   "si": 3,
+   "src": "measured",
+   "conf": 0.982
+  },
+  {
+   "w": "One",
+   "s": 9.188,
+   "e": 9.288,
+   "si": 3,
+   "src": "measured",
+   "conf": 0.936
+  },
+  {
+   "w": "lead.",
+   "s": 9.369,
+   "e": 9.549,
+   "si": 3,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "Sixteen",
+   "s": 9.93,
+   "e": 10.331,
+   "si": 3,
+   "src": "measured",
+   "conf": 0.998
+  },
+  {
+   "w": "helpers.",
+   "s": 10.411,
+   "e": 10.731,
+   "si": 3,
+   "src": "measured",
+   "conf": 0.997
+  },
+  {
+   "w": "One",
+   "s": 11.132,
+   "e": 11.232,
+   "si": 3,
+   "src": "measured",
+   "conf": 0.99
+  },
+  {
+   "w": "message",
+   "s": 11.293,
+   "e": 11.593,
+   "si": 3,
+   "src": "measured",
+   "conf": 0.992
+  },
+  {
+   "w": "board.",
+   "s": 11.653,
+   "e": 11.834,
+   "si": 3,
+   "src": "measured",
+   "conf": 0.971
+  },
+  {
+   "w": "Waiting",
+   "s": 12.335,
+   "e": 12.556,
+   "si": 4,
+   "src": "measured",
+   "conf": 0.973
+  },
+  {
+   "w": "for",
+   "s": 12.596,
+   "e": 12.677,
+   "si": 4,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "results,",
+   "s": 12.757,
+   "e": 13.119,
+   "si": 4,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "they",
+   "s": 13.381,
+   "e": 13.481,
+   "si": 4,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "wrote",
+   "s": 13.522,
+   "e": 13.683,
+   "si": 4,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "poems.",
+   "s": 13.743,
+   "e": 14.105,
+   "si": 4,
+   "src": "measured",
+   "conf": 0.995
+  },
+  {
+   "w": "Songs.",
+   "s": 14.689,
+   "e": 15.071,
+   "si": 4,
+   "src": "measured",
+   "conf": 0.996
+  },
+  {
+   "w": "Art.",
+   "s": 15.594,
+   "e": 15.755,
+   "si": 4,
+   "src": "measured",
+   "conf": 0.978
+  },
+  {
+   "w": "Around",
+   "s": 16.276,
+   "e": 16.538,
+   "si": 5,
+   "src": "measured",
+   "conf": 0.996
+  },
+  {
+   "w": "fifteen",
+   "s": 16.658,
+   "e": 16.999,
+   "si": 5,
+   "src": "measured",
+   "conf": 0.998
+  },
+  {
+   "w": "thousand",
+   "s": 17.08,
+   "e": 17.441,
+   "si": 5,
+   "src": "measured",
+   "conf": 0.997
+  },
+  {
+   "w": "messages",
+   "s": 17.481,
+   "e": 17.863,
+   "si": 5,
+   "src": "measured",
+   "conf": 0.959
+  },
+  {
+   "w": "in",
+   "s": 17.943,
+   "e": 17.983,
+   "si": 5,
+   "src": "measured",
+   "conf": 0.994
+  },
+  {
+   "w": "all.",
+   "s": 18.104,
+   "e": 18.244,
+   "si": 5,
+   "src": "measured",
+   "conf": 0.756
+  },
+  {
+   "w": "The",
+   "s": 18.866,
+   "e": 18.926,
+   "si": 6,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "work",
+   "s": 18.986,
+   "e": 19.166,
+   "si": 6,
+   "src": "measured",
+   "conf": 0.979
+  },
+  {
+   "w": "was",
+   "s": 19.247,
+   "e": 19.327,
+   "si": 6,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "still",
+   "s": 19.427,
+   "e": 19.627,
+   "si": 6,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "failing",
+   "s": 19.728,
+   "e": 20.028,
+   "si": 6,
+   "src": "measured",
+   "conf": 0.949
+  },
+  {
+   "w": "tests.",
+   "s": 20.089,
+   "e": 20.469,
+   "si": 6,
+   "src": "measured",
+   "conf": 0.925
+  },
+  {
+   "w": "But",
+   "s": 21.151,
+   "e": 21.251,
+   "si": 6,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "the",
+   "s": 21.291,
+   "e": 21.352,
+   "si": 6,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "lead",
+   "s": 21.412,
+   "e": 21.592,
+   "si": 6,
+   "src": "measured",
+   "conf": 0.947
+  },
+  {
+   "w": "agent",
+   "s": 21.753,
+   "e": 21.993,
+   "si": 6,
+   "src": "measured",
+   "conf": 0.992
+  },
+  {
+   "w": "let",
+   "s": 22.073,
+   "e": 22.194,
+   "si": 6,
+   "src": "measured",
+   "conf": 0.978
+  },
+  {
+   "w": "it",
+   "s": 22.234,
+   "e": 22.274,
+   "si": 6,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "wait\u2026",
+   "s": 22.334,
+   "e": 22.514,
+   "si": 6,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "for",
+   "s": 23.036,
+   "e": 23.116,
+   "si": 6,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "the",
+   "s": 23.176,
+   "e": 23.236,
+   "si": 6,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "wedding.",
+   "s": 23.276,
+   "e": 23.517,
+   "si": 6,
+   "src": "measured",
+   "conf": 0.95
+  }
+ ],
+ "alignment": {
+  "engine": "wav2vec2 CTC forced alignment (known script)",
+  "measured": 59,
+  "words": 59
+ },
+ "voice": "chatterbox",
+ "speed": 1.0,
+ "gap": "auto",
+ "polish": true,
+ "wav": "/app/docs/plans/goal-drift-short/audio/part1.wav"
+}

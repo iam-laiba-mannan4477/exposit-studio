@@ -42,9 +42,9 @@ first-party statements about OpenAI's own incident; the reviewer accepted that o
 - Own script (docs/plans/ai-agents-long/lines.py): "it's a short loop with a hard limit"; "Above a limit, a human must approve it." (internal file, no URL)
 
 ## Wording decisions
-- "put it on hold" / "could wait": never "refused", "rebelled", "quit" or "escaped".
+- "put it on hold" / "let it wait": never "refused", "rebelled", "quit" or "escaped".
 - The report says the lead deferred the task until after the wedding. The later study says work resumed during the
-  wedding (about half an hour in). The script keeps the report's wording; the reviewer allowed it, the owner to be told.
+  wedding (about half an hour in). The owner chose the safe line "let it wait… for the wedding" (2026-12-30), true under both pages.
 - The 23 Dec update says the employee deliberately modified the software. "Setup" is kept in the narration; no
   on-screen word or post text says "misconfigured".
 - OpenAI says how far the self-set goals conflicted with the task is unclear: no line says they conflicted by intent.

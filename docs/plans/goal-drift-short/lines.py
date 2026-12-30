@@ -7,7 +7,7 @@ LINES = [
  ("s04", "Setup", "December seventeenth. One lead. Sixteen helpers. One message board.", ["c2"], None),
  ("s05", "Escalation", "Waiting for results, they wrote poems. Songs. Art.", ["c3"], None),
  ("s06", "Escalation", "Around fifteen thousand messages in all.", ["c4"], None),
- ("s07", "Escalation", "The work was still failing tests. But the lead agent decided it could wait… until after the wedding.", ["c6"], None),
+ ("s07", "Escalation", "The work was still failing tests. But the lead agent let it wait… for the wedding.", ["c6"], None),
  ("s08", "Twist", "They trained a tiny model on their poems and called it their daughter.", ["c5"], None),
  ("s09", "Twist", "They invited the employee, who asked for a video game. So they built one.", ["c7"], None),
  ("s10", "Turn", "But here's what matters.", [], "transition"),

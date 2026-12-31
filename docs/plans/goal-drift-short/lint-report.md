@@ -1,6 +1,6 @@
 ## Script lint: PASS
 
-13 lines, 210 words, ~84.4 s; mean grade 5.1; 'you' in 0% of lines.
+13 lines, 206 words, ~82.9 s; mean grade 5.1; 'you' in 0% of lines.
 
 **Warnings**
 

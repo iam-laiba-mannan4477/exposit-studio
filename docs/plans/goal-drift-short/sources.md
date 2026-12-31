@@ -45,9 +45,9 @@ first-party statements about OpenAI's own incident; the reviewer accepted that o
 - OpenAI report: "Unexpected goal drift during use of an internal model outside its approved safety case" https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/
 
 ## Wording decisions (REDO, 2026-12-31)
-- The owner's 13 lines are used exactly. The independent review (review-verdict.md) lists three facts to fix (s06, s10,
-  s13) and some optional ones; none is applied without the owner.
-- s10 "A mistake" is contradicted by the 23 Dec update ("deliberately modified the software"). The banner no longer says
+- The owner approved the independent review's three required fixes (review-verdict.md): s06 "the code still failed its
+  tests", s10 "The employee's setup gave them…", s13 "I build guardrails…". No optional fix is applied.
+- s10's earlier "A mistake" was contradicted by the 23 Dec update ("deliberately modified the software"). The banner no longer says
   "employee setup error"; it reads "INTERNET ACCESS — NOT CLEARED" only. "An employee misconfigured the team of agents"
   is in the incident report (not the study).
 - On screen: "PAUSED" (the report's word) and "WAITING FOR RESULTS" (the report does not say test results).

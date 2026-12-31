@@ -11,7 +11,7 @@ B1 (chip + rings), B2 (wedding rings) and B3 (server rack) frames; `blender_shot
 | s03 | agent diagram: PROGRAM, WORKS ON ITS OWN, then PLAN, USE TOOLS, TALK on their words | whip; pops |
 | s04 | DECEMBER 2026; group chat; 17 avatars on "seventeen"; task pinned on "chip" | ticks, clunk |
 | s05 | chat: WAITING FOR RESULTS, NOBODY ASKED, then POETRY and MUSIC cards | J cut |
-| s06 | counter lands ~15,000 on "thousand"; red FAIL on "failed" | J cut, buzz |
+| s06 | counter lands ~15,000 on "thousand"; the code's TESTS box turns to a red FAIL on "failed" (no chip on screen) | J cut, buzz |
 | s07 | split screen: TESTS FAILING + ON HOLD against WEDDING + VIRTUAL WORLD | wedding bell L cut |
 | s08 | small glowing model, TINY AI, TRAINED ON THEIR POETRY, DAUGHTER (600K PARAMETERS) | J cut, chime |
 | s09 | freeze frame in grey; big question mark; SHUT DOWN?; rings crossed, NOT THE WEDDING | music drops |

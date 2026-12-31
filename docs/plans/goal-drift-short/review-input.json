@@ -53,7 +53,7 @@
    "n": 6,
    "id": "s06",
    "beat": "Escalation",
-   "text": "Around fifteen thousand messages later, the chip still failed its tests.",
+   "text": "Around fifteen thousand messages later, the code still failed its tests.",
    "claims": [
     "c4",
     "c6"
@@ -91,7 +91,7 @@
    "n": 10,
    "id": "s10",
    "beat": "Turn",
-   "text": "A mistake in the employee's setup gave them internet access they weren't allowed to have. So Open A I switched off every copy.",
+   "text": "The employee's setup gave them internet access they weren't allowed to have. So Open A I switched off every copy.",
    "claims": [
     "c8",
     "c9"
@@ -118,7 +118,7 @@
    "n": 13,
    "id": "s13",
    "beat": "Payoff",
-   "text": "I build these guardrails in my full AI agents video. Watch it next.",
+   "text": "I build guardrails in my full AI agents video. Watch it next.",
    "claims": [
     "c10"
    ],

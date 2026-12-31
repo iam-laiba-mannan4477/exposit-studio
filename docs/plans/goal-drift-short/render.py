@@ -19,7 +19,7 @@ DRY = os.environ.get("DRY") == "1"
 FULL = os.environ.get("FULL") == "1"             # with DRY: tiny 3D plates, but every frame (a full-length test)
 O = H / "out" / "dry" if DRY else H / "out"
 EX = O / "export" if DRY else H / "export"
-A = H / "audio"
+A = Path(os.environ.get("GD_AUDIO", H / "audio"))        # GD_AUDIO: a layout test on stand-in timings
 S.PL = O / "plates"
 for d in (O, EX):
     d.mkdir(parents=True, exist_ok=True)
@@ -50,7 +50,18 @@ def frame(pv, surf, t):
     return np.array(surf.makeImageSnapshot().toarray(colorType=skia.kBGRA_8888_ColorType))
 
 
+def fresh():
+    """Refuse narration made for another script or with a failed check."""
+    import narrate
+    nj = json.loads((A / "narration.json").read_text(encoding="utf-8"))
+    if "GD_AUDIO" not in os.environ:
+        assert nj.get("sig") == narrate.signature(), "narration.json is not for the current script: run narrate.py"
+        left = nj.get("failed", [])
+        assert not left, f"narration checks failed for {left}: listen, then narrate.py --accept {','.join(left)} (or --redo)"
+
+
 def sync():
+    fresh()
     S.Preview()
     rows = ["| cue | line | word | word s | lands s | diff |", "|---|---|---|---|---|---|"]
     bad = []
@@ -187,9 +198,10 @@ def audio():
     for key in ENDS:
         endid, _, _, sc = end_info(key)
         total = content + round(sc.dur * S.FPS) / S.FPS
-        marks = [(0.0, "thin"), (7.0, "build"), (24.2, "swell"), (34.0, "thin"), (42.4, "build"), (55.0, "resolve")]
+        marks = [(0.0, "thin")] + [(pv.at[n] - 0.15, m) for n, m in (("agents", "build"), ("model", "swell"), ("why", "thin"),
+                                                    ("drift", "build"), ("pay", "resolve"))]
         score = np.array(music.score(total, marks, "suspense"), dtype=np.float32)
-        score[int(pv.freeze * sound.SR):int(pv.scenes[8][0] * sound.SR)] *= 0.04     # the music stops at the freeze
+        score[int(pv.at["why"] * sound.SR):int(pv.at["setup"] * sound.SR)] *= 0.04     # the music stops at the freeze
         score[int(pv.off * sound.SR):int(pv.hush * sound.SR)] = 0.0                   # and is silent after the power-off
         m = sound.mix([(0.0, str(A / "narration.wav")), (content + sc.pad0, str(A / f"{endid}.wav"))],
                       pv.events + [(content, "transition")], total, str(O / f"mix-{key}.wav"), True, True, score=score)
@@ -197,7 +209,7 @@ def audio():
         gap = x[int((pv.hush - 0.45) * sr):int((pv.hush - 0.15) * sr)]   # ends before the next line's onset
         db = 20 * np.log10(float(np.sqrt(np.mean(gap ** 2))) + 1e-9)
         (O / f"silence-{key}.txt").write_text(f"{db:.1f}")
-        print(f"mix {key}: {total:.2f}s {json.dumps(m)}; 0.3 s before s13: {db:.1f} dB", flush=True)
+        print(f"mix {key}: {total:.2f}s {json.dumps(m)}; 0.3 s before s11: {db:.1f} dB", flush=True)
 
 
 def join():
@@ -237,7 +249,7 @@ def qc():
         base = compose.checks(str(path), dict(width=S.W, height=S.H, fps=S.FPS, duration=content, tolerance=1.0,
                                               exclude_tail=end, end_slide=(content, content + end)))
         final = qc_final.run(str(path), dict(w=S.W, h=S.H, fps=S.FPS))
-        dark = qc_final.banding_vmaf(str(path), windows=[(t, 1.0) for t in (16.8, 34.6, 43.6, 49.0, content + 2.0)])
+        dark = qc_final.banding_vmaf(str(path), windows=[(t, 1.0) for t in [pv.at[n] + 0.8 for n in ("agents", "chat", "why", "drift", "fix")] + [content + 2.0]])
         rep += [f"Banding on the darkest scenes and the end slide ({name}): CAMBI {dark[0]['value']['cambi_mean']} (limit 5)."]
         rep += [f"## {name}", "", "| Check | Result | Detail |", "|---|---|---|",
                 *[f"| {c['name']} | {'ok' if c['passed'] else 'FAIL'} | {c['detail']} |" for c in base], "", qc_final.report_md(final)]
@@ -251,12 +263,12 @@ def qc():
             fails.append(png)
     for key in ENDS:
         db = float((O / f"silence-{key}.txt").read_text())
-        rep.append(f"- {key}: 0.3 s before s13 measures {db} dB")
+        rep.append(f"- {key}: 0.3 s before s11 measures {db} dB")
         if db > -45:
-            fails.append(f"{key}: no silence before s13")
+            fails.append(f"{key}: no silence before s11")
     rep += ["", "## J and L cuts", "", *[f"- J cut: the voice of {line} starts at {v:.2f} s, the picture cuts at {cut:.2f} s ({cut - v:.2f} s early)."
                                        for line, v, cut in pv.jcuts],
-            f"- L cut: the game bell starts at {pv.lcut[0]:.2f} s and rings on about {1.4 - (pv.lcut[1] - pv.lcut[0]):.1f} s past the cut at {pv.lcut[1]:.2f} s."]
+            f"- L cut: the wedding bell starts at {pv.lcut[0]:.2f} s and rings on about {1.4 - (pv.lcut[1] - pv.lcut[0]):.1f} s past the cut at {pv.lcut[1]:.2f} s."]
     safe = (O / "safe-area.md").read_text(encoding="utf-8")
     if "No text outside" not in safe:
         fails.append("text outside the safe area")

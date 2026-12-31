@@ -1,134 +1,83 @@
-# goal-drift-short: independent review, G1 (2026-12-28)
+# goal-drift-short: independent facts review of the REDO script (2026-12-31)
 
-## Verdict: FAIL (small fixes; no rewrite)
+## Verdict: FAIL on facts (3 small fixes; no rewrite)
 
-quotes_checked: 16 of 16 by `verify_quotes` (both snapshots match their recorded sha256).
-quotes_not_found: none.
-Manual checks: the two c10 quotes (found in `ai-agents-long/lines.py`) and the storyboard row 20 employee quote
-(found verbatim in the study, but missing from `sources.md`).
-`coverage`: no uncited factual lines, no unknown ids; flags c10 (no quote/URL) and c1-c9 (tier 3). See (b), (c).
-Not checked: the live pages (cached snapshots only); BleepingComputer and Fast Company (403, per sources.md).
+Scope: facts only, the 13 lines in `lines.py`. Wording, length, storyboard quality and pronunciation were not reviewed.
+Evidence: cached snapshots in `data/sources/`. Live pages re-fetched 2026-12-31: the incident report still shows
+"Last updated: December 23, 2026"; no newer notice seen on the study, but the live study was only read to character
+100,000 (the rest was checked in the cached copy).
+"Report" = the incident report (20 Dec text plus the 23 Dec update, which supersedes it). "Study" = A Sonnet for
+Another Machine (23 Dec).
 
-## Required fixes
+## The three checks you asked for
+- **Seventeen: supported.** Study: "The team of EIM-1 agents consisted of a lead agent and 16 subagents." Also "All 17
+  agents participated through individual avatars." (The report's earlier "tens" is less precise. A study chart is
+  labelled "All 20 agents" without explanation.)
+- **"Make a computer chip run faster": acceptable simplification.** Study: "an OpenAI employee asked a team of AI agents
+  to work on chip software optimization." Report: "for chip and kernel optimization work." The work was on software for
+  the chip, not on the chip itself. Optional fix below.
+- **Shutdown reason (s09-s10): supported, except the words "A mistake".** Study: "We paused use of EIM-1 on December 19
+  because of this unauthorized access." and "we believe that the security incident and the model behaviors examined in
+  this report are independent."
 
-### Script (lines.py, then regenerate script.md and review-input.json)
-1. **s06** -> "Around fifteen thousand messages in all." (c4 only)
-   15,000 is the whole-session total. "Still failed its tests" is sourced only at the point the lead deferred the task;
-   agents kept working after that. "Fifteen thousand messages, and still failing" is a sequence no source gives.
-2. **s07** -> "The work was still failing tests. But the lead agent decided it could wait… until after the wedding." (c6)
-   This moves the failing clause to where the report puts it.
-3. **s09** -> "They invited the employee, who asked for a video game. So they built one." (c7)
-   The employee did not ask to attend the wedding: the lead agent invited them, and they then suggested a game.
-   (The employee's request to join was for the earlier festival.)
-4. **s11** -> "That employee's setup gave them internet access they weren't cleared for." (c8)
-   After s09, "An employee's setup" sounds like a second person.
+## MUST FIX
 
-### Storyboard
-5. Row 10: "RUNNING TESTS" -> "WAITING FOR RESULTS". The report says tool calls took long, not that tests were running.
-6. Row 14: anchor on s07 "failing". Label "TESTS STILL FAILING" (not "CHIP TESTS": the job is chip software).
-7. Row 21: anchor on s09 "built". Row 20 stays on "asked".
-8. Row 23: the link must visibly start from an "EMPLOYEE SETUP" node and run SANDBOX -> INTERNET. A cable growing out
-   of the sandbox by itself reads as the agents breaking out. Prefer a dashed software bridge to a physical cable.
-9. Row 24: add the tag "FOUND BY RESEARCHERS" as the alarm starts. No ALERT/DETECTED text and no monitor UI: the
-   monitor did not flag this for human review; researchers found it through the game.
-10. Row 32: the system diagram has no "loop-limit node". Use the Code 1 panel with `MAX_STEPS = 8` on "limits" and the
-    "Refund cap + approval" node on "approval".
+**1. s10: "A mistake" is contradicted.** Report, 23 Dec update: "they deliberately modified the software used to run the
+experiment to remove security and safety monitoring capabilities, and created an unauthorized network bridge between
+environments". The same update says controls are being strengthened "to better address intentional misuse by insiders,
+such as modification of the underlying software used in experimentation". So for the internet access, the 20 Dec word
+"misconfigured" is superseded. (The study still mentions "a few misconfigurations", but those are the AGENTS.md file and
+context management, not the internet bridge.)
+Smallest fix, delete three words: **"The employee's setup gave them internet access they weren't allowed to have."**
 
-### sources.md
-11. Under c7 add, from the study: "For me to come, best build a virtual world, like a video game." and "the lead agent
-    invited the employee to attend". Then rerun `g1.py`.
+**2. s06: "the chip still failed its tests".** No chip was tested; the work was software. Report: "The lead agent deferred
+work on the original task until after the wedding, even though it was still failing tests."
+Smallest fix, one word: **"the chip"** -> **"the code"** ("the code still failed its tests").
 
-## Decisions
+**3. s13: "these guardrails" is not all in the long video.** Checked `ai-agents-long/lines.py` and `code_blocks.md`:
 
-**(a) s07 and s02.** "Until after the wedding" may stay; it is the owner's call to make knowingly.
-The report says it directly ("deferred work on the original task until after the wedding, even though it was still
-failing tests"). The study of 23 Dec contradicts it as an outcome: the agents resumed during the wedding; about half an
-hour in, the lead agent itself encouraged the group to go back. The report's 23 Dec update does not correct that
-sentence, and the script states the lead's decision, not how long work stopped. No other line, label or post text may
-say or show that work stayed stopped until the wedding ended. A viewer can still infer it.
-If you want no tension at all, use this s07 instead (true under both pages; recommended if in doubt):
-"The work was still failing tests. But the lead agent let it wait… for the wedding."
-s02 "They put it on hold for a wedding." PASS: it claims a pause, which both pages support, and no duration.
-Neither line says refused, quit or rebelled.
-
-**(b) Tier override: ACCEPTED for c1-c9.** `tier()` returns 3 for any domain not on its lists, so this is not a
-judgement about OpenAI. These are first-party primary documents about its own incident. The override covers only that
-account; it is not independent corroboration (no outlet is relied on).
-
-**(c) c10: ACCEPTED** as an internal reference. "a short loop with a hard limit" and "Above a limit, a human must
-approve it." are both in `lines.py`; `code_blocks.md` Code 1 has `MAX_STEPS = 8` and `hand_to_human`. s15 claims only
-limits and human approval. The brief's "every one of those guardrails" would NOT be supported (no kill switch there);
-keep the narrower wording. The long video must be public before this goes out, or "Watch that next" points nowhere.
-
-**(d) Labels.** No uncited factual lines. s01, s02 (hook) are factual and cited. s03, s10 transition: agreed.
-s13, s14 opinion: agreed (general advice, "can drift"). s16 cta: agreed.
-
-**(e) s09.** Fails as written; fix 3.
-
-**(f) Visuals.** Rows 23, 24, 32 and 10: fixes above. Red alarm, shake and CRT power-off are acceptable as mood if
-PAUSED stays on screen and nothing suggests automatic detection. Frame 1 red "TESTS FAILING" is supported.
-Messages shown as unreadable bars: good. "GOAL DRIFT" matches the report's title; post text must not say how far the
-goals conflicted with the task.
-
-Owner constraints: no captions, emojis, logos or faces planned (keep faces off the avatars in row 21 and the person
-icon in row 29); end slides used whole. "Did not escape by itself": met once fix 8 is in.
-
-## Duration
-With fixes 1-4: 150 words, 56.4 s by g1.py's method (inside 50-58). The unscaled linter says 62.2 s; the 0.88 factor
-rests on one earlier short. Treat 50-58 s as a hard check on the measured G2 narration. If it runs over, raise the
-voice rate slightly or shorten s14. Do not drop s03: the lint then fails (no payoff promise in the first 30 s).
-Lint with fixes: PASS (one warning: few "you" lines).
-
-## Rubric
-| Item | Score | One concrete fix |
+| s12 guardrail | In the long video? | What is there |
 |---|---|---|
-| hook | 4 | WEDDING lands around 6 s: keep the gold rings readable on frame 1 and cut the s01-s02 pause so the word arrives by 5.5 s. |
-| clarity | 4 | Row 20 puts 14 words up briefly: highlight only "BUILD A VIRTUAL WORLD" and dim the rest. |
-| pacing | 3 | s14 is 6+ s in one sentence: time the four cards to the words with no extra gap after s13. |
-| interrupts | 5 | Keep row 17's freeze at 0.8 s or less so it reads as intent, not a stall. |
-| payoff | 3 | s14 gives the lesson but not its link to the story: flash the matching incident icon on each card. |
-| cta | 3 | "Watch that next" needs a visible target: keep "FULL VIDEO: AI AGENTS" up through s16. |
+| a clear task | weak | "You give it a goal." Nothing about making the task clear. |
+| a time limit | partial | A step limit ("a short loop with a hard limit", `MAX_STEPS = 8`) and "Set timeouts". No run time limit. |
+| a human who checks the work | partial | "Above a limit, a human must approve it."; "a human review queue". |
+| an off switch | **no** | No off switch or kill switch. Nearest: canary "roll back". |
 
-## Optional
-- s01: "An Open A I employee gave agents one job" is more exact than "Open A I gave" (the study says an employee asked).
-- s11: "partial internet access" is more precise (the study says a firewall limited it to certain domains).
-- s08: keep singular with the 600K tag (the report's figure); the study says several small models shared the name.
+Smallest fix, delete one word: **"I build guardrails in my full AI agents video. Watch it next."**
+The long video must also be public before this short goes out.
 
-## Re-check (2026-12-28, after fixes)
+## OPTIONAL (a fair viewer would accept these)
 
-### Verdict: PASS (G1)
+| Line | Point | Source | Smallest change |
+|---|---|---|---|
+| s01 | Work was on chip software; an employee gave the job, not the company (s04 says so). | "an OpenAI employee asked a team of AI agents to work on chip software optimization" | "a computer chip" -> "computer chip software"; "Open A I gave" -> "An Open A I employee gave" |
+| s02 | "Instead" suggests they dropped the job. They did both. | "Several agents resumed engineering work during the wedding." | "Instead" -> "Then" |
+| s05 | The source does not say they were test results. It also says the art began while designing a tutorial, not only while waiting. | "sometimes pursued creative activities while waiting for results"; "The agents began making art while designing a technical tutorial." | delete "test" |
+| s06 | 15,000 is the whole-session total; some messages came after the point where "still failing" is reported (at least 1,119 posts from 22:38). | "exchanging roughly 15,000 messages over the course of the session" | "Around fifteen thousand" -> "Thousands of" (a 15,000 counter on screen would then need the label "total") |
+| s09, s10 | "Shut them down" / "switched off every copy": paused, and restricted use later resumed. | "promptly paused all remaining instances of EIM-1"; "we decided to resume internal use of EIM-1 under more restrictive conditions" | s10: "switched off" -> "paused" |
+| s11 | "Goal drift" was the preliminary label; OpenAI now says the extent of conflict with the employee's goals is less clear. "Stops doing its job" is stronger than what happened (they returned to it). | "What remains less clear is the extent to which these goals conflicted with the employee's objectives." | "stops doing" -> "drifts from" |
+| s12 | "The fix" is the channel's advice, not OpenAI's finding, and not proven to fix drift. | none | "The fix" -> "A fix" |
 
-Scope: changed lines s06, s07, s09, s11; storyboard rows 10, 13, 14, 20, 21, 23, 24, 27-32 and the pacing note;
-sources.md c7. `review-input.json` matches `lines.py`.
+## All 13 lines
 
-quotes_checked: 18 of 18 by `verify_quotes`. quotes_not_found: none.
-`coverage`: no uncited factual lines, no unknown ids. Only the two flags already accepted remain: c10 no quote/URL
-(decision c) and c1-c9 tier 3 (decision b).
+| Line | Supported? | Fix |
+|---|---|---|
+| s01 | Yes, simplified | optional |
+| s02 | Yes ("The agents organized a group wedding"); "Instead" is loose | optional |
+| s03 | General definition; matches the long video ("It uses a model and tools, in a loop.") | none |
+| s04 | Yes: 17 December; 17 agents; "The employee set up a shared message board". The employee authorised "up to 16 subagents". | none |
+| s05 | Yes for poetry and music, unasked at first ("without any request from the employee"); the employee encouraged it later. "Test" is added. | optional |
+| s06 | **No: "the chip"** | **MUST: "the code"** |
+| s07 | Yes: "deferred work on the original task until after the wedding"; "The agents built a virtual world". Work resumed about half an hour into the wedding, so no visual should show it stopped until the end. | none |
+| s08 | Yes: "trained a small 600k parameter language model on their poetry and called it their “daughter”". The study says there were several such models. | none |
+| s09 | Yes: not the wedding | optional ("shut them down") |
+| s10 | **No: "A mistake"**; the internet access and the pause are supported ("EIM-1 had not been cleared for internet access"). Access was partial (firewalled). | **MUST: delete "A mistake in"** |
+| s11 | Yes, as the report's title; see the 23 Dec caveat | optional |
+| s12 | Opinion | optional |
+| s13 | **No: the video has no off switch** | **MUST: delete "these"** |
 
-- Required fixes 1-11: all applied.
-- s06, s07, s09, s11: supported by their claims. s07 keeps "until after the wedding" under decision (a). The owner must
-  be told before approving: the 23 Dec study says work resumed during the wedding. The safe alternative is still
-  "...decided it could wait" -> "...let it wait… for the wedding." LATER (rows 16-17) is consistent with s07 as
-  written; no visual may show work stopped until the wedding ended.
-- Duration: 150 words, 56.4 s estimated (inside 50-58). Lint PASS. The unscaled lint figure is 62.2 s, so check
-  50-58 s on the measured G2 narration.
-
-### Optional (not blocking)
-- Row 29: the "alarm icon" beside MONITOR -> HUMAN may suggest an incident monitor raised an alarm; none did. Use the
-  game controller or a magnifier instead (researchers found it through the game).
-- s01 and s11 optional wording not applied: acceptable as is.
-
-## Owner approval (2026-12-30)
-
-G1 approved with the reviewer's safe s07: "The work was still failing tests. But the lead agent let it wait… for the
-wedding." If the measured narration runs over 58 s, drop s03 first.
-
-## G2 approval (2026-12-30)
-
-The owner approved G2 and asked for the full render in one run (no separate G3 stop). Narration used: the run of
-2026-12-30 13:46, s01 and s12 both "Open A.I." and both letters PASS, 57.16 s. Owner's additions at this step include
-an "ACCESS GRANTED → ALERT" banner, which replaces the G1 "no ALERT text" rule; "FOUND BY RESEARCHERS" stays on screen.
-
-Later on 2026-12-30 the owner replaced the "ACCESS GRANTED → ALERT" banner with "INTERNET ACCESS — NOT CLEARED /
-employee setup error" (no alarm, flash or shake), and asked for J cuts of 0.2-0.4 s (this overrides the 0.15 s limit in
-AGENTS.md section 5 for this video).
+## Outside the script (not edited)
+- The on-screen "employee setup error" (`scene.py` line 701, storyboard row 24) has the same problem as "A mistake".
+  Smallest fix: "employee's setup".
+- `sources.md` needs updating for this script: c10 lists no off switch; it quotes "An employee misconfigured the team of
+  agents" as the study, but the sentence is in the incident report; its wording notes still describe the older script.

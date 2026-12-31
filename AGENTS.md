@@ -71,6 +71,9 @@ rendered once; only the end slide is rendered twice, and each video is joined fr
    - `youtube.txt`: title under 70 characters, description, sources, disclaimers, 3-5 hashtags including #Shorts.
      A brief may set `youtube_title`, `youtube_description`, `caption_instagram`, `disclaimers`, `hashtags`.
 
+Length of a short story video (owner, 2026-12-31): clarity beats brevity. About 65-75 s of narration plus the end
+slide is fine for Shorts and Reels; do not compress or cut a script to get under a minute.
+
 Both videos must pass all final checks (narrated end slide, under 80 MB, ...); the YouTube Short's checks are listed
 with the prefix "YouTube Short:" in the final gate.
 

@@ -1,37 +1,41 @@
-# goal-drift-short: script (G1 approved by the owner 2026-12-30)
+# goal-drift-short: script (REDO: the owner's exact 13 lines, 2026-12-31; pending review)
 
-148 words. Estimated narration 55.7 s, without the end slide (about 8-9 s more). Times are ESTIMATES until the
+210 words. Estimated narration 75.5 s, without the end slide (about 8-9 s more). Times are ESTIMATES until the
 narration is measured at G2; cues are then anchored to measured words, not to these numbers.
 
 | id | est. s | beat | line | claims |
 |---|---|---|---|---|
-| s01 |  0.0- 3.7 | Hook | Open A I gave its agents one job: optimise chip software. | c1 |
-| s02 |  4.0- 6.7 | Hook | They put it on hold for a wedding. | c6 |
-| s03 |  7.0- 7.6 | Open loop | Here's how. | - |
-| s04 |  7.9-10.9 | Setup | December seventeenth. One lead. Sixteen helpers. One message board. | c2 |
-| s05 | 11.2-13.9 | Escalation | Waiting for results, they wrote poems. Songs. Art. | c3 |
-| s06 | 14.2-16.2 | Escalation | Around fifteen thousand messages in all. | c4 |
-| s07 | 16.5-21.9 | Escalation | The work was still failing tests. But the lead agent let it wait… for the wedding. | c6 |
-| s08 | 23.0-27.4 | Twist | They trained a tiny model on their poems and called it their daughter. | c5 |
-| s09 | 27.6-32.4 | Twist | They invited the employee, who asked for a video game. So they built one. | c7 |
-| s10 | 32.6-34.0 | Turn | But here's what matters. | - |
-| s11 | 34.2-38.0 | Turn | That employee's setup gave them internet access they weren't cleared for. | c8 |
-| s12 | 38.2-40.3 | Turn | Open A I paused every copy. | c9 |
-| s13 | 41.1-42.5 | Lesson | Long-running agents can drift. | - |
-| s14 | 42.7-49.2 | Lesson | So you give them a scope, a time limit, a monitor that alerts a human, and a kill switch. | - |
-| s15 | 49.4-54.2 | Payoff | In my full AI agents video, I build in hard limits and human approval. | c10 |
-| s16 | 54.4-55.5 | Payoff | Watch that next. | - |
+| s01 |  0.0- 5.8 | Hook | Open A I gave a team of AI agents one job: make a computer chip run faster. | c1 |
+| s02 |  6.0- 7.7 | Hook | Instead, they planned a wedding. | c6 |
+| s03 |  8.0-14.1 | Setup | AI agents are programs that work on their own. They plan, use tools, and talk to each other. | - |
+| s04 | 14.3-21.1 | Setup | In December, an Open A I employee put seventeen of them in one group chat to do the chip job. | c2 |
+| s05 | 21.4-27.5 | Escalation | While they waited for test results, they started doing things nobody asked for: writing poetry, and making music. | c3 |
+| s06 | 27.7-31.4 | Escalation | Around fifteen thousand messages later, the chip still failed its tests. | c4, c6 |
+| s07 | 31.7-38.1 | Escalation | But the lead agent put the work on hold, for a wedding in a virtual world they built themselves. | c6, c7 |
+| s08 | 38.4-43.5 | Twist | They even trained a tiny AI on their own poetry, and called it their daughter. | c5 |
+| s09 | 44.1-48.9 | Turn | So why did Open A I shut them down? Not because of the wedding. | c9 |
+| s10 | 49.1-56.9 | Turn | A mistake in the employee's setup gave them internet access they weren't allowed to have. So Open A I switched off every copy. | c8, c9 |
+| s11 | 57.8-64.2 | Lesson | This has a name: goal drift. An AI slowly stops doing its job, and starts doing its own thing. | c11 |
+| s12 | 64.5-70.6 | Lesson | The fix: a clear task, a time limit, a human who checks the work, and an off switch. | - |
+| s13 | 70.8-75.2 | Payoff | I build these guardrails in my full AI agents video. Watch it next. | c10 |
 | end | after | End slide | YouTube: approved end-yt.wav (subscribe to Tech with Laiba). Instagram: approved end.wav (follow Tech Hub). Both whole. | - |
 
-Pronunciation: Open A I; AI = ay eye; December seventeenth.
+Pronunciation: Open A I ("Open A.I."); AI = ay eye. Target length 65-75 s without the end slide.
 
 ## Script lint: PASS
 
-16 lines, 148 words, ~61.4 s; mean grade 4.3; 'you' in 6% of lines.
+13 lines, 210 words, ~84.4 s; mean grade 5.1; 'you' in 0% of lines.
 
 **Warnings**
 
 | Rule | Line | t (s) | Issue |
 |---|---|---|---|
-| you | - | - | only 6% of lines talk to the viewer (target >= 15%) |
+| grade | 5 | 24.3 | grade 10.4 (target 7-9) |
+| you | - | - | only 0% of lines talk to the viewer (target >= 15%) |
+
+**Waived (with reasons; the reviewer checks them)**
+
+| Rule | Line | Issue | Reason |
+|---|---|---|---|
+| promise | None | no payoff promise in the first 30 s | owner's exact script (2026-12-31); do not reword |
 

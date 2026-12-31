@@ -3,11 +3,11 @@ from pathlib import Path
 import sys
 
 TITLE = "AI agents paused their job for a wedding #Shorts"
-BODY = ["In December 2026, OpenAI gave a team of AI agents a chip software job.",
-        "While waiting for results they wrote poems, songs and art. The lead agent let the work wait for a wedding.",
-        "An employee's setup gave them internet access they weren't cleared for, and OpenAI paused every copy.",
+BODY = ["In December 2026, an OpenAI employee gave a team of 17 AI agents a chip software job.",
+        "While waiting for results they wrote poetry and made music. The lead agent put the work on hold for a wedding.",
+        "The employee's setup gave them internet access they weren't cleared for, and OpenAI paused every copy.",
         "OpenAI's follow-up says work resumed during the wedding, and internal use later resumed under tighter rules."]
-LESSON = "Long-running agents can drift. Give them a scope, a time limit, a monitor that alerts a human, and a kill switch."
+LESSON = "AI agents can drift from their goal. Give them a clear task, a time limit, a human who checks the work, and an off switch."
 SOURCES = ["https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
            "https://openai.com/index/surprising-agent-behavior-in-eim1/"]
 DISC = ["Based on OpenAI's own report (20 Dec, updated 23 Dec 2026) and follow-up study (23 Dec 2026).",

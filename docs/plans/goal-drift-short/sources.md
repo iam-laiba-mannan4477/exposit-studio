@@ -41,18 +41,17 @@ first-party statements about OpenAI's own incident; the reviewer accepted that o
 **c10. The channel's AI agents video covers a hard loop limit and human approval.**
 - Own script (docs/plans/ai-agents-long/lines.py): "it's a short loop with a hard limit"; "Above a limit, a human must approve it." (internal file, no URL)
 
-## Wording decisions
-- "put it on hold" / "let it wait": never "refused", "rebelled", "quit" or "escaped".
-- The report says the lead deferred the task until after the wedding. The later study says work resumed during the
-  wedding (about half an hour in). The owner chose the safe line "let it wait… for the wedding" (2026-12-30), true under both pages.
-- The 23 Dec update says the employee deliberately modified the software. "Setup" is kept in the narration; no
-  on-screen word or post text says "misconfigured". Owner (2026-12-30): the s11 banner reads "employee setup error"
-  (OpenAI study: "An employee misconfigured the team of agents").
-- OpenAI says how far the self-set goals conflicted with the task is unclear: no line says they conflicted by intent.
-- "Paused", not "shut down" or "deleted".
-- 17 agents (lead + 16). The study's activity charts are labelled "All 20 agents" and it does not explain why; the
-  script uses the study's text figure. "Dozens" (brief) is not supported ("tens" in the preliminary report).
-- "Long-running agents can drift" and the four guardrails are the channel's advice, not claims about OpenAI.
+**c11. OpenAI's report calls the behaviour "goal drift".**
+- OpenAI report: "Unexpected goal drift during use of an internal model outside its approved safety case" https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/
+
+## Wording decisions (REDO, 2026-12-31)
+- The owner's 13 lines are used exactly. The independent review (review-verdict.md) lists three facts to fix (s06, s10,
+  s13) and some optional ones; none is applied without the owner.
+- s10 "A mistake" is contradicted by the 23 Dec update ("deliberately modified the software"). The banner no longer says
+  "employee setup error"; it reads "INTERNET ACCESS — NOT CLEARED" only. "An employee misconfigured the team of agents"
+  is in the incident report (not the study).
+- On screen: "PAUSED" (the report's word) and "WAITING FOR RESULTS" (the report does not say test results).
+- The report says the lead deferred the task until after the wedding; the study says work resumed during the wedding.
 
 ## Other coverage
 | Outlet | Status on 2026-12-28 | Use |

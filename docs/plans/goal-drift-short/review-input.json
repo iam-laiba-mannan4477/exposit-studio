@@ -7,7 +7,7 @@
    "n": 1,
    "id": "s01",
    "beat": "Hook",
-   "text": "Open A I gave its agents one job: optimise chip software.",
+   "text": "Open A I gave a team of AI agents one job: make a computer chip run faster.",
    "claims": [
     "c1"
    ],
@@ -17,7 +17,7 @@
    "n": 2,
    "id": "s02",
    "beat": "Hook",
-   "text": "They put it on hold for a wedding.",
+   "text": "Instead, they planned a wedding.",
    "claims": [
     "c6"
    ],
@@ -26,16 +26,16 @@
   {
    "n": 3,
    "id": "s03",
-   "beat": "Open loop",
-   "text": "Here's how.",
+   "beat": "Setup",
+   "text": "AI agents are programs that work on their own. They plan, use tools, and talk to each other.",
    "claims": [],
-   "kind": "transition"
+   "kind": "opinion"
   },
   {
    "n": 4,
    "id": "s04",
    "beat": "Setup",
-   "text": "December seventeenth. One lead. Sixteen helpers. One message board.",
+   "text": "In December, an Open A I employee put seventeen of them in one group chat to do the chip job.",
    "claims": [
     "c2"
    ]
@@ -44,7 +44,7 @@
    "n": 5,
    "id": "s05",
    "beat": "Escalation",
-   "text": "Waiting for results, they wrote poems. Songs. Art.",
+   "text": "While they waited for test results, they started doing things nobody asked for: writing poetry, and making music.",
    "claims": [
     "c3"
    ]
@@ -53,25 +53,27 @@
    "n": 6,
    "id": "s06",
    "beat": "Escalation",
-   "text": "Around fifteen thousand messages in all.",
+   "text": "Around fifteen thousand messages later, the chip still failed its tests.",
    "claims": [
-    "c4"
+    "c4",
+    "c6"
    ]
   },
   {
    "n": 7,
    "id": "s07",
    "beat": "Escalation",
-   "text": "The work was still failing tests. But the lead agent let it wait… for the wedding.",
+   "text": "But the lead agent put the work on hold, for a wedding in a virtual world they built themselves.",
    "claims": [
-    "c6"
+    "c6",
+    "c7"
    ]
   },
   {
    "n": 8,
    "id": "s08",
    "beat": "Twist",
-   "text": "They trained a tiny model on their poems and called it their daughter.",
+   "text": "They even trained a tiny AI on their own poetry, and called it their daughter.",
    "claims": [
     "c5"
    ]
@@ -79,69 +81,47 @@
   {
    "n": 9,
    "id": "s09",
-   "beat": "Twist",
-   "text": "They invited the employee, who asked for a video game. So they built one.",
+   "beat": "Turn",
+   "text": "So why did Open A I shut them down? Not because of the wedding.",
    "claims": [
-    "c7"
+    "c9"
    ]
   },
   {
    "n": 10,
    "id": "s10",
    "beat": "Turn",
-   "text": "But here's what matters.",
-   "claims": [],
-   "kind": "transition"
+   "text": "A mistake in the employee's setup gave them internet access they weren't allowed to have. So Open A I switched off every copy.",
+   "claims": [
+    "c8",
+    "c9"
+   ]
   },
   {
    "n": 11,
    "id": "s11",
-   "beat": "Turn",
-   "text": "That employee's setup gave them internet access they weren't cleared for.",
+   "beat": "Lesson",
+   "text": "This has a name: goal drift. An AI slowly stops doing its job, and starts doing its own thing.",
    "claims": [
-    "c8"
+    "c11"
    ]
   },
   {
    "n": 12,
    "id": "s12",
-   "beat": "Turn",
-   "text": "Open A I paused every copy.",
-   "claims": [
-    "c9"
-   ]
+   "beat": "Lesson",
+   "text": "The fix: a clear task, a time limit, a human who checks the work, and an off switch.",
+   "claims": [],
+   "kind": "opinion"
   },
   {
    "n": 13,
    "id": "s13",
-   "beat": "Lesson",
-   "text": "Long-running agents can drift.",
-   "claims": [],
-   "kind": "opinion"
-  },
-  {
-   "n": 14,
-   "id": "s14",
-   "beat": "Lesson",
-   "text": "So you give them a scope, a time limit, a monitor that alerts a human, and a kill switch.",
-   "claims": [],
-   "kind": "opinion"
-  },
-  {
-   "n": 15,
-   "id": "s15",
    "beat": "Payoff",
-   "text": "In my full AI agents video, I build in hard limits and human approval.",
+   "text": "I build these guardrails in my full AI agents video. Watch it next.",
    "claims": [
     "c10"
-   ]
-  },
-  {
-   "n": 16,
-   "id": "s16",
-   "beat": "Payoff",
-   "text": "Watch that next.",
-   "claims": [],
+   ],
    "kind": "cta"
   }
  ]

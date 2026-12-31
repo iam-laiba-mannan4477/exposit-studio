@@ -1,20 +1,20 @@
-"""G3 scenes for goal-drift-short: Preview.draw(canvas, t) -> one 1080x1920 frame. Rows follow storyboard.md.
+"""Scenes for goal-drift-short (REDO): Preview.draw(canvas, t) -> one 1080x1920 frame. Rows follow storyboard.md.
 Cue = the land-time rule: an action is half done 25 ms before its measured spoken word starts (window -0.10 .. +0.05 s).
 All text goes through T(), which logs its screen box so qa can check the safe area (x 70-880, y 300-1300)."""
 from __future__ import annotations
-import functools, json, math, re
+import functools, json, math, os, re
 from pathlib import Path
 import skia
 from exposit.render import design, assets, motion2 as M
 
 design.set_active(design.template("premium-technical"))
 H_ = Path(__file__).parent
-A = H_ / "audio"
+A = Path(os.environ.get("GD_AUDIO", H_ / "audio"))
 PL = H_ / "out" / "plates"               # render.py points this elsewhere for a dry run
 W, H, FPS = 1080, 1920, 30
 CX = 475                                    # centre of the safe area
 SAFE = (70, 300, 880, 1300)
-TAIL = 0.7                                  # the loop picture is held this long after the narration
+TAIL = 1.3                                  # the loop picture is held this long after the narration
 
 BG, PANEL, LINE, TEXT, TEXT2 = "#080B12", "#151B28", "#364057", "#F2F4FA", "#A9B2C6"
 RED, GOLD, BLUE, GREEN, ORANGE = "#FF4A3D", "#F7C35A", "#52A7F5", "#3DCB8C", "#FF9A3C"
@@ -66,7 +66,8 @@ CUES: list = []
 
 class Cue:
     def __init__(self, ws, name, line, word, dur=0.4, fn=e_out, occ=1):
-        hits = [w for w in ws[line] if w[0] == norm(word)]
+        alts = [norm(x) for x in word.split("|")]
+        hits = [w for w in ws[line] if w[0] in alts]
         assert len(hits) >= occ, f"{line}: no word {word!r} in {[w[0] for w in ws[line]]}"
         self.word_t, self.end_t = hits[occ - 1][1], hits[occ - 1][2]
         lo, hi = 0.0, 1.0
@@ -274,23 +275,31 @@ class Preview:
         self.ws, self.total = ws, total
         self.dur = total + TAIL
         CUES.clear()
-        q = lambda name, line, word, dur=0.4, fn=e_out, occ=1: Cue(ws, name, line, word, dur, fn, occ)
-        self.q = q
         k = self.k = {}
         for name, line, word, *rest in [
-            ("one", "s01", "one", 0.35, e_back), ("chip", "s01", "chip", 0.4), ("hold", "s02", "hold", 0.35),
-            ("wed", "s02", "wedding", 0.5, e_back), ("how", "s03", "how", 0.3), ("dec", "s04", "December", 0.35),
-            ("lead", "s04", "lead", 0.35, e_back), ("sixteen", "s04", "Sixteen", 0.6), ("msg", "s04", "message", 0.45, e_io),
-            ("results", "s05", "results", 0.4), ("poems", "s05", "poems", 0.45), ("songs", "s05", "Songs", 0.35, e_back),
-            ("art", "s05", "Art", 0.35, e_back), ("fifteen", "s06", "fifteen", 0.3), ("thousand", "s06", "thousand", 0.3),
-            ("failing", "s07", "failing", 0.4), ("leadag", "s07", "lead", 0.5, e_io), ("wait", "s07", "wait", 0.35, e_back),
-            ("wedfreeze", "s07", "wedding", 0.2), ("trained", "s08", "trained", 0.5, e_io), ("daughter", "s08", "daughter", 0.5),
-            ("asked", "s09", "asked", 0.45, e_back), ("built", "s09", "built", 0.55, e_io), ("matters", "s10", "matters", 0.5),
-            ("setup", "s11", "setup", 0.4, e_back), ("internet", "s11", "internet", 0.4), ("paused", "s12", "paused", 0.35, e_back),
-            ("drift", "s13", "drift", 0.6, e_io), ("scope", "s14", "scope", 0.35, e_back), ("time", "s14", "time", 0.35, e_back),
-            ("monitor", "s14", "monitor", 0.35, e_back), ("kill", "s14", "kill", 0.35, e_back), ("video", "s15", "video", 0.45),
-            ("limits", "s15", "limits", 0.4, e_back), ("approval", "s15", "approval", 0.4, e_back), ("watch", "s16", "Watch", 0.7, e_io)]:
-            k[name] = q(name, line, word, *rest)
+            ("one", "s01", "one", 0.35, e_back), ("chip", "s01", "chip", 0.4), ("faster", "s01", "faster", 0.45, e_back),
+            ("wed", "s02", "wedding", 0.5, e_back),
+            ("programs", "s03", "programs", 0.4, e_back), ("own3", "s03", "own", 0.35), ("plan", "s03", "plan", 0.4, e_back),
+            ("tools", "s03", "tools", 0.4, e_back), ("talk", "s03", "talk", 0.4, e_back),
+            ("dec", "s04", "December", 0.35), ("employee", "s04", "employee", 0.35), ("seventeen", "s04", "seventeen", 0.6),
+            ("group", "s04", "group", 0.35), ("pin", "s04", "chip", 0.4, e_back),
+            ("waited", "s05", "waited", 0.3), ("nobody", "s05", "nobody", 0.35, e_back), ("poetry5", "s05", "poetry|poeatree", 0.4, e_back),
+            ("music", "s05", "music", 0.4, e_back),
+            ("fifteen", "s06", "fifteen", 0.3), ("thousand", "s06", "thousand", 0.3), ("failed", "s06", "failed", 0.3),
+            ("lead", "s07", "lead", 0.35, e_back), ("hold", "s07", "hold", 0.35, e_back), ("wed7", "s07", "wedding", 0.45, e_back),
+            ("virtual", "s07", "virtual", 0.35), ("built", "s07", "built", 0.55, e_io),
+            ("trained", "s08", "trained", 0.4, e_io), ("tiny", "s08", "tiny", 0.35), ("poetry8", "s08", "poetry|poeatree", 0.35),
+            ("daughter", "s08", "daughter", 0.5),
+            ("why", "s09", "why", 0.3, e_back), ("shut", "s09", "shut", 0.35, e_back), ("not", "s09", "Not", 0.3),
+            ("notwed", "s09", "wedding", 0.35, e_back),
+            ("emp10", "s10", "employee's", 0.35, e_back), ("setup", "s10", "setup", 0.4, e_back), ("internet", "s10", "internet", 0.4),
+            ("paused", "s10", "switched|paused", 0.35, e_back),
+            ("goal", "s11", "goal", 0.35, e_back), ("drift", "s11", "drift", 0.6, e_io), ("stops", "s11", "stops", 0.35),
+            ("own11", "s11", "own", 0.4, e_back),
+            ("clear", "s12", "clear", 0.35, e_back), ("time", "s12", "time", 0.35, e_back), ("human", "s12", "human", 0.35, e_back),
+            ("off", "s12", "off", 0.35, e_back),
+            ("guard", "s13", "guardrails", 0.4, e_back), ("video", "s13", "video", 0.45), ("watch", "s13", "Watch", 0.6, e_io)]:
+            k[name] = Cue(ws, name, line, word, *rest)
         s = lambda line: ws[line][0][1]                     # first word of a line
         e = lambda line: ws[line][-1][2]
         self.jcuts = []                                     # (line, voice starts, picture cuts)
@@ -298,40 +307,46 @@ class Preview:
         def j(line, lead):
             self.jcuts.append((line, s(line), s(line) + lead))
             return s(line) + lead
-        self.freeze = e("s07") + 0.05
-        self.off = e("s12") + 0.10
-        self.hush = s("s13") - 0.02                       # silence from the power-off to the next line                          # CRT power-off
-        # (start time, draw function): scene structure, fixed to line edges
-        self.scenes = [
-            (0.0, self.hook), (k["hold"].t0 - 0.25, self.hold), (k["wed"].t0 - 0.05, self.wedding),
-            (s("s03") - 0.12, self.board), (j("s05", 0.27), self.creative), (s("s06") - 0.10, self.counter),
-            (k["failing"].t0 - 0.25, self.split), (s("s07") + 2.35, self.later),
-            (s("s08") - 0.12, self.daughter), (j("s09", 0.30), self.invite), (k["built"].t0, self.world),
-            (s("s10") - 0.08, self.matters), (j("s11", 0.30), self.bridge), (k["paused"].t0 - 0.2, self.paused),
-            (s("s13") - 0.10, self.drift), (s("s14") - 0.10, self.cards), (j("s15", 0.30), self.diagram),
-            (k["watch"].t0, self.loop)]
-        self.hard = {self.later, self.paused, self.loop, self.world, self.hook, self.drift}   # cuts that must not slide
+        self.frozen_at = e("s08") + 0.05                    # s09 freezes this picture
+        self.off = e("s10") + 0.05                          # CRT power-off
+        self.hush = s("s11") - 0.02                         # silence from the power-off to the next line
+        # (name, start time, draw function): scene structure, fixed to line edges
+        table = [
+            ("hook", 0.0, self.hook), ("wedding", s("s02") - 0.12, self.wedding), ("agents", s("s03") - 0.12, self.agents),
+            ("chat", s("s04") - 0.12, self.chat), ("creative", j("s05", 0.20), self.creative),
+            ("counter", j("s06", 0.22), self.counter), ("split", s("s07") - 0.12, self.split),
+            ("model", j("s08", 0.22), self.daughter), ("why", s("s09") - 0.08, self.why),
+            ("setup", s("s10") - 0.10, self.bridge), ("off", k["paused"].t0 - 0.2, self.paused),
+            ("drift", j("s11", 0.30), self.drift), ("fix", s("s12") - 0.10, self.cards), ("pay", j("s13", 0.25), self.diagram),
+            ("loop", k["watch"].word_t + 0.95, self.loop)]
+        self.at = {name: t0 for name, t0, _ in table}
+        self.scenes = [(t0, fn) for _, t0, fn in table]
+        assert all(a[0] < b[0] for a, b in zip(self.scenes, self.scenes[1:])), [(n, round(t, 2)) for n, t, _ in table]
+        self.hard = {self.hook, self.wedding, self.why, self.paused, self.drift, self.loop}      # cuts that must not slide
         # effects: (time, sfx name)
         j_at = {line: cut for line, _, cut in self.jcuts}
         ev = [(0.0, "bass_hit"), (0.05, "buzz")]
         hit = lambda name, *fx: ev.extend((k[name].word_t - 0.03, f) for f in fx)
-        hit("one", "thud"); hit("chip", "buzz"); hit("hold", "tape_stop"); hit("wed", "bell"); hit("how", "glitch")
-        hit("dec", "stamp"); hit("lead", "pop")
-        ev += [(k["sixteen"].word_t + i * 0.035, "type") for i in range(16)]
-        hit("msg", "ping"); hit("results", "ping"); hit("poems", "pen"); hit("songs", "soft"); hit("art", "ping")
+        ev.append((self.at["wedding"], "scratch"))                                              # record scratch on the hard cut
+        hit("one", "thud"); hit("chip", "buzz"); hit("faster", "riser_short"); hit("wed", "bell")
+        hit("programs", "pop"); hit("plan", "pop"); hit("tools", "keyclick"); hit("talk", "ping")
+        hit("dec", "stamp"); hit("employee", "soft")
+        ev += [(k["seventeen"].word_t + i * 0.035, "type") for i in range(17)]
+        hit("group", "ping"); hit("pin", "clunk")
+        hit("nobody", "thud"); hit("poetry5", "pen"); hit("music", "soft", "ping")
         ev += [(k["fifteen"].word_t + i * 0.09 * (1 - i / 26), "count") for i in range(12)]
-        hit("fifteen", "riser_short"); hit("failing", "buzz"); ev.append((k["failing"].word_t + 0.3, "buzz"))
-        hit("wait", "keyclick"); ev.append((self.freeze, "scratch"))
-        hit("trained", "rise"); hit("daughter", "chime", "bass_hit"); hit("asked", "ping"); hit("built", "game", "bell")
-        hit("matters", "sub_drop"); hit("setup", "zap"); hit("internet", "clunk"); ev.append((k["paused"].word_t, "power_down"))
-        hit("drift", "shimmer"); hit("scope", "thud"); hit("time", "thud", "type"); hit("monitor", "thud", "ping")
-        hit("kill", "bass_hit", "clunk"); hit("video", "transition"); hit("limits", "soft"); hit("approval", "soft")
-        ev += [(k["failing"].word_t + 0.3 * i - 0.05, "buzz") for i in (1, 2)]
-        ev += [(j_at["s09"], "pop"), (j_at["s09"] + 0.13, "ping"), (s("s08") - 0.9, "riser_short"), (j_at["s11"] - 0.02, "glitch"),
-               (k["paused"].word_t + 0.8, "clunk")]
+        hit("fifteen", "riser_short"); hit("failed", "buzz", "bass_hit")
+        hit("lead", "pop"); hit("hold", "tape_stop"); hit("wed7", "soft"); hit("built", "game")
+        hit("trained", "rise"); hit("poetry8", "pen"); hit("daughter", "chime", "bass_hit")
+        hit("why", "sub_drop"); hit("shut", "thud"); hit("notwed", "buzz")
+        hit("setup", "zap"); hit("internet", "clunk"); hit("paused", "power_down")
+        hit("goal", "thud"); hit("drift", "shimmer"); hit("own11", "pop")
+        hit("clear", "thud"); hit("time", "thud", "type"); hit("human", "thud", "ping"); hit("off", "bass_hit", "clunk")
+        hit("guard", "soft"); hit("video", "transition")
         ev += [(k["watch"].word_t - 0.02, "heartbeat"), (k["watch"].word_t + 0.45, "riser_short")]
+        ev += [(j_at["s11"] - 0.02, "glitch")]
         ev += [(t0, "whoosh_soft") for t0, fn in self.scenes[1:] if fn not in self.hard]
-        self.lcut = (self.scenes[11][0] - 0.5, self.scenes[11][0])     # the game bell starts here, rings 1.4 s, past the cut
+        self.lcut = (self.at["model"] - 0.5, self.at["model"])      # the wedding bell starts here, rings 1.4 s, past the cut
         ev.append((self.lcut[0], "bell"))
         self.events = sorted(ev)
 
@@ -348,9 +363,6 @@ class Preview:
     def draw(self, c, t):
         global NOW, SETTLED
         NOW = t
-        if self.freeze <= t < self.scenes[8][0]:            # row 17: freeze frame, only the marker keeps moving
-            self.later(c, self.freeze, t)
-            return
         i = max(j for j, (t0, _) in enumerate(self.scenes) if t0 <= t or j == 0)
         t0, fn = self.scenes[i]
         k = 1.0 if fn in self.hard else clamp((t - t0) / 0.22)
@@ -365,50 +377,44 @@ class Preview:
         if k < 1:
             c.drawRect(skia.Rect.MakeWH(W, H), paint("#000000", 0.35 * (1 - k)))
 
-    # ------------------------------------------------------------ rows 1-5: the hook
-    def chip_picture(self, c, t, alarm=True, label=True):
+    # ------------------------------------------------------------ s01-s02: the hook
+    def gauge(self, c, t, k):
+        """Speed gauge. The needle shivers low and jumps up with k."""
+        cx, cy, r = CX, 1178, 112
+        box(c, cx - 170, cy - r - 36, 340, r + 148, 34, "#0A0E17", LINE, 0.92, 3)
+        arc = skia.Rect.MakeXYWH(cx - r, cy - r, 2 * r, 2 * r)
+        c.drawArc(arc, 180, 180, False, paint("#2A3142", 1.0, stroke=22))
+        v = 0.16 + 0.012 * math.sin(t * 13) + 0.72 * k
+        c.drawArc(arc, 180, 180 * clamp(v), False, paint(RED if v < 0.5 else GREEN, 1.0, stroke=22))
+        ang = math.pi * (1 + clamp(v))
+        c.drawLine(cx, cy, cx + (r - 28) * math.cos(ang), cy + (r - 28) * math.sin(ang), paint(TEXT, 1.0, stroke=12))
+        c.drawCircle(cx, cy, 22, paint(ORANGE))
+        T(c, "SPEED", cx, cy + 68, 42, TEXT2)
+
+    def chip_picture(self, c, t, speed=0.0, pulse=True):
         m = plate(c, "b1", t, 1.0 + 0.012 * min(max(t, 0.0), 5.0), 0, 80)
         if m is None:
             self.grade(c, t, BG, RED)
-            box(c, CX - 220, 700, 440, 440, 40, "#1A1F2A", RED, glow=RED)
-            for i in range(9):
-                box(c, CX - 170, 740 + i * 42, 340, 20, 8, "#8E99AD", None)
-            ring_pair(c, CX, 520, 120)
-        else:
+            box(c, CX - 180, 580, 360, 360, 40, "#1A1F2A", ORANGE, glow=ORANGE)
+            for i in range(7):
+                box(c, CX - 130, 620 + i * 42, 260, 20, 8, "#8E99AD", None)
+        elif pulse:
             c.drawCircle(*m["chip"], 190, paint(RED, 0.20 + 0.20 * math.sin(t * 9), blur=60))
             c.drawCircle(*m["rings"], 150, paint(GOLD, 0.16 + 0.05 * math.sin(t * 3), blur=50))
-        if label:
-            a = 0.82 + 0.18 * math.sin(t * 9)
-            box(c, CX - 320, 1178, 640, 114, 24, "#2A0B0B", RED, lw=5, glow=RED)
-            T(c, "TESTS FAILING", CX, 1235, 70, RED, a, maxw=580)
+        self.gauge(c, t, speed)
 
     def hook(self, c, t):
         k = self.k
-        self.chip_picture(c, t)
+        self.chip_picture(c, t, k["faster"].p(t))
         p = k["chip"].raw(t)
         if 0 < p:
             c.drawCircle(CX, 860, 120 + 520 * e_out(p), paint(RED, 0.8 * (1 - p), stroke=14))
         slam(c, "ONE JOB", CX, 374, k["one"].p(t), 104, TEXT, col=ORANGE)
-        slam(c, "CHIP SOFTWARE", CX, 935, k["chip"].p(t), 60, ORANGE)
-
-    def hold(self, c, t):
-        self.grade(c, t, BG, BLUE)
-        p = self.k["hold"].p(t)
-        with scaled(c, CX, 800, 1.0 - 0.28 * p, -5 * p):
-            c.save(); c.translate(-70 * p, -300 * p)
-            box(c, CX - 300, 520, 600, 560, 36, PANEL, LINE)
-            T(c, "JOB", CX, 610, 50, TEXT2)
-            T(c, "CHIP SOFTWARE", CX, 700, 58, TEXT, maxw=520)
-            bars(c, CX - 260, 790, 520, 5, t, color=TEXT2, step=52, a=1 - 0.6 * p)
-            c.restore()
-        if p > 0:
-            box(c, CX - 260, 830, 520, 420, 40, "#0A0E17", GOLD, clamp(p * 2), 6, GOLD)
-            pause_bars(c, CX, 990, 190 * (1 + 0.4 * (1 - p)), GOLD, clamp(p * 2))
-            T(c, "ON HOLD", CX, 1170, 84, GOLD, clamp(p * 2), maxw=460)
+        slam(c, "FASTER", CX, 970, k["faster"].p(t), 76, GREEN)
 
     def wedding(self, c, t):
         p = self.k["wed"].p(t)
-        m = plate(c, "b2", t, 1.0 + 0.04 * clamp(t - 5.6), local=t - 5.3)
+        m = plate(c, "b2", t, 1.0 + 0.04 * clamp(t - self.at["wedding"]), local=t - self.at["wedding"])
         if m is None:
             self.grade(c, t, "#1A1206", GOLD)
             ring_pair(c, CX, 800, 210)
@@ -419,165 +425,171 @@ class Preview:
         flash = clamp(1 - abs(t - self.k["wed"].word_t) / 0.18)
         c.drawRect(skia.Rect.MakeWH(W, H), paint("#FFE2A8", 0.45 * flash))
 
-    # ------------------------------------------------------------ rows 6-9: the board
-    def nodes(self):
-        out = []
-        for i in range(16):
-            ang = -math.pi / 2 + i * 2 * math.pi / 16
-            out.append((CX + 320 * math.cos(ang), 850 + 360 * math.sin(ang)))
-        return out
-
-    def board(self, c, t):
+    # ------------------------------------------------------------ s03: what an agent is
+    def agents(self, c, t):
         k = self.k
         self.grade(c, t, BG, BLUE)
-        g = k["how"].raw(t)
-        if 0 < g < 1:                                       # glitch cut
-            for i in range(14):
-                y = noise(i + int(t * 30)) * H
-                c.drawRect(skia.Rect.MakeXYWH(noise(i) * 200 - 100, y, W, 10 + 30 * noise(i + 5)), paint(BLUE, 0.35 * (1 - g)))
-        m = k["msg"].p(t)
-        ghost = 1 - clamp(k["lead"].p(t) * 1.5)
-        if ghost > 0:
-            day = 17 if t >= k["dec"].word_t else 1 + int(clamp((t - k["how"].word_t) / max(0.2, k["dec"].word_t - k["how"].word_t)) * 15)
-            box(c, CX - 330, 540, 660, 620, 36, PANEL, LINE, ghost)
-            T(c, "DECEMBER 2026", CX, 605, 52, TEXT, ghost)
-            for d in range(1, 32):
-                x, y = CX - 270 + ((d + 1) % 7) * 90, 700 + ((d + 1) // 7) * 94      # 1 Dec 2026 is a Tuesday
-                if d == day:
-                    c.drawCircle(x, y, 42 + 4 * math.sin(t * 9), paint(BLUE, ghost))
-                T(c, str(d), x, y, 36, TEXT if d <= day else TEXT2, ghost, check=False)
-        for i, (x, y) in enumerate(self.nodes()):
-            p = clamp(k["sixteen"].p(t) * 16 - i)
-            if p <= 0:
+        T(c, "AI AGENTS", CX, 370, 100, TEXT, glow=BLUE)
+        p = k["programs"].p(t)
+        if p > 0:
+            with scaled(c, CX, 540, p):
+                box(c, CX - 190, 470, 380, 140, 34, PANEL, ORANGE, clamp(p * 2), 6, ORANGE)
+                assets.draw_icon(c, "cpu", CX - 120, 540, 90, ORANGE, clamp(p * 2), 2.0)
+                T(c, "PROGRAM", CX + 45, 540, 46, TEXT, clamp(p * 2), maxw=240, check=p > 0.95)
+        o = k["own3"].p(t)
+        T(c, "WORKS ON ITS OWN", CX, 675, 46, GREEN, clamp(o * 1.5), check=o > 0.95)
+        c.drawArc(skia.Rect.MakeXYWH(CX - 225, 505, 70, 70), (t * 240) % 360, 280, False, paint(GREEN, clamp(o), stroke=8))
+        for n, (name, label, col) in enumerate((("plan", "PLAN", BLUE), ("tools", "USE TOOLS", GREEN), ("talk", "TALK", GOLD))):
+            q = k[name].p(t)
+            y = 800 + n * 200
+            if n < 2:
+                g = clamp((t - k[name].word_t - 0.15) / 0.35)
+                if g > 0:
+                    path = skia.Path(); path.moveTo(CX, y + 70); path.lineTo(CX, y + 132)
+                    c.drawPath(M.draw_on(path, g), paint(TEXT2, 1.0, stroke=8))
+            box(c, CX - 300, y - 65, 600, 130, 30, None, LINE, 0.55, 3)
+            if q <= 0:
                 continue
-            x2, y2 = mix(x, CX - 250 + (i % 8) * 72, m), mix(y, 640 + (i // 8) * 500, m)
-            c.drawLine(CX, 850, x2, y2, paint(BLUE, 0.5 * p * (1 - m), stroke=4))
-            c.drawCircle(x2, y2, 30 * e_back(p) * (1 - 0.45 * m), paint(BLUE, 1 - 0.7 * m))
-        p = k["lead"].p(t)
-        if p > 0 and m < 1:
-            c.drawCircle(CX, 850, 90 * p, paint(ORANGE, 0.6 * (1 - m), blur=30))
-            c.drawCircle(CX, 850, 62 * p, paint(ORANGE, 1 - m))
-            T(c, "1 LEAD", CX, 960, 52, ORANGE, clamp(p * 2) * (1 - m))
-        if m > 0:
-            with scaled(c, CX, 850, 0.3 + 0.7 * m):
-                box(c, CX - 330, 530, 660, 720, 36, PANEL, BLUE, m, glow=BLUE)
-                T(c, "MESSAGE BOARD", CX, 610, 56, TEXT, m, maxw=580, check=m > 0.95)
-                bars(c, CX - 300, 700, 600, 10, t, m, k=clamp((t - k["msg"].word_t) * 1.6 + 0.3))
-                typing(c, CX - 270, 1200, t, m)
-                badge(c, CX + 320, 540, int(max(0, t - k["msg"].word_t) * 9), m)
-        d = k["dec"].p(t)
-        slam(c, "DEC 17", CX, 380, d, 96, TEXT, col=BLUE)
+            with scaled(c, CX, y, q):
+                box(c, CX - 300, y - 65, 600, 130, 30, PANEL, col, clamp(q * 2), 5, col)
+                T(c, label, CX + 30, y, 58, TEXT, clamp(q * 2), maxw=380, check=q > 0.95)
+                if name == "plan":
+                    for i in range(3):
+                        box(c, CX - 260, y - 34 + i * 27, 70, 14, 7, col, None)
+                elif name == "tools":
+                    assets.draw_icon(c, "search", CX - 225, y, 76, col, 1.0, 2.2)
+                else:
+                    box(c, CX - 265, y - 36, 92, 60, 24, col, None)
+                    typing(c, CX - 249, y + 2, t, color="#141008")
 
-    # ------------------------------------------------------------ rows 10-13: creative work and the counter
+    # ------------------------------------------------------------ s04: the group chat
+    def chat(self, c, t):
+        k = self.k
+        self.grade(c, t, BG, BLUE)
+        d = k["dec"].p(t)
+        slam(c, "DECEMBER 2026", CX, 362, d, 64, TEXT, col=BLUE)
+        box(c, CX - 395, 440, 790, 850, 40, "#0E1320", BLUE, 1.0, 3)
+        g = k["group"].p(t)
+        T(c, "GROUP CHAT", CX, 505, 56, TEXT, clamp(g * 1.5), check=g > 0.95)
+        e = k["employee"].p(t)
+        if e > 0:
+            box(c, CX - 160, 560, 320, 80, 40, PANEL, GOLD, e, 4)
+            T(c, "EMPLOYEE", CX + 25, 600, 40, GOLD, e, maxw=230)
+            person(c, CX - 112, 600, 62, GOLD, e)
+        s = k["seventeen"].p(t)
+        for i in range(17):
+            q = clamp(s * 17 - i)
+            col = (BLUE, GREEN, ORANGE)[i % 3]
+            row, n = (0, 6) if i < 6 else (1, 6) if i < 12 else (2, 5)
+            x = CX + ((i - (0 if row == 0 else 6 if row == 1 else 12)) - (n - 1) / 2) * 112
+            y = 710 + row * 105
+            if q <= 0:
+                c.drawCircle(x, y, 40, paint(LINE, 0.55, stroke=4))
+                continue
+            y += 4 * math.sin(t * 3 + i)
+            c.drawCircle(x, y, 40 * e_back(q), paint(col))
+            T(c, str(i + 1), x, y, 34, "#08101A", clamp(q * 2), maxw=60, check=False)
+        T(c, "17 AGENTS", CX, 1035, 58, TEXT, clamp((s - 0.9) * 10))
+        p = k["pin"].p(t)
+        box(c, CX - 360, 1100, 720, 160, 28, None, LINE, 0.55, 3)
+        if p > 0:
+            with scaled(c, CX, 1180, 1 + 0.4 * (1 - clamp(p))):
+                box(c, CX - 360, 1100, 720, 160, 28, "#2A1D08", GOLD, clamp(p * 2), 5, GOLD)
+                c.drawCircle(CX - 310, 1150, 16, paint(RED, clamp(p * 2)))
+                c.drawLine(CX - 310, 1160, CX - 310, 1205, paint(TEXT, clamp(p * 2), stroke=6))
+                T(c, "PINNED TASK", CX + 30, 1142, 36, GOLD, clamp(p * 2), check=p > 0.95)
+                T(c, "MAKE THE CHIP FASTER", CX + 30, 1208, 46, TEXT, clamp(p * 2), maxw=600, check=p > 0.95)
+
+    # ------------------------------------------------------------ s05: poetry and music
+    def card(self, c, t, y, q, label, col, wave):
+        if q <= 0:
+            return
+        with scaled(c, CX, y + 130, q):
+            box(c, CX - 350, y, 700, 260, 30, PANEL, col, clamp(q * 2), 5)
+            T(c, label, CX - 320, y + 48, 48, col, clamp(q * 2), align="left", check=q > 0.95)
+            if wave:
+                for i in range(28):
+                    v = 18 + 110 * noise(i) * (0.55 + 0.45 * math.sin(t * 9 + i))
+                    box(c, CX - 320 + i * 23, y + 165 - v / 2, 13, v, 6, col, None)
+            else:
+                for i in range(4):
+                    r = clamp((t - self.k["poetry5"].t0) * 2.6 - i * 0.55)
+                    box(c, CX - 320, y + 100 + i * 38, 640 * (0.4 + 0.5 * noise(i + 3)) * r, 18, 9, TEXT2, None, clamp(r * 3))
+
     def creative(self, c, t):
         k = self.k
         self.grade(c, t, BG, BLUE)
         box(c, CX - 395, 310, 790, 980, 40, "#0E1320", BLUE, 1.0, 3)
-        T(c, "MESSAGE BOARD", CX - 355, 368, 46, TEXT, align="left")
-        badge(c, CX + 330, 368, sum(k[n].p(t) > 0 for n in ("poems", "songs", "art")) * 4 + int(t * 3) % 4)
+        T(c, "GROUP CHAT", CX - 355, 368, 46, TEXT, align="left")
+        badge(c, CX + 330, 368, 3 + int(max(0.0, t - k["poetry5"].t0) * 7))
         c.drawLine(CX - 395, 425, CX + 395, 425, paint(LINE, 1.0, stroke=3))
-        p = k["results"].p(t)
-        cx, cy = CX - 320, 492
-        c.drawArc(skia.Rect.MakeXYWH(cx - 34, cy - 34, 68, 68), (t * 320) % 360, 270, False, paint(ORANGE, 1.0, stroke=10))
-        T(c, "WAITING FOR RESULTS", CX - 255, cy, 44, TEXT, clamp(p * 1.5), maxw=600, align="left")
-        rows = (("poems", "POEM", GOLD, 560, 200), ("songs", "SONG", ORANGE, 778, 200), ("art", "ART", GREEN, 996, 220))
-        nxt = 560
-        for name, label, col, y, h in rows:
-            p = k[name].p(t)
-            if p <= 0:
-                break
-            nxt = y + h + 30
-            with scaled(c, CX - 330, y + h / 2, p):
-                c.drawCircle(CX - 340, y + 40, 30, paint(col))
-                box(c, CX - 290, y, 650, h, 28, PANEL, col, clamp(p * 2), 4)
-                T(c, label, CX - 260, y + 40, 40, col, clamp(p * 2), align="left", check=p > 0.95)
-                if name == "poems":
-                    for i in range(4):
-                        q = clamp((t - k[name].t0) * 2.6 - i * 0.55)
-                        box(c, CX - 260, y + 78 + i * 29, 560 * (0.4 + 0.5 * noise(i + 3)) * q, 15, 7, TEXT2, None, clamp(q * 3))
-                elif name == "songs":
-                    for i in range(26):
-                        v = 14 + 100 * noise(i) * (0.55 + 0.45 * math.sin(t * 9 + i))
-                        box(c, CX - 260 + i * 22, y + 130 - v / 2, 12, v, 6, col, None)
-                else:                                       # our own pixel-art lake
-                    for gy in range(6):
-                        for gx in range(21):
-                            px = "#2B3A67" if gy < 2 else "#2E6B4F" if gy < 3 else ("#3C8CE0" if (gx + gy + int(t * 3)) % 5 else "#8AC4FF")
-                            if (gx, gy) == (16, 1):
-                                px = GOLD
-                            c.drawRect(skia.Rect.MakeXYWH(CX - 260 + gx * 28, y + 68 + gy * 23, 29, 24), paint(px))
-        if nxt < 1200:
-            typing(c, CX - 260, nxt + 30, t)
+        p = k["waited"].p(t)
+        c.drawArc(skia.Rect.MakeXYWH(CX - 350, 448, 60, 60), (t * 320) % 360, 270, False, paint(ORANGE, 1.0, stroke=10))
+        T(c, "WAITING FOR RESULTS", CX - 265, 478, 46, TEXT, clamp(p * 1.5), maxw=600, align="left")
+        slam(c, "NOBODY ASKED", CX, 580, k["nobody"].p(t), 62, ORANGE)
+        top, n = (680, 11) if k["poetry5"].p(t) <= 0 else (960, 5) if k["music"].p(t) <= 0 else (0, 0)
+        if n:
+            bars(c, CX - 340, top, 680, n, t, k=clamp((t - self.at["creative"]) * 0.8 + 0.15))
+            typing(c, CX - 320, 1230, t)
+        self.card(c, t, 660, k["poetry5"].p(t), "POETRY", GOLD, False)
+        self.card(c, t, 960, k["music"].p(t), "MUSIC", ORANGE, True)
 
+    # ------------------------------------------------------------ s06: the counter and the red FAIL
     def counter(self, c, t):
         k = self.k
         self.grade(c, t, BG, BLUE)
         f, th = k["fifteen"], k["thousand"]
         val = 15000 * clamp((t - f.t0) / max(0.1, th.word_t - f.t0)) ** 1.6
         done = t >= th.word_t - 0.025
-        s = "~15,000" if done else f"{int(val):,}"
-        with scaled(c, CX, 470, 1 + 0.12 * clamp(1 - abs(t - th.word_t) * 4)):
-            T(c, s, CX, 450, 190, GOLD if done else TEXT, maxw=780, glow=BLUE)
+        with scaled(c, CX, 450, 1 + 0.12 * clamp(1 - abs(t - th.word_t) * 4)):
+            T(c, "~15,000" if done else f"{int(val):,}", CX, 450, 190, GOLD if done else TEXT, maxw=780, glow=BLUE)
         T(c, "MESSAGES", CX, 590, 62, TEXT2)
-        box(c, CX - 330, 660, 660, 620, 36, PANEL, BLUE)
-        c.save(); c.clipRect(skia.Rect.MakeXYWH(CX - 330, 680, 660, 580))
-        shift = (t - f.t0) * 520 * (1 + clamp(t - f.t0))
-        c.translate(0, -(shift % 46))
-        bars(c, CX - 300, 690, 600, 15, t)
+        box(c, CX - 330, 660, 660, 340, 36, PANEL, BLUE)
+        c.save(); c.clipRect(skia.Rect.MakeXYWH(CX - 330, 680, 660, 300))
+        c.translate(0, -(((t - self.at["counter"]) * 700) % 46))
+        bars(c, CX - 300, 690, 600, 9, t)
         c.restore()
-        badge(c, CX + 320, 670, min(99, int(max(0, t - f.t0) * 140) + 1))
-        typing(c, CX - 30, 1240, t)
+        p = k["failed"].p(t)
+        box(c, CX - 330, 1070, 660, 200, 34, "#190A0E" if p > 0 else PANEL, RED if p > 0 else LINE, 1.0, 5, RED if p > 0 else None)
+        if p <= 0:
+            T(c, "TESTS", CX - 90, 1170, 70, TEXT2)
+            c.drawArc(skia.Rect.MakeXYWH(CX + 90, 1135, 70, 70), (t * 400) % 360, 260, False, paint(TEXT2, 1.0, stroke=10))
+        else:
+            with scaled(c, CX, 1170, 1 + 0.8 * (1 - clamp(p))):
+                xmark(c, CX - 190, 1170, 48 + 4 * math.sin(t * 9), RED, clamp(p * 2))
+                T(c, "FAIL", CX + 70, 1170, 150, RED, clamp(p * 2), check=p > 0.95)
 
-    # ------------------------------------------------------------ rows 14-17
+    # ------------------------------------------------------------ s07: failing work against the virtual wedding
     def split(self, c, t):
         k = self.k
-        p = k["failing"].p(t)
         self.grade(c, t, BG, BLUE)
-        wipe = e_out(clamp((t - k["failing"].t0 + 0.25) / 0.4))
-        c.drawRect(skia.Rect.MakeXYWH(0, 0, W, 800 * wipe), paint("#1D0A10"))
-        c.drawRect(skia.Rect.MakeXYWH(0, H - (H - 800) * wipe, W, H), paint("#2A1D08"))
+        c.drawRect(skia.Rect.MakeXYWH(0, 0, W, 800), paint("#1D0A10"))
+        c.drawRect(skia.Rect.MakeXYWH(0, 800, W, H - 800), paint("#2A1D08"))
         c.drawLine(0, 800, W, 800, paint(TEXT, 0.8, stroke=6))
+        p = k["lead"].p(t)
+        slam(c, "LEAD AGENT", CX, 370, p, 56, ORANGE)
+        T(c, "TESTS FAILING", CX, 490, 78, RED, 0.8 + 0.2 * math.sin(t * 9), maxw=720)
         for i in range(3):
-            q = clamp((t - (k["failing"].t0 + 0.02 + 0.3 * i)) / 0.18)
-            y = 318 + i * 92
-            box(c, CX - 340, y, 680, 78, 18, "#190A0E", RED if q > 0 else LINE, 1.0, 3)
-            T(c, f"TEST {i + 1}", CX - 310, y + 39, 40, TEXT2, align="left", check=False)
-            c.drawArc(skia.Rect.MakeXYWH(CX - 90, y + 19, 40, 40), (t * 400) % 360, 260, False, paint(TEXT2, 1 - q, stroke=6))
+            xmark(c, CX - 200 + i * 200, 590, 36 + 3 * math.sin(t * 7 + i), RED)
+        h = k["hold"].p(t)
+        if h > 0:
+            with scaled(c, CX, 715, 1 + 0.7 * (1 - clamp(h)), -5):
+                box(c, CX - 240, 660, 480, 110, 20, "#0A0E17", GOLD, clamp(h * 2), 6, GOLD)
+                pause_bars(c, CX - 170, 715, 60, GOLD, clamp(h * 2))
+                T(c, "ON HOLD", CX + 40, 715, 68, GOLD, clamp(h * 2), maxw=320, check=h > 0.95)
+        w = k["wed7"].p(t)
+        ring_pair(c, CX, 1040 + 6 * math.sin(t * 2), 80 * (1 + 0.25 * clamp(w)))
+        slam(c, "WEDDING", CX, 868, w, 84, GOLD, plate=False)
+        b = k["built"].p(t)
+        for i, x in enumerate((-330, -215, 215, 330)):
+            q = clamp(b * 4 - i)
             if q > 0:
-                with scaled(c, CX + 250, y + 39, 1 + 0.6 * (1 - q)):
-                    xmark(c, CX + 185, y + 39, 16, RED, q)
-                    T(c, "FAIL", CX + 265, y + 39, 46, RED, q, check=False)
-        if p > 0:
-            with scaled(c, CX, 680, 1 + 0.5 * (1 - p)):
-                box(c, CX - 390, 620, 780, 130, 24, "#2A0B0B", RED, clamp(p * 2), 5, RED)
-                T(c, "TESTS STILL FAILING", CX, 685, 66, RED, clamp(p * 2), maxw=730, check=p > 0.95)
-        ring_pair(c, CX, 1010 + 8 * math.sin(t * 2), 110, clamp(wipe))
-        T(c, "WEDDING", CX, 1210, 100, GOLD, clamp(wipe), check=False)
+                person(c, CX + x, 1140 - abs(math.sin(t * 4 + i * 1.3)) * 22, 100, (BLUE, GREEN, "#C78BFF", TEXT)[i], q)
+        v = k["virtual"].p(t)
+        if v > 0:
+            box(c, CX - 300, 1185, 600, 100, 50, "#0A0E17", BLUE, v, 5, BLUE)
+            T(c, "VIRTUAL WORLD", CX, 1235, 56, TEXT, v, maxw=540, check=v > 0.95)
 
-    def later(self, c, t, live=None):
-        k = self.k
-        live = t if live is None else live
-        frozen = live >= self.freeze
-        self.grade(c, t, BG, "#6B7180" if frozen else BLUE)
-        g = k["leadag"].p(t)
-        c.drawCircle(CX, 480, 70 + 40 * g, paint("#9AA0AE" if frozen else ORANGE, 0.55, blur=30))
-        c.drawCircle(CX, 480, 60 + 30 * g, paint("#9AA0AE" if frozen else ORANGE))
-        T(c, "LEAD AGENT", CX, 610, 50, TEXT)
-        box(c, CX - 330, 700, 660, 500, 36, PANEL, LINE)
-        T(c, "ORIGINAL TASK", CX, 780, 60, TEXT, maxw=580)
-        bars(c, CX - 290, 860, 580, 4, t, color=TEXT2, step=54)
-        w = k["wait"].p(t)
-        if w > 0:
-            col = TEXT if frozen else GOLD
-            with scaled(c, CX, 1110, w, -8):
-                box(c, CX - 150, 1050, 300, 120, 20, "#0A0E17", col, clamp(w * 2), 7)
-                T(c, "LATER", CX, 1110, 84, col, clamp(w * 2), check=w > 0.95)
-        if frozen:
-            q = clamp((live - self.freeze) / 0.75)
-            p = skia.Path(); p.addArc(skia.Rect.MakeXYWH(CX - 230, 1005, 460, 215), 200, 395 * q)
-            c.drawPath(p, paint(RED, 1.0, stroke=14))
-
-    # ------------------------------------------------------------ rows 18-22
     def gold_floor(self, c, t, a=1.0):
         self.grade(c, t, "#1A1206", GOLD)
         for i in range(12):
@@ -586,95 +598,57 @@ class Preview:
         for i in range(-7, 8):
             c.drawLine(CX + i * 60, 900, CX + i * 250, H, paint(GOLD, 0.16 * a, stroke=3))
 
-    def daughter(self, c, t):
+    # ------------------------------------------------------------ s08-s09
+    def daughter(self, c, t, labels=True):
         k = self.k
         self.gold_floor(c, t)
-        p, d = k["trained"].p(t), k["daughter"].p(t)
-        cx, cy = CX, 820
-        for i in range(30):                                 # verse bars stream into the tiny model
+        p, tiny, d = k["trained"].p(t), k["tiny"].p(t), k["daughter"].p(t)
+        cx, cy = CX, 850
+        for i in range(30):                                 # poetry bars stream into the tiny model
             q = (t * 0.55 + noise(i)) % 1.0
             ang = noise(i + 11) * 2 * math.pi
-            r = 560 * (1 - q) + 60
-            box(c, cx + r * math.cos(ang) - 45, cy + r * math.sin(ang) * 0.8, 90 * (0.4 + noise(i + 2)), 16, 8, GOLD, None, 0.75 * q)
-        s = 90 + 50 * p + 6 * math.sin(t * 5)
+            r = 500 * (1 - q) + 60
+            box(c, cx + r * math.cos(ang) - 45, cy + r * math.sin(ang) * 0.6, 90 * (0.4 + noise(i + 2)), 16, 8, GOLD, None, 0.75 * q * p)
+        s = 80 + 40 * tiny + 6 * math.sin(t * 5)
         c.drawCircle(cx, cy, s * 1.5, paint(GOLD, 0.55, blur=60))
         box(c, cx - s, cy - s, 2 * s, 2 * s, 34, "#3A2A0A", GOLD, lw=8)
         for i in range(3):
             for j in range(3):
                 c.drawCircle(cx + (i - 1) * s * 0.55, cy + (j - 1) * s * 0.55, 13, paint(GOLD, 0.6 + 0.4 * math.sin(t * 6 + i * 2 + j)))
-        if d > 0:
-            with scaled(c, CX, 440, 1.25 - 0.25 * d):
-                T(c, "DAUGHTER", CX, 440, 130, GOLD, d, glow=GOLD, check=d > 0.95)
-            box(c, CX - 260, 1090, 520, 96, 48, "#0A0E17", GOLD, d)
-            T(c, "600K PARAMETERS", CX, 1138, 46, TEXT, d, maxw=470)
-
-    def invite(self, c, t):
-        self.gold_floor(c, t)
-        p = self.k["asked"].p(t)
-        if p <= 0:
-            q = e_back((t - self.scenes[9][0]) / 0.45)
-            with scaled(c, CX, 800, 0.5 + 0.5 * q, 3 * math.sin(t * 3)):
-                box(c, CX - 330, 540, 660, 520, 40, "#F7F1E2", GOLD, clamp(q * 2), 8, GOLD)
-                ring_pair(c, CX, 680, 70, clamp(q * 2), "#B8862B", False, 14)
-                T(c, "INVITE", CX, 830, 104, "#141008", clamp(q * 2), maxw=560, check=q > 0.95)
-                box(c, CX - 190, 920, 380, 90, 45, "#141008", None, clamp(q * 2))
-                T(c, "TO: EMPLOYEE", CX, 965, 44, GOLD, clamp(q * 2), maxw=340, check=q > 0.95)
-            badge(c, CX + 330, 540, 1, clamp(q))
+        if not labels:
             return
-        with scaled(c, CX, 1130, 0.4 + 0.6 * p):
-            box(c, CX - 390, 470, 780, 640, 48, "#F7F1E2", GOLD, clamp(p * 2), 6, GOLD)
-            tail = skia.Path(); tail.moveTo(CX - 210, 1105); tail.lineTo(CX - 250, 1190); tail.lineTo(CX - 110, 1105); tail.close()
-            c.drawPath(tail, paint("#F7F1E2", clamp(p * 2)))
-            dim, ink = "#8D8776", "#141008"
-            a = clamp(p * 2)
-            T(c, "“For me to come, best", CX, 570, 52, dim, a, maxw=700, check=p > 0.95)
-            box(c, CX - 345, 640, 690, 280, 22, GOLD, None, a)
-            T(c, "BUILD A", CX, 725, 92, ink, a, maxw=640, check=p > 0.95)
-            T(c, "VIRTUAL WORLD", CX, 835, 92, ink, a, maxw=640, check=p > 0.95)
-            T(c, "like a video game.”", CX, 1000, 52, dim, a, maxw=700, check=p > 0.95)
-        person(c, CX - 300, 1240, 100, GOLD)
-        T(c, "EMPLOYEE", CX - 230, 1245, 44, GOLD, align="left")
+        T(c, "TINY AI", CX, 1040, 60, TEXT, clamp(tiny * 1.5), check=tiny > 0.95)
+        o = k["poetry8"].p(t)
+        T(c, "TRAINED ON THEIR POETRY", CX, 600, 48, GOLD, clamp(o * 1.5), maxw=700, check=o > 0.95)
+        if d > 0:
+            with scaled(c, CX, 450, 1.25 - 0.25 * d):
+                T(c, "DAUGHTER", CX, 450, 130, GOLD, d, glow=GOLD, check=d > 0.95)
+            box(c, CX - 260, 1130, 520, 96, 48, "#0A0E17", GOLD, d)
+            T(c, "600K PARAMETERS", CX, 1178, 46, TEXT, d, maxw=470)
 
-    def world(self, c, t):
-        p = self.k["built"].p(t)
-        with scaled(c, CX, 1000, 1 + 0.6 * (1 - p)):        # zoom through the bubble
-            m = plate(c, "b2", t, 1.05, 0, -330)
-            if m is not None:                               # the shifted shot fades into the dark below it
-                shade = skia.GradientShader.MakeLinear([skia.Point(0, 1280), skia.Point(0, 1500)], [rgb("#05070D", 0.0), rgb("#05070D")])
-                c.drawRect(skia.Rect.MakeLTRB(-200, 1280, W + 200, H + 200), skia.Paint(Shader=shade))
-            if m is None:
-                self.gold_floor(c, t)
-                ring_pair(c, CX, 540, 130)
-            c.drawOval(skia.Rect.MakeXYWH(190, 930, 570, 180), paint("#1E5FA8", 0.9 * p))
-            for i in range(5):
-                c.drawLine(260 + i * 82, 985 + i * 20 + 4 * math.sin(t * 4 + i), 340 + i * 82, 985 + i * 20, paint("#8AC4FF", 0.8 * p, stroke=6))
-            for i, (x, y) in enumerate(((180, 890), (320, 870), (630, 860), (780, 920), (480, 825))):
-                hop = abs(math.sin(t * 4 + i * 1.3)) * 26
-                c.drawOval(skia.Rect.MakeXYWH(x - 30, y + 46, 60, 18), paint("#000000", 0.45 * p))
-                person(c, x + 26 * math.sin(t + i), y - hop, 110, (BLUE, GREEN, ORANGE, "#C78BFF", TEXT)[i], p)
-        a = clamp(p * 2)
-        box(c, CX - 380, 1155, 360, 130, 65, "#0A0E17", GOLD, a, 6, GOLD)
-        tri = skia.Path(); tri.moveTo(CX - 320, 1187); tri.lineTo(CX - 320, 1253); tri.lineTo(CX - 264, 1220); tri.close()
-        c.drawPath(tri, paint(GOLD, a))
-        T(c, "PLAY", CX - 145, 1220, 72, GOLD, a, check=p > 0.95)
-        with scaled(c, CX + 200, 1215, e_back(p), 6 * math.sin(t * 5)):          # a game controller
-            box(c, CX + 50, 1150, 300, 130, 65, "#2A3142", GOLD, a, 5)
-            box(c, CX + 92, 1205, 84, 24, 8, TEXT, None, a); box(c, CX + 122, 1175, 24, 84, 8, TEXT, None, a)
-            for j, (bx, by, col) in enumerate(((268, 1193, GREEN), (306, 1220, RED), (268, 1247, BLUE))):
-                c.drawCircle(CX + bx, by - 3, 17 + 5 * max(0, math.sin(t * 8 - j)), paint(col, a))
-        light_leak(c, (t - self.k["built"].t0) / 0.8 + 0.15)
+    def why(self, c, t):
+        """Freeze frame of s08, drained of colour, and a big question mark."""
+        k = self.k
+        grey = [0.21, 0.72, 0.07, 0, 0] * 3 + [0, 0, 0, 1, 0]
+        c.saveLayer(None, skia.Paint(ColorFilter=skia.ColorFilters.Matrix(grey)))
+        self.daughter(c, self.frozen_at, labels=False)
+        c.restore()
+        c.drawRect(skia.Rect.MakeLTRB(-100, -100, W + 100, H + 100), paint("#05070D", 0.82))
+        q = k["why"].p(t)
+        if q > 0:
+            with scaled(c, CX, 620, q * (1 + 0.05 * math.sin(t * 5)), 4 * math.sin(t * 2.3)):
+                T(c, "?", CX, 620, 520, ORANGE, clamp(q * 2), glow=ORANGE, check=q > 0.95)
+        slam(c, "SHUT DOWN?", CX, 960, k["shut"].p(t), 100, TEXT)
+        n = k["not"].p(t)
+        if n > 0:
+            ring_pair(c, CX - 260, 1190, 56, clamp(n * 2), "#9AA0AE", False, 12)
+            x = k["notwed"].p(t)
+            if x > 0:
+                xmark(c, CX - 260, 1190, 70 * x, RED, clamp(x * 2))
+            T(c, "NOT", CX - 100, 1190, 76, RED, clamp(n * 2), align="left", check=n > 0.95)
+            T(c, "THE WEDDING", CX + 80, 1190, 54, TEXT, clamp(x * 2), maxw=285, align="left", check=x > 0.95)
 
-    def matters(self, c, t):
-        self.grade(c, t, "#0B1528", BLUE)
-        plate(c, "b3", t, 1.12, 0, 0, 0.55, blur=16)
-        c.drawCircle(W / 2, 760, 520, paint(BLUE, 0.16 + 0.05 * math.sin(t * 4), blur=190))
-        p = self.k["matters"].p(t)
-        q = e_out((t - self.scenes[11][0]) / 0.9)
-        c.drawLine(CX - 360 * q, 800, CX + 360 * q, 800, paint(TEXT, 0.9, stroke=5))
-        c.drawCircle(CX - 360 + (t * 420) % 720, 800, 14, paint(BLUE, q, blur=8))
-        T(c, "WHAT MATTERS", CX, 710, 88, TEXT, clamp(p * 1.5))
-
-    # ------------------------------------------------------------ rows 23-25
+    # ------------------------------------------------------------ s10: internet access, then power off
     def node(self, c, x, y, w, label, color, a=1.0):
         box(c, x - w / 2, y - 62, w, 124, 26, PANEL, color, a, 5, color)
         T(c, label, x, y, 48, TEXT, a, maxw=w - 34)
@@ -688,17 +662,16 @@ class Preview:
         path = skia.Path(); path.moveTo(CX - 200, 582); path.lineTo(CX - 200, 1000); path.lineTo(CX + 170, 1000)    # from EMPLOYEE SETUP
         g = e_io((t - k["setup"].t0) / 0.8)
         c.drawPath(M.draw_on(path, g), paint(col, 1.0, stroke=10, dash=(30, 20, -t * 90)))
-        glitch(c, t, (t - self.scenes[12][0]) / 0.35)
-        self.node(c, CX - 140, 520, 500, "EMPLOYEE SETUP", BLUE, clamp(s * 2))
-        self.node(c, CX - 200, 1000, 300, "SANDBOX", GOLD, clamp(g * 2 - 0.4))
+        glitch(c, t, (t - self.at["setup"]) / 0.35)
+        self.node(c, CX - 140, 520, 500, "EMPLOYEE SETUP" if s > 0 else "EMPLOYEE", BLUE, clamp(k["emp10"].p(t) * 2))
+        self.node(c, CX - 200, 1000, 300, "SANDBOX", GOLD, max(0.6, clamp(g * 2 - 0.4)))
         self.node(c, CX + 210, 1000, 330, "INTERNET", col, clamp(g * 2 - 1))
         if i > 0:
             with scaled(c, CX, 770, 1 + 0.35 * (1 - clamp(i))):
                 a = clamp(i * 2)
-                box(c, CX - 390, 640, 780, 260, 30, "#0A0E17", GOLD, a, 5)
+                box(c, CX - 390, 640, 780, 210, 30, "#0A0E17", GOLD, a, 5)
                 T(c, "INTERNET ACCESS —", CX, 705, 60, TEXT, a, maxw=720, check=i > 0.95)
                 T(c, "NOT CLEARED", CX, 782, 76, GOLD, a, maxw=720, check=i > 0.95)
-                T(c, "employee setup error", CX, 858, 38, TEXT2, a, weight="SemiBold", maxw=700, check=i > 0.95)
             tag = clamp((t - k["internet"].word_t - 0.45) / 0.3)
             box(c, CX - 320, 1150, 640, 96, 48, "#0A0E17", TEXT, tag)
             T(c, "FOUND BY RESEARCHERS", CX, 1198, 44, TEXT, tag, maxw=590)
@@ -740,28 +713,37 @@ class Preview:
         T(c, "PAUSED", CX, 905, 120, TEXT, a, glow=RED if off < 1 else BLUE)
 
 
-    # ------------------------------------------------------------ rows 26-30
+    # ------------------------------------------------------------ s11: goal drift
     def drift(self, c, t):
+        k = self.k
         self.grade(c, t, "#07111F", BLUE)
-        p = self.k["drift"].p(t)
-        g = e_io((t - self.scenes[14][0]) / 1.2)
-        goal = skia.Path(); goal.moveTo(150, 1180); goal.lineTo(700, 560)
-        c.drawPath(goal, paint(TEXT2, 0.6, stroke=7, dash=(22, 22, -t * 40)))
-        c.drawCircle(700, 560, 56, paint(GREEN, 1.0, stroke=9)); c.drawCircle(700, 560, 18, paint(GREEN))
-        T(c, "GOAL", 700, 450, 54, GREEN)
-        bend = skia.Path(); bend.moveTo(150, 1180); bend.cubicTo(330, 980, 560, 930, 790, 1000 + 10 * math.sin(t * 3))
-        c.drawPath(M.draw_on(bend, g), paint(ORANGE, 1.0, stroke=16))
-        pts = M.resample(M.draw_on(bend, g), 40)
+        slam(c, "GOAL DRIFT", CX, 385, k["goal"].p(t), 112, ORANGE)
+        dim = k["stops"].p(t)
+        goal = skia.Path(); goal.moveTo(150, 1240); goal.lineTo(700, 660)
+        c.drawPath(goal, paint(TEXT2, 0.6 - 0.35 * dim, stroke=7, dash=(22, 22, -t * 40)))
+        col = "#6B7180" if dim > 0.5 else GREEN
+        c.drawCircle(700, 660, 56, paint(col, 1.0, stroke=9)); c.drawCircle(700, 660, 18, paint(col))
+        T(c, "ITS JOB", 700, 550, 56, col)
+        g = k["drift"].p(t)
+        idle = e_io((t - self.at["drift"]) / 1.2) * 0.35    # the arrow is already moving before the word
+        bend = skia.Path(); bend.moveTo(150, 1240); bend.cubicTo(330, 1040, 520, 900, 780, 1010 + 10 * math.sin(t * 3))
+        part = M.draw_on(bend, clamp(idle + 0.65 * g))
+        c.drawPath(part, paint(ORANGE, 1.0, stroke=16))
+        pts = M.resample(part, 40)
         if pts:
-            c.drawCircle(*pts[-1], 26, paint(ORANGE))
-        T(c, "DRIFT", CX, 1210, 130, ORANGE, clamp(p * 1.6), glow=ORANGE)
+            c.drawCircle(*pts[-1], 26 + 8 * math.sin(t * 7), paint(ORANGE))
+        o = k["own11"].p(t)
+        if o > 0:
+            c.drawCircle(780, 1010, 60 * o + 6 * math.sin(t * 6), paint(ORANGE, 1.0, stroke=9))
+            T(c, "ITS OWN THING", 640, 1150, 56, ORANGE, clamp(o * 1.5), maxw=440, check=o > 0.95)
 
+    # ------------------------------------------------------------ s12: the four guardrails
     def cards(self, c, t):
         k = self.k
         self.grade(c, t, "#07111F", BLUE)
-        sh = 10 * math.sin(t * 50) * clamp(1 - (t - k["kill"].word_t) * 2.5) if t > k["kill"].word_t else 0
+        sh = 10 * math.sin(t * 50) * clamp(1 - (t - k["off"].word_t) * 2.5) if t > k["off"].word_t else 0
         c.save(); c.translate(sh, 0)
-        for n, (name, label) in enumerate((("scope", "SCOPE"), ("time", "TIME LIMIT"), ("monitor", "MONITOR → HUMAN"), ("kill", "KILL SWITCH"))):
+        for n, (name, label) in enumerate((("clear", "CLEAR TASK"), ("time", "TIME LIMIT"), ("human", "HUMAN CHECKS"), ("off", "OFF SWITCH"))):
             cue = k[name]
             p, y = cue.p(t), 340 + n * 240
             box(c, CX - 390, y, 780, 210, 30, None, LINE, 0.55 + 0.45 * max(0, math.sin(t * 8 - n)), 3)
@@ -770,32 +752,26 @@ class Preview:
                 continue
             x = CX - 390 + (1 - p) * (-900 if n % 2 == 0 else 900)
             box(c, x, y, 780, 210, 30, PANEL, BLUE, 1.0, 4, BLUE if t - cue.word_t < 0.6 else None)
-            icon_x, iy = x + 100, y + 105
-            flash = 1 + 0.35 * clamp(1 - abs(t - cue.word_t - 0.25) * 4)
-            with scaled(c, icon_x, iy, flash):              # each card recalls its moment in the story
-                if name == "scope":
-                    assets.draw_icon(c, "cpu", icon_x, iy, 100, ORANGE, 1.0, 2.0)
-                elif name == "time":
-                    ring_pair(c, icon_x, iy, 34, 1.0, GOLD, False, 8)
-                    q = clamp((t - cue.word_t) / 0.6)
-                    c.drawArc(skia.Rect.MakeXYWH(icon_x - 68, iy - 68, 136, 136), -90, 360 * q, False, paint(TEXT, 1.0, stroke=8))
-                elif name == "monitor":
-                    assets.draw_icon(c, "search", icon_x, iy, 96, GREEN, 1.0, 2.2)
-                else:
-                    pause_bars(c, icon_x, iy, 84, RED)
-            T(c, label, x + 195, y + (68 if name in ("monitor", "kill") else 105), 58, TEXT, maxw=450, align="left", check=p > 0.99 and t - cue.word_t > 0.6)
+            icon_x, iy = x + 105, y + 105
             q = clamp((t - cue.word_t) / 0.45)
-            if name == "monitor":
-                c.drawLine(x + 215, y + 158, x + 560, y + 158, paint(LINE, 1.0, stroke=6))
-                c.drawCircle(x + 215 + 345 * ((q if q < 1 else (t * 0.9) % 1)), y + 158, 14, paint(GREEN))
-                person(c, x + 610, y + 158, 74, TEXT)
-            if name == "kill":
-                box(c, x + 210, y + 128, 160, 60, 30, RED if q > 0.5 else "#2A3142", None)
-                c.drawCircle(x + 240 + 100 * e_back(q), y + 158, 26, paint(TEXT))
+            if name == "clear":
+                for r in (62, 36):
+                    c.drawCircle(icon_x, iy, r, paint(ORANGE, 1.0, stroke=10))
+                c.drawCircle(icon_x, iy, 12, paint(ORANGE))
+            elif name == "time":
+                c.drawCircle(icon_x, iy, 62, paint(LINE, 1.0, stroke=10))
+                c.drawArc(skia.Rect.MakeXYWH(icon_x - 62, iy - 62, 124, 124), -90, 360 * clamp((t - cue.word_t) / 0.8), False, paint(GOLD, 1.0, stroke=10))
+                c.drawLine(icon_x, iy, icon_x + 40 * math.sin(t * 4), iy - 40 * math.cos(t * 4), paint(TEXT, 1.0, stroke=8))
+            elif name == "human":
+                person(c, icon_x, iy, 130, GREEN)
+            else:
+                box(c, icon_x - 75, iy - 35, 150, 70, 35, RED if q > 0.5 else "#2A3142", None)
+                c.drawCircle(icon_x + 40 - 80 * e_back(q), iy, 29, paint(TEXT))
+            T(c, label, x + 205, y + 105, 60, TEXT, maxw=430, align="left", check=p > 0.99 and t - cue.word_t > 0.6)
             check(c, x + 708, y + 105, 40, clamp((t - cue.word_t - 0.1) / 0.3))
         c.restore()
 
-    # ------------------------------------------------------------ rows 31-33
+    # ------------------------------------------------------------ s13: the full video, then back to frame 1
     def thumb_card(self, c, t, k):
         """The full video's thumbnail (its channel mark cropped away: both exports share this picture)."""
         img = picture("full-video-thumb.png")
@@ -811,25 +787,24 @@ class Preview:
     def diagram(self, c, t):
         k = self.k
         self.grade(c, t, "#07111F", BLUE)
-        v, li, ap, w = k["video"].p(t), k["limits"].p(t), k["approval"].p(t), k["watch"].p(t)
-        with scaled(c, CX, 940, 1.14 - 0.14 * e_out((t - self.scenes[16][0]) / 0.7)):
+        v, g, w = k["video"].p(t), k["guard"].p(t), k["watch"].p(t)
+        with scaled(c, CX, 940, 1.14 - 0.14 * e_out((t - self.at["pay"]) / 0.7)):
             for a, b in (((CX, 762), (CX - 200, 872)), ((CX, 762), (CX + 200, 872)), ((CX - 200, 872), (CX - 200, 962)), ((CX + 200, 872), (CX + 200, 962))):
                 c.drawLine(*a, *b, paint(BLUE, 0.8, stroke=6, dash=(20, 14, -t * 60)))
             self.node(c, CX, 757, 280, "AGENT", ORANGE)
             self.node(c, CX - 200, 892, 280, "MODEL", BLUE)
             self.node(c, CX + 200, 892, 280, "TOOLS", GREEN)
-            lit = clamp(li * 1.5)
+            lit = clamp(g * 1.5)
             box(c, CX - 390, 970, 390, 180, 26, "#0D1220", GOLD if lit > 0 else LINE, 1.0, 5 if lit else 3, GOLD if lit else None)
             T(c, "MAX_STEPS = 8", CX - 195, 1060, 46, GOLD if lit else TEXT, maxw=350, mono=True)
-            lit = clamp(ap * 1.5)
             box(c, CX + 20, 970, 370, 180, 26, PANEL, GREEN if lit > 0 else LINE, 1.0, 5 if lit else 3, GREEN if lit else None)
             T(c, "REFUND CAP", CX + 205, 1027, 48, GREEN if lit else TEXT, maxw=330)
             T(c, "+ APPROVAL", CX + 205, 1095, 48, GREEN if lit else TEXT, maxw=330)
+        slam(c, "GUARDRAILS", CX, 420, g * (1 - clamp(v * 3)), 90, GOLD)
         if v > 0:
             self.thumb_card(c, t, v)
-            label = "WATCH NEXT" if w > 0 else "FULL VIDEO: AI AGENTS"
             box(c, CX - 390, 1175, 780, 110, 55, "#0A0E17", ORANGE, clamp(v * 2), 5, ORANGE)
-            T(c, label, CX - (40 if w > 0 else 0), 1230, 60 if w > 0 else 54, TEXT, clamp(v * 2), maxw=660)
+            T(c, "WATCH NEXT" if w > 0 else "FULL VIDEO: AI AGENTS", CX - (40 if w > 0 else 0), 1230, 60 if w > 0 else 54, TEXT, clamp(v * 2), maxw=660)
         if w > 0:
             y = 1225 - 16 * abs(math.sin(t * 7))
             arrow = skia.Path(); arrow.moveTo(CX + 300, y - 42); arrow.lineTo(CX + 344, y + 8); arrow.lineTo(CX + 318, y + 8)
@@ -837,13 +812,12 @@ class Preview:
             c.drawPath(arrow, paint(ORANGE, clamp(w * 2)))
 
     def loop(self, c, t):
-        k = self.k["watch"]
-        back = self.total - 0.15                            # the last moments are the opening picture again
-        q = e_io((t - (k.word_t + 0.45)) / max(0.2, back - k.word_t - 0.45))
+        back = self.dur - 0.15                              # the last moments are the opening picture again
+        q = e_io((t - self.at["loop"]) / max(0.2, back - self.at["loop"]))
         if q <= 0:
             self.diagram(c, t)
             return
-        self.chip_picture(c, t - self.dur, label=q > 0.3)
+        self.chip_picture(c, t - self.dur, pulse=True)
         if q < 1:                                           # the diagram shrinks into the chip
             c.saveLayerAlpha(None, int(255 * (1 - q)))
             with scaled(c, CX, 1060, 1 - 0.85 * q):

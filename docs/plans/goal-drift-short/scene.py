@@ -185,6 +185,15 @@ def bars(c, x, y, w, n, t, a=1.0, color=TEXT2, step=46, k=1.0):
         box(c, x + 38, y + i * step, (w - 50) * (0.45 + 0.5 * noise(i * 7)), 20, 10, color, None, ai * 0.75)
 
 
+def head(c, x, y, ang, size, color, a=1.0):
+    """A filled arrowhead with its tip at (x, y), pointing along ang (radians)."""
+    p = skia.Path(); p.moveTo(x, y)
+    for d in (2.6, -2.6):
+        p.lineTo(x + size * math.cos(ang + d), y + size * math.sin(ang + d))
+    p.close()
+    c.drawPath(p, paint(color, a))
+
+
 def check(c, cx, cy, r, k, color=GREEN):
     if k <= 0:
         return
@@ -433,12 +442,12 @@ class Preview:
         p = k["programs"].p(t)
         if p > 0:
             with scaled(c, CX, 540, p):
-                box(c, CX - 190, 470, 380, 140, 34, PANEL, ORANGE, clamp(p * 2), 6, ORANGE)
-                assets.draw_icon(c, "cpu", CX - 120, 540, 90, ORANGE, clamp(p * 2), 2.0)
-                T(c, "PROGRAM", CX + 45, 540, 46, TEXT, clamp(p * 2), maxw=240, check=p > 0.95)
+                box(c, CX - 220, 470, 440, 140, 34, PANEL, ORANGE, clamp(p * 2), 6, ORANGE)
+                assets.draw_icon(c, "cpu", CX - 145, 540, 86, ORANGE, clamp(p * 2), 2.0)
+                T(c, "PROGRAM", CX + 55, 540, 46, TEXT, clamp(p * 2), maxw=240, check=p > 0.95)
         o = k["own3"].p(t)
         T(c, "WORKS ON ITS OWN", CX, 675, 46, GREEN, clamp(o * 1.5), check=o > 0.95)
-        c.drawArc(skia.Rect.MakeXYWH(CX - 225, 505, 70, 70), (t * 240) % 360, 280, False, paint(GREEN, clamp(o), stroke=8))
+        c.drawArc(skia.Rect.MakeXYWH(CX + 262, 505, 70, 70), (t * 240) % 360, 280, False, paint(GREEN, clamp(o), stroke=8))
         for n, (name, label, col) in enumerate((("plan", "PLAN", BLUE), ("tools", "USE TOOLS", GREEN), ("talk", "TALK", GOLD))):
             q = k[name].p(t)
             y = 800 + n * 200
@@ -447,7 +456,7 @@ class Preview:
                 if g > 0:
                     path = skia.Path(); path.moveTo(CX, y + 70); path.lineTo(CX, y + 132)
                     c.drawPath(M.draw_on(path, g), paint(TEXT2, 1.0, stroke=8))
-            box(c, CX - 300, y - 65, 600, 130, 30, None, LINE, 0.55, 3)
+                    head(c, CX, y + 73 + 62 * g, math.pi / 2, 30, TEXT2, clamp(g * 3))
             if q <= 0:
                 continue
             with scaled(c, CX, y, q):
@@ -470,12 +479,13 @@ class Preview:
         slam(c, "DECEMBER 2026", CX, 362, d, 64, TEXT, col=BLUE)
         box(c, CX - 395, 440, 790, 850, 40, "#0E1320", BLUE, 1.0, 3)
         g = k["group"].p(t)
-        T(c, "GROUP CHAT", CX, 505, 56, TEXT, clamp(g * 1.5), check=g > 0.95)
+        T(c, "GROUP CHAT", CX, 505, 56 * (1 + 0.14 * clamp(g) * clamp(1 - (t - k["group"].word_t) * 2)), TEXT, check=False)
+        bars(c, CX - 340, 700, 680, 8, t, 1 - clamp(k["seventeen"].p(t) * 3), k=clamp((t - self.at["chat"]) * 1.5 + 0.3))
         e = k["employee"].p(t)
         if e > 0:
-            box(c, CX - 160, 560, 320, 80, 40, PANEL, GOLD, e, 4)
-            T(c, "EMPLOYEE", CX + 25, 600, 40, GOLD, e, maxw=230)
-            person(c, CX - 112, 600, 62, GOLD, e)
+            box(c, CX - 185, 560, 370, 80, 40, PANEL, GOLD, e, 4)
+            T(c, "EMPLOYEE", CX + 35, 600, 40, GOLD, e, maxw=230)
+            person(c, CX - 135, 600, 62, GOLD, e)
         s = k["seventeen"].p(t)
         for i in range(17):
             q = clamp(s * 17 - i)
@@ -484,14 +494,12 @@ class Preview:
             x = CX + ((i - (0 if row == 0 else 6 if row == 1 else 12)) - (n - 1) / 2) * 112
             y = 710 + row * 105
             if q <= 0:
-                c.drawCircle(x, y, 40, paint(LINE, 0.55, stroke=4))
                 continue
             y += 4 * math.sin(t * 3 + i)
             c.drawCircle(x, y, 40 * e_back(q), paint(col))
             T(c, str(i + 1), x, y, 34, "#08101A", clamp(q * 2), maxw=60, check=False)
         T(c, "17 AGENTS", CX, 1035, 58, TEXT, clamp((s - 0.9) * 10))
         p = k["pin"].p(t)
-        box(c, CX - 360, 1100, 720, 160, 28, None, LINE, 0.55, 3)
         if p > 0:
             with scaled(c, CX, 1180, 1 + 0.4 * (1 - clamp(p))):
                 box(c, CX - 360, 1100, 720, 160, 28, "#2A1D08", GOLD, clamp(p * 2), 5, GOLD)
@@ -578,7 +586,10 @@ class Preview:
                 pause_bars(c, CX - 170, 715, 60, GOLD, clamp(h * 2))
                 T(c, "ON HOLD", CX + 40, 715, 68, GOLD, clamp(h * 2), maxw=320, check=h > 0.95)
         w = k["wed7"].p(t)
-        ring_pair(c, CX, 1040 + 6 * math.sin(t * 2), 80 * (1 + 0.25 * clamp(w)))
+        for i in range(22):                                 # confetti: the lower half is alive from the cut
+            y = 830 + (noise(i + 3) * 470 + t * (50 + 60 * noise(i))) % 470
+            box(c, 90 + noise(i + 21) * 770, y, 16, 9, 4, (GOLD, ORANGE, TEXT)[i % 3], None, 0.55)
+        ring_pair(c, CX, 1040 + 6 * math.sin(t * 2), 100 * (1 + 0.04 * math.sin(t * 5)))
         slam(c, "WEDDING", CX, 868, w, 84, GOLD, plate=False)
         b = k["built"].p(t)
         for i, x in enumerate((-330, -215, 215, 330)):
@@ -730,8 +741,10 @@ class Preview:
         part = M.draw_on(bend, clamp(idle + 0.65 * g))
         c.drawPath(part, paint(ORANGE, 1.0, stroke=16))
         pts = M.resample(part, 40)
-        if pts:
-            c.drawCircle(*pts[-1], 26 + 8 * math.sin(t * 7), paint(ORANGE))
+        if len(pts) > 2:
+            (x0, y0), (x1, y1) = pts[-3], pts[-1]
+            ang, big = math.atan2(y1 - y0, x1 - x0), 62 + 8 * math.sin(t * 7)
+            head(c, x1 + 30 * math.cos(ang), y1 + 30 * math.sin(ang), ang, big, ORANGE)
         o = k["own11"].p(t)
         if o > 0:
             c.drawCircle(780, 1010, 60 * o + 6 * math.sin(t * 6), paint(ORANGE, 1.0, stroke=9))
@@ -776,11 +789,11 @@ class Preview:
         """The full video's thumbnail (its channel mark cropped away: both exports share this picture)."""
         img = picture("full-video-thumb.png")
         x = CX - 330 + (1 - k) * 900
-        dst = skia.Rect.MakeXYWH(x, 318, 660, 343)
-        box(c, x - 6, 312, 672, 355, 26, "#0A0E17", ORANGE, clamp(k * 2), 6, ORANGE)
+        dst = skia.Rect.MakeXYWH(x, 316, 660, 346)
+        box(c, x - 6, 310, 672, 358, 26, "#0A0E17", ORANGE, clamp(k * 2), 6, ORANGE)
         if img is not None:
             c.save(); c.clipRRect(skia.RRect.MakeRectXY(dst, 22, 22), True)
-            c.drawImageRect(img, skia.Rect.MakeWH(img.width(), img.width() * 343 / 660), dst,
+            c.drawImageRect(img, skia.Rect.MakeWH(img.width(), img.width() * 346 / 660), dst,
                             skia.SamplingOptions(skia.CubicResampler.Mitchell()), skia.Paint())
             c.restore()
 

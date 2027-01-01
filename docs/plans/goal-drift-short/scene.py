@@ -550,7 +550,7 @@ class Preview:
         val = 15000 * clamp((t - f.t0) / max(0.1, th.word_t - f.t0)) ** 1.6
         done = t >= th.word_t - 0.025
         with scaled(c, CX, 450, 1 + 0.12 * clamp(1 - abs(t - th.word_t) * 4)):
-            T(c, "~15,000" if done else f"{int(val):,}", CX, 450, 190, GOLD if done else TEXT, maxw=780, glow=BLUE)
+            T(c, "~15,000" if done else f"{int(val):,}", CX, 450, 190, GOLD if done else TEXT, maxw=660, glow=BLUE)   # fits at the top of the pop
         T(c, "MESSAGES", CX, 590, 62, TEXT2)
         box(c, CX - 330, 660, 660, 340, 36, PANEL, BLUE)
         c.save(); c.clipRect(skia.Rect.MakeXYWH(CX - 330, 680, 660, 300))

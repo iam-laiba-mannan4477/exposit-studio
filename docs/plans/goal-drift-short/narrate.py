@@ -2,8 +2,9 @@
 (voice_takes.pick_many), then polished, joined and CTC-measured by tts.narrate_scene.
 Length = narration + gaps + the storyboard holds, without the end slide. Target 65-75 s (owner, 2026-12-31): reported only,
 no line is ever left out. The end slides are the approved end-yt.wav / end.wav, copied whole.
-"Open A I" is voiced as "Open A.I." (fallback "Open ay-eye"). A take of such a line is usable only if both letters are
-heard with no pause between them (letters()).
+One spelling everywhere (owner, 2026-12-31): AI = "ay eye", "Open A I" = "Open ay eye". A take of a line with either is
+usable only if (letters()) no "AI" in it sounds doubled, missing or wrong (hear.py), Whisper writes no "AII" / "II", and
+"I" follows "A" without a pause. The same check runs again on the finished narration.
 MUST-HEAR words (poetry, goal drift): a take is usable only if Whisper (no prompt) AND a free wav2vec2 decode (hear.py) both
 read them. Neither can prove the sound is right: listen to audio/listen_*.wav.
 Exit status is 1 if any line or check fails, so run_all is not started on bad audio (--accept s05,s11 after listening).
@@ -30,8 +31,10 @@ ENDS = ("end-yt.wav", "end.wav")
 PRESET = dict(exaggeration=0.4, cfg_weight=0.5, temperature=0.7)
 TAKES = int(sys.argv[sys.argv.index("--takes") + 1]) if "--takes" in sys.argv else 3
 NAME = "Open A I"
-SAY = ("Open A.I.", "Open ay-eye")          # primary, fallback (owner, 2026-12-30)
+SAY = "Open ay eye"                         # owner, 2026-12-31: one spelling, no dots, no hyphen, no fallback
 MAX_ONSET, MAX_QUIET = 0.35, 0.15           # "A" -> "I": the dropped-I takes had 0.6-0.76 s and 0.52-0.74 s
+MAX_EXTRA, MAX_MISSING = -4.0, 0.0          # hear.py scores above these fail (measured values: see hear.py)
+DOUBLE_TEXT = re.compile(r"\b(?:open)?(?:a{2,}i+|a+i{2,}|ii+|i[ -]+i|a[ -]+i[ -]+i)\b", re.I)    # "AII", "II", "I -I"
 MAX_S, MIN_S = 75.0, 65.0                   # target, reported only
 GROUPS = (("s01", "s08"), ("s09", "s10"), ("s11", "s13"))   # split at the storyboard holds
 JOINS = (0.26 + 0.4, 0.26 + 0.6)                            # breath gap + hold before the freeze (s09) and after the power-off (s10)
@@ -48,7 +51,7 @@ def variants():
 
 def spoken(uid):
     v = variants()
-    table = {"AI": "ay eye", NAME: v.get(uid, SAY[0])}
+    table = {"AI": "ay eye", NAME: SAY}
     if uid in MUST and v.get(uid + ":word"):
         table[MUST[uid]] = v[uid + ":word"]
     return tts.spoken(TEXT[uid], table)
@@ -72,8 +75,13 @@ def recognise(audio, text):
     return fix_heard(align.recognise_checked(audio, text))
 
 
-def named():
-    return [u for u in TEXT if NAME in TEXT[u]]
+def has_ai():
+    return [u for u in TEXT if NAME in TEXT[u] or re.search(r"\bAI\b", TEXT[u])]
+
+
+def ai_words(text):
+    """The line as letters, every AI (also in "Open A I") as ONE token "AI"."""
+    return re.sub(r"[^A-Za-z' ]", " ", text.replace(NAME, "Open AI")).split()
 
 
 def both_heard(words):
@@ -83,26 +91,36 @@ def both_heard(words):
 
 
 def letters(items):
-    """[(wav, line text)] -> [(ok, note)]. Both letters heard, and "I" follows "A" without a pause (a text match alone
-    passes "Open A. ... I gave", which sounds like "Open A")."""
+    """[(wav, line text)] -> [(ok, note)]. Every "AI" of the line: no extra, missing or wrong letter sound (hear.py), no
+    "AII" / "II" in Whisper's transcript, and "I" follows "A" without a pause."""
     from exposit import align, align_ctc
-    jobs = [{"wav": str(w), "words": re.sub(r"[^A-Za-z' ]", " ", x).split(), "spans": None} for w, x in items]
+    if not items:
+        return []
+    scores = decode([dict(wav=str(w), words=ai_words(x)) for w, x in items])
+    jobs = [{"wav": str(w), "words": " ".join("A I" if t == "AI" else t for t in ai_words(x)).split(), "spans": None}
+            for w, x in items]
     out = []
-    for (wav, text), job, res in zip(items, jobs, align_ctc._run(jobs) if jobs else []):
+    for (wav, text), job, res, sc in zip(items, jobs, align_ctc._run(jobs), scores):
         a, sr = sf.read(str(wav), dtype="float32")
         g = 16000 / sr
         a16 = np.interp(np.arange(int(len(a) * g)) / g, np.arange(len(a)), a).astype(np.float32)
-        heard = [r["w"] for r in align.recognise_checked(a16, text)]
-        ws = job["words"]                    # the name's "A", not the article ("A mistake ...")
-        k = next(i for i in range(len(ws) - 2) if ws[i:i + 3] == ["Open", "A", "I"]) + 1
-        x, y = res["words"][k], res["words"][k + 1]
-        if not (x and y):
-            out.append((False, "letters not aligned")); continue
-        seg, h = a[int(x["s"] * sr):int(y["s"] * sr)], int(0.02 * sr)
-        quiet = 0.02 * sum(np.sqrt(np.mean(seg[i:i + h] ** 2)) < 10 ** (-35 / 20) for i in range(0, len(seg) - h + 1, h))
-        onset = y["s"] - x["s"]
-        ok = both_heard(heard) and onset <= MAX_ONSET and quiet <= MAX_QUIET and y["score"] >= 0.5
-        out.append((bool(ok), f"A->I {onset:.2f} s, quiet {quiet:.2f} s, I {y['score']:.2f}, heard {' '.join(heard)!r}"))
+        heard = " ".join(r["w"] for r in align.recognise_checked(a16, text))
+        ws, h = job["words"], int(0.02 * sr)
+        ok, notes = not DOUBLE_TEXT.search(heard) and (NAME not in text or both_heard([heard])), []
+        pairs = [i for i in range(len(ws) - 1) if ws[i:i + 2] == ["A", "I"]]
+        assert len(pairs) == len(sc) > 0, (text, ws, sc)
+        for k, (score, reading, missing) in zip(pairs, sc):
+            x, y = res["words"][k], res["words"][k + 1]
+            if not (x and y):
+                ok = False; notes.append("letters not aligned"); continue
+            seg = a[int(x["s"] * sr):int(y["s"] * sr)]
+            quiet = 0.02 * sum(np.sqrt(np.mean(seg[i:i + h] ** 2)) < 10 ** (-35 / 20) for i in range(0, len(seg) - h + 1, h))
+            onset = y["s"] - x["s"]
+            ok = ok and score <= MAX_EXTRA and missing <= MAX_MISSING and onset <= MAX_ONSET and quiet <= MAX_QUIET
+            notes.append(f"AI at {x['s']:.2f} s: extra-sound {score:+.1f} (limit {MAX_EXTRA:+.0f}, nearest wrong {reading!r}), "
+                         f"dropped-letter {missing:+.1f} (limit {MAX_MISSING:+.0f}), "
+                         f"A->I {onset:.2f} s, quiet {quiet:.2f} s")
+        out.append((bool(ok), "; ".join(notes) + f"; heard {heard!r}"))
     align._model = None; gc.collect()
     return out
 
@@ -112,7 +130,7 @@ def save_variant(key, value):
 
 
 def good_takes():
-    """{line: takes that pass the letters or must-hear check}. No pass with the primary spelling: record the fallback."""
+    """{line: takes that pass the letters and must-hear checks}. No must-hear pass: record the fallback spelling."""
     good = {}
     for u, word in MUST.items():
         for say in (None, MUST_SAY[word]):
@@ -130,20 +148,12 @@ def good_takes():
                 break
         if not good[u]:         # neither spelling was heard: keep the natural one for listening / --accept
             (A / "variants.json").write_text(json.dumps({k: v for k, v in variants().items() if k != u + ":word"}), encoding="utf-8")
-    for u in named():
-        for say in (None, SAY[1]):
-            if say:
-                if variants().get(u) == say:
-                    break
-                print(f"{u}: no take passed with {SAY[0]!r}, recording {say!r}", flush=True)
-                save_variant(u, say)
-                generate([u])
-            res = letters([(p, TEXT[u]) for p in takes(u)])
-            for p, (ok, note) in zip(takes(u), res):
-                print(f"   {p.name} {'PASS' if ok else 'fail'}: {note}", flush=True)
-            good[u] = [p for p, (ok, _) in zip(takes(u), res) if ok]
-            if good[u]:
-                break
+    for u in has_ai():
+        res = letters([(p, TEXT[u]) for p in takes(u)])
+        for p, (ok, note) in zip(takes(u), res):
+            print(f"   {p.name} {'PASS' if ok else 'fail'}: {note}", flush=True)
+        passed = [p for p, (ok, _) in zip(takes(u), res) if ok]
+        good[u] = [p for p in passed if u not in good or p in good[u]]     # a MUST line has to pass both checks
     return good
 
 
@@ -151,12 +161,12 @@ def squash(s):
     return re.sub(r"[^a-z]", "", s.lower())
 
 
-def decode(wavs):
-    """Free decode of each wav (no script)."""
+def decode(items):
+    """hear.py on each item: a wav -> free decode; {"wav", "words"} -> the doubled-letter scores."""
     from exposit import align_ctc
     from exposit.heavy import heavy
     jf = A / "takes" / "hear.json"
-    jf.write_text(json.dumps([str(w) for w in wavs]), encoding="utf-8")
+    jf.write_text(json.dumps([w if isinstance(w, dict) else str(w) for w in items]), encoding="utf-8")
     env = dict(os.environ, TORCH_HOME=str(align_ctc.TORCH_HOME))
     with heavy("alignment"):
         r = subprocess.run([str(C.tts_python()), str(H / "hear.py"), str(jf)], capture_output=True, text=True, env=env, timeout=3600)
@@ -202,7 +212,7 @@ def pick(good):
     out = dict(zip(TEXT, res))
     for u, b in out.items():
         if u in good and not good[u]:
-            b["ok"] = False             # no take passes its letters / must-hear check, in either spelling
+            b["ok"] = False             # no take passes its letters / must-hear check
         if not b["ok"]:                 # every take rejected: keep the best one and flag it for listening
             a, sr = sf.read(b["wav"], dtype="float32"); sf.write(str(A / "lines" / f"{u}.wav"), a, sr)
         print(u, "ok" if b["ok"] else "LISTEN", repr(b["heard"]), flush=True)
@@ -243,7 +253,7 @@ def final_letters(parts):
         doc = json.loads((A / part["wav"]).with_suffix(".timing.json").read_text(encoding="utf-8"))
         a, sr = sf.read(str(A / part["wav"]), dtype="float32")
         for u, s in zip(part["lines"], doc["sentences"]):
-            if u in named():
+            if u in has_ai():
                 sf.write(str(A / f"check_{u}.wav"), a[int(s["s"] * sr):int(s["e"] * sr)], sr)
                 items.append(u)
     return dict(zip(items, letters([(A / f"check_{u}.wav", TEXT[u]) for u in items])))
@@ -276,7 +286,7 @@ def report(best, total, parts, checks, words):
             f"Failed checks: {', '.join(failed) or 'none'}. Accepted by ear: {', '.join(sorted(ACCEPT)) or 'none'}. Word timings: {', '.join(engines)}.", "",
             "| line | pick | heard | script |", "|---|---|---|---|",
             *[f"| {u} | {'ok' if b['ok'] else 'LISTEN: every take rejected'} | {b['heard']} | {TEXT[u]} |" for u, b in best.items()]]
-    rows += ["", '"A" and "I" in the finished narration:', "",
+    rows += ["", 'Every "AI" in the finished narration:', "",
              *[f"- {u}: {'PASS' if ok else 'LISTEN'}, said as {spoken(u)!r}; {note}" for u, (ok, note) in checks.items()]]
     rows += ["", "Must-hear words (listen to audio/listen_<line>.wav; no automatic check proves the sound):", "",
              *[f"- {u} {MUST[u]!r}: {'PASS' if ok else 'LISTEN'}, said as {spoken(u)!r}; {note}" for u, (ok, note) in words.items()]]

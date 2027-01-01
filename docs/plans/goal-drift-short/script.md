@@ -20,7 +20,7 @@ narration is measured at G2; cues are then anchored to measured words, not to th
 | s13 | 69.8-73.9 | Payoff | I build guardrails in my full AI agents video. Watch it next. | c10 |
 | end | after | End slide | YouTube: approved end-yt.wav (subscribe to Tech with Laiba). Instagram: approved end.wav (follow Tech Hub). Both whole. | - |
 
-Pronunciation: Open A I ("Open A.I."); AI = ay eye. Target length 65-75 s without the end slide.
+Pronunciation: Open A I ("Open ay eye"); AI = ay eye. Target length 65-75 s without the end slide.
 
 ## Script lint: PASS
 

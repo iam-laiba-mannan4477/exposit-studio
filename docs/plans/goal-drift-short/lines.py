@@ -1,6 +1,6 @@
 """Goal-drift short REDO: the owner's 13-line script (2026-12-31) with the reviewer's three required fact fixes (s06, s10,
 s13), approved by the owner. Do not reword or compress it; the reviewer checks facts only. Claim ids are defined in sources.md. Each line: (id, beat, text, claim ids, kind).
-Spoken form: "Open A.I."; "AI" = "ay eye"."""
+Spoken form: "Open ay eye"; "AI" = "ay eye"."""
 LINES = [
  ("s01", "Hook", "Open A I gave a team of AI agents one job: make a computer chip run faster.", ["c1"], "hook"),
  ("s02", "Hook", "Instead, they planned a wedding.", ["c6"], "hook"),

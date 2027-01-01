@@ -93,6 +93,9 @@ def sheet(step=0.5):
             c.drawString(f"{t:.1f}s", x + 8, y + 26, S.font(24), S.paint("#FFFF00"))
         n += 1
         s2.makeImageSnapshot().save(str(O / f"sheet{n:02d}.png"))
+    for f in range(round(pv.dur * S.FPS)):              # safe area on EVERY frame (a pop can peak between stills)
+        c = surf.getCanvas()
+        c.save(); c.clipRect(skia.Rect.MakeWH(2, 2)); pv.draw(c, f / S.FPS); c.restore()     # clipped: boxes only, fast
     seen = {}
     for t, s, *r in S.BOXES:
         seen.setdefault(s, (t, r))
@@ -176,7 +179,8 @@ def end_info(key):
         assert src.exists(), f"missing {src}"
     et = json.loads((H.parent / "rattle" / "audio" / f"{endid}.timing.json").read_text(encoding="utf-8"))
     rs = dict(w=S.W, h=S.H, fps=S.FPS, voice="", speed=1.0, theme="claude-orange-dark", captions=False, engine="", caption_style="phrase")
-    spec = dict(director.end_slide(rs, None, "", variant)["spec"], theme=rs["theme"], transition="crossfade", no_fade=True)
+    spec = dict(director.end_slide(rs, None, "", variant)["spec"], theme=rs["theme"], transition="crossfade", no_fade=True,
+                safe_area=dict(zip(("x0", "top", "x1", "bottom"), S.SAFE)))         # Reels too, not only Shorts
     return endid, spec, et, engine.Scene(spec, et, rs["theme"])
 
 
@@ -272,9 +276,11 @@ def qc():
     safe = (O / "safe-area.md").read_text(encoding="utf-8")
     if "No text outside" not in safe:
         fails.append("text outside the safe area")
-    rep += ["", "## Safe area (x 70-880, y 300-1300; sampled every 0.5 s)", "", safe,
+    rep += ["", "## Safe area (x 70-880, y 300-1300; every frame)", "", safe,
             "## Sync (window -0.10 to +0.05 s; word times measured by CTC alignment)", "", (O / "sync.md").read_text(encoding="utf-8"),
             f"## Verdict: {'FAIL: ' + '; '.join(fails) if fails else 'PASS'}", "",
+            "Fixed: '~15,000' (s06) left the safe area at the top of its pop, 27.4 s, both exports: narrower counter.",
+            "Fixed: Instagram end slide, first two lines ran past x=880 (not covered by the check above): same safe area as the Short.", "",
             "Still needs a human look: the contact sheets (out/sheet*.png) and listening to both exports."]
     (O / "qa-report.md" if DRY else H / "qa-report.md").write_text("\n".join(rep) + "\n", encoding="utf-8")
     print("QC:", "FAIL: " + "; ".join(fails) if fails else "PASS", flush=True)

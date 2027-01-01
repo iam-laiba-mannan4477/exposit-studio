@@ -12,7 +12,7 @@ mkdir -p $O/plates $EX
 T0=$(date +%s)
 log() { echo "[$(date -u +%H:%M:%S) +$(( ($(date +%s)-T0)/60 ))m] $*"; }
 # a marker is only good for the same code, narration and assets
-SIG=$(cat $D/*.py $D/run_all.sh $D/audio/narration.json $D/audio/part*.timing.json $D/assets/* | sha1sum | cut -c1-12)
+SIG=$(cat $D/*.py $D/run_all.sh $D/audio/narration.json $D/audio/narration.wav $D/audio/part*.timing.json $D/assets/* | sha1sum | cut -c1-12)
 done_() { [ "$(cat $O/.done_$1 2>/dev/null)" = "$SIG" ]; }
 step() {   # step <name> <command...>
   n=$1; shift

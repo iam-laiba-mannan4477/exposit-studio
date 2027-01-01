@@ -36,7 +36,7 @@ words = sum(len(x["text"].split()) for x in lines)
     "narration is measured at G2; cues are then anchored to measured words, not to these numbers.", "",
     "| id | est. s | beat | line | claims |", "|---|---|---|---|---|", *rows,
     "| end | after | End slide | YouTube: approved end-yt.wav (subscribe to Tech with Laiba). Instagram: approved end.wav (follow Tech Hub). Both whole. | - |",
-    "", "Pronunciation: Open A I (\"Open A.I.\"); AI = ay eye. Target length 65-75 s without the end slide.", "", md]) + "\n", encoding="utf-8")
+    "", "Pronunciation: Open A I (\"Open ay eye\"); AI = ay eye. Target length 65-75 s without the end slide.", "", md]) + "\n", encoding="utf-8")
 print(md); print(rt.coverage_md(cov)); print("words", words, "est", round(t, 1))
 for r in q:
     if r["found"] is not True:

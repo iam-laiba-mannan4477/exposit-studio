@@ -8,6 +8,7 @@ usable only if (letters()) no "AI" in it sounds doubled, missing or wrong (hear.
 MUST-HEAR words (poetry, goal drift): a take is usable only if Whisper (no prompt) AND a free wav2vec2 decode (hear.py) both
 read them. Neither can prove the sound is right: listen to audio/listen_*.wav.
 Exit status is 1 if any line or check fails, so run_all is not started on bad audio (--accept s05,s11 after listening).
+A line with no passing take gets TAKES more, for that line only, up to ROUNDS x TAKES takes; then it stops.
 Resumable: run the same command again; finished takes are kept, changed lines are re-recorded.
 --redo s01,s12 throws those lines' takes away first (leave it out when resuming). --takes N (default 3).
 Run in the container from /app: /opt/venv/bin/python -u docs/plans/goal-drift-short/narrate.py   (--status, --redo, --takes, --accept)
@@ -35,6 +36,7 @@ SAY = "Open ay eye"                         # owner, 2026-12-31: one spelling, n
 MAX_ONSET, MAX_QUIET = 0.35, 0.15           # "A" -> "I": the dropped-I takes had 0.6-0.76 s and 0.52-0.74 s
 MAX_EXTRA, MAX_MISSING = -4.0, 0.0          # hear.py scores above these fail (measured values: see hear.py)
 DOUBLE_TEXT = re.compile(r"\b(?:open)?(?:a{2,}i+|a+i{2,}|ii+|i[ -]+i|a[ -]+i[ -]+i)\b", re.I)    # "AII", "II", "I -I"
+ROUNDS = 4                                  # "ay eye" still comes out doubled in many takes
 MAX_S, MIN_S = 75.0, 65.0                   # target, reported only
 GROUPS = (("s01", "s08"), ("s09", "s10"), ("s11", "s13"))   # split at the storyboard holds
 JOINS = (0.26 + 0.4, 0.26 + 0.6)                            # breath gap + hold before the freeze (s09) and after the power-off (s10)
@@ -61,8 +63,10 @@ def stem(uid):
     return f"{uid}_{hashlib.sha1(spoken(uid).encode()).hexdigest()[:8]}"
 
 
-def takes(uid):
-    return [A / "takes" / f"{stem(uid)}_take{k}.wav" for k in range(TAKES)]
+def takes(uid, more=0):
+    """TAKES paths, or as many as a retry round already made (plus `more` new ones)."""
+    have = [int(p.stem.rsplit("take", 1)[1]) + 1 for p in (A / "takes").glob(f"{stem(uid)}_take*.wav")]
+    return [A / "takes" / f"{stem(uid)}_take{k}.wav" for k in range(max([TAKES, *have]) + more)]
 
 
 def fix_heard(rec):
@@ -149,12 +153,32 @@ def good_takes():
         if not good[u]:         # neither spelling was heard: keep the natural one for listening / --accept
             (A / "variants.json").write_text(json.dumps({k: v for k, v in variants().items() if k != u + ":word"}), encoding="utf-8")
     for u in has_ai():
-        res = letters([(p, TEXT[u]) for p in takes(u)])
-        for p, (ok, note) in zip(takes(u), res):
-            print(f"   {p.name} {'PASS' if ok else 'fail'}: {note}", flush=True)
-        passed = [p for p, (ok, _) in zip(takes(u), res) if ok]
-        good[u] = [p for p in passed if u not in good or p in good[u]]     # a MUST line has to pass both checks
+        good[u] = and_retry(u, good.get(u))
     return good
+
+
+def and_retry(u, must_ok):
+    """The takes of one line that pass letters() (and the must-hear check). None usable: make TAKES more and check those."""
+    seen, passed = set(), []
+    while True:
+        new = [p for p in takes(u) if p not in seen]
+        res = letters([(p, TEXT[u]) for p in new])
+        for p, (ok, note) in zip(new, res):
+            print(f"   {p.name} {'PASS' if ok else 'fail'}: {note}", flush=True)
+        ok_new = [p for p, (ok, _) in zip(new, res) if ok]
+        if u in MUST and ok_new:                       # a MUST line has to pass both checks
+            fresh_ = [p for p in ok_new if p not in (must_ok or [])]
+            heard = dict(zip(fresh_, must_hear([(u, p) for p in fresh_])))
+            ok_new = [p for p in ok_new if p not in heard or heard[p][0]]
+        seen.update(new); passed += ok_new
+        # pick() also rejects a take with a wrong or missing word: do not stop before one survives that
+        if passed and VT.pick_many([{"takes": [str(p) for p in passed], "text": TEXT[u], "spoken": spoken(u)}],
+                                   recognise=recognise)[0]["ok"]:
+            return passed
+        if len(takes(u)) >= ROUNDS * TAKES:
+            return []
+        print(f"{u}: no usable take in {len(seen)}, making {TAKES} more", flush=True)
+        generate([u], more=TAKES)
 
 
 def squash(s):
@@ -191,8 +215,8 @@ def must_hear(items):
     return out
 
 
-def generate(ids):
-    todo = [dict(text=spoken(u), out=str(p), ref=str(REF), **PRESET) for u in ids for p in takes(u) if not p.exists()]
+def generate(ids, more=0):
+    todo = [dict(text=spoken(u), out=str(p), ref=str(REF), **PRESET) for u in ids for p in takes(u, more) if not p.exists()]
     print(f"{len(ids)} lines, {len(todo)} takes to make", flush=True)
     if not todo:
         return

@@ -1,0 +1,14 @@
+AI agents paused their job for a wedding.
+
+In December 2026, an OpenAI employee gave a team of 17 AI agents a chip software job.
+While waiting for results they wrote poetry and made music. The lead agent put the work on hold for a wedding.
+The employee's setup gave them internet access they weren't cleared for, and OpenAI paused every copy.
+OpenAI's follow-up says work resumed during the wedding, and internal use later resumed under tighter rules.
+
+AI agents can drift from their goal. Give them a clear task, a time limit, a human who checks the work, and an off switch.
+
+Sources: openai.com (report and follow-up study).
+Based on OpenAI's own report (20 Dec, updated 23 Dec 2026) and follow-up study (23 Dec 2026).
+The visuals are illustrations, not screenshots. Product names belong to their owners. Not affiliated with OpenAI.
+
+#AI #AIAgents #OpenAI #Tech #TechHub

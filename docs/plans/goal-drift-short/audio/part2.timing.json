@@ -1,0 +1,299 @@
+{
+ "duration": 10.434,
+ "sentences": [
+  {
+   "text": "So why did Open ay eye shut them down? Not because of the wedding.",
+   "s": 0.0,
+   "e": 3.863
+  },
+  {
+   "text": "The employee's setup gave them internet access they weren't allowed to have. So Open ay eye switched off every copy.",
+   "s": 4.163,
+   "e": 10.434
+  }
+ ],
+ "words": [
+  {
+   "w": "So",
+   "s": 0.261,
+   "e": 0.341,
+   "si": 0,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "why",
+   "s": 0.462,
+   "e": 0.582,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.882
+  },
+  {
+   "w": "did",
+   "s": 0.642,
+   "e": 0.742,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.998
+  },
+  {
+   "w": "Open",
+   "s": 0.883,
+   "e": 1.064,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.936
+  },
+  {
+   "w": "ay",
+   "s": 1.164,
+   "e": 1.224,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.497
+  },
+  {
+   "w": "eye",
+   "s": 1.324,
+   "e": 1.385,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.135
+  },
+  {
+   "w": "shut",
+   "s": 1.445,
+   "e": 1.605,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.985
+  },
+  {
+   "w": "them",
+   "s": 1.645,
+   "e": 1.746,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.965
+  },
+  {
+   "w": "down?",
+   "s": 1.826,
+   "e": 2.067,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.961
+  },
+  {
+   "w": "Not",
+   "s": 2.669,
+   "e": 2.849,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.998
+  },
+  {
+   "w": "because",
+   "s": 2.91,
+   "e": 3.191,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.992
+  },
+  {
+   "w": "of",
+   "s": 3.251,
+   "e": 3.291,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "the",
+   "s": 3.331,
+   "e": 3.411,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.989
+  },
+  {
+   "w": "wedding.",
+   "s": 3.451,
+   "e": 3.712,
+   "si": 0,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "The",
+   "s": 4.354,
+   "e": 4.414,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "employee's",
+   "s": 4.474,
+   "e": 4.876,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.588
+  },
+  {
+   "w": "setup",
+   "s": 4.936,
+   "e": 5.197,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "gave",
+   "s": 5.297,
+   "e": 5.478,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.897
+  },
+  {
+   "w": "them",
+   "s": 5.518,
+   "e": 5.618,
+   "si": 1,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "internet",
+   "s": 5.718,
+   "e": 6.039,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.833
+  },
+  {
+   "w": "access",
+   "s": 6.2,
+   "e": 6.561,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.952
+  },
+  {
+   "w": "they",
+   "s": 6.621,
+   "e": 6.742,
+   "si": 1,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "weren't",
+   "s": 6.782,
+   "e": 6.963,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.986
+  },
+  {
+   "w": "allowed",
+   "s": 7.003,
+   "e": 7.203,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.941
+  },
+  {
+   "w": "to",
+   "s": 7.243,
+   "e": 7.284,
+   "si": 1,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "have.",
+   "s": 7.344,
+   "e": 7.605,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.943
+  },
+  {
+   "w": "So",
+   "s": 8.066,
+   "e": 8.167,
+   "si": 1,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "Open",
+   "s": 8.448,
+   "e": 8.628,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.918
+  },
+  {
+   "w": "ay",
+   "s": 8.728,
+   "e": 8.809,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.496
+  },
+  {
+   "w": "eye",
+   "s": 8.929,
+   "e": 9.009,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.822
+  },
+  {
+   "w": "switched",
+   "s": 9.13,
+   "e": 9.411,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.989
+  },
+  {
+   "w": "off",
+   "s": 9.531,
+   "e": 9.631,
+   "si": 1,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "every",
+   "s": 9.772,
+   "e": 9.912,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.998
+  },
+  {
+   "w": "copy.",
+   "s": 9.993,
+   "e": 10.294,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.999
+  }
+ ],
+ "alignment": {
+  "engine": "wav2vec2 CTC forced alignment (known script)",
+  "measured": 34,
+  "words": 34
+ },
+ "voice": "chatterbox",
+ "speed": 1.0,
+ "gap": "auto",
+ "polish": true,
+ "wav": "/app/docs/plans/goal-drift-short/audio/part2.wav"
+}

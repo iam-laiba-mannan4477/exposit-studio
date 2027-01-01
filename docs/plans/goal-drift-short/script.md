@@ -1,4 +1,4 @@
-# goal-drift-short: script (REDO: the owner's 13 lines with three fact fixes, 2026-12-31; pending review)
+# goal-drift-short: script (REDO: the owner's 13 lines with three fact fixes, 2026-12-31; final video approved by the owner 2027-01-01)
 
 206 words. Estimated narration 74.2 s, without the end slide (about 8-9 s more). Times are ESTIMATES until the
 narration is measured at G2; cues are then anchored to measured words, not to these numbers.

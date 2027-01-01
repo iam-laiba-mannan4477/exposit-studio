@@ -1,0 +1,53 @@
+{
+ "total": 70.59,
+ "sig": "fbea26925988",
+ "failed": [],
+ "parts": [
+  {
+   "wav": "part1.wav",
+   "start": 0.0,
+   "lines": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08"
+   ],
+   "alignment": {
+    "engine": "wav2vec2 CTC forced alignment (known script)",
+    "measured": 126,
+    "words": 126
+   }
+  },
+  {
+   "wav": "part2.wav",
+   "start": 41.215,
+   "lines": [
+    "s09",
+    "s10"
+   ],
+   "alignment": {
+    "engine": "wav2vec2 CTC forced alignment (known script)",
+    "measured": 34,
+    "words": 34
+   }
+  },
+  {
+   "wav": "part3.wav",
+   "start": 52.509,
+   "lines": [
+    "s11",
+    "s12",
+    "s13"
+   ],
+   "alignment": {
+    "engine": "wav2vec2 CTC forced alignment (known script)",
+    "measured": 51,
+    "words": 51
+   }
+  }
+ ]
+}

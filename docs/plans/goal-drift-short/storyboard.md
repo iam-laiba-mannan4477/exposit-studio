@@ -1,4 +1,4 @@
-# goal-drift-short: storyboard (REDO, the owner's table, 2026-12-31; pending review)
+# goal-drift-short: storyboard (REDO, the owner's table, 2026-12-31; final video approved by the owner 2027-01-01)
 
 9:16, 1080x1920, 30 fps. One render of the content, two end slides. Cues are WORD ANCHORS (sync -0.10 / +0.05 s on the
 measured word). Text stays inside `youtube_safe_area`. No captions, emojis, logos or faces. The 3D shots are the cached

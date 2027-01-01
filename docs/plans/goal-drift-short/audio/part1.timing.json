@@ -1,0 +1,1065 @@
+{
+ "duration": 40.555,
+ "sentences": [
+  {
+   "text": "Open ay eye gave a team of ay eye agents one job: make a computer chip run faster.",
+   "s": 0.0,
+   "e": 5.11
+  },
+  {
+   "text": "Instead, they planned a wedding.",
+   "s": 5.41,
+   "e": 7.313
+  },
+  {
+   "text": "ay eye agents are programs that work on their own. They plan, use tools, and talk to each other.",
+   "s": 7.613,
+   "e": 13.716
+  },
+  {
+   "text": "In December, an Open ay eye employee put seventeen of them in one group chat to do the chip job.",
+   "s": 14.016,
+   "e": 19.649
+  },
+  {
+   "text": "While they waited for test results, they started doing things nobody asked for: writing poetry, and making music.",
+   "s": 19.949,
+   "e": 26.204
+  },
+  {
+   "text": "Around fifteen thousand messages later, the code still failed its tests.",
+   "s": 26.504,
+   "e": 30.493
+  },
+  {
+   "text": "But the lead agent put the work on hold, for a wedding in a virtual world they built themselves.",
+   "s": 30.793,
+   "e": 35.625
+  },
+  {
+   "text": "They even trained a tiny ay eye on their own poetry, and called it their daughter.",
+   "s": 35.925,
+   "e": 40.555
+  }
+ ],
+ "words": [
+  {
+   "w": "Open",
+   "s": 0.1,
+   "e": 0.281,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.991
+  },
+  {
+   "w": "ay",
+   "s": 0.462,
+   "e": 0.522,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.5
+  },
+  {
+   "w": "eye",
+   "s": 0.622,
+   "e": 0.723,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.0
+  },
+  {
+   "w": "gave",
+   "s": 0.783,
+   "e": 1.004,
+   "si": 0,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "a",
+   "s": 1.144,
+   "e": 1.165,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.997
+  },
+  {
+   "w": "team",
+   "s": 1.225,
+   "e": 1.446,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.998
+  },
+  {
+   "w": "of",
+   "s": 1.566,
+   "e": 1.606,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "ay",
+   "s": 1.807,
+   "e": 1.847,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.5
+  },
+  {
+   "w": "eye",
+   "s": 1.948,
+   "e": 2.048,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.001
+  },
+  {
+   "w": "agents",
+   "s": 2.168,
+   "e": 2.47,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.984
+  },
+  {
+   "w": "one",
+   "s": 2.67,
+   "e": 2.771,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.955
+  },
+  {
+   "w": "job:",
+   "s": 2.831,
+   "e": 3.092,
+   "si": 0,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "make",
+   "s": 3.453,
+   "e": 3.594,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.993
+  },
+  {
+   "w": "a",
+   "s": 3.634,
+   "e": 3.654,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.992
+  },
+  {
+   "w": "computer",
+   "s": 3.714,
+   "e": 4.076,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.93
+  },
+  {
+   "w": "chip",
+   "s": 4.136,
+   "e": 4.297,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.973
+  },
+  {
+   "w": "run",
+   "s": 4.377,
+   "e": 4.477,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.995
+  },
+  {
+   "w": "faster.",
+   "s": 4.558,
+   "e": 4.959,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.996
+  },
+  {
+   "w": "Instead,",
+   "s": 5.461,
+   "e": 5.866,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.948
+  },
+  {
+   "w": "they",
+   "s": 6.351,
+   "e": 6.453,
+   "si": 1,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "planned",
+   "s": 6.533,
+   "e": 6.817,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.996
+  },
+  {
+   "w": "a",
+   "s": 6.857,
+   "e": 6.877,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.998
+  },
+  {
+   "w": "wedding.",
+   "s": 6.938,
+   "e": 7.181,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "ay",
+   "s": 7.985,
+   "e": 8.065,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.5
+  },
+  {
+   "w": "eye",
+   "s": 8.205,
+   "e": 8.286,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.004
+  },
+  {
+   "w": "agents",
+   "s": 8.426,
+   "e": 8.707,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.955
+  },
+  {
+   "w": "are",
+   "s": 8.808,
+   "e": 8.888,
+   "si": 2,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "programs",
+   "s": 8.968,
+   "e": 9.47,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.895
+  },
+  {
+   "w": "that",
+   "s": 9.53,
+   "e": 9.651,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.894
+  },
+  {
+   "w": "work",
+   "s": 9.711,
+   "e": 9.892,
+   "si": 2,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "on",
+   "s": 9.972,
+   "e": 10.012,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "their",
+   "s": 10.052,
+   "e": 10.193,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "own.",
+   "s": 10.273,
+   "e": 10.373,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "They",
+   "s": 11.096,
+   "e": 11.217,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "plan,",
+   "s": 11.297,
+   "e": 11.558,
+   "si": 2,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "use",
+   "s": 12.04,
+   "e": 12.14,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.927
+  },
+  {
+   "w": "tools,",
+   "s": 12.22,
+   "e": 12.521,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.991
+  },
+  {
+   "w": "and",
+   "s": 12.762,
+   "e": 12.843,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.997
+  },
+  {
+   "w": "talk",
+   "s": 12.903,
+   "e": 13.043,
+   "si": 2,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "to",
+   "s": 13.124,
+   "e": 13.184,
+   "si": 2,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "each",
+   "s": 13.244,
+   "e": 13.344,
+   "si": 2,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "other.",
+   "s": 13.425,
+   "e": 13.585,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.867
+  },
+  {
+   "w": "In",
+   "s": 14.307,
+   "e": 14.367,
+   "si": 3,
+   "src": "measured",
+   "conf": 0.992
+  },
+  {
+   "w": "December,",
+   "s": 14.427,
+   "e": 14.868,
+   "si": 3,
+   "src": "measured",
+   "conf": 0.972
+  },
+  {
+   "w": "an",
+   "s": 15.249,
+   "e": 15.289,
+   "si": 3,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "Open",
+   "s": 15.469,
+   "e": 15.65,
+   "si": 3,
+   "src": "measured",
+   "conf": 0.995
+  },
+  {
+   "w": "ay",
+   "s": 15.79,
+   "e": 15.83,
+   "si": 3,
+   "src": "measured",
+   "conf": 0.496
+  },
+  {
+   "w": "eye",
+   "s": 15.87,
+   "e": 16.031,
+   "si": 3,
+   "src": "measured",
+   "conf": 0.022
+  },
+  {
+   "w": "employee",
+   "s": 16.051,
+   "e": 16.432,
+   "si": 3,
+   "src": "measured",
+   "conf": 0.773
+  },
+  {
+   "w": "put",
+   "s": 16.492,
+   "e": 16.632,
+   "si": 3,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "seventeen",
+   "s": 16.732,
+   "e": 17.233,
+   "si": 3,
+   "src": "measured",
+   "conf": 0.99
+  },
+  {
+   "w": "of",
+   "s": 17.294,
+   "e": 17.354,
+   "si": 3,
+   "src": "measured",
+   "conf": 0.985
+  },
+  {
+   "w": "them",
+   "s": 17.394,
+   "e": 17.514,
+   "si": 3,
+   "src": "measured",
+   "conf": 0.942
+  },
+  {
+   "w": "in",
+   "s": 17.634,
+   "e": 17.694,
+   "si": 3,
+   "src": "measured",
+   "conf": 0.956
+  },
+  {
+   "w": "one",
+   "s": 17.875,
+   "e": 17.955,
+   "si": 3,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "group",
+   "s": 18.035,
+   "e": 18.216,
+   "si": 3,
+   "src": "measured",
+   "conf": 0.972
+  },
+  {
+   "w": "chat",
+   "s": 18.296,
+   "e": 18.536,
+   "si": 3,
+   "src": "measured",
+   "conf": 0.97
+  },
+  {
+   "w": "to",
+   "s": 18.617,
+   "e": 18.697,
+   "si": 3,
+   "src": "measured",
+   "conf": 0.89
+  },
+  {
+   "w": "do",
+   "s": 18.757,
+   "e": 18.837,
+   "si": 3,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "the",
+   "s": 18.937,
+   "e": 18.997,
+   "si": 3,
+   "src": "measured",
+   "conf": 0.998
+  },
+  {
+   "w": "chip",
+   "s": 19.038,
+   "e": 19.198,
+   "si": 3,
+   "src": "measured",
+   "conf": 0.998
+  },
+  {
+   "w": "job.",
+   "s": 19.258,
+   "e": 19.499,
+   "si": 3,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "While",
+   "s": 20.16,
+   "e": 20.32,
+   "si": 4,
+   "src": "measured",
+   "conf": 0.997
+  },
+  {
+   "w": "they",
+   "s": 20.34,
+   "e": 20.46,
+   "si": 4,
+   "src": "measured",
+   "conf": 0.94
+  },
+  {
+   "w": "waited",
+   "s": 20.52,
+   "e": 20.781,
+   "si": 4,
+   "src": "measured",
+   "conf": 0.989
+  },
+  {
+   "w": "for",
+   "s": 20.861,
+   "e": 20.962,
+   "si": 4,
+   "src": "measured",
+   "conf": 0.998
+  },
+  {
+   "w": "test",
+   "s": 21.022,
+   "e": 21.222,
+   "si": 4,
+   "src": "measured",
+   "conf": 0.997
+  },
+  {
+   "w": "results,",
+   "s": 21.302,
+   "e": 21.663,
+   "si": 4,
+   "src": "measured",
+   "conf": 0.994
+  },
+  {
+   "w": "they",
+   "s": 21.964,
+   "e": 22.084,
+   "si": 4,
+   "src": "measured",
+   "conf": 0.997
+  },
+  {
+   "w": "started",
+   "s": 22.124,
+   "e": 22.405,
+   "si": 4,
+   "src": "measured",
+   "conf": 0.967
+  },
+  {
+   "w": "doing",
+   "s": 22.485,
+   "e": 22.686,
+   "si": 4,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "things",
+   "s": 22.766,
+   "e": 22.986,
+   "si": 4,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "nobody",
+   "s": 23.087,
+   "e": 23.367,
+   "si": 4,
+   "src": "measured",
+   "conf": 0.992
+  },
+  {
+   "w": "asked",
+   "s": 23.487,
+   "e": 23.648,
+   "si": 4,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "for:",
+   "s": 23.708,
+   "e": 23.848,
+   "si": 4,
+   "src": "measured",
+   "conf": 0.964
+  },
+  {
+   "w": "writing",
+   "s": 24.289,
+   "e": 24.55,
+   "si": 4,
+   "src": "measured",
+   "conf": 0.953
+  },
+  {
+   "w": "poetry,",
+   "s": 24.63,
+   "e": 25.091,
+   "si": 4,
+   "src": "measured",
+   "conf": 0.979
+  },
+  {
+   "w": "and",
+   "s": 25.292,
+   "e": 25.372,
+   "si": 4,
+   "src": "measured",
+   "conf": 0.989
+  },
+  {
+   "w": "making",
+   "s": 25.432,
+   "e": 25.713,
+   "si": 4,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "music.",
+   "s": 25.773,
+   "e": 26.054,
+   "si": 4,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "Around",
+   "s": 26.715,
+   "e": 26.915,
+   "si": 5,
+   "src": "measured",
+   "conf": 0.981
+  },
+  {
+   "w": "fifteen",
+   "s": 26.995,
+   "e": 27.316,
+   "si": 5,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "thousand",
+   "s": 27.396,
+   "e": 27.737,
+   "si": 5,
+   "src": "measured",
+   "conf": 0.984
+  },
+  {
+   "w": "messages",
+   "s": 27.777,
+   "e": 28.138,
+   "si": 5,
+   "src": "measured",
+   "conf": 0.997
+  },
+  {
+   "w": "later,",
+   "s": 28.218,
+   "e": 28.438,
+   "si": 5,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "the",
+   "s": 28.759,
+   "e": 28.839,
+   "si": 5,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "code",
+   "s": 28.919,
+   "e": 29.14,
+   "si": 5,
+   "src": "measured",
+   "conf": 0.997
+  },
+  {
+   "w": "still",
+   "s": 29.24,
+   "e": 29.461,
+   "si": 5,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "failed",
+   "s": 29.561,
+   "e": 29.821,
+   "si": 5,
+   "src": "measured",
+   "conf": 0.975
+  },
+  {
+   "w": "its",
+   "s": 29.902,
+   "e": 29.982,
+   "si": 5,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "tests.",
+   "s": 30.042,
+   "e": 30.343,
+   "si": 5,
+   "src": "measured",
+   "conf": 0.969
+  },
+  {
+   "w": "But",
+   "s": 30.803,
+   "e": 30.903,
+   "si": 6,
+   "src": "measured",
+   "conf": 0.923
+  },
+  {
+   "w": "the",
+   "s": 30.923,
+   "e": 30.984,
+   "si": 6,
+   "src": "measured",
+   "conf": 0.997
+  },
+  {
+   "w": "lead",
+   "s": 31.044,
+   "e": 31.204,
+   "si": 6,
+   "src": "measured",
+   "conf": 0.989
+  },
+  {
+   "w": "agent",
+   "s": 31.344,
+   "e": 31.585,
+   "si": 6,
+   "src": "measured",
+   "conf": 0.996
+  },
+  {
+   "w": "put",
+   "s": 31.645,
+   "e": 31.765,
+   "si": 6,
+   "src": "measured",
+   "conf": 0.879
+  },
+  {
+   "w": "the",
+   "s": 31.786,
+   "e": 31.846,
+   "si": 6,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "work",
+   "s": 31.906,
+   "e": 32.026,
+   "si": 6,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "on",
+   "s": 32.126,
+   "e": 32.166,
+   "si": 6,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "hold,",
+   "s": 32.267,
+   "e": 32.487,
+   "si": 6,
+   "src": "measured",
+   "conf": 0.987
+  },
+  {
+   "w": "for",
+   "s": 32.808,
+   "e": 32.908,
+   "si": 6,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "a",
+   "s": 32.988,
+   "e": 33.009,
+   "si": 6,
+   "src": "measured",
+   "conf": 0.996
+  },
+  {
+   "w": "wedding",
+   "s": 33.069,
+   "e": 33.329,
+   "si": 6,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "in",
+   "s": 33.55,
+   "e": 33.61,
+   "si": 6,
+   "src": "measured",
+   "conf": 0.993
+  },
+  {
+   "w": "a",
+   "s": 33.67,
+   "e": 33.69,
+   "si": 6,
+   "src": "measured",
+   "conf": 0.995
+  },
+  {
+   "w": "virtual",
+   "s": 33.73,
+   "e": 34.071,
+   "si": 6,
+   "src": "measured",
+   "conf": 0.94
+  },
+  {
+   "w": "world",
+   "s": 34.151,
+   "e": 34.392,
+   "si": 6,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "they",
+   "s": 34.612,
+   "e": 34.713,
+   "si": 6,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "built",
+   "s": 34.773,
+   "e": 34.933,
+   "si": 6,
+   "src": "measured",
+   "conf": 0.913
+  },
+  {
+   "w": "themselves.",
+   "s": 34.993,
+   "e": 35.475,
+   "si": 6,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "They",
+   "s": 36.136,
+   "e": 36.237,
+   "si": 7,
+   "src": "measured",
+   "conf": 0.995
+  },
+  {
+   "w": "even",
+   "s": 36.357,
+   "e": 36.518,
+   "si": 7,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "trained",
+   "s": 36.618,
+   "e": 36.899,
+   "si": 7,
+   "src": "measured",
+   "conf": 0.987
+  },
+  {
+   "w": "a",
+   "s": 37.0,
+   "e": 37.02,
+   "si": 7,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "tiny",
+   "s": 37.1,
+   "e": 37.402,
+   "si": 7,
+   "src": "measured",
+   "conf": 0.998
+  },
+  {
+   "w": "ay",
+   "s": 37.562,
+   "e": 37.643,
+   "si": 7,
+   "src": "measured",
+   "conf": 0.5
+  },
+  {
+   "w": "eye",
+   "s": 37.843,
+   "e": 37.924,
+   "si": 7,
+   "src": "measured",
+   "conf": 0.897
+  },
+  {
+   "w": "on",
+   "s": 38.105,
+   "e": 38.145,
+   "si": 7,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "their",
+   "s": 38.225,
+   "e": 38.366,
+   "si": 7,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "own",
+   "s": 38.426,
+   "e": 38.526,
+   "si": 7,
+   "src": "measured",
+   "conf": 0.973
+  },
+  {
+   "w": "poetry,",
+   "s": 38.607,
+   "e": 39.049,
+   "si": 7,
+   "src": "measured",
+   "conf": 0.957
+  },
+  {
+   "w": "and",
+   "s": 39.35,
+   "e": 39.43,
+   "si": 7,
+   "src": "measured",
+   "conf": 0.913
+  },
+  {
+   "w": "called",
+   "s": 39.491,
+   "e": 39.711,
+   "si": 7,
+   "src": "measured",
+   "conf": 0.988
+  },
+  {
+   "w": "it",
+   "s": 39.772,
+   "e": 39.812,
+   "si": 7,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "their",
+   "s": 39.953,
+   "e": 40.093,
+   "si": 7,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "daughter.",
+   "s": 40.133,
+   "e": 40.415,
+   "si": 7,
+   "src": "measured",
+   "conf": 0.991
+  }
+ ],
+ "alignment": {
+  "engine": "wav2vec2 CTC forced alignment (known script)",
+  "measured": 126,
+  "words": 126
+ },
+ "voice": "chatterbox",
+ "speed": 1.0,
+ "gap": "auto",
+ "polish": true,
+ "wav": "/app/docs/plans/goal-drift-short/audio/part1.wav"
+}

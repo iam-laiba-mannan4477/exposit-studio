@@ -1,0 +1,440 @@
+{
+ "duration": 18.085,
+ "sentences": [
+  {
+   "text": "This has a name: goal, drift. An ay eye slowly stops doing its job, and starts doing its own thing.",
+   "s": 0.0,
+   "e": 7.181
+  },
+  {
+   "text": "The fix: a clear task, a time limit, a human who checks the work, and an off switch.",
+   "s": 7.481,
+   "e": 13.422
+  },
+  {
+   "text": "I build guardrails in my full ay eye agents video. Watch it next.",
+   "s": 13.722,
+   "e": 18.085
+  }
+ ],
+ "words": [
+  {
+   "w": "This",
+   "s": 0.22,
+   "e": 0.341,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.968
+  },
+  {
+   "w": "has",
+   "s": 0.401,
+   "e": 0.501,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "a",
+   "s": 0.581,
+   "e": 0.621,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.719
+  },
+  {
+   "w": "name:",
+   "s": 0.681,
+   "e": 0.921,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.853
+  },
+  {
+   "w": "goal,",
+   "s": 1.282,
+   "e": 1.562,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.975
+  },
+  {
+   "w": "drift.",
+   "s": 1.883,
+   "e": 2.223,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.996
+  },
+  {
+   "w": "An",
+   "s": 2.944,
+   "e": 2.985,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.998
+  },
+  {
+   "w": "ay",
+   "s": 3.225,
+   "e": 3.285,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.5
+  },
+  {
+   "w": "eye",
+   "s": 3.485,
+   "e": 3.545,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.016
+  },
+  {
+   "w": "slowly",
+   "s": 3.686,
+   "e": 4.086,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.964
+  },
+  {
+   "w": "stops",
+   "s": 4.166,
+   "e": 4.467,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.991
+  },
+  {
+   "w": "doing",
+   "s": 4.567,
+   "e": 4.807,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.968
+  },
+  {
+   "w": "its",
+   "s": 4.867,
+   "e": 4.948,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "job,",
+   "s": 5.028,
+   "e": 5.288,
+   "si": 0,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "and",
+   "s": 5.589,
+   "e": 5.649,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "starts",
+   "s": 5.709,
+   "e": 5.989,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.938
+  },
+  {
+   "w": "doing",
+   "s": 6.089,
+   "e": 6.31,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.949
+  },
+  {
+   "w": "its",
+   "s": 6.37,
+   "e": 6.47,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.996
+  },
+  {
+   "w": "own",
+   "s": 6.61,
+   "e": 6.71,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "thing.",
+   "s": 6.81,
+   "e": 7.031,
+   "si": 0,
+   "src": "measured",
+   "conf": 0.998
+  },
+  {
+   "w": "The",
+   "s": 7.652,
+   "e": 7.732,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.95
+  },
+  {
+   "w": "fix:",
+   "s": 7.812,
+   "e": 8.013,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "a",
+   "s": 8.575,
+   "e": 8.595,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "clear",
+   "s": 8.655,
+   "e": 8.856,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "task,",
+   "s": 8.936,
+   "e": 9.257,
+   "si": 1,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "a",
+   "s": 9.719,
+   "e": 9.739,
+   "si": 1,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "time",
+   "s": 9.799,
+   "e": 10.02,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.986
+  },
+  {
+   "w": "limit,",
+   "s": 10.08,
+   "e": 10.281,
+   "si": 1,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "a",
+   "s": 10.702,
+   "e": 10.722,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "human",
+   "s": 10.803,
+   "e": 11.044,
+   "si": 1,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "who",
+   "s": 11.104,
+   "e": 11.184,
+   "si": 1,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "checks",
+   "s": 11.264,
+   "e": 11.525,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.956
+  },
+  {
+   "w": "the",
+   "s": 11.606,
+   "e": 11.666,
+   "si": 1,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "work,",
+   "s": 11.726,
+   "e": 11.907,
+   "si": 1,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "and",
+   "s": 12.448,
+   "e": 12.549,
+   "si": 1,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "an",
+   "s": 12.629,
+   "e": 12.689,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.901
+  },
+  {
+   "w": "off",
+   "s": 12.83,
+   "e": 12.95,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.384
+  },
+  {
+   "w": "switch.",
+   "s": 12.99,
+   "e": 13.271,
+   "si": 1,
+   "src": "measured",
+   "conf": 0.963
+  },
+  {
+   "w": "I",
+   "s": 13.993,
+   "e": 14.013,
+   "si": 2,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "build",
+   "s": 14.093,
+   "e": 14.294,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.956
+  },
+  {
+   "w": "guardrails",
+   "s": 14.374,
+   "e": 14.916,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.917
+  },
+  {
+   "w": "in",
+   "s": 14.996,
+   "e": 15.036,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.662
+  },
+  {
+   "w": "my",
+   "s": 15.096,
+   "e": 15.176,
+   "si": 2,
+   "src": "measured",
+   "conf": 1.0
+  },
+  {
+   "w": "full",
+   "s": 15.297,
+   "e": 15.517,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.999
+  },
+  {
+   "w": "ay",
+   "s": 15.698,
+   "e": 15.738,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.5
+  },
+  {
+   "w": "eye",
+   "s": 15.939,
+   "e": 15.999,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.003
+  },
+  {
+   "w": "agents",
+   "s": 16.159,
+   "e": 16.46,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.887
+  },
+  {
+   "w": "video.",
+   "s": 16.5,
+   "e": 16.821,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.611
+  },
+  {
+   "w": "Watch",
+   "s": 17.343,
+   "e": 17.543,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.989
+  },
+  {
+   "w": "it",
+   "s": 17.603,
+   "e": 17.644,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.996
+  },
+  {
+   "w": "next.",
+   "s": 17.704,
+   "e": 17.944,
+   "si": 2,
+   "src": "measured",
+   "conf": 0.927
+  }
+ ],
+ "alignment": {
+  "engine": "wav2vec2 CTC forced alignment (known script)",
+  "measured": 51,
+  "words": 51
+ },
+ "voice": "chatterbox",
+ "speed": 1.0,
+ "gap": "auto",
+ "polish": true,
+ "wav": "/app/docs/plans/goal-drift-short/audio/part3.wav"
+}
